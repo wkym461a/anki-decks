@@ -2,6 +2,7 @@
 # デッキを作り直し、GitHub の Releases に .apkg を置く。
 #
 #   tools/release.sh v0.1.0 "日本の27件と、世界の国"
+#   tools/release.sh --prerelease v0.1.0 "日本の27件と、世界の国"   # 未確認の内容を含むとき
 #
 # - .apkg は git の履歴には入れない（大きく、作り直すたびにリポジトリが太るため）。
 #   配る・端末へ持っていくための置き場が Releases。
@@ -11,6 +12,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+pre=()
+if [ "${1:-}" = "--prerelease" ]; then
+  pre=(--prerelease)
+  shift
+fi
 tag="${1:?タグを指定する（例: v0.1.0）}"
 title="${2:-$tag}"
 
@@ -27,7 +33,13 @@ fi
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
 
-notes="$(cat <<EOF
+caution=""
+if [ ${#pre[@]} -gt 0 ]; then
+  caution="**試作版です。** 名前や説明に、公式の資料と照らし合わせていない内容を含みます。
+
+"
+fi
+notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
 - world-heritage-2kyu.apkg: 世界遺産検定2級
@@ -40,4 +52,4 @@ EOF
 )"
 
 gh release create "$tag" build/world-heritage-2kyu.apkg build/countries.apkg \
-  --title "$title" --notes "$notes" --target main
+  --title "$title" --notes "$notes" --target main "${pre[@]}"

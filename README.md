@@ -41,6 +41,7 @@ docker run --rm --entrypoint sh -v "$PWD/assets/fonts:/out" scan-ocr:latest \
 
 ```bash
 tools/release.sh v0.1.0 "日本の27件と、世界の国"
+tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むときは「プレリリース」の印を付ける
 ```
 
 生データのコミットと push を済ませてから実行する。要 `gh`（GitHub CLI）とログイン（`gh auth login`）。
