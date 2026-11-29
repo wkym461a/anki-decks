@@ -29,9 +29,21 @@ docker run --rm --entrypoint sh -v "$PWD/assets/fonts:/out" scan-ocr:latest \
 .venv/bin/python decks/countries/build.py
 ```
 
-- `build/*.apkg` を Anki で開くと取り込める（画像も入っている）。
+- `build/world-heritage-2kyu.apkg` と `build/countries.apkg` を Anki で開くと取り込める（画像も入っている）。
 - `build/preview-*.html` は、表と裏の見た目と中身を一覧で確かめるページ。見るだけ。
   未確認の行には赤字で印が付く。
+
+### 配る・端末へ持っていく（GitHub の Releases）
+
+`.apkg` は git の履歴に入れない（大きく、圧縮済みで差分が取れないので、作り直すたびに
+リポジトリが丸ごとの大きさで太る。約300件の遺産デッキは GitHub の1ファイル 100MB の上限にも近い）。
+区切りごとに、タグを付けて Releases に置く。
+
+```bash
+tools/release.sh v0.1.0 "日本の27件と、世界の国"
+```
+
+生データのコミットと push を済ませてから実行する。要 `gh`（GitHub CLI）とログイン（`gh auth login`）。
 
 ### 世界遺産を足す
 

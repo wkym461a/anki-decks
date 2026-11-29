@@ -5,7 +5,7 @@ deck_id = 1764381201
 model_id = 1764381202
 deck_name = "世界遺産検定2級"
 model_name = "世界遺産（スライド）"
-output = "世界遺産検定2級.apkg"
+output = "world-heritage-2kyu.apkg"
 back = "back.html"
 fields = [
   "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",

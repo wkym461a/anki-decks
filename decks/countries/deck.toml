@@ -5,7 +5,7 @@ deck_id = 1764381101
 model_id = 1764381102
 deck_name = "世界の国"
 model_name = "国（スライド）"
-output = "世界の国.apkg"
+output = "countries.apkg"
 back = "back.html"
 fields = [
   "Code", "Name", "NameEn", "Capital", "Region", "Currency", "Languages",

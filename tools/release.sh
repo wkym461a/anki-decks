@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# デッキを作り直し、GitHub の Releases に .apkg を置く。
+#
+#   tools/release.sh v0.1.0 "日本の27件と、世界の国"
+#
+# - .apkg は git の履歴には入れない（大きく、作り直すたびにリポジトリが太るため）。
+#   配る・端末へ持っていくための置き場が Releases。
+# - 先に生データをコミットして push しておく。タグは今の main の先頭に付く。
+# - 要 gh（GitHub CLI）とログイン（gh auth login）。
+# - 添付するファイル名は英数字にする（GitHub は日本語のファイル名を別の文字に置き換える）。
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+tag="${1:?タグを指定する（例: v0.1.0）}"
+title="${2:-$tag}"
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo "コミットしていない変更がある。先にコミットして push する。" >&2
+  exit 1
+fi
+git fetch -q origin
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  echo "手元と GitHub の main が違う。先に push する。" >&2
+  exit 1
+fi
+
+.venv/bin/python decks/world_heritage/build.py
+.venv/bin/python decks/countries/build.py
+
+notes="$(cat <<EOF
+Anki で開くと取り込めます（画像も入っています）。
+
+- world-heritage-2kyu.apkg: 世界遺産検定2級
+- countries.apkg: 世界の国（国旗→国名、国名→首都）
+
+写真と国旗は Wikimedia Commons のもので、作者とライセンスは各カードの下と、
+リポジトリの decks/*/credits.tsv にあります。地図は Natural Earth、
+遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
+EOF
+)"
+
+gh release create "$tag" build/world-heritage-2kyu.apkg build/countries.apkg \
+  --title "$title" --notes "$notes" --target main
