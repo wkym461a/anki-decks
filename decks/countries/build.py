@@ -44,8 +44,11 @@ def main():
             continue
         wide, zoom = f"country_{code}_wide.png", f"country_{code}_zoom.png"
         if args.maps or not (media.dir / wide).exists() or not (media.dir / zoom).exists():
+            capital = None
+            if r["capital_ja"] and r.get("capital_lat") and r.get("capital_lon"):
+                capital = (r["capital_ja"], float(r["capital_lon"]), float(r["capital_lat"]))
             ok = maps.render_country_wide(code, names_ja, media.dir / wide) \
-                and maps.render_country_zoom(code, media.dir / zoom)
+                and maps.render_country_zoom(code, media.dir / zoom, capital)
             if not ok:
                 print(f"[warn] {code}: 国境データに無いので地図なし")
         has_maps = (media.dir / wide).exists() and (media.dir / zoom).exists()
@@ -68,6 +71,7 @@ def main():
                 "Source": "地図: Natural Earth",
             },
             "media": files,
+            "tags": [r["region"].replace(" ", "_")] if r["region"] else [],
             "warn": "" if has_maps else "地図なし",
         })
 

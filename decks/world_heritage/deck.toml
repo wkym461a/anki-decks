@@ -3,9 +3,9 @@
 key = "wh"
 deck_id = 1764381201
 model_id = 1764381202
-deck_name = "世界遺産検定2級"
+deck_name = "世界遺産"
 model_name = "世界遺産（スライド）"
-output = "world-heritage-2kyu.apkg"
+output = "world-heritage.apkg"
 back = "back.html"
 fields = [
   "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
@@ -15,7 +15,11 @@ fields = [
 [[templates]]
 name = "写真→名前"
 front = "front_photo.html"
+deck = "写真→名前"      # カードは「世界遺産::写真→名前」に入る
+deck_id = 1764381211
 
 [[templates]]
 name = "名前→国・経緯"
 front = "front_name.html"
+deck = "名前→国・経緯"
+deck_id = 1764381212

@@ -4,6 +4,7 @@
 - ノートの識別子（GUID）は「デッキの key ＋ 行の ID」から作る。ID を変えなければ、
   作り直して取り込み直しても同じノートが上書きされ、学習の記録が残る。
 - ノートの型の ID（model_id）とデッキの ID（deck_id）は deck.toml に固定で書く。
+- 問い方ごとのサブデッキの ID（templates の deck_id）も固定で書く。
 - 欄（fields）と問い方（templates）は、途中に挟まず末尾に足す。順番を変えると、
   Anki が別の型とみなしたり、カードと学習の記録の対応がずれたりする。
 """
@@ -39,6 +40,18 @@ def img(filename):
     return f'<img src="{html.escape(filename)}">' if filename else ""
 
 
+class _Note(genanki.Note):
+    """カードを、問い方ごとのサブデッキに振り分けるノート（genanki は1ノート1デッキのため）。"""
+
+    card_decks = {}  # {問い方の番号: デッキの ID}
+
+    def write_to_db(self, cursor, timestamp, deck_id, id_gen):
+        super().write_to_db(cursor, timestamp, deck_id, id_gen)
+        note_id, = cursor.execute("SELECT id FROM notes WHERE guid = ?", (self.guid,)).fetchone()
+        for ord_, did in self.card_decks.items():
+            cursor.execute("UPDATE cards SET did = ? WHERE nid = ? AND ord = ?", (did, note_id, ord_))
+
+
 def build(config, notes):
     """notes は [{"id": ..., "fields": {欄名: 値}, "media": [ファイルのパス], "warn": 注意書き}]。"""
     model = genanki.Model(
@@ -49,21 +62,30 @@ def build(config, notes):
         css=config["css"],
     )
     deck = genanki.Deck(config["deck_id"], config["deck_name"])
+    # 問い方に deck（サブデッキ名）と deck_id があれば、そのカードは「親::サブ」に入れる。
+    # 親デッキを選べば全部まとめて、サブデッキを選べばその問い方だけ学習できる。
+    subdecks, card_decks = [], {}
+    for i, t in enumerate(config["templates"]):
+        if t.get("deck"):
+            subdecks.append(genanki.Deck(t["deck_id"], f'{config["deck_name"]}::{t["deck"]}'))
+            card_decks[i] = t["deck_id"]
     media = []
     for n in notes:
         unknown = set(n["fields"]) - set(config["fields"])
         if unknown:
             raise ValueError(f"deck.toml の fields に無い欄: {sorted(unknown)}")
-        deck.add_note(genanki.Note(
+        note = _Note(
             model=model,
             guid=genanki.guid_for(config["key"], n["id"]),
             fields=[str(n["fields"].get(f, "") or "") for f in config["fields"]],
             tags=n.get("tags", []),
-        ))
+        )
+        note.card_decks = card_decks
+        deck.add_note(note)
         media += [str(p) for p in n.get("media", [])]
     BUILD_DIR.mkdir(exist_ok=True)
     out = BUILD_DIR / config["output"]
-    genanki.Package(deck, media_files=sorted(set(media))).write_to_file(out)
+    genanki.Package([deck] + subdecks, media_files=sorted(set(media))).write_to_file(out)
     cards = sum(len(note.cards) for note in deck.notes)
     print(f"{len(deck.notes)} ノート / {cards} カード → {out}")
     preview = write_preview(config, notes)

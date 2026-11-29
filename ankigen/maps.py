@@ -1,8 +1,9 @@
 """白地図を描く（Natural Earth 1:50m の国境データから）。
 
 - 遺産用: 国を薄く塗り、位置に点を打つ。隅に世界全体の小さい図を入れる。
-- 国用: 広域図（周辺国の日本語ラベル付き）と拡大図の2枚。島国は拡大図だけだと
-  周りに何もなく位置が分からないため、広域図は目印が2つ以上入るまで視野を広げる。
+- 国用: 広域図（周辺国の日本語ラベル付き、隅に世界全体の小さい図）と、拡大図（首都の
+  位置の印付き）の2枚。島国は拡大図だけだと周りに何もなく位置が分からないため、
+  広域図は目印が2つ以上入るまで視野を広げる。
 
 経度180度またぎ・海外領土・極小国は、素直に外接する四角を取ると破綻するので個別に扱う。
 """
@@ -200,7 +201,8 @@ def _labels(gdf, skip_codes, names_ja, view_extent):
     return sorted(out, key=lambda t: -t[0])
 
 
-def _draw_labels(ax, labels, font):
+def _draw_labels(ax, labels, font, avoid=None):
+    """avoid は (左, 下, 幅, 高さ) を図全体に対する割合で表した四角。その中にはラベルを打たない。"""
     if font is None:
         return
     x0, x1 = ax.get_xlim()
@@ -209,35 +211,58 @@ def _draw_labels(ax, labels, font):
     for _, text, pt in labels[:LABEL_MAX]:
         if not (x0 + mx < pt.x < x1 - mx and y0 + my < pt.y < y1 - my):
             continue  # 端に近いラベルは文字が切れるので打たない
+        fx, fy = (pt.x - x0) / (x1 - x0), (pt.y - y0) / (y1 - y0)
+        if avoid and avoid[0] - 0.05 < fx < avoid[0] + avoid[2] + 0.05 \
+                and avoid[1] - 0.03 < fy < avoid[1] + avoid[3] + 0.03:
+            continue  # 世界図の下に隠れるラベルは打たない
         ax.text(pt.x, pt.y, text, fontproperties=font, fontsize=8.5, color="#555",
                 ha="center", va="center", zorder=4,
                 path_effects=[pe.withStroke(linewidth=2.2, foreground="#fff")])
 
 
-def _inset_world(fig, gdf, lon, lat, extent):
-    """隅に世界全体の小さい図を入れ、今の位置に点を打つ。点から遠い隅を選ぶ。"""
+def _inset_rect(lon, lat, extent):
+    """隅に入れる世界図の場所（図全体に対する割合）。対象から遠い隅を選ぶ。"""
     x0, x1, y0, y1 = extent
     fx, fy = (lon - x0) / (x1 - x0), (lat - y0) / (y1 - y0)
-    w, h = 0.34, 0.34 * (FIG_W / FIG_H) / 2  # 世界図は横2:縦1
+    w, h = 0.40, 0.40 * (FIG_W / FIG_H) / 2  # 世界図は横2:縦1
     left = 0.015 if fx > 0.5 else 1 - w - 0.015
     bottom = 0.02 if fy > 0.5 else 1 - h - 0.02
-    ax = fig.add_axes([left, bottom, w, h])
-    ax.set_xlim(-180, 180)
-    ax.set_ylim(-90, 90)
+    return left, bottom, w, h
+
+
+def _inset_world(fig, rect, lon, lat, highlight=None):
+    """隅に世界全体の小さい図を重ね、今の位置に点を打つ。
+
+    highlight は国コード。渡すと点の代わりにその国を塗り、小さい国は輪で囲む。
+    """
+    ax = fig.add_axes(list(rect))
     ax.set_facecolor("#ffffff")
-    gdf.plot(ax=ax, facecolor="#cfcbbf", edgecolor="none", aspect=None)
+    world().plot(ax=ax, facecolor="#cfcbbf", edgecolor="none", aspect=None)
+    small = True
+    if highlight is not None:
+        # 経度をずらす前の元の形を使う（ずらした形は世界図の端をまたいでしまう）
+        row = world()[world()[CODE_COL].str.upper() == highlight.upper()]
+        row.plot(ax=ax, facecolor=TARGET, edgecolor="none", aspect=None, zorder=3)
+        main = max(_parts(row.geometry.iloc[0]), key=lambda g: g.area)
+        bx0, by0, bx1, by1 = main.bounds
+        small = (bx1 - bx0) < 14 and (by1 - by0) < 14
     ax.set_xlim(-180, 180)
     ax.set_ylim(-90, 90)
     wlon = ((lon + 180) % 360) - 180
-    ax.plot(wlon, lat, marker="o", markersize=5, markerfacecolor=TARGET,
-            markeredgecolor="#fff", markeredgewidth=0.8, zorder=5)
+    if highlight is None:
+        ax.plot(wlon, lat, marker="o", markersize=5, markerfacecolor=TARGET,
+                markeredgecolor="#fff", markeredgewidth=0.8, zorder=5)
+    elif small:
+        # 小さい国は塗りだけだと見えないので、輪で囲んで場所を示す
+        ax.plot(wlon, lat, marker="o", markersize=11, markerfacecolor="none",
+                markeredgecolor=TARGET, markeredgewidth=1.3, zorder=5)
     ax.set_xticks([])
     ax.set_yticks([])
     ax.set_xlabel("")  # geopandas が軸の説明を付けることがあるので消す
     ax.set_ylabel("")
-    for s in ax.spines.values():
-        s.set_edgecolor("#888")
-        s.set_linewidth(0.8)
+    for sp in ax.spines.values():
+        sp.set_edgecolor("#888")
+        sp.set_linewidth(0.8)
 
 
 def render_site(points, codes, names_ja, out_path):
@@ -278,13 +303,14 @@ def render_site(points, codes, names_ja, out_path):
     plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
     if not countries.empty:
         countries.plot(ax=ax, facecolor=TARGET_PALE, edgecolor="#a0795c", linewidth=0.6, zorder=2, aspect=None)
-    _draw_labels(ax, _labels(plot_gdf, set(codes), names_ja, extent), jp_font())
+    inset = _inset_rect(lon0, lat0, extent) if extent[1] - extent[0] < 200 else None
+    _draw_labels(ax, _labels(plot_gdf, set(codes), names_ja, extent), jp_font(), avoid=inset)
     size = 8 if len(points) == 1 else 5
     for x, y in points:
         ax.plot(x, y, marker="o", markersize=size, markerfacecolor=TARGET,
                 markeredgecolor="#fff", markeredgewidth=1.0, zorder=6)
-    if extent[1] - extent[0] < 200:
-        _inset_world(fig, gdf, lon0, lat0, extent)
+    if inset:
+        _inset_world(fig, inset, lon0, lat0)
     _save(fig, out_path)
 
 
@@ -309,14 +335,38 @@ def _draw_country(ax, plot_gdf, full, main, extent, marker_ratio, marker_size):
                 markerfacecolor=TARGET, markeredgecolor="#fff", markeredgewidth=1.2, zorder=5)
 
 
-def render_country_zoom(code, out_path):
-    """国の拡大図: 形が分かるところまで寄る。データに国が無ければ False。"""
+def render_country_zoom(code, out_path, capital=None):
+    """国の拡大図: 形が分かるところまで寄る。データに国が無ければ False。
+
+    capital は (首都の名前, 経度, 緯度)。渡すと首都の位置に印と名前を描く。
+    """
     prep = _prepare_country(code)
     if prep is None:
         return False
     zoom, full, main, plot_gdf = prep
-    fig, ax, extent = _figure(*_extent_with_context(plot_gdf, code, zoom))
+    x0, x1, y0, y1 = _extent_with_context(plot_gdf, code, zoom)
+    if capital:
+        name, clon, clat = capital
+        ref_x = zoom.centroid.x  # 経度180度またぎの国では、国の形と同じ並びにそろえる
+        clon = clon - 360 if clon - ref_x > 180 else clon + 360 if ref_x - clon > 180 else clon
+        # 首都が視野の外（離れた島など）なら、入るところまで広げる
+        x0, x1 = min(x0, clon - 1.5), max(x1, clon + 1.5)
+        y0, y1 = min(y0, clat - 1.5), max(y1, clat + 1.5)
+    fig, ax, extent = _figure(x0, x1, y0, y1)
     _draw_country(ax, plot_gdf, full, main, extent, 0.05, 10)
+    if capital:
+        ax.plot(clon, clat, marker="o", markersize=9, markerfacecolor="#fff",
+                markeredgecolor="#222", markeredgewidth=1.4, zorder=7)
+        ax.plot(clon, clat, marker="o", markersize=3.2, markerfacecolor="#222",
+                markeredgecolor="none", zorder=8)
+        font = jp_font()
+        if font is not None:
+            # 名前は印の右に。右端に近ければ左に出す
+            right = (clon - extent[0]) / (extent[1] - extent[0]) < 0.7
+            dx = (extent[1] - extent[0]) * 0.035 * (1 if right else -1)
+            ax.text(clon + dx, clat, name, fontproperties=font, fontsize=11, color="#111",
+                    ha="left" if right else "right", va="center", zorder=8,
+                    path_effects=[pe.withStroke(linewidth=3, foreground="#fff")])
     _save(fig, out_path)
     return True
 
@@ -337,6 +387,8 @@ def render_country_wide(code, names_ja, out_path):
         width *= 1.8
     fig, ax, extent = _figure(x0, x1, y0, y1)
     _draw_country(ax, plot_gdf, full, main, extent, 0.08, 7)
-    _draw_labels(ax, labels, jp_font())
+    inset = _inset_rect(main.centroid.x, main.centroid.y, extent)
+    _draw_labels(ax, labels, jp_font(), avoid=inset)
+    _inset_world(fig, inset, main.centroid.x, main.centroid.y, highlight=code)
     _save(fig, out_path)
     return True

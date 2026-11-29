@@ -48,6 +48,13 @@
 .s-row dt { flex: 0 0 5.5em; color: #7b7f86; font-size: 0.85em; padding-top: 0.15em; }
 .s-row dd { flex: 1 1 0; margin: 0; }
 .s-big   { font-size: 1.25em; font-weight: 700; }
+/* 行の中に置く図（首都の位置を描いた拡大図など） */
+.s-rowfig { margin: 6px 0 4px; }
+.s-rowfig img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 6px; }
+/* 縦長の画面では、見出しの列の下まで使って図を広く出す（4.675em = 見出しの幅 5.5em × 0.85） */
+@media (max-width: 699px) {
+  .s-rowfig { margin-left: calc(-4.675em - 12px); }
+}
 .s-foot  { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ebe7de;
            color: #8a8e95; font-size: 0.7em; line-height: 1.5; word-break: break-all; }
 

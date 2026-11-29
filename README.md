@@ -9,11 +9,27 @@
 
 | デッキ | 生データ | 問い方 | 状態 |
 |---|---|---|---|
-| 世界遺産検定2級 | `decks/world_heritage/sites.tsv` | 写真→名前、名前→国・経緯 | 日本の27件のみ。名前と経緯は公式テキストで未確認 |
+| 世界遺産 | `decks/world_heritage/sites.tsv` | 写真→名前、名前→国・経緯 | 日本の27件のみ。名前と経緯は公式テキストで未確認 |
 | 世界の国 | `decks/countries/countries.tsv` | 国旗→国名、国名→首都 | 199か国・地域。国名の表記の基準は未決定（今は CLDR の表記） |
 
 1件の対象が1ノート。問い方は同じノートのカードの種類として持ち、裏面はどの問い方でも
 共通の「1枚スライド」（写真と地図は画像、文字は文字のまま）。
+
+### デッキの階層とタグ
+
+カードは問い方ごとのサブデッキに入る。Anki で親を選ぶと全部まとめて、サブを選ぶとその問い方だけ学習できる。
+
+```
+世界遺産            ← 選ぶと両方まとめて
+  写真→名前
+  名前→国・経緯
+世界の国
+  国旗
+  首都
+```
+
+問い方とは別の切り口は、タグで持つ（Anki の「カスタム学習」やフィルターデッキで絞り込める）。
+世界遺産には種別（文化遺産など）と所在国、国には地域（アジアなど）のタグが付く。
 
 ## 使い方
 
@@ -29,7 +45,7 @@ docker run --rm --entrypoint sh -v "$PWD/assets/fonts:/out" scan-ocr:latest \
 .venv/bin/python decks/countries/build.py
 ```
 
-- `build/world-heritage-2kyu.apkg` と `build/countries.apkg` を Anki で開くと取り込める（画像も入っている）。
+- `build/world-heritage.apkg` と `build/countries.apkg` を Anki で開くと取り込める（画像も入っている）。
 - `build/preview-*.html` は、表と裏の見た目と中身を一覧で確かめるページ。見るだけ。
   未確認の行には赤字で印が付く。
 
@@ -58,6 +74,15 @@ tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むとき
 （ユネスコと違えば報告する）。日本語名と経緯（`summary`）は `sites.tsv` に手で書く。
 確かめた行は `checked` 列に日付を入れる。
 
+### 国の首都の座標を埋める
+
+```bash
+.venv/bin/python decks/countries/sync.py
+```
+
+`countries.tsv` の `capital_lat` / `capital_lon` の空欄を Wikidata から埋める（拡大図に首都の位置を描くため）。
+首都を書き換えたら、座標を空にしてからこれを実行し、`build.py --maps` で地図を描き直す。
+
 ### 直し方
 
 | 直したいもの | 直す場所 |
@@ -73,7 +98,7 @@ tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むとき
 
 - TSV の ID（遺産はユネスコの登録番号、国は国コード）を変えない。ノートの識別子（GUID）は
   ID から作るので、ID が同じなら取り込み直しても同じカードが上書きされ、学習の記録が残る。
-- `deck.toml` の `key`・`deck_id`・`model_id` を変えない。
+- `deck.toml` の `key`・`deck_id`・`model_id` と、問い方ごとのサブデッキの `deck_id` を変えない。
 - `deck.toml` の `fields`（欄）と `templates`（問い方）は、**末尾にだけ足す**。順番を変えたり
   途中に挟んだりしない。
 
@@ -83,7 +108,7 @@ tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むとき
 ankigen/            共通の部品
   slide.css           全デッキ共通の見た目（裏面のスライドと表面の問い）
   deck.py             deck.toml とノートの一覧から .apkg と確認用ページを作る
-  maps.py             白地図を描く（遺産は点、国は塗り。広域図と拡大図）
+  maps.py             白地図を描く（遺産は点、国は塗り。広域図には世界全体の小さい図、拡大図には首都の印）
   commons.py          Wikimedia Commons から画像を取り、ライセンスと作者を記録する
   data.py             TSV の読み書き
 decks/<デッキ>/
@@ -108,6 +133,7 @@ cache/              取ってきた元データ（git 管理外）
 | 遺産の写真、国旗 | Wikimedia Commons。画像ごとの作者とライセンスは `credits.tsv` にあり、スライドの下にも出る |
 | 遺産の日本語名・経緯 | 手で書く（今の27件は AI が書いた下書き。公式テキストで確かめる） |
 | 国名・首都 | 以前の試作の表（CLDR 由来）を引き継いだもの |
+| 首都の座標 | Wikidata |
 | 国境 | Natural Earth 1:50m（パブリックドメイン） |
 
 - 公式テキストやユネスコのサイトの写真は使わない。

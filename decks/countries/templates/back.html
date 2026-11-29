@@ -5,10 +5,10 @@
   <div class="s-figs">
     <div class="s-fig flag">{{Flag}}</div>
     <div class="s-fig map">{{MapWide}}</div>
-    <div class="s-fig map">{{MapZoom}}</div>
   </div>
   <dl class="s-facts">
-    {{#Capital}}<div class="s-row"><dt>首都</dt><dd class="s-big">{{Capital}}</dd></div>{{/Capital}}
+    {{#Capital}}<div class="s-row"><dt>首都</dt><dd><div class="s-big">{{Capital}}</div>{{#MapZoom}}<div class="s-rowfig map">{{MapZoom}}</div>{{/MapZoom}}</dd></div>{{/Capital}}
+    {{^Capital}}{{#MapZoom}}<div class="s-row"><dt>拡大図</dt><dd><div class="s-rowfig map">{{MapZoom}}</div></dd></div>{{/MapZoom}}{{/Capital}}
     {{#Currency}}<div class="s-row"><dt>通貨</dt><dd>{{Currency}}</dd></div>{{/Currency}}
     {{#Languages}}<div class="s-row"><dt>公用語</dt><dd>{{Languages}}</dd></div>{{/Languages}}
     {{#Note}}<div class="s-row"><dt>補足</dt><dd>{{Note}}</dd></div>{{/Note}}

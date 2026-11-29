@@ -78,6 +78,7 @@ def main():
                 "PhotoCredit": media.credit_line(photo) if photo else "",
                 "Source": r["sources"] or f"ユネスコ世界遺産センター whc.unesco.org/en/list/{sid}",
             },
+            "tags": [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t],
             "media": files,
             "warn": "、".join(warn),
         })

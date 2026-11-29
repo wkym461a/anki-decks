@@ -42,7 +42,7 @@ fi
 notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
-- world-heritage-2kyu.apkg: 世界遺産検定2級
+- world-heritage.apkg: 世界遺産
 - countries.apkg: 世界の国（国旗→国名、国名→首都）
 
 写真と国旗は Wikimedia Commons のもので、作者とライセンスは各カードの下と、
@@ -51,5 +51,5 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage-2kyu.apkg build/countries.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
