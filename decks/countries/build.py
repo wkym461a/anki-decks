@@ -19,6 +19,29 @@ from ankigen import commons, data, deck, maps  # noqa: E402
 FLAG_WIDTH = 500
 
 
+def population_text(value, year, rank, total):
+    """人口を「1億2,337万人 ＋ 順位」の形にする。順位は、デッキに入る国・地域の中での順位。"""
+    n = int(value)
+    if n >= 100_000_000:
+        oku, man = divmod(round(n / 10_000), 10_000)
+        text = f"約{oku}億{man:,}万人" if man else f"約{oku}億人"
+    elif n >= 100_000:
+        text = f"約{round(n / 10_000):,}万人"
+    elif n >= 10_000:
+        text = f"約{n / 10_000:.1f}万人"
+    else:
+        text = f"{n:,}人"
+    when = f"（{year}年）" if year else ""
+    return (f'<span class="num">{text}</span><span class="rank">{total}か国・地域中 {rank}位</span>'
+            f'<span class="s-small" style="white-space:nowrap"> {when}</span>')
+
+
+def bullets(text):
+    """<br> 区切りの文を箇条書きにする。"""
+    items = [t.strip() for t in text.split("<br>") if t.strip()]
+    return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
@@ -33,6 +56,10 @@ def main():
     names_ja = {r["code"]: r["name_ja"] for r in rows}
     media = commons.Media(DECK_DIR)
     notes = []
+    # 人口の順位は、--only で一部だけ作るときも、デッキに入る全部の国・地域の中で数える
+    ranked = sorted((r for r in rows if r["scope"] != "territory" and r.get("population")),
+                    key=lambda r: -int(r["population"]))
+    pop_rank = {r["code"]: i for i, r in enumerate(ranked, 1)}
 
     for r in rows:
         code = r["code"]
@@ -68,7 +95,12 @@ def main():
                 "MapZoom": deck.img(zoom) if has_maps else "",
                 "Note": r["note"],
                 "FlagCredit": media.credit_line(flag),
-                "Source": "地図: Natural Earth",
+                "Source": "地図: Natural Earth　基本情報: ウィキペディア日本語版、世界銀行、Wikidata",
+                "NativeName": r.get("name_native", ""),
+                "LargestCity": r.get("largest_city", ""),
+                "Population": population_text(r["population"], r.get("population_year", ""),
+                                              pop_rank[code], len(ranked)) if r.get("population") else "",
+                "Features": bullets(r.get("features", "")),
             },
             "media": files,
             "tags": [r["region"].replace(" ", "_")] if r["region"] else [],

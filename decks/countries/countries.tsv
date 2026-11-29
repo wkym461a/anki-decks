@@ -2,254 +2,256 @@
 # scope: un=国連加盟国 / other=その他（デッキに入れる） / territory=属領など（デッキに入れない。地図のラベルと遺産の所在国名には使う）
 # flag: Wikimedia Commons のファイル名。空ならデッキに入らない
 # capital_lat / capital_lon: 首都の緯度・経度（拡大図に首都の位置を描く。空なら描かない）。空欄は sync.py が Wikidata から埋める
-code	name_ja	name_en	capital_ja	capital_lat	capital_lon	region	currency	languages	flag	scope	note
-ad	アンドラ	Andorra	アンドラ・ラ・ベリャ	42.5072	1.5222	ヨーロッパ			Flag of Andorra.svg	un	
-ae	アラブ首長国連邦	United Arab Emirates	アブダビ	24.4511	54.3969	アジア			Flag of the United Arab Emirates.svg	un	
-af	アフガニスタン	Afghanistan	カーブル	34.5328	69.1658	アジア			Flag of the Taliban.svg	un	
-ag	アンティグア・バーブーダ	Antigua and Barbuda	セイント・ジョンズ	17.1211	-61.8447	北アメリカ			Flag of Antigua and Barbuda.svg	un	
-ai	アンギラ	Anguilla				北アメリカ			Flag of Anguilla.svg	territory	
-al	アルバニア	Albania	ティラナ	41.3283	19.8181	ヨーロッパ			Flag of Albania.svg	un	
-am	アルメニア	Armenia	イェレヴァン	40.1814	44.5144	アジア			Flag of Armenia.svg	un	
-ao	アンゴラ	Angola	ルアンダ	-8.8150	13.2300	アフリカ			Flag of Angola.svg	un	
-aq	南極	Antarctica				南極			Flag of the Antarctic Treaty.svg	territory	
-ar	アルゼンチン	Argentina	ブエノスアイレス	-34.5997	-58.3819	南アメリカ			Flag of Argentina.svg	un	
-as	米領サモア	American Samoa				オセアニア			Flag of American Samoa.svg	territory	
-at	オーストリア	Austria	ウィーン	48.2083	16.3725	ヨーロッパ			Flag of Austria.svg	un	
-au	オーストラリア	Australia	キャンベラ	-35.2931	149.1269	オセアニア			Flag of Australia (converted).svg	un	
-aw	アルバ	Aruba	オラニエスタッド			北アメリカ			Flag of Aruba.svg	territory	
-ax	オーランド諸島	Åland Islands				ヨーロッパ			Flag of Åland.svg	territory	
-az	アゼルバイジャン	Azerbaijan	バクー	40.3667	49.8352	アジア			Flag of Azerbaijan.svg	un	
-ba	ボスニア・ヘルツェゴビナ	Bosnia and Herzegovina	サラエヴォ	43.8564	18.4131	ヨーロッパ			Flag of Bosnia and Herzegovina.svg	un	
-bb	バルバドス	Barbados	ブリッジタウン	13.0975	-59.6167	北アメリカ			Flag of Barbados.svg	un	
-bd	バングラデシュ	Bangladesh	ダッカ	23.7289	90.3944	アジア			Flag of Bangladesh.svg	un	
-be	ベルギー	Belgium	ブリュッセル	50.8467	4.3517	ヨーロッパ			Flag of Belgium.svg	un	
-bf	ブルキナファソ	Burkina Faso	ワガドゥグー	12.3686	-1.5275	アフリカ			Flag of Burkina Faso.svg	un	
-bg	ブルガリア	Bulgaria	ソフィア	42.6979	23.3217	ヨーロッパ			Flag of Bulgaria.svg	un	
-bh	バーレーン	Bahrain	マナーマ	26.2167	50.5833	アジア			Flag of Bahrain.svg	un	
-bi	ブルンジ	Burundi	ギテガ	-3.4283	29.9250	アフリカ			Flag of Burundi.svg	un	
-bj	ベナン	Benin	ポルトノボ	6.4833	2.6167	アフリカ			Flag of Benin.svg	un	
-bl	サン・バルテルミー	Saint Barthélemy				北アメリカ			Flag of Saint Barthélemy (local).svg	territory	
-bm	バミューダ	Bermuda				北アメリカ			Flag of Bermuda.svg	territory	
-bn	ブルネイ	Brunei	バンダルスリブガワン	4.9167	114.9167	アジア			Flag of Brunei.svg	un	
-bo	ボリビア	Bolivia	ラパス	-16.4958	-68.1333	南アメリカ			Flag of Bolivia.svg	un	憲法上の首都はスクレ。ラパスは政府の所在地
-bq	オランダ領カリブ	Caribbean Netherlands								territory	
-br	ブラジル	Brazil	ブラジリア	-15.7939	-47.8828	南アメリカ			Flag of Brazil.svg	un	
-bs	バハマ	Bahamas	ナッソー	25.0781	-77.3386	北アメリカ			Flag of the Bahamas.svg	un	
-bt	ブータン	Bhutan	ティンプー	27.4714	89.6337	アジア			Flag of Bhutan.svg	un	
-bv	ブーベ島	Bouvet Island							Flag of Norway.svg	territory	
-bw	ボツワナ	Botswana	ハボローネ	-24.6569	25.9086	アフリカ			Flag of Botswana.svg	un	
-by	ベラルーシ	Belarus	ミンスク	53.9022	27.5618	ヨーロッパ			Flag of Belarus.svg	un	
-bz	ベリーズ	Belize	ベルモパン	17.2500	-88.7675	北アメリカ			Flag of Belize.svg	un	
-ca	カナダ	Canada	オタワ	45.4247	-75.6950	北アメリカ			Flag of Canada (Pantone).svg	un	
-cc	ココス(キーリング)諸島	Cocos (Keeling) Islands							Flag of Australia (converted).svg	territory	
-cd	コンゴ民主共和国	DR Congo	キンシャサ	-4.3219	15.3119	アフリカ			Flag of the Democratic Republic of the Congo.svg	un	
-cf	中央アフリカ共和国	Central African Republic	バンギ	4.3732	18.5628	アフリカ			Flag of the Central African Republic.svg	un	
-cg	コンゴ共和国	Republic of the Congo	ブラザヴィル	-4.2694	15.2711	アフリカ			Flag of the Republic of the Congo.svg	un	
-ch	スイス	Switzerland	ベルン	46.9480	7.4474	ヨーロッパ			Flag of Switzerland.svg	un	
-ci	コートジボワール	Côte d'Ivoire (Ivory Coast)	ヤムスクロ	6.8161	-5.2742	アフリカ			Flag of Côte d'Ivoire.svg	un	
-ck	クック諸島	Cook Islands	アバルア	-21.2070	-159.7710	オセアニア			Flag of the Cook Islands.svg	other	
-cl	チリ	Chile	サンティアゴ	-33.4375	-70.6500	南アメリカ			Flag of Chile.svg	un	
-cm	カメルーン	Cameroon	ヤウンデ	3.8578	11.5181	アフリカ			Flag of Cameroon.svg	un	
-cn	中国	China	北京	39.9040	116.4075	アジア			Flag of the People's Republic of China.svg	un	
-co	コロンビア	Colombia	ボゴタ	4.6097	-74.0817	南アメリカ			Flag of Colombia.svg	un	
-cr	コスタリカ	Costa Rica	サンホセ	9.9327	-84.0796	北アメリカ			Flag of Costa Rica.svg	un	
-cu	キューバ	Cuba	ハバナ	23.1367	-82.3589	北アメリカ			Flag of Cuba.svg	un	
-cv	カーボベルデ	Cape Verde	プライア	14.9177	-23.5092	アフリカ			Flag of Cape Verde (10-17).svg	un	
-cw	キュラソー	Curaçao	ウィレムスタッド			北アメリカ			Flag of Curaçao.svg	territory	
-cx	クリスマス島	Christmas Island							Flag of Christmas Island.svg	territory	
-cy	キプロス	Cyprus	ニコシア	35.1725	33.3650	アジア			Flag of Cyprus.svg	un	
-cz	チェコ	Czechia	プラハ	50.0875	14.4214	ヨーロッパ			Flag of the Czech Republic.svg	un	
-de	ドイツ	Germany	ベルリン	52.5167	13.3833	ヨーロッパ			Flag of Germany.svg	un	
-dj	ジブチ	Djibouti	ジブチ	11.5950	43.1481	アフリカ			Flag of Djibouti.svg	un	
-dk	デンマーク	Denmark	コペンハーゲン	55.6761	12.5689	ヨーロッパ			Flag of Denmark.svg	un	
-dm	ドミニカ国	Dominica	ロゾー	15.3000	-61.3833	北アメリカ			Flag of Dominica.svg	un	
-do	ドミニカ共和国	Dominican Republic	サント・ドミンゴ	18.4625	-69.9361	北アメリカ			Flag of the Dominican Republic.svg	un	
-dz	アルジェリア	Algeria	アルジェ	36.7764	3.0586	アフリカ			Flag of Algeria.svg	un	
-ec	エクアドル	Ecuador	キト	-0.2200	-78.5125	南アメリカ			Flag of Ecuador.svg	un	
-ee	エストニア	Estonia	タリン	59.4372	24.7450	ヨーロッパ			Flag of Estonia.svg	un	
-eg	エジプト	Egypt	カイロ	30.0444	31.2358	アフリカ			Flag of Egypt.svg	un	
-eh	西サハラ	Western Sahara				アフリカ				territory	
-er	エリトリア	Eritrea	アスマラ	15.3333	38.9167	アフリカ			Flag of Eritrea.svg	un	
-es	スペイン	Spain	マドリード	40.4169	-3.7033	ヨーロッパ			Flag of Spain.svg	un	
-et	エチオピア	Ethiopia	アディスアベバ	9.0358	38.7525	アフリカ			Flag of Ethiopia.svg	un	
-fi	フィンランド	Finland	ヘルシンキ	60.1708	24.9375	ヨーロッパ			Flag of Finland.svg	un	
-fj	フィジー	Fiji	スバ	-18.1267	178.4400	オセアニア			Flag of Fiji.svg	un	
-fk	フォークランド諸島	Falkland Islands				南アメリカ			Flag of the Falkland Islands.svg	territory	
-fm	ミクロネシア連邦	Micronesia	パリキール	6.9178	158.1850	オセアニア			Flag of the Federated States of Micronesia.svg	un	
-fo	フェロー諸島	Faroe Islands				ヨーロッパ			Flag of the Faroe Islands.svg	territory	
-fr	フランス	France	パリ	48.8567	2.3522	ヨーロッパ			Flag of France.svg	un	
-ga	ガボン	Gabon	リーブルヴィル	0.4078	9.4403	アフリカ			Flag of Gabon.svg	un	
-gb	イギリス	United Kingdom	ロンドン	51.5072	-0.1275	ヨーロッパ			Flag of the United Kingdom (3-5).svg	un	
-gd	グレナダ	Grenada	セントジョージズ	12.0525	-61.7531	北アメリカ			Flag of Grenada.svg	un	
-ge	ジョージア	Georgia	トビリシ	41.7225	44.7925	アジア			Flag of Georgia.svg	un	
-gf	仏領ギアナ	French Guiana							Flag of France.svg	territory	
-gg	ガーンジー	Guernsey				ヨーロッパ			Flag of Guernsey.svg	territory	
-gh	ガーナ	Ghana	アクラ	5.5560	-0.1969	アフリカ			Flag of Ghana.svg	un	
-gi	ジブラルタル	Gibraltar							Flag of Gibraltar.svg	territory	
-gl	グリーンランド	Greenland	ヌーク			北アメリカ			Flag of Greenland.svg	territory	
-gm	ガンビア	Gambia	バンジュール	13.4531	-16.5775	アフリカ			Flag of The Gambia.svg	un	
-gn	ギニア	Guinea	コナクリ	9.5092	-13.7122	アフリカ			Flag of Guinea.svg	un	
-gp	グアドループ	Guadeloupe							Flag of France.svg	territory	
-gq	赤道ギニア	Equatorial Guinea	ラパス	1.5917	10.8222	アフリカ			Flag of Equatorial Guinea.svg	un	
-gr	ギリシャ	Greece	アテネ	37.9842	23.7281	ヨーロッパ			Flag of Greece.svg	un	
-gs	サウスジョージア・サウスサンドウィッチ諸島	South Georgia							Flag of South Georgia and the South Sandwich Islands.svg	territory	
-gt	グアテマラ	Guatemala	グアテマラシティ	14.6417	-90.5133	北アメリカ			Flag of Guatemala.svg	un	
-gu	グアム	Guam				オセアニア			Flag of Guam.svg	territory	
-gw	ギニアビサウ	Guinea-Bissau	ビサウ	11.8600	-15.5833	アフリカ			Flag of Guinea-Bissau.svg	un	
-gy	ガイアナ	Guyana	ジョージタウン	6.8058	-58.1508	南アメリカ			Flag of Guyana.svg	un	
-hk	中華人民共和国香港特別行政区	Hong Kong				アジア			Flag of Hong Kong.svg	territory	
-hm	ハード島・マクドナルド諸島	Heard Island and McDonald Islands							Flag of Australia (converted).svg	territory	
-hn	ホンジュラス	Honduras	テグシガルパ	14.1058	-87.2047	北アメリカ			Flag of Honduras (1949–2022, 2026–present).svg	un	
-hr	クロアチア	Croatia	ザグレブ	45.8131	15.9772	ヨーロッパ			Flag of Croatia.svg	un	
-ht	ハイチ	Haiti	ポルトープランス	18.5469	-72.3403	北アメリカ			Flag of Haiti.svg	un	
-hu	ハンガリー	Hungary	ブダペスト	47.4983	19.0408	ヨーロッパ			Flag of Hungary.svg	un	
-id	インドネシア	Indonesia	ジャカルタ	-6.1753	106.8269	アジア			Flag of Indonesia.svg	un	
-ie	アイルランド	Ireland	ダブリン	53.3497	-6.2603	ヨーロッパ			Flag of Ireland.svg	un	
-il	イスラエル	Israel	エルサレム	31.7767	35.2342	アジア			Flag of Israel.svg	un	
-im	マン島	Isle of Man				ヨーロッパ			Flag of the Isle of Man.svg	territory	
-in	インド	India	ニューデリー	28.6139	77.2089	アジア			Flag of India.svg	un	
-io	英領インド洋地域	British Indian Ocean Territory							Flag of the Commissioner of the British Indian Ocean Territory.svg	territory	
-iq	イラク	Iraq	バグダード	33.3153	44.3661	アジア			Flag of Iraq.svg	un	
-ir	イラン	Iran	テヘラン	35.6889	51.3897	アジア			Flag of Iran.svg	un	
-is	アイスランド	Iceland	レイキャヴィーク	64.1475	-21.9350	ヨーロッパ			Flag of Iceland.svg	un	
-it	イタリア	Italy	ローマ	41.8931	12.4828	ヨーロッパ			Flag of Italy.svg	un	
-je	ジャージー	Jersey				ヨーロッパ			Flag of Jersey.svg	territory	
-jm	ジャマイカ	Jamaica	キングストン	17.9714	-76.7931	北アメリカ			Flag of Jamaica.svg	un	
-jo	ヨルダン	Jordan	アンマン	31.9310	35.9261	アジア			Flag of Jordan.svg	un	
-jp	日本	Japan	東京	35.6894	139.6917	アジア			Flag of Japan.svg	un	
-ke	ケニア	Kenya	ナイロビ	-1.2864	36.8172	アフリカ			Flag of Kenya.svg	un	
-kg	キルギス	Kyrgyzstan	ビシュケク	42.8667	74.5667	アジア			Flag of Kyrgyzstan.svg	un	
-kh	カンボジア	Cambodia	プノンペン	11.5696	104.9210	アジア			Flag of Cambodia.svg	un	
-ki	キリバス	Kiribati	サウス・タラワ	1.3333	172.9667	オセアニア			Flag of Kiribati.svg	un	
-km	コモロ	Comoros	モロニ	-11.7036	43.2536	アフリカ			Flag of the Comoros.svg	un	
-kn	セントクリストファー・ネーヴィス	Saint Kitts and Nevis	バセテール	17.2983	-62.7342	北アメリカ			Flag of Saint Kitts and Nevis.svg	un	
-kp	北朝鮮	North Korea	平壌	39.0167	125.7475	アジア			Flag of North Korea (Naenara Oct 2026).svg	un	
-kr	韓国	South Korea	ソウル	37.5600	126.9900	アジア			Flag of South Korea.svg	un	
-kw	クウェート	Kuwait	クウェート	29.3750	47.9800	アジア			Flag of Kuwait.svg	un	
-ky	ケイマン諸島	Cayman Islands				北アメリカ			Flag of the Cayman Islands.svg	territory	
-kz	カザフスタン	Kazakhstan	アスタナ	51.1333	71.4333	アジア			Flag of Kazakhstan.svg	un	
-la	ラオス	Laos	ヴィエンチャン	17.9800	102.6300	アジア			Flag of Laos.svg	un	
-lb	レバノン	Lebanon	ベイルート	33.8869	35.5131	アジア			Flag of Lebanon.svg	un	
-lc	セントルシア	Saint Lucia	カストリーズ	14.0108	-60.9894	北アメリカ			Flag of Saint Lucia.svg	un	
-li	リヒテンシュタイン	Liechtenstein	ファドゥーツ	47.1406	9.5222	ヨーロッパ			Flag of Liechtenstein.svg	un	
-lk	スリランカ	Sri Lanka	スリジャヤワルダナプラコッテ	6.9000	79.9164	アジア			Flag of Sri Lanka.svg	un	
-lr	リベリア	Liberia	モンロビア	6.3106	-10.8047	アフリカ			Flag of Liberia.svg	un	
-ls	レソト	Lesotho	マセル	-29.3100	27.4800	アフリカ			Flag of Lesotho.svg	un	
-lt	リトアニア	Lithuania	ヴィルニュス	54.6872	25.2800	ヨーロッパ			Flag of Lithuania.svg	un	
-lu	ルクセンブルク	Luxembourg	ルクセンブルク	49.6114	6.1300	ヨーロッパ			Flag of Luxembourg.svg	un	
-lv	ラトビア	Latvia	リガ	56.9475	24.1069	ヨーロッパ			Flag of Latvia.svg	un	
-ly	リビア	Libya	トリポリ	32.8875	13.1875	アフリカ			Flag of Libya.svg	un	
-ma	モロッコ	Morocco	ラバト	34.0211	-6.8414	アフリカ			Flag of Morocco.svg	un	
-mc	モナコ	Monaco	モナコ	43.7311	7.4200	ヨーロッパ			Flag of Monaco.svg	un	
-md	モルドバ	Moldova	キシナウ	47.0228	28.8353	ヨーロッパ			Flag of Moldova.svg	un	
-me	モンテネグロ	Montenegro	ポドゴリツァ	42.4414	19.2628	ヨーロッパ			Flag of Montenegro.svg	un	
-mf	サン・マルタン	Saint Martin				北アメリカ			Flag of France.svg	territory	
-mg	マダガスカル	Madagascar	アンタナナリボ	-18.9100	47.5250	アフリカ			Flag of Madagascar.svg	un	
-mh	マーシャル諸島	Marshall Islands	マジュロ	7.0918	171.3802	オセアニア			Flag of the Marshall Islands.svg	un	
-mk	北マケドニア	North Macedonia	スコピエ	41.9961	21.4317	ヨーロッパ			Flag of North Macedonia.svg	un	
-ml	マリ	Mali	バマコ	12.6458	-7.9922	アフリカ			Flag of Mali.svg	un	
-mm	ミャンマー	Myanmar	ネピドー	19.7475	96.1150	アジア			Flag of Myanmar.svg	un	
-mn	モンゴル	Mongolia	ウランバートル	47.9214	106.9055	アジア			Flag of Mongolia.svg	un	
-mo	中華人民共和国マカオ特別行政区	Macau				アジア			Flag of Macau.svg	territory	
-mp	北マリアナ諸島	Northern Mariana Islands				オセアニア			Flag of the Northern Mariana Islands.svg	territory	
-mq	マルティニーク	Martinique							Flag-of-Martinique.svg	territory	
-mr	モーリタニア	Mauritania	ヌアクショット	18.0858	-15.9785	アフリカ			Flag of Mauritania.svg	un	
-ms	モントセラト	Montserrat				北アメリカ			Flag of Montserrat.svg	territory	
-mt	マルタ	Malta	バレッタ	35.8978	14.5125	ヨーロッパ			Flag of Malta.svg	un	
-mu	モーリシャス	Mauritius	ポートルイス	-20.1619	57.4989	アフリカ			Flag of Mauritius.svg	un	
-mv	モルディブ	Maldives	マレ	4.1750	73.5083	アジア			Flag of Maldives.svg	un	
-mw	マラウイ	Malawi	リロングウェ	-13.9864	33.7681	アフリカ			Flag of Malawi.svg	un	
-mx	メキシコ	Mexico	メキシコシティ	19.3538	-99.1359	北アメリカ			Flag of Mexico.svg	un	
-my	マレーシア	Malaysia	クアラルンプール	3.1478	101.6953	アジア			Flag of Malaysia.svg	un	
-mz	モザンビーク	Mozambique	マプト	-25.9689	32.5733	アフリカ			Flag of Mozambique.svg	un	
-na	ナミビア	Namibia	ウィントフック	-22.5700	17.0836	アフリカ			Flag of Namibia.svg	un	
-nc	ニューカレドニア	New Caledonia				オセアニア			Flag of FLNKS.svg	territory	
-ne	ニジェール	Niger	ニアメ	13.5150	2.1175	アフリカ			Flag of Niger.svg	un	
-nf	ノーフォーク島	Norfolk Island				オセアニア			Flag of Norfolk Island.svg	territory	
-ng	ナイジェリア	Nigeria	アブジャ	9.0556	7.4914	アフリカ			Flag of Nigeria.svg	un	
-ni	ニカラグア	Nicaragua	マナグア	12.1547	-86.2737	北アメリカ			Flag of Nicaragua.svg	un	
-nl	オランダ	Netherlands	アムステルダム	52.3667	4.8833	ヨーロッパ			Flag of the Netherlands.svg	un	
-no	ノルウェー	Norway	オスロ	59.9133	10.7389	ヨーロッパ			Flag of Norway.svg	un	
-np	ネパール	Nepal	カトマンズ	27.7100	85.3200	アジア			Flag of Nepal.svg	un	
-nr	ナウル	Nauru	ヤレン	-0.5477	166.9209	オセアニア			Flag of Nauru.svg	un	正式な首都は無く、ヤレン地区に政府機関がある
-nu	ニウエ	Niue	アロフィ	-19.0560	-169.9210	オセアニア			Flag of Niue.svg	other	
-nz	ニュージーランド	New Zealand	ウェリントン	-41.2889	174.7772	オセアニア			Flag of New Zealand.svg	un	
-om	オマーン	Oman	マスカット	23.6139	58.5922	アジア			Flag of Oman.svg	un	
-pa	パナマ	Panama	パナマシティ	8.9711	-79.5347	北アメリカ			Flag of Panama.svg	un	
-pe	ペルー	Peru	リマ	-12.0600	-77.0375	南アメリカ			Flag of Peru.svg	un	
-pf	仏領ポリネシア	French Polynesia				オセアニア			Flag of French Polynesia.svg	territory	
-pg	パプアニューギニア	Papua New Guinea	ポートモレスビー	-9.4789	147.1494	オセアニア			Flag of Papua New Guinea.svg	un	
-ph	フィリピン	Philippines	マニラ	14.5958	120.9772	アジア			Flag of the Philippines.svg	un	
-pk	パキスタン	Pakistan	イスラマバード	33.6989	73.0369	アジア			Flag of Pakistan.svg	un	
-pl	ポーランド	Poland	ワルシャワ	52.2300	21.0111	ヨーロッパ			Flag of Poland.svg	un	
-pm	サンピエール島・ミクロン島	Saint Pierre and Miquelon				北アメリカ			Flag of Saint-Pierre and Miquelon.svg	territory	
-pn	ピトケアン諸島	Pitcairn Islands				オセアニア			Flag of the Pitcairn Islands.svg	territory	
-pr	プエルトリコ	Puerto Rico				北アメリカ			Flag of Puerto Rico.svg	territory	
-ps	パレスチナ	Palestine	ラマッラ	31.9029	35.2062	アジア			Flag of Palestine.svg	other	ラマッラは自治政府の所在地
-pt	ポルトガル	Portugal	リスボン	38.7080	-9.1390	ヨーロッパ			Flag of Portugal (official).svg	un	
-pw	パラオ	Palau	ンゲルルムッド	7.5006	134.6242	オセアニア			Flag of Palau.svg	un	
-py	パラグアイ	Paraguay	アスンシオン	-25.2800	-57.6344	南アメリカ			Flag of Paraguay.svg	un	
-qa	カタール	Qatar	ドーハ	25.2861	51.5294	アジア			Flag of Qatar.svg	un	
-re	レユニオン	Réunion							Flag of France.svg	territory	
-ro	ルーマニア	Romania	ブカレスト	44.4134	26.0978	ヨーロッパ			Flag of Romania.svg	un	
-rs	セルビア	Serbia	ベオグラード	44.8178	20.4569	ヨーロッパ			Flag of Serbia.svg	un	
-ru	ロシア	Russia	モスクワ	55.7506	37.6175	ヨーロッパ			Flag of Russia.svg	un	
-rw	ルワンダ	Rwanda	キガリ	-1.9525	30.1150	アフリカ			Flag of Rwanda.svg	un	
-sa	サウジアラビア	Saudi Arabia	リヤド	24.6383	46.7150	アジア			Flag of Saudi Arabia.svg	un	
-sb	ソロモン諸島	Solomon Islands	ホニアラ	-9.4333	159.9500	オセアニア			Flag of the Solomon Islands.svg	un	
-sc	セーシェル	Seychelles	ヴィクトリア	-4.6236	55.4544	アフリカ			Flag of Seychelles.svg	un	
-sd	スーダン	Sudan	ハルツーム	15.6031	32.5265	アフリカ			Flag of Sudan.svg	un	
-se	スウェーデン	Sweden	ストックホルム	59.3294	18.0686	ヨーロッパ			Flag of Sweden.svg	un	
-sg	シンガポール	Singapore	シンガポール	1.3000	103.8000	アジア			Flag of Singapore.svg	un	
-sh	セントヘレナ	Saint Helena, Ascension and Tristan da Cunha							Flag of the United Kingdom (1-2).svg	territory	
-si	スロベニア	Slovenia	リュブリャナ	46.0514	14.5061	ヨーロッパ			Flag of Slovenia.svg	un	
-sj	スバールバル諸島・ヤンマイエン島	Svalbard and Jan Mayen							Flag of Norway.svg	territory	
-sk	スロバキア	Slovakia	ブラチスラヴァ	48.1517	17.1093	ヨーロッパ			Flag of Slovakia.svg	un	
-sl	シエラレオネ	Sierra Leone	フリータウン	8.4872	-13.2356	アフリカ			Flag of Sierra Leone.svg	un	
-sm	サンマリノ	San Marino	サンマリノ	43.9320	12.4484	ヨーロッパ			Flag of San Marino.svg	un	
-sn	セネガル	Senegal	ダカール	14.6726	-17.4320	アフリカ			Flag of Senegal.svg	un	
-so	ソマリア	Somalia	モガディシュ	2.0392	45.3419	アフリカ			Flag of Somalia.svg	un	
-sr	スリナム	Suriname	パラマリボ	5.8667	-55.1667	南アメリカ			Flag of Suriname.svg	un	
-ss	南スーダン	South Sudan	ジュバ	4.8539	31.5825	アフリカ			Flag of South Sudan.svg	un	
-st	サントメ・プリンシペ	São Tomé and Príncipe	サントメ	0.3375	6.7283	アフリカ			Flag of São Tomé and Príncipe.svg	un	
-sv	エルサルバドル	El Salvador	サンサルバドル	13.6976	-89.1912	北アメリカ			Flag of El Salvador.svg	un	
-sx	シント・マールテン	Sint Maarten	フィリップスブルフ			北アメリカ			Flag of Sint Maarten.svg	territory	
-sy	シリア	Syria	ダマスカス	33.5130	36.2920	アジア			Flag of Syria (2025-).svg	un	
-sz	エスワティニ	Eswatini (Swaziland)	ムババーネ	-26.3167	31.1333	アフリカ			Flag of Eswatini.svg	un	
-tc	タークス・カイコス諸島	Turks and Caicos Islands				北アメリカ			Flag of the Turks and Caicos Islands.svg	territory	
-td	チャド	Chad	ンジャメナ	12.1100	15.0500	アフリカ			Flag of Chad.svg	un	
-tf	仏領極南諸島	French Southern and Antarctic Lands							Flag of the French Southern and Antarctic Lands.svg	territory	
-tg	トーゴ	Togo	ロメ	6.1300	1.2158	アフリカ			Flag of Togo (3-2).svg	un	
-th	タイ	Thailand	バンコク	13.7500	100.5167	アジア			Flag of Thailand.svg	un	
-tj	タジキスタン	Tajikistan	ドゥシャンベ	38.5731	68.7864	アジア			Flag of Tajikistan.svg	un	
-tk	トケラウ	Tokelau							Flag of Tokelau.svg	territory	
-tl	東ティモール	Timor-Leste	ディリ	-8.5536	125.5783	アジア			Flag of East Timor.svg	un	
-tm	トルクメニスタン	Turkmenistan	アシガバート	37.9500	58.3833	アジア			Flag of Turkmenistan.svg	un	
-tn	チュニジア	Tunisia	チュニス	36.8008	10.1800	アフリカ			Flag of Tunisia.svg	un	
-to	トンガ	Tonga	ヌクアロファ	-21.1343	-175.2018	オセアニア			Flag of Tonga.svg	un	
-tr	トルコ	Turkey	アンカラ	39.9358	32.8387	アジア			Flag of Turkey.svg	un	
-tt	トリニダード・トバゴ	Trinidad and Tobago	ポートオブスペイン	10.6667	-61.5167	北アメリカ			Flag of Trinidad and Tobago.svg	un	
-tv	ツバル	Tuvalu	フナフティ	-8.5048	179.1174	オセアニア			Flag of Tuvalu.svg	un	
-tw	台湾	Taiwan	台北	25.0375	121.5625	アジア			Flag of the Republic of China.svg	other	
-tz	タンザニア	Tanzania	ドドマ	-6.1835	35.7460	アフリカ			Flag of Tanzania.svg	un	
-ua	ウクライナ	Ukraine	キーウ	50.4500	30.5236	ヨーロッパ			Flag of Ukraine.svg	un	
-ug	ウガンダ	Uganda	カンパラ	0.3136	32.5811	アフリカ			Flag of Uganda.svg	un	
-um	合衆国領有小離島	United States Minor Outlying Islands							Flag of the United States.svg	territory	
-us	アメリカ合衆国	United States	ワシントンD.C.	38.8950	-77.0367	北アメリカ			Flag of the United States (DDD-F-416E specifications).svg	un	
-uy	ウルグアイ	Uruguay	モンテビデオ	-34.9059	-56.1913	南アメリカ			Flag of Uruguay.svg	un	
-uz	ウズベキスタン	Uzbekistan	タシュケント	41.3111	69.2797	アジア			Flag of Uzbekistan.svg	un	
-va	バチカン市国	Vatican City (Holy See)	バチカン	41.9040	12.4530	ヨーロッパ			Flag of Vatican City (2023–present).svg	other	
-vc	セントビンセント及びグレナディーン諸島	Saint Vincent and the Grenadines	キングスタウン	13.1553	-61.2274	北アメリカ			Flag of Saint Vincent and the Grenadines.svg	un	
-ve	ベネズエラ	Venezuela	カラカス	10.5061	-66.9144	南アメリカ			Flag of Venezuela.svg	un	
-vg	英領ヴァージン諸島	British Virgin Islands				北アメリカ			Flag of the British Virgin Islands.svg	territory	
-vi	米領ヴァージン諸島	United States Virgin Islands				北アメリカ			Flag of the United States Virgin Islands.svg	territory	
-vn	ベトナム	Vietnam	ハノイ	21.0245	105.8412	アジア			Flag of Vietnam.svg	un	
-vu	バヌアツ	Vanuatu	ポートビラ	-17.7333	168.3167	オセアニア			Flag of Vanuatu.svg	un	
-wf	ウォリス・フツナ	Wallis and Futuna				オセアニア			Flag of Wallis and Futuna.svg	territory	
-ws	サモア	Samoa	アピア	-13.8333	-171.8333	オセアニア			Flag of Samoa.svg	un	
-xk	コソボ	Kosovo	プリシュティナ	42.6667	21.1667	ヨーロッパ			Flag of Kosovo.svg	other	
-ye	イエメン	Yemen	サヌア	15.3500	44.2000	アジア			Flag of Yemen.svg	un	
-yt	マヨット	Mayotte							Flag of Mayotte (Local).svg	territory	
-za	南アフリカ	South Africa	プレトリア	-25.7464	28.1881	アフリカ			Flag of South Africa.svg	un	プレトリアは行政府の所在地。立法府はケープタウン、司法府はブルームフォンテーン
-zm	ザンビア	Zambia	ルサカ	-15.4167	28.2833	アフリカ			Flag of Zambia.svg	un	
-zw	ジンバブエ	Zimbabwe	ハラレ	-17.8292	31.0522	アフリカ			Flag of Zimbabwe.svg	un	
+# name_native=現地語の国名 / largest_city=最大の都市 / population=人口（人）/ population_year=その統計の年
+# note=首都などへの補足（1文）/ features=覚えておくとよい地理・歴史の特徴。<br> で区切ると箇条書きになる
+code	name_ja	name_en	name_native	capital_ja	capital_lat	capital_lon	largest_city	population	population_year	region	currency	languages	flag	scope	note	features
+ad	アンドラ	Andorra	Principat d'Andorra	アンドラ・ラ・ベリャ	42.5072	1.5222	アンドラ・ラ・ベリャ	82904	2025	ヨーロッパ	ユーロ	カタルーニャ語	Flag of Andorra.svg	un		ピレネー山脈の中、フランスとスペインに挟まれた内陸の小国<br>フランス大統領とスペインのウルヘル司教の2人を元首（共同大公）とする<br>公用語はカタルーニャ語
+ae	アラブ首長国連邦	United Arab Emirates	الإمارات العربية المتحدة	アブダビ	24.4511	54.3969	ドバイ	11513149	2025	アジア	UAEディルハム	アラビア語	Flag of the United Arab Emirates.svg	un		アブダビ、ドバイなど7つの首長国からなる連邦。1971年にイギリスの保護下から独立<br>ペルシア湾に面し、国土の大半は砂漠<br>世界一高いビル、ブルジュ・ハリファがドバイにある
+af	アフガニスタン	Afghanistan	د افغانستان اسلامي امارت（パシュトゥー語）、امارت اسلامی افغانستان（ダリー語）	カーブル	34.5328	69.1658	カーブル	43844111	2025	アジア	アフガニ	パシュトー語、ダリー語	Flag of the Taliban.svg	un		海のない内陸国で、国土の多くをヒンドゥークシュ山脈が占める<br>古くから東西交易の十字路。バーミヤンの石仏は2001年に破壊された<br>19世紀には英露が勢力を争う「グレート・ゲーム」の舞台になった
+ag	アンティグア・バーブーダ	Antigua and Barbuda	Antigua and Barbuda	セイント・ジョンズ	17.1211	-61.8447	セントジョンズ	94209	2025	北アメリカ	東カリブ・ドル	英語	Flag of Antigua and Barbuda.svg	un		カリブ海の小アンティル諸島にある、アンティグア島とバーブーダ島などからなる国<br>1981年にイギリスから独立した英連邦王国
+ai	アンギラ	Anguilla								北アメリカ			Flag of Anguilla.svg	territory		
+al	アルバニア	Albania	Republika e Shqipërisë	ティラナ	41.3283	19.8181	ティラナ	2349580	2025	ヨーロッパ	レク	アルバニア語	Flag of Albania.svg	un		バルカン半島の西部、アドリア海に面する<br>約500年オスマン帝国の支配を受け、1912年に独立<br>冷戦期は鎖国に近い独自の社会主義体制をとり、国中にトーチカが造られた
+am	アルメニア	Armenia	Հայաստանի Հանրապետություն	イェレヴァン	40.1814	44.5144	エレバン	3086700	2025	アジア	ドラム	アルメニア語	Flag of Armenia.svg	un		コーカサス地方の内陸国<br>301年、世界で初めてキリスト教を国教にしたとされる<br>信仰の象徴アララト山は、現在はトルコ領にある
+ao	アンゴラ	Angola	República de Angola	ルアンダ	-8.8150	13.2300	ルアンダ	39040039	2025	アフリカ	クワンザ	ポルトガル語	Flag of Angola.svg	un		アフリカ南西部、大西洋に面する。1975年にポルトガルから独立<br>独立後、2002年まで内戦が続いた<br>石油とダイヤモンドを産出。北に飛び地カビンダをもつ
+aq	南極	Antarctica								南極			Flag of the Antarctic Treaty.svg	territory		
+ar	アルゼンチン	Argentina	República Argentina	ブエノスアイレス	-34.5997	-58.3819	ブエノスアイレス	45851378	2025	南アメリカ	アルゼンチン・ペソ	スペイン語	Flag of Argentina.svg	un		南アメリカ南部。面積は世界8位で、南北に長い<br>大草原パンパでの牧畜と農業が盛ん。タンゴ発祥の地<br>アンデス山脈のアコンカグア（6,961m）は南北アメリカの最高峰<br>1816年にスペインから独立
+as	米領サモア	American Samoa								オセアニア			Flag of American Samoa.svg	territory		
+at	オーストリア	Austria	Republik Österreich	ウィーン	48.2083	16.3725	ウィーン	9208163	2025	ヨーロッパ	ユーロ	ドイツ語	Flag of Austria.svg	un		アルプス山脈の東部にある内陸国<br>中世から1918年までハプスブルク家が治め、中欧の大国だった<br>1955年に永世中立を宣言。首都ウィーンは「音楽の都」
+au	オーストラリア	Australia	Commonwealth of Australia	キャンベラ	-35.2931	149.1269	シドニー	27614411	2025	オセアニア	オーストラリア・ドル	英語	Flag of Australia (converted).svg	un		1つの大陸を1国で占める唯一の国。面積は世界6位<br>カンガルーやコアラなど固有の動物が多い<br>先住民はアボリジナルの人々。1788年にイギリスの流刑植民地として入植が始まった<br>世界最大のサンゴ礁、グレートバリアリーフがある
+aw	アルバ	Aruba		オラニエスタッド						北アメリカ			Flag of Aruba.svg	territory		
+ax	オーランド諸島	Åland Islands								ヨーロッパ			Flag of Åland.svg	territory		
+az	アゼルバイジャン	Azerbaijan	Azərbaycan Respublikası	バクー	40.3667	49.8352	バクー	10246996	2025	アジア	アゼルバイジャン・マナト	アゼルバイジャン語	Flag of Azerbaijan.svg	un		カスピ海の西岸にあるコーカサスの国<br>バクー周辺は古くからの産油地で「火の国」と呼ばれる<br>アルメニアを挟んだ飛び地ナヒチェヴァンをもつ
+ba	ボスニア・ヘルツェゴビナ	Bosnia and Herzegovina	Bosna i Hercegovina（ボスニア語、クロアチア語）、Босна и Херцеговина（セルビア語）	サラエヴォ	43.8564	18.4131	サラエヴォ	3140095	2025	ヨーロッパ	兌換マルク	ボスニア語、セルビア語、クロアチア語	Flag of Bosnia and Herzegovina.svg	un		バルカン半島西部。海岸線はアドリア海に約20kmだけ<br>1914年、首都サラエヴォでの暗殺事件が第一次世界大戦のきっかけになった<br>旧ユーゴスラビアから1992年に独立し、1995年まで紛争が続いた
+bb	バルバドス	Barbados	Barbados	ブリッジタウン	13.0975	-59.6167	ブリッジタウン	282623	2025	北アメリカ	バルバドス・ドル	英語	Flag of Barbados.svg	un		カリブ海の小アンティル諸島で最も東にある島国<br>1966年にイギリスから独立し、2021年に共和制へ移行<br>サトウキビ栽培とラム酒で知られる
+bd	バングラデシュ	Bangladesh	গণপ্রজাতন্ত্রী বাংলাদেশ	ダッカ	23.7289	90.3944	ダッカ	175686899	2025	アジア	タカ	ベンガル語	Flag of Bangladesh.svg	un		ガンジス川とブラマプトラ川がつくる世界最大級の三角州にある<br>人口密度が非常に高く、低地が多いため洪水やサイクロンの被害を受けやすい<br>1947年に東パキスタンとして独立し、1971年にパキスタンから独立
+be	ベルギー	Belgium	Koninkrijk België（オランダ語）、Royaume de Belgique（フランス語）、Königreich Belgien（ドイツ語）	ブリュッセル	50.8467	4.3517	ブリュッセル	11941781	2025	ヨーロッパ	ユーロ	オランダ語、フランス語、ドイツ語	Flag of Belgium.svg	un		オランダ語圏の北部とフランス語圏の南部からなる連邦国家<br>首都ブリュッセルに EU と NATO の本部がある<br>1830年にオランダから独立。オランダ、ルクセンブルクとともにベネルクス3国
+bf	ブルキナファソ	Burkina Faso	Burkina Faso	ワガドゥグー	12.3686	-1.5275	ワガドゥグー	24074580	2025	アフリカ	CFAフラン	ムーア語、ビサ語、ジュラ語、フラニ語	Flag of Burkina Faso.svg	un		西アフリカの内陸国。旧称はオートボルタ<br>1960年にフランスから独立。国名は「高潔な人々の国」の意味<br>サハラ砂漠の南縁、サヘル地帯にある
+bg	ブルガリア	Bulgaria	Република България	ソフィア	42.6979	23.3217	ソフィア	6433302	2025	ヨーロッパ	ユーロ	ブルガリア語	Flag of Bulgaria.svg	un		バルカン半島の東部、黒海に面する<br>キリル文字が生まれた地とされる<br>バラの香料（ローズオイル）とヨーグルトで知られる<br>約500年オスマン帝国の支配を受けた
+bh	バーレーン	Bahrain	مملكة البحرين	マナーマ	26.2167	50.5833	マナーマ	1600366	2025	アジア	バーレーン・ディナール	アラビア語	Flag of Bahrain.svg	un		ペルシア湾に浮かぶ島国。サウジアラビアと橋で結ばれる<br>ペルシア湾岸のアラブ諸国で最初に石油が見つかった（1932年）<br>古代にはディルムン文明が栄えた
+bi	ブルンジ	Burundi	Republika y'Uburundi（ルンディ語）、République du Burundi（フランス語）、Republic of Burundi（英語）	ギテガ	-3.4283	29.9250	ブジュンブラ	14390003	2025	アフリカ	ブルンジ・フラン	ルンディ語、フランス語、英語	Flag of Burundi.svg	un		アフリカ中部の内陸国。タンガニーカ湖に面する<br>ドイツ、次いでベルギーの統治を経て1962年に独立<br>人口密度が高い。フツとツチの対立が長く続いた
+bj	ベナン	Benin	République du Bénin	ポルトノボ	6.4833	2.6167	コトヌー	14814460	2025	アフリカ	CFAフラン	フランス語	Flag of Benin.svg	un		西アフリカ、ギニア湾に面する南北に細長い国<br>17〜19世紀にダホメ王国が栄え、海岸は奴隷貿易の拠点（奴隷海岸）だった<br>ブードゥー教の発祥地とされる
+bl	サン・バルテルミー	Saint Barthélemy								北アメリカ			Flag of Saint Barthélemy (local).svg	territory		
+bm	バミューダ	Bermuda								北アメリカ			Flag of Bermuda.svg	territory		
+bn	ブルネイ	Brunei	نڬارا بروني دارالسلام、Negara Brunei Darussalam	バンダルスリブガワン	4.9167	114.9167	バンダルスリブガワン	466330	2025	アジア	ブルネイ・ドル	マレー語	Flag of Brunei.svg	un		ボルネオ島の北岸にある小国。国土はマレーシア領で2つに分かれる<br>石油と天然ガスが豊富で、国王（スルタン）が治める<br>1984年にイギリスから独立
+bo	ボリビア	Bolivia	Estado Plurinacional de Bolivia（スペイン語）	ラパス	-16.4958	-68.1333	ラパス	12581843	2025	南アメリカ	ボリビアーノ	スペイン語、ケチュア語、アイマラ語、グアラニー語など先住民の言語	Flag of Bolivia.svg	un	憲法上の首都はスクレ。ラパスは政府の所在地	南アメリカ中部の内陸国。19世紀の太平洋戦争でチリに敗れ、海岸を失った<br>ラパスは標高約3,600mで、世界で最も高い所にある首都とされる<br>ウユニ塩原、チチカカ湖がある。国名は独立の指導者シモン・ボリバルにちなむ
+bq	オランダ領カリブ	Caribbean Netherlands												territory		
+br	ブラジル	Brazil	República Federativa do Brasil	ブラジリア	-15.7939	-47.8828	サンパウロ	212812405	2025	南アメリカ	レアル	ポルトガル語	Flag of Brazil.svg	un		面積・人口とも南アメリカ最大（面積は世界5位）<br>南北アメリカで唯一、ポルトガル語を公用語とする<br>アマゾン川流域に世界最大の熱帯雨林が広がる<br>1822年にポルトガルから独立。コーヒー豆の生産は世界一
+bs	バハマ	Bahamas	Commonwealth of The Bahamas	ナッソー	25.0781	-77.3386	ナッソー	403033	2025	北アメリカ	バハマ・ドル	英語	Flag of the Bahamas.svg	un		フロリダ半島の南東、約700の島々からなる<br>1492年、コロンブスが最初に上陸したサンサルバドル島がある<br>1973年にイギリスから独立
+bt	ブータン	Bhutan	འབྲུག་ཡུལ་	ティンプー	27.4714	89.6337	ティンプー	796682	2025	アジア	ニュルタム	ゾンカ語	Flag of Bhutan.svg	un		ヒマラヤ山脈の東部、中国とインドに挟まれた内陸の王国<br>チベット仏教を国教とし、「国民総幸福量（GNH）」を掲げる<br>国名は現地語でドゥク・ユル（雷龍の国）
+bv	ブーベ島	Bouvet Island											Flag of Norway.svg	territory		
+bw	ボツワナ	Botswana	Lefatshe la Botswana（ツワナ語）、Republic of Botswana（英語）	ハボローネ	-24.6569	25.9086	ハボローネ	2562122	2025	アフリカ	プラ	ツワナ語、英語	Flag of Botswana.svg	un		アフリカ南部の内陸国。国土の大半をカラハリ砂漠が占める<br>世界有数のダイヤモンド産出国<br>北部に世界最大級の内陸デルタ、オカバンゴ・デルタがある<br>1966年にイギリスから独立
+by	ベラルーシ	Belarus	Рэспубліка Беларусь（ベラルーシ語）、Республика Беларусь（ロシア語）	ミンスク	53.9022	27.5618	ミンスク	9085991	2025	ヨーロッパ	ベラルーシ・ルーブル	ベラルーシ語、ロシア語	Flag of Belarus.svg	un		東ヨーロッパの内陸国。国土は平らで森と湖沼が多い<br>1991年、ソ連の解体により独立<br>1986年のチェルノブイリ原発事故で大きな被害を受けた
+bz	ベリーズ	Belize	Belize	ベルモパン	17.2500	-88.7675	ベリーズシティ	422924	2025	北アメリカ	ベリーズ・ドル	英語	Flag of Belize.svg	un		中央アメリカで唯一、英語を公用語とする。旧称は英領ホンジュラス<br>世界第2位の規模のサンゴ礁（ベリーズ・バリアリーフ）がある<br>マヤ文明の遺跡が残る。1981年にイギリスから独立
+ca	カナダ	Canada	Canada	オタワ	45.4247	-75.6950	トロント	41651653	2025	北アメリカ	カナダドル	英語、フランス語	Flag of Canada (Pantone).svg	un		面積はロシアに次ぐ世界2位。海岸線の長さは世界一<br>英語とフランス語が公用語。ケベック州はフランス語圏<br>アメリカとの国境は世界で最も長い。メープルシロップの産地
+cc	ココス(キーリング)諸島	Cocos (Keeling) Islands											Flag of Australia (converted).svg	territory		
+cd	コンゴ民主共和国	DR Congo	République démocratique du Congo	キンシャサ	-4.3219	15.3119	キンシャサ	112832473	2025	アフリカ	コンゴ・フラン	フランス語	Flag of the Democratic Republic of the Congo.svg	un		面積はアフリカで2位。コンゴ川流域に熱帯雨林が広がる<br>1960年にベルギーから独立。1971〜97年の国名はザイール<br>コバルト、銅など鉱物資源が豊富
+cf	中央アフリカ共和国	Central African Republic	République centrafricaine（フランス語）、Ködörösêse tî Bêafrîka（サンゴ語）	バンギ	4.3732	18.5628	バンギ	5513282	2025	アフリカ	CFAフラン	フランス語、サンゴ語	Flag of the Central African Republic.svg	un		アフリカ大陸のほぼ中央にある内陸国<br>1960年にフランスから独立。旧称はウバンギ・シャリ<br>ダイヤモンドや金を産出する
+cg	コンゴ共和国	Republic of the Congo	République du Congo	ブラザヴィル	-4.2694	15.2711	ブラザヴィル	6484437	2025	アフリカ	CFAフラン	フランス語	Flag of the Republic of the Congo.svg	un		コンゴ川を挟んでコンゴ民主共和国と向かい合う。首都どうしが川の両岸にある<br>1960年にフランスから独立<br>赤道が通り、国土の多くが熱帯雨林
+ch	スイス	Switzerland	Schweizerische Eidgenossenschaft、Confédération suisse、Confederazione Svizzera、Confederaziun svizra、Confoederatio Helvetica	ベルン	46.9480	7.4474	チューリッヒ	9092436	2025	ヨーロッパ	スイス・フラン	ドイツ語、フランス語、イタリア語、ロマンシュ語	Flag of Switzerland.svg	un		アルプス山脈にある内陸国。1815年のウィーン会議で永世中立が認められた<br>ドイツ語、フランス語、イタリア語、ロマンシュ語の4つが公用語<br>26の州（カントン）からなる連邦国家で、直接民主制が発達<br>ジュネーブに多くの国際機関がある
+ci	コートジボワール	Côte d'Ivoire (Ivory Coast)	République de Côte d'Ivoire	ヤムスクロ	6.8161	-5.2742	アビジャン	32711547	2025	アフリカ	CFAフラン	フランス語	Flag of Côte d'Ivoire.svg	un		西アフリカ、ギニア湾に面する。国名はフランス語で「象牙海岸」<br>カカオ豆の生産が世界一<br>首都はヤムスクロだが、最大の都市で経済の中心はアビジャン
+ck	クック諸島	Cook Islands	Kūki 'Āirani（ラロトンガ語）、Cook Islands（英語）	アバルア	-21.2070	-159.7710	アバルア	14222	2023	オセアニア	ニュージーランド・ドル	ラロトンガ語、英語	Flag of the Cook Islands.svg	other		南太平洋の15の島からなる。ニュージーランドと自由連合の関係にある<br>国名はイギリスの探検家ジェームズ・クックにちなむ<br>日本は2011年に国として承認した
+cl	チリ	Chile	República de Chile	サンティアゴ	-33.4375	-70.6500	サンティアゴ	19859921	2025	南アメリカ	チリ・ペソ	スペイン語	Flag of Chile.svg	un		南北約4,300kmと世界で最も細長い国。東にアンデス山脈が連なる<br>北部のアタカマ砂漠は世界で最も乾燥した地域の1つ<br>銅の生産は世界一。モアイ像のあるイースター島はチリ領
+cm	カメルーン	Cameroon	République du Cameroun（フランス語）、Republic of Cameroon（英語）、Republik Kamerun（ドイツ語）	ヤウンデ	3.8578	11.5181	ドゥアラ	29879337	2025	アフリカ	CFAフラン	フランス語、英語	Flag of Cameroon.svg	un		アフリカ中部、ギニア湾に面する。地形や気候が多様で「アフリカの縮図」と呼ばれる<br>ドイツ領ののち英仏が分割統治したため、フランス語と英語が公用語<br>カメルーン山（4,095m）は西アフリカの最高峰
+cn	中国	China	中华人民共和国	北京	39.9040	116.4075	上海	1406585000	2025	アジア	人民元	中国語（普通話）	Flag of the People's Republic of China.svg	un		人口は14億人を超え、長く世界一だった（現在はインドに次ぐ2位）<br>面積は世界3〜4位。黄河と長江の流域に古代文明が興った<br>紙、印刷術、火薬、羅針盤は中国の四大発明とされる<br>1949年に中華人民共和国が成立
+co	コロンビア	Colombia	República de Colombia	ボゴタ	4.6097	-74.0817	ボゴタ	53425635	2025	南アメリカ	コロンビア・ペソ	スペイン語	Flag of Colombia.svg	un		南アメリカの北西端にあり、太平洋とカリブ海の両方に面する<br>コーヒー豆、エメラルド、切り花の産地<br>国名はコロンブスにちなむ。1819年にスペインから独立
+cr	コスタリカ	Costa Rica	República de Costa Rica	サンホセ	9.9327	-84.0796	サンホセ	5152950	2025	北アメリカ	コスタリカ・コロン	スペイン語	Flag of Costa Rica.svg	un		中央アメリカの国。1949年の憲法で常備軍を廃止した<br>国土の約4分の1が国立公園や保護区で、エコツーリズムが盛ん<br>国名はスペイン語で「豊かな海岸」
+cu	キューバ	Cuba	República de Cuba	ハバナ	23.1367	-82.3589	ハバナ	10937203	2025	北アメリカ	キューバ・ペソ	スペイン語	Flag of Cuba.svg	un		カリブ海で最大の島国<br>1959年のキューバ革命で社会主義国になった<br>1962年、ソ連のミサイル配備をめぐりキューバ危機が起きた<br>サトウキビ、葉巻で知られる
+cv	カーボベルデ	Cape Verde	República de Cabo Verde（ポルトガル語）、Repúblika di Kabu Verdi（カーボベルデ・クレオール語）	プライア	14.9177	-23.5092	プライア	527326	2025	アフリカ	カーボベルデ・エスクード	ポルトガル語、カーボベルデ・クレオール語	Flag of Cape Verde (10-17).svg	un		アフリカ西端の沖、大西洋に浮かぶ火山性の島々<br>無人島だったところへ15世紀にポルトガル人が入植し、奴隷貿易の中継地になった<br>1975年にポルトガルから独立
+cw	キュラソー	Curaçao		ウィレムスタッド						北アメリカ			Flag of Curaçao.svg	territory		
+cx	クリスマス島	Christmas Island											Flag of Christmas Island.svg	territory		
+cy	キプロス	Cyprus	Κυπριακή Δημοκρατία（ギリシャ語）、Kıbrıs Cumhuriyeti（トルコ語）	ニコシア	35.1725	33.3650	ニコシア	1370754	2025	アジア	ユーロ	ギリシャ語、トルコ語	Flag of Cyprus.svg	un		地中海の東部にある島国<br>1974年以来、南部（ギリシャ系）と北部（トルコ系）に分断されている<br>古代から銅の産地で、銅を表す言葉（ラテン語 cuprum）の語源とされる<br>1960年にイギリスから独立
+cz	チェコ	Czechia	Česká republika	プラハ	50.0875	14.4214	プラハ	10886878	2025	ヨーロッパ	チェコ・コルナ	チェコ語	Flag of the Czech Republic.svg	un		中央ヨーロッパの内陸国。ボヘミア、モラヴィアなどの地方からなる<br>1993年、チェコスロバキアが平和的に分かれて成立（ビロード離婚）<br>ビールの1人あたり消費量は世界一。ピルスナービール発祥の地
+de	ドイツ	Germany	Bundesrepublik Deutschland	ベルリン	52.5167	13.3833	ベルリン	83491249	2025	ヨーロッパ	ユーロ	ドイツ語	Flag of Germany.svg	un		1949年から東西に分断され、1990年に再統一した<br>16の州からなる連邦国家。人口は EU で最大<br>ライン川流域のルール地方は、石炭と鉄鋼で発展した工業地帯<br>1517年、ルターが宗教改革を始めた
+dj	ジブチ	Djibouti	République de Djibouti、جمهورية جيبوتي	ジブチ	11.5950	43.1481	ジブチ	1184076	2025	アフリカ	ジブチ・フラン	アラビア語、フランス語	Flag of Djibouti.svg	un		アフリカ東部の「アフリカの角」にあり、紅海の出入口バブ・エル・マンデブ海峡に面する<br>1977年にフランスから独立<br>アッサル湖は海面下約155mで、アフリカ大陸で最も低い地点
+dk	デンマーク	Denmark	Danmark	コペンハーゲン	55.6761	12.5689	コペンハーゲン	6009169	2025	ヨーロッパ	デンマーク・クローネ	デンマーク語	Flag of Denmark.svg	un		ユトランド半島と多くの島々からなる。国土は平らで最高地点は約170m<br>グリーンランドとフェロー諸島も王国の一部<br>中世にはヴァイキングの拠点で、14世紀末には北欧3国の連合（カルマル同盟）を主導した
+dm	ドミニカ国	Dominica	Commonwealth of Dominica	ロゾー	15.3000	-61.3833	ロゾー	65871	2025	北アメリカ	東カリブ・ドル	英語	Flag of Dominica.svg	un		カリブ海の小アンティル諸島にある火山島。ドミニカ共和国とは別の国<br>熱帯雨林に覆われ、「カリブ海の自然の島」と呼ばれる<br>1978年にイギリスから独立
+do	ドミニカ共和国	Dominican Republic	República Dominicana	サント・ドミンゴ	18.4625	-69.9361	サントドミンゴ	11520487	2025	北アメリカ	ドミニカ・ペソ	スペイン語	Flag of the Dominican Republic.svg	un		カリブ海のイスパニョーラ島の東側約3分の2を占める（西側はハイチ）<br>首都サントドミンゴは、南北アメリカで最も古いヨーロッパ人の植民都市（1496年建設）<br>1844年にハイチから独立
+dz	アルジェリア	Algeria	الجمهورية الجزائرية الديمقراطية الشعبية（アラビア語）、ⵜⴰⴳⴷⵓⴷⴰ ⵜⴰⵎⴳⴷⴰⵢⵜ ⵜⴰⵖⵔⴼⴰⵏⵜ ⵜⴰⴷⵣⴰⵢⵔⵉⵜ（ベルベル語）	アルジェ	36.7764	3.0586	アルジェ	47435312	2025	アフリカ	アルジェリア・ディナール	アラビア語、ベルベル語	Flag of Algeria.svg	un		面積はアフリカで最大。国土の約8割以上がサハラ砂漠<br>1830年からフランスの植民地となり、独立戦争を経て1962年に独立<br>石油と天然ガスが豊富
+ec	エクアドル	Ecuador	República del Ecuador	キト	-0.2200	-78.5125	グアヤキル	18289896	2025	南アメリカ	アメリカ合衆国ドル	スペイン語	Flag of Ecuador.svg	un		国名はスペイン語で「赤道」。赤道が国内を通る<br>ダーウィンが進化論の着想を得たガラパゴス諸島はエクアドル領<br>バナナの輸出量は世界一。首都キトは標高約2,850m
+ee	エストニア	Estonia	Eesti Vabariik	タリン	59.4372	24.7450	タリン	1366475	2025	ヨーロッパ	ユーロ	エストニア語	Flag of Estonia.svg	un		バルト3国で最も北にある。対岸のフィンランドと言語が近い<br>1991年にソ連から独立<br>電子政府の先進国として知られる
+eg	エジプト	Egypt	جمهورية مصر العربية	カイロ	30.0444	31.2358	カイロ	118365995	2025	アフリカ	エジプト・ポンド	アラビア語	Flag of Egypt.svg	un		ナイル川流域に古代エジプト文明が栄え、ピラミッドや神殿が残る<br>国土の9割以上が砂漠で、人口はナイル川沿いとデルタに集中する<br>1869年に開通したスエズ運河は、地中海と紅海を結ぶ
+eh	西サハラ	Western Sahara								アフリカ				territory		
+er	エリトリア	Eritrea	ሃገረ ኤርትራ（ティグリニャ語）、دولة إرتريا（アラビア語）、State of Eritrea（英語）	アスマラ	15.3333	38.9167	アスマラ	3607003	2025	アフリカ	ナクファ	定めなし（ティグリニャ語、アラビア語、英語が広く使われる）	Flag of Eritrea.svg	un		アフリカ東部、紅海に面する<br>イタリアの植民地を経て、1993年にエチオピアから独立<br>独立によりエチオピアは海岸を失った
+es	スペイン	Spain	Reino de España	マドリード	40.4169	-3.7033	マドリード	49355143	2025	ヨーロッパ	ユーロ	スペイン語	Flag of Spain.svg	un		イベリア半島の大部分を占める<br>8世紀からイスラム勢力が支配し、1492年に国土回復運動（レコンキスタ）が完了<br>同じ1492年にコロンブスを支援し、大航海時代に中南米へ広大な植民地を築いた<br>オリーブの生産は世界一
+et	エチオピア	Ethiopia	የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ（アムハラ語）	アディスアベバ	9.0358	38.7525	アディスアベバ	135472051	2025	アフリカ	ブル	アムハラ語、アファル語、オロモ語、ソマリ語、ティグリニャ語	Flag of Ethiopia.svg	un		アフリカ最古の独立国の1つ。イタリアによる一時占領を除き、植民地にならなかった<br>独自の文字（ゲエズ文字）と暦、キリスト教（エチオピア正教）の伝統をもつ<br>コーヒーの原産地とされる。標高の高いエチオピア高原にある内陸国
+fi	フィンランド	Finland	Suomen tasavalta（フィンランド語）、Republiken Finland（スウェーデン語）	ヘルシンキ	60.1708	24.9375	ヘルシンキ	5646436	2025	ヨーロッパ	ユーロ	フィンランド語、スウェーデン語	Flag of Finland.svg	un		国土の約7割が森林で、湖が約19万ある。「森と湖の国」<br>スウェーデン、次いでロシアの支配を経て1917年に独立<br>サウナ発祥の地。北部ラップランドではオーロラが見られる
+fj	フィジー	Fiji	Republic of Fiji（英語）、Matanitu Tugalala o Viti（フィジー語）、फ़िजी गणराज्य（フィジー・ヒンディー語）	スバ	-18.1267	178.4400	スバ	933154	2025	オセアニア	フィジー・ドル	英語、フィジー語、フィジー・ヒンディー語	Flag of Fiji.svg	un		南太平洋メラネシアの島国。約330の島からなる<br>イギリスの植民地時代にサトウキビ農園の労働者としてインド人が移住し、現在もインド系住民が多い<br>1970年に独立
+fk	フォークランド諸島	Falkland Islands								南アメリカ			Flag of the Falkland Islands.svg	territory		
+fm	ミクロネシア連邦	Micronesia	Federated States of Micronesia	パリキール	6.9178	158.1850	ウェノ	113683	2025	オセアニア	アメリカ合衆国ドル	英語	Flag of the Federated States of Micronesia.svg	un		西太平洋のカロリン諸島にある、ヤップ、チューク、ポンペイ、コスラエの4州からなる連邦<br>第一次世界大戦後、日本が委任統治した<br>1986年にアメリカとの自由連合の下で独立。ナン・マトール遺跡がある
+fo	フェロー諸島	Faroe Islands								ヨーロッパ			Flag of the Faroe Islands.svg	territory		
+fr	フランス	France	République française	パリ	48.8567	2.3522	パリ	68720337	2025	ヨーロッパ	ユーロ	フランス語	Flag of France.svg	un		面積は西ヨーロッパで最大。EU 最大の農業国<br>1789年のフランス革命で人権宣言が出された<br>ワインとチーズの産地。外国からの観光客数は世界一<br>西ヨーロッパの最高峰モンブラン（約4,800m）がイタリアとの国境にある
+ga	ガボン	Gabon	République Gabonaise	リーブルヴィル	0.4078	9.4403	リーブルヴィル	2593130	2025	アフリカ	CFAフラン	フランス語	Flag of Gabon.svg	un		アフリカ中部、赤道直下の大西洋岸にある<br>国土の約8割以上が熱帯雨林<br>石油とマンガンを産出。1960年にフランスから独立<br>シュバイツァーが医療活動を行ったランバレネがある
+gb	イギリス	United Kingdom	United Kingdom of Great Britain and Northern Ireland	ロンドン	51.5072	-0.1275	ロンドン	69487000	2025	ヨーロッパ	UKポンド	英語	Flag of the United Kingdom (3-5).svg	un		イングランド、スコットランド、ウェールズ、北アイルランドからなる連合王国<br>18世紀後半、世界で最初に産業革命が起きた<br>19世紀には世界の陸地の約4分の1を支配し「太陽の沈まない国」と呼ばれた<br>経度0度の本初子午線がロンドンのグリニッジを通る
+gd	グレナダ	Grenada	Grenada	セントジョージズ	12.0525	-61.7531	セントジョージズ	117303	2025	北アメリカ	東カリブ・ドル	英語	Flag of Grenada.svg	un		カリブ海の小アンティル諸島の南部にある<br>ナツメグなど香辛料の産地で「スパイスの島」と呼ばれる<br>1974年にイギリスから独立
+ge	ジョージア	Georgia	საქართველო	トビリシ	41.7225	44.7925	トビリシ	3935766	2025	アジア	ラリ	ジョージア語	Flag of Georgia.svg	un		コーカサス山脈の南、黒海の東岸にある<br>約8000年前からのワイン造りの跡が見つかっており、ワイン発祥の地とされる<br>4世紀にキリスト教を国教にした。独自のジョージア文字をもつ<br>1991年にソ連から独立
+gf	仏領ギアナ	French Guiana											Flag of France.svg	territory		
+gg	ガーンジー	Guernsey								ヨーロッパ			Flag of Guernsey.svg	territory		
+gh	ガーナ	Ghana	Republic of Ghana	アクラ	5.5560	-0.1969	アクラ	35064272	2025	アフリカ	セディ	英語	Flag of Ghana.svg	un		西アフリカ、ギニア湾に面する。植民地時代の名は「黄金海岸」<br>1957年、サハラ以南のアフリカの植民地で最初に独立した<br>カカオ豆の生産は世界有数。世界最大級の人造湖ボルタ湖がある
+gi	ジブラルタル	Gibraltar											Flag of Gibraltar.svg	territory		
+gl	グリーンランド	Greenland		ヌーク						北アメリカ			Flag of Greenland.svg	territory		
+gm	ガンビア	Gambia	Republic of the Gambia	バンジュール	13.4531	-16.5775	セレクンダ	2822093	2025	アフリカ	ダラシ	英語	Flag of The Gambia.svg	un		アフリカ大陸の本土で最も面積が小さい国<br>ガンビア川に沿って東西に細長く、海岸以外をセネガルに囲まれる<br>1965年にイギリスから独立
+gn	ギニア	Guinea	République de Guinée	コナクリ	9.5092	-13.7122	コナクリ	15099727	2025	アフリカ	ギニア・フラン	フランス語	Flag of Guinea.svg	un		西アフリカ。ニジェール川、セネガル川などの水源があり「西アフリカの給水塔」と呼ばれる<br>アルミニウムの原料ボーキサイトの埋蔵量は世界一<br>1958年、フランス領西アフリカで最初に独立
+gp	グアドループ	Guadeloupe											Flag of France.svg	territory		
+gq	赤道ギニア	Equatorial Guinea	República de Guinea Ecuatorial（スペイン語）、République de Guinée Équatoriale（フランス語）、República da Guiné Equatorial（ポルトガル語）	ラパス	1.5917	10.8222	マラボ	1938431	2025	アフリカ	CFAフラン	スペイン語、フランス語、ポルトガル語	Flag of Equatorial Guinea.svg	un		ギニア湾のビオコ島などの島と、大陸部（リオ・ムニ）からなる<br>アフリカで唯一、スペイン語を公用語とする。1968年にスペインから独立<br>1990年代から石油の産出で経済が成長した<br>国名に反して、赤道は国土を通らない
+gr	ギリシャ	Greece	Ελληνική Δημοκρατία	アテネ	37.9842	23.7281	アテネ	10413962	2025	ヨーロッパ	ユーロ	ギリシア語	Flag of Greece.svg	un		バルカン半島の南端と、エーゲ海などの約3,000の島からなる<br>古代ギリシャ文明の地で、民主政、哲学、オリンピックの発祥地<br>1829年にオスマン帝国から独立。海運業と観光が盛ん
+gs	サウスジョージア・サウスサンドウィッチ諸島	South Georgia											Flag of South Georgia and the South Sandwich Islands.svg	territory		
+gt	グアテマラ	Guatemala	República de Guatemala	グアテマラシティ	14.6417	-90.5133	グアテマラシティ	18687881	2025	北アメリカ	ケツァル	スペイン語	Flag of Guatemala.svg	un		中央アメリカの北部。ティカルなどマヤ文明の遺跡が残る<br>人口の約4割がマヤ系の先住民<br>コーヒー豆とバナナの産地。火山が多い
+gu	グアム	Guam								オセアニア			Flag of Guam.svg	territory		
+gw	ギニアビサウ	Guinea-Bissau	República da Guiné-Bissau	ビサウ	11.8600	-15.5833	ビサウ	2249515	2025	アフリカ	CFAフラン	ポルトガル語	Flag of Guinea-Bissau.svg	un		西アフリカの大西洋岸。沖合にビジャゴス諸島がある<br>独立戦争を経て1973〜74年にポルトガルから独立<br>カシューナッツが主要な輸出品
+gy	ガイアナ	Guyana	Co-operative Republic of Guyana	ジョージタウン	6.8058	-58.1508	ジョージタウン	835986	2025	南アメリカ	ガイアナ・ドル	英語	Flag of Guyana.svg	un		南アメリカの北岸にあるが、歴史や文化はカリブ海地域と結びつきが強い<br>南アメリカで唯一、英語を公用語とする。1966年にイギリスから独立<br>国土の大半が熱帯雨林。落差226mのカイエトゥール滝がある
+hk	中華人民共和国香港特別行政区	Hong Kong								アジア			Flag of Hong Kong.svg	territory		
+hm	ハード島・マクドナルド諸島	Heard Island and McDonald Islands											Flag of Australia (converted).svg	territory		
+hn	ホンジュラス	Honduras	República de Honduras	テグシガルパ	14.1058	-87.2047	テグシガルパ	11005850	2025	北アメリカ	レンピラ	スペイン語	Flag of Honduras (1949–2022, 2026–present).svg	un		中央アメリカの中部。カリブ海に面する北岸が長い<br>マヤ文明のコパン遺跡がある<br>バナナとコーヒー豆の産地。国名はスペイン語で「深み」
+hr	クロアチア	Croatia	Republika Hrvatska	ザグレブ	45.8131	15.9772	ザグレブ	3876200	2025	ヨーロッパ	ユーロ	クロアチア語	Flag of Croatia.svg	un		アドリア海の東岸に沿って長い海岸線と1,000以上の島をもつ<br>旧ユーゴスラビアから1991年に独立<br>城壁の町ドゥブロヴニクは「アドリア海の真珠」。ネクタイ発祥の地とされる
+ht	ハイチ	Haiti	Repiblik Ayiti（ハイチ語）、République d'Haïti（フランス語）	ポルトープランス	18.5469	-72.3403	ポルトープランス	11906095	2025	北アメリカ	グールド	ハイチ語、フランス語	Flag of Haiti.svg	un		カリブ海のイスパニョーラ島の西側約3分の1を占める<br>1804年、黒人奴隷の反乱によってフランスから独立した、世界初の黒人共和国<br>ラテンアメリカで最初の独立国でもある
+hu	ハンガリー	Hungary	Magyarország	ブダペスト	47.4983	19.0408	ブダペスト	9514251	2025	ヨーロッパ	フォリント	ハンガリー語	Flag of Hungary.svg	un		中央ヨーロッパの内陸国。国の中央をドナウ川が流れる<br>9世紀末にアジア系のマジャル人が建国。姓を名より先に書く<br>1867〜1918年はオーストリア＝ハンガリー帝国の一部<br>温泉が多い。中欧最大の湖バラトン湖がある
+id	インドネシア	Indonesia	Republik Indonesia	ジャカルタ	-6.1753	106.8269	ジャカルタ	285721236	2025	アジア	ルピア	インドネシア語	Flag of Indonesia.svg	un		1万3,000以上の島からなる世界最大の島国。赤道にまたがる<br>人口は世界4位で、イスラム教徒の数は世界一<br>約350年オランダの支配を受け、1945年に独立を宣言<br>火山と地震が多い。ジャワ島に人口の半分以上が集中する
+ie	アイルランド	Ireland	Éire（アイルランド語）、Ireland（英語）	ダブリン	53.3497	-6.2603	ダブリン	5484367	2025	ヨーロッパ	ユーロ	アイルランド語、英語	Flag of Ireland.svg	un		アイルランド島の大部分を占める（北部は英領北アイルランド）<br>1840年代のジャガイモ飢饉で多くの人がアメリカなどへ移住した<br>1922年にイギリスから自治領として分かれ、1949年に共和国になった<br>「エメラルドの島」と呼ばれる
+il	イスラエル	Israel	מדינת ישראל（ヘブライ語）、دولة إسرائيل（アラビア語）	エルサレム	31.7767	35.2342	エルサレム	10122800	2025	アジア	新シェケル	ヘブライ語	Flag of Israel.svg	un		1948年、ユダヤ人国家として建国。以後、周辺のアラブ諸国と中東戦争を繰り返した<br>エルサレムはユダヤ教、キリスト教、イスラム教の聖地<br>死海の湖面は海面下約430mで、地表で最も低い
+im	マン島	Isle of Man								ヨーロッパ			Flag of the Isle of Man.svg	territory		
+in	インド	India	भारत गणराज्य、Republic of India	ニューデリー	28.6139	77.2089	ムンバイ	1463865525	2025	アジア	インド・ルピー	ヒンディー語、英語（準公用語）	Flag of India.svg	un		人口は2023年に中国を抜いて世界一になった<br>1947年にイギリスから独立。ガンディーが非暴力の独立運動を率いた<br>インダス文明が興り、仏教とヒンドゥー教が生まれた地<br>面積は世界7位。デカン高原では綿花、アッサム地方では茶の栽培が盛ん
+io	英領インド洋地域	British Indian Ocean Territory											Flag of the Commissioner of the British Indian Ocean Territory.svg	territory		
+iq	イラク	Iraq	جمهورية العراق（アラビア語）、كۆماری عێراق（クルド語）	バグダード	33.3153	44.3661	バグダード	47020774	2025	アジア	イラク・ディナール	アラビア語、クルド語	Flag of Iraq.svg	un		ティグリス川とユーフラテス川の流域に、世界最古級のメソポタミア文明が興った<br>8世紀に建設されたバグダードは、イスラム帝国アッバース朝の都として栄えた<br>石油の埋蔵量は世界有数
+ir	イラン	Iran	جمهوری اسلامی ایران	テヘラン	35.6889	51.3897	テヘラン	92417681	2025	アジア	イラン・リヤル	ペルシア語	Flag of Iran.svg	un		かつての国名はペルシア。紀元前6世紀にアケメネス朝がオリエントを統一した<br>住民の多くはアラブ人ではなくペルシア人で、イスラム教シーア派が多数<br>1979年のイラン革命で王制からイスラム共和制になった<br>石油と天然ガスが豊富
+is	アイスランド	Iceland	Ísland	レイキャヴィーク	64.1475	-21.9350	レイキャヴィーク	392404	2025	ヨーロッパ	アイスランド・クローナ	アイスランド語	Flag of Iceland.svg	un		北大西洋の火山島。大西洋中央海嶺の上にあり、火山、温泉、氷河が多い<br>930年に始まった全島集会アルシングは、世界最古級の議会とされる<br>電力のほぼすべてを地熱と水力でまかなう<br>1944年にデンマークから独立
+it	イタリア	Italy	Repubblica Italiana	ローマ	41.8931	12.4828	ローマ	58915656	2025	ヨーロッパ	ユーロ	イタリア語	Flag of Italy.svg	un		長靴の形をした半島と、シチリア島、サルデーニャ島などからなる<br>古代ローマ帝国の中心で、14世紀からのルネサンスの発祥地<br>世界遺産の登録数は世界で最も多い<br>国内にバチカン市国とサンマリノの2つの国がある。1861年に統一
+je	ジャージー	Jersey								ヨーロッパ			Flag of Jersey.svg	territory		
+jm	ジャマイカ	Jamaica	Jamaica	キングストン	17.9714	-76.7931	キングストン	2837077	2025	北アメリカ	ジャマイカ・ドル	英語	Flag of Jamaica.svg	un		カリブ海で3番目に大きい島国<br>レゲエ音楽の発祥地<br>高級コーヒー豆ブルーマウンテンの産地。1962年にイギリスから独立
+jo	ヨルダン	Jordan	المملكة الأردنيّة الهاشميّة	アンマン	31.9310	35.9261	アンマン	11520684	2025	アジア	ヨルダン・ディナール	アラビア語	Flag of Jordan.svg	un		国土の約8割が砂漠。海への出口は南端のアカバだけ<br>岩を彫って造ったナバテア人の都ペトラ遺跡がある<br>西の国境に死海がある。預言者ムハンマドの血を引くハーシム家が治める王国
+jp	日本	Japan	日本国	東京	35.6894	139.6917	東京（東京都区部）	123366734	2025	アジア	円	日本語（事実上）	Flag of Japan.svg	un		北海道、本州、四国、九州と多くの島からなる。国土の約4分の3が山地<br>4つのプレートの境界にあり、地震と火山が多い<br>排他的経済水域の広さは世界有数<br>現存する世界最古の君主制（皇室）をもつとされる
+ke	ケニア	Kenya	Jamhuri ya Kenya（スワヒリ語）、Republic of Kenya（英語）	ナイロビ	-1.2864	36.8172	ナイロビ	57532493	2025	アフリカ	ケニア・シリング	スワヒリ語、英語	Flag of Kenya.svg	un		赤道直下にあるが、首都ナイロビは標高約1,700mで涼しい<br>マサイマラなどサバンナの野生動物と、アフリカ第2の高峰ケニア山で知られる<br>茶と切り花の輸出が盛ん。1963年にイギリスから独立<br>大地溝帯が南北に走る
+kg	キルギス	Kyrgyzstan	Кыргыз Республикасы（キルギス語）、Кыргызская Республика（ロシア語）	ビシュケク	42.8667	74.5667	ビシュケク	7343064	2025	アジア	ソム	キルギス語、ロシア語	Flag of Kyrgyzstan.svg	un		中央アジアの内陸国。国土の大半が天山山脈などの山地<br>高山の湖イシク・クル湖は、冬も凍らない<br>シルクロードが通り、遊牧の文化が残る。1991年にソ連から独立
+kh	カンボジア	Cambodia	ព្រះរាជាណាចក្រកម្ពុជា	プノンペン	11.5696	104.9210	プノンペン	17847982	2025	アジア	リエル	クメール語	Flag of Cambodia.svg	un		9〜15世紀にアンコール朝が栄え、アンコール・ワットを築いた<br>東南アジア最大の湖トンレサップ湖があり、雨季には面積が数倍に広がる<br>1953年にフランスから独立。1970年代のポル・ポト政権下で多くの国民が犠牲になった
+ki	キリバス	Kiribati	Republic of Kiribati	サウス・タラワ	1.3333	172.9667	タラワ	136488	2025	オセアニア	オーストラリア・ドル	キリバス語、英語	Flag of Kiribati.svg	un		太平洋の赤道と日付変更線が交わる付近に、東西約3,000km以上にわたり島々が散らばる<br>世界で最も早く日付が変わる国の1つ<br>ほとんどが海抜数mのサンゴ礁の島で、海面上昇の影響を受けやすい
+km	コモロ	Comoros	Udzima wa Komori（コモロ語）、Union des Comores（フランス語）、الاتحاد القمر（アラビア語）	モロニ	-11.7036	43.2536	モロニ	882847	2025	アフリカ	コモロ・フラン	コモロ語、フランス語、アラビア語	Flag of the Comoros.svg	un		アフリカ東岸とマダガスカルの間、モザンビーク海峡の北にある火山性の島々<br>香水の原料イランイランやバニラの産地<br>1975年にフランスから独立。「生きた化石」シーラカンスの生息地
+kn	セントクリストファー・ネーヴィス	Saint Kitts and Nevis	Federation of Saint Christopher and Nevis	バセテール	17.2983	-62.7342	バセテール	46922	2025	北アメリカ	東カリブ・ドル	英語	Flag of Saint Kitts and Nevis.svg	un		カリブ海のセントクリストファー（セントキッツ）島とネービス島からなる<br>面積・人口とも南北アメリカで最も小さい独立国<br>1983年にイギリスから独立
+kp	北朝鮮	North Korea	조선민주주의인민공화국	平壌	39.0167	125.7475	平壌	26571036	2025	アジア	北朝鮮ウォン	朝鮮語	Flag of North Korea (Naenara Oct 2026).svg	un		朝鮮半島の北半分を占める<br>1948年に成立。1950〜53年の朝鮮戦争のあと、北緯38度線付近の軍事境界線で韓国と分断されている<br>日本とは国交がない
+kr	韓国	South Korea	대한민국、大韓民國	ソウル	37.5600	126.9900	ソウル	51684564	2025	アジア	韓国ウォン	韓国語	Flag of South Korea.svg	un		朝鮮半島の南半分を占める<br>15世紀に世宗が作らせた独自の文字ハングルを使う<br>1948年に成立。1960年代からの急速な経済成長は「漢江の奇跡」と呼ばれる
+kw	クウェート	Kuwait	دولة الكويت	クウェート	29.3750	47.9800	クウェート	4865298	2025	アジア	クウェート・ディナール	アラビア語	Flag of Kuwait.svg	un		ペルシア湾の最も奥にある小国。国土のほとんどが砂漠<br>石油の埋蔵量が多い。1961年にイギリスから独立<br>1990年のイラクによる侵攻が、翌年の湾岸戦争につながった
+ky	ケイマン諸島	Cayman Islands								北アメリカ			Flag of the Cayman Islands.svg	territory		
+kz	カザフスタン	Kazakhstan	Қазақстан Республикасы（カザフ語）、Республика Казахстан（ロシア語）	アスタナ	51.1333	71.4333	アルマトイ	20843754	2025	アジア	テンゲ	カザフ語、ロシア語	Flag of Kazakhstan.svg	un		面積は世界9位で、海に面していない内陸国としては世界最大<br>世界初の人工衛星や有人宇宙船が打ち上げられたバイコヌール宇宙基地がある<br>ウランの生産は世界一。1991年にソ連から独立
+la	ラオス	Laos	ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ	ヴィエンチャン	17.9800	102.6300	ヴィエンチャン	7873046	2025	アジア	キープ	ラーオ語	Flag of Laos.svg	un		東南アジアで唯一の内陸国。メコン川が流れる<br>14世紀にランサーン王国が成立。古都ルアンパバーンに寺院が多く残る<br>1953年にフランスから独立。国民の多くは上座部仏教徒
+lb	レバノン	Lebanon	الجمهورية اللبنانية	ベイルート	33.8869	35.5131	ベイルート	5849421	2025	アジア	レバノン・ポンド	アラビア語	Flag of Lebanon.svg	un		地中海の東岸にある。古代にはフェニキア人が海上交易で栄え、アルファベットのもとになる文字を広めた<br>国旗に描かれるレバノン杉は、古代から船や神殿の材料として珍重された<br>キリスト教とイスラム教の多くの宗派が共存する<br>1943年にフランスから独立
+lc	セントルシア	Saint Lucia	Saint Lucia	カストリーズ	14.0108	-60.9894	カストリーズ	180149	2025	北アメリカ	東カリブ・ドル	英語	Flag of Saint Lucia.svg	un		カリブ海の小アンティル諸島にある火山島。2つの尖った山ピトン山で知られる<br>英仏が領有を争い、14回も領有国が入れ替わった<br>1979年にイギリスから独立
+li	リヒテンシュタイン	Liechtenstein	Fürstentum Liechtenstein	ファドゥーツ	47.1406	9.5222	シャーン	41024	2025	ヨーロッパ	スイス・フラン	ドイツ語	Flag of Liechtenstein.svg	un		スイスとオーストリアに挟まれた小国。周りの国も内陸国である「二重内陸国」<br>リヒテンシュタイン家が治める公国<br>通貨はスイス・フランで、スイスと関税同盟を結ぶ
+lk	スリランカ	Sri Lanka	ශ්‍රී ලංකා ප්‍රජාතාන්ත්‍රික සමාජවාදී ජනරජය（シンハラ語）、இலங்கை சனநாயக சோசலிசக் குடியரசு（タミル語）、Democratic Socialist Republic of Sri Lanka（英語）	スリジャヤワルダナプラコッテ	6.9000	79.9164	コロンボ	21756000	2025	アジア	スリランカ・ルピー	シンハラ語、タミル語	Flag of Sri Lanka.svg	un		インドの南東にある島国。旧称セイロン<br>セイロンティーで知られる紅茶の産地<br>上座部仏教が早くに伝わり、仏教徒が多数。1948年にイギリスから独立<br>首都はスリジャヤワルダナプラコッテだが、最大の都市はコロンボ
+lr	リベリア	Liberia	Republic of Liberia	モンロビア	6.3106	-10.8047	モンロビア	5731206	2025	アフリカ	リベリア・ドル	英語	Flag of Liberia.svg	un		1847年、アメリカで解放された黒人奴隷が建国した、アフリカで最初の共和国<br>国名は「自由」に由来し、首都モンロビアはアメリカ大統領モンローにちなむ<br>税などの条件がよいため、船の登録（船籍）数は世界有数
+ls	レソト	Lesotho	Muso oa Lesotho（ソト語）、Kingdom of Lesotho（英語）	マセル	-29.3100	27.4800	マセル	2363325	2025	アフリカ	ロチ	ソト語、英語	Flag of Lesotho.svg	un		国土の周りをすべて南アフリカに囲まれた内陸国<br>国全体が標高1,400m以上にあり、「天空の王国」と呼ばれる<br>1966年にイギリスから独立した王国
+lt	リトアニア	Lithuania	Lietuvos Respublika	ヴィルニュス	54.6872	25.2800	ヴィリニュス	2888774	2025	ヨーロッパ	ユーロ	リトアニア語	Flag of Lithuania.svg	un		バルト3国で最も南にある<br>14〜15世紀、リトアニア大公国はバルト海から黒海に及ぶヨーロッパ最大級の国だった<br>1990年、ソ連の構成国で最初に独立を宣言。琥珀の産地
+lu	ルクセンブルク	Luxembourg	Groussherzogtum Lëtzebuerg（ルクセンブルク語）、Grand-Duché de Luxembourg（フランス語）、Großherzogtum Luxemburg（ドイツ語）	ルクセンブルク	49.6114	6.1300	ルクセンブルク	686970	2025	ヨーロッパ	ユーロ	ルクセンブルク語、ドイツ語、フランス語	Flag of Luxembourg.svg	un		ベルギー、フランス、ドイツに囲まれた内陸の小国。世界で唯一の大公国<br>金融業が盛んで、1人あたり GDP は世界最高水準<br>ベネルクス3国の1つで、EU の原加盟国
+lv	ラトビア	Latvia	Latvijas Republika	リガ	56.9475	24.1069	リーガ	1847785	2025	ヨーロッパ	ユーロ	ラトビア語	Flag of Latvia.svg	un		バルト3国の中央にある<br>首都リガは中世にハンザ同盟の都市として栄えた<br>1991年にソ連から独立。国土の約半分が森林
+ly	リビア	Libya	دولة ليبيا	トリポリ	32.8875	13.1875	トリポリ	7458555	2025	アフリカ	リビア・ディナール	アラビア語	Flag of Libya.svg	un		国土の約9割がサハラ砂漠。人口は地中海沿岸に集中する<br>石油の埋蔵量はアフリカで最大<br>古代ローマの都市遺跡レプティス・マグナがある。イタリアの植民地を経て1951年に独立
+ma	モロッコ	Morocco	المملكة المغربية（アラビア語）、ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵍⵎⵖⵔⵉⴱ（ベルベル語）	ラバト	34.0211	-6.8414	カサブランカ	38430770	2025	アフリカ	モロッコ・ディルハム	アラビア語、ベルベル語	Flag of Morocco.svg	un		アフリカ北西端。ジブラルタル海峡を挟んでスペインと向かい合う<br>アトラス山脈が走り、南はサハラ砂漠に続く<br>フェス、マラケシュなどの古都に迷路のような旧市街（メディナ）がある<br>1956年にフランスから独立した王国。リン鉱石の埋蔵量は世界一
+mc	モナコ	Monaco	Principauté de Monaco	モナコ	43.7311	7.4200	モナコ（都市国家）	38341	2025	ヨーロッパ	ユーロ	フランス語	Flag of Monaco.svg	un		バチカンに次いで世界で2番目に小さい国。地中海に面し、三方をフランスに囲まれる<br>人口密度は世界一<br>カジノ、F1 モナコ・グランプリで知られる。グリマルディ家が治める公国
+md	モルドバ	Moldova	Republica Moldova	キシナウ	47.0228	28.8353	キシナウ	2360527	2025	ヨーロッパ	モルドバ・レウ	ルーマニア語	Flag of Moldova.svg	un		ルーマニアとウクライナに挟まれた内陸国<br>言語や文化はルーマニアと近い。かつてベッサラビアと呼ばれた<br>ワインの産地。1991年にソ連から独立
+me	モンテネグロ	Montenegro	Crna Gora、Црна Гора	ポドゴリツァ	42.4414	19.2628	ポドゴリツァ	623129	2025	ヨーロッパ	ユーロ	モンテネグロ語	Flag of Montenegro.svg	un		アドリア海に面するバルカン半島の小国。国名は「黒い山」の意味<br>2006年にセルビア・モンテネグロから独立<br>入り組んだコトル湾の景観で知られる
+mf	サン・マルタン	Saint Martin								北アメリカ			Flag of France.svg	territory		
+mg	マダガスカル	Madagascar	Repoblikan'i Madagasikara（マダガスカル語）、République de Madagascar（フランス語）	アンタナナリボ	-18.9100	47.5250	アンタナナリボ	32740678	2025	アフリカ	マダガスカル・アリアリ	マダガスカル語、フランス語	Flag of Madagascar.svg	un		世界で4番目に大きい島。アフリカ大陸から約400km離れている<br>キツネザルやバオバブなど、ここにしかいない動植物が多い<br>住民の祖先には東南アジアから渡った人々がおり、稲作が盛ん<br>バニラの生産は世界一。1960年にフランスから独立
+mh	マーシャル諸島	Marshall Islands	Aolepān Aorōkin M̧ajeļ（マーシャル語）、Republic of the Marshall Islands（英語）	マジュロ	7.0918	171.3802	マジュロ	36282	2025	オセアニア	アメリカ合衆国ドル	マーシャル語、英語	Flag of the Marshall Islands.svg	un		太平洋中部の、環礁を中心とする島々からなる<br>ビキニ環礁では1946〜58年にアメリカが核実験を行い、1954年に第五福竜丸が被ばくした<br>第一次世界大戦後は日本が委任統治した。1986年に独立
+mk	北マケドニア	North Macedonia	Република Северна Македонија（マケドニア語）、Republika e Maqedonisë së Veriut（アルバニア語）	スコピエ	41.9961	21.4317	スコピエ	1820909	2025	ヨーロッパ	マケドニア・デナール	マケドニア語、アルバニア語	Flag of North Macedonia.svg	un		バルカン半島の内陸国。旧ユーゴスラビアから1991年に独立<br>国名をめぐるギリシャとの対立を経て、2019年に「北マケドニア」に改称した<br>マザー・テレサは首都スコピエの生まれ。古い湖オフリド湖がある
+ml	マリ	Mali	Mali ka Fasojamana（バンバラ語）	バマコ	12.6458	-7.9922	バマコ	25198821	2025	アフリカ	CFAフラン	バンバラ語など13言語	Flag of Mali.svg	un		西アフリカの内陸国。北部はサハラ砂漠<br>13〜16世紀にマリ王国、ソンガイ王国が金と岩塩の交易で栄えた<br>交易都市トンブクトゥ、泥のモスクで知られるジェンネがある<br>1960年にフランスから独立
+mm	ミャンマー	Myanmar	ပြည်ထောင်စု သမ္မတမြန်မာနိုင်ငံတော်	ネピドー	19.7475	96.1150	ヤンゴン	54850648	2025	アジア	チャット	ビルマ語	Flag of Myanmar.svg	un		1989年に国名の英語表記をビルマからミャンマーに変えた<br>エーヤワディー川が南北に流れ、流域で稲作が盛ん<br>国民の多くは上座部仏教徒。バガンに多数の仏塔が残る<br>1948年にイギリスから独立
+mn	モンゴル	Mongolia	Монгол Улс	ウランバートル	47.9214	106.9055	ウランバートル	3568978	2025	アジア	トゥグルグ	モンゴル語	Flag of Mongolia.svg	un		中国とロシアに挟まれた内陸国。人口密度は世界で最も低い<br>13世紀、チンギス・ハンが建てたモンゴル帝国はユーラシアの大半を支配した<br>草原での遊牧が伝統で、移動式の住居ゲルを使う。南部にゴビ砂漠が広がる
+mo	中華人民共和国マカオ特別行政区	Macau								アジア			Flag of Macau.svg	territory		
+mp	北マリアナ諸島	Northern Mariana Islands								オセアニア			Flag of the Northern Mariana Islands.svg	territory		
+mq	マルティニーク	Martinique											Flag-of-Martinique.svg	territory		
+mr	モーリタニア	Mauritania	الجمهورية الإسلامية الموريتانية	ヌアクショット	18.0858	-15.9785	ヌアクショット	5315065	2025	アフリカ	ウギア	アラビア語	Flag of Mauritania.svg	un		アフリカ北西部。国土の大半がサハラ砂漠<br>アラブ世界とサハラ以南のアフリカの境目にある<br>鉄鉱石を産出し、沖合は世界有数の漁場。日本へタコを多く輸出する<br>1960年にフランスから独立
+ms	モントセラト	Montserrat								北アメリカ			Flag of Montserrat.svg	territory		
+mt	マルタ	Malta	Repubblika ta' Malta（マルタ語）、Republic of Malta（英語）	バレッタ	35.8978	14.5125	セントポールズベイ	579704	2025	ヨーロッパ	ユーロ	マルタ語、英語	Flag of Malta.svg	un		地中海の中央、シチリア島の南にある小さな島国<br>16世紀から聖ヨハネ騎士団（マルタ騎士団）が治めた<br>公用語のマルタ語は、アラビア語の系統でラテン文字を使う。1964年にイギリスから独立
+mu	モーリシャス	Mauritius	Republic of Mauritius（英語）、République de Maurice（フランス語）、Repiblik Moris（モーリシャス・クレオール語）	ポートルイス	-20.1619	57.4989	ポートルイス	1243741	2025	アフリカ	モーリシャス・ルピー	英語（事実上）、フランス語	Flag of Mauritius.svg	un		マダガスカルの東、インド洋に浮かぶ島国<br>飛べない鳥ドードーがいたが、17世紀に絶滅した<br>オランダ、フランス、イギリスの支配を経て1968年に独立。インド系の住民が多い
+mv	モルディブ	Maldives	ދިވެހިރާއްޖޭގެ ޖުމްހޫރިއްޔާ	マレ	4.1750	73.5083	マレ	529676	2025	アジア	ルフィヤ	ディベヒ語	Flag of Maldives.svg	un		インドの南西、インド洋に約1,200のサンゴ礁の島が連なる<br>国土の平均の高さが海抜約1.5mと世界で最も低く、海面上昇の影響を受けやすい<br>面積・人口ともアジアで最も小さい国。1965年にイギリスの保護下から独立
+mw	マラウイ	Malawi	Dziko la Malaŵi（チェワ語）、Republic of Malawi（英語）	リロングウェ	-13.9864	33.7681	リロングウェ	22216120	2025	アフリカ	マラウイ・クワチャ	チェワ語、英語	Flag of Malawi.svg	un		アフリカ南東部の内陸国。国土の約5分の1をマラウイ湖が占める<br>マラウイ湖は魚の種類が非常に多いことで知られる<br>1964年にイギリスから独立。旧称ニヤサランド
+mx	メキシコ	Mexico	Estados Unidos Mexicanos	メキシコシティ	19.3538	-99.1359	メキシコシティ	131946900	2025	北アメリカ	メキシコ・ペソ	スペイン語（事実上）	Flag of Mexico.svg	un		スペイン語を話す人口が世界で最も多い国<br>マヤ文明、アステカ文明が栄えた。首都メキシコシティはアステカの都テノチティトランの跡に建つ<br>銀の生産は世界一。トウモロコシ、トウガラシ、カカオの原産地<br>1821年にスペインから独立
+my	マレーシア	Malaysia	Malaysia	クアラルンプール	3.1478	101.6953	クアラルンプール	35977838	2025	アジア	リンギット	マレー語	Flag of Malaysia.svg	un		マレー半島の南部と、ボルネオ島の北部からなる<br>マレー系、中国系、インド系などが暮らす多民族国家<br>15世紀のマラッカ王国は東西交易の中継地として栄えた<br>パーム油の生産は世界有数。1957年にイギリスから独立
+mz	モザンビーク	Mozambique	República de Moçambique	マプト	-25.9689	32.5733	マプト	35631653	2025	アフリカ	メティカル	ポルトガル語	Flag of Mozambique.svg	un		アフリカ南東部、インド洋に面して南北に長い海岸をもつ<br>1498年にヴァスコ・ダ・ガマが寄港し、のちポルトガル領に。1975年に独立<br>独立後、1992年まで内戦が続いた
+na	ナミビア	Namibia	Republic of Namibia	ウィントフック	-22.5700	17.0836	ウィントフック	3092816	2025	アフリカ	ナミビア・ドル	英語	Flag of Namibia.svg	un		国名は世界最古級とされるナミブ砂漠に由来する<br>人口密度がきわめて低い<br>ドイツ領ののち南アフリカの統治を受け、1990年に独立
+nc	ニューカレドニア	New Caledonia								オセアニア			Flag of FLNKS.svg	territory		
+ne	ニジェール	Niger	Jamhuriyar Nijar（ハウサ語）、République du Niger（フランス語）	ニアメ	13.5150	2.1175	ニアメ	27917831	2025	アフリカ	CFAフラン	ハウサ語	Flag of Niger.svg	un		西アフリカの内陸国。国土の約3分の2がサハラ砂漠<br>国名はニジェール川に由来する。ナイジェリアも同じ語源<br>ウランを産出する。1960年にフランスから独立
+nf	ノーフォーク島	Norfolk Island								オセアニア			Flag of Norfolk Island.svg	territory		
+ng	ナイジェリア	Nigeria	Federal Republic of Nigeria	アブジャ	9.0556	7.4914	ラゴス	237527782	2025	アフリカ	ナイラ	英語	Flag of Nigeria.svg	un		人口はアフリカで最大<br>石油の産出量はアフリカ有数。ニジェール川の河口に広いデルタがある<br>北部のハウサ、南西部のヨルバ、南東部のイボなど250以上の民族がいる<br>1960年にイギリスから独立
+ni	ニカラグア	Nicaragua	República de Nicaragua	マナグア	12.1547	-86.2737	マナグア	7007502	2025	北アメリカ	コルドバ・オロ	スペイン語	Flag of Nicaragua.svg	un		中央アメリカで最も面積が大きい<br>中央アメリカ最大の湖ニカラグア湖がある<br>1821年にスペインから独立。太平洋側に火山が連なる
+nl	オランダ	Netherlands	Koninkrijk der Nederlanden	アムステルダム	52.3667	4.8833	アムステルダム	18087633	2025	ヨーロッパ	ユーロ	オランダ語	Flag of the Netherlands.svg	un		国土の約4分の1が海面より低く、干拓地（ポルダー）と堤防で国土を広げてきた<br>17世紀に東インド会社を設立し、海上交易で栄えた。鎖国中の日本と交易した唯一のヨーロッパの国<br>チューリップと風車で知られる。憲法上の首都はアムステルダムだが、政府はハーグにある
+no	ノルウェー	Norway	Kongeriket Norge（ブークモール）、Kongeriket Noreg（ニーノシュク）	オスロ	59.9133	10.7389	オスロ	5610870	2025	ヨーロッパ	ノルウェー・クローネ	ノルウェー語、サーミ語	Flag of Norway.svg	un		氷河が削ってできた入り江フィヨルドが西岸に連なる<br>北部は北極圏で、夏は白夜、冬は極夜になる<br>北海の油田により、世界有数の石油・天然ガス輸出国<br>ノーベル平和賞は首都オスロで授与される。1905年にスウェーデンとの連合を解消
+np	ネパール	Nepal	नेपाल	カトマンズ	27.7100	85.3200	カトマンズ	29618118	2025	アジア	ネパール・ルピー	ネパール語	Flag of Nepal.svg	un		ヒマラヤ山脈の南側にある内陸国。世界最高峰エベレスト（8,848m）が中国との国境にある<br>ブッダ生誕の地ルンビニがある<br>国旗は世界で唯一、四角形ではない
+nr	ナウル	Nauru	Repubrikin Naoero、Republic of Naoero	ヤレン	-0.5477	166.9209	デニゴムドゥ地区	12025	2025	オセアニア	オーストラリア・ドル	ナウル語、英語	Flag of Nauru.svg	un	正式な首都は無く、ヤレン地区に政府機関がある	太平洋の赤道付近にある、周囲約19kmの島国。面積は世界で3番目に小さい<br>鳥のふんが堆積してできたリン鉱石の採掘で、一時は世界有数の豊かな国だった<br>公式の首都を定めていない
+nu	ニウエ	Niue	Niuē	アロフィ	-19.0560	-169.9210	アロフィ	1821	2025	オセアニア	ニュージーランド・ドル	ニウエ語、英語	Flag of Niue.svg	other		南太平洋にある世界最大級の隆起サンゴ礁の島<br>ニュージーランドと自由連合の関係にある<br>日本は2015年に国として承認した
+nz	ニュージーランド	New Zealand	New Zealand、Aotearoa	ウェリントン	-41.2889	174.7772	オークランド	5324700	2025	オセアニア	ニュージーランド・ドル	英語、マオリ語、ニュージーランド手話	Flag of New Zealand.svg	un		北島と南島を中心とする島国。先住民はマオリの人々<br>1893年、世界で最初に女性の参政権を認めた<br>羊の数が人口より多く、酪農と牧羊が盛ん<br>飛べない鳥キーウィが国の象徴。南島にサザンアルプス山脈が走る
+om	オマーン	Oman	سلطنة عُمان	マスカット	23.6139	58.5922	マスカット	5494691	2025	アジア	オマーン・リアル	アラビア語	Flag of Oman.svg	un		アラビア半島の南東端。ペルシア湾の出入口ホルムズ海峡に面する飛び地をもつ<br>古くから海上交易で栄え、19世紀には東アフリカのザンジバルまで支配した<br>乳香（フランキンセンス）の産地として古代から知られる
+pa	パナマ	Panama	República de Panamá	パナマシティ	8.9711	-79.5347	パナマシティ	4571189	2025	北アメリカ	バルボア	スペイン語	Flag of Panama.svg	un		南北アメリカをつなぐ地峡にある<br>1914年に開通したパナマ運河が太平洋とカリブ海（大西洋）を結ぶ<br>1903年にコロンビアから独立。運河は1999年にアメリカから返還された
+pe	ペルー	Peru	República del Perú（スペイン語）、Piruw Republika（ケチュア語）、Piruw Suyu（アイマラ語）	リマ	-12.0600	-77.0375	リマ	34576665	2025	南アメリカ	ペルー・ソル	スペイン語、ケチュア語、アイマラ語	Flag of Peru.svg	un		15〜16世紀にインカ帝国が栄え、都クスコやマチュ・ピチュ遺跡が残る<br>太平洋岸の砂漠、アンデス山脈、アマゾンの熱帯雨林の3つの地域からなる<br>ジャガイモの原産地。ナスカの地上絵がある<br>1821年にスペインから独立
+pf	仏領ポリネシア	French Polynesia								オセアニア			Flag of French Polynesia.svg	territory		
+pg	パプアニューギニア	Papua New Guinea	Independent State of Papua New Guinea（英語）、Independen Stet bilong Papua Niugini（トク・ピシン）、Gau Hedinarai ai Papua–Matamata Guinea（ヒリモツ語）	ポートモレスビー	-9.4789	147.1494	ポートモレスビー	10762817	2025	オセアニア	キナ	英語、トク・ピシン、ヒリモツ語、パプアニューギニア手話	Flag of Papua New Guinea.svg	un		世界で2番目に大きい島ニューギニア島の東半分と、周辺の島々からなる<br>800以上の言語が話され、言語の数は世界一<br>1975年にオーストラリアから独立
+ph	フィリピン	Philippines	Republika ng Pilipinas（フィリピン語）、Republic of the Philippines（英語）、República de Filipinas（スペイン語）	マニラ	14.5958	120.9772	ケソン	116786962	2025	アジア	フィリピン・ペソ	フィリピン語、英語	Flag of the Philippines.svg	un		7,000以上の島からなる。国名はスペイン皇太子フェリペ（のちのフェリペ2世）にちなむ<br>約330年スペインの支配を受け、アジアでは珍しくカトリック教徒が多数<br>1898年からアメリカ領となり、1946年に独立。台風と火山が多い
+pk	パキスタン	Pakistan	اسلامی جمہوریہ پاكستان（ウルドゥー語）、Islamic Republic of Pakistan（英語）	イスラマバード	33.6989	73.0369	カラチ	255219554	2025	アジア	パキスタン・ルピー	ウルドゥー語（国語）、英語（公用語）	Flag of Pakistan.svg	un		1947年、イギリス領インドからイスラム教徒の国として分かれて独立した<br>インダス川流域にモヘンジョ・ダロなどインダス文明の遺跡がある<br>世界第2の高峰 K2（8,611m）が中国との国境地帯にある
+pl	ポーランド	Poland	Rzeczpospolita Polska	ワルシャワ	52.2300	21.0111	ワルシャワ	36435861	2025	ヨーロッパ	ズウォティ	ポーランド語	Flag of Poland.svg	un		国土の大半が平原。国名も「平原」に由来する<br>18世紀末にロシア、プロイセン、オーストリアに分割されて国が消え、1918年に復活した<br>1939年のドイツの侵攻で第二次世界大戦が始まった。アウシュヴィッツ強制収容所跡がある<br>コペルニクス、ショパン、キュリー夫人の出身地
+pm	サンピエール島・ミクロン島	Saint Pierre and Miquelon								北アメリカ			Flag of Saint-Pierre and Miquelon.svg	territory		
+pn	ピトケアン諸島	Pitcairn Islands								オセアニア			Flag of the Pitcairn Islands.svg	territory		
+pr	プエルトリコ	Puerto Rico								北アメリカ			Flag of Puerto Rico.svg	territory		
+ps	パレスチナ	Palestine	دولة فلسطين	ラマッラ	31.9029	35.2062	ガザ	5413596	2025	アジア	新シェケル	アラビア語	Flag of Palestine.svg	other	ラマッラは自治政府の所在地	ヨルダン川西岸地区とガザ地区からなる<br>1993年のオスロ合意により自治が始まった<br>2012年に国連の「オブザーバー国家」になった。日本は国として承認していない
+pt	ポルトガル	Portugal	República Portuguesa	リスボン	38.7080	-9.1390	リスボン	10804871	2025	ヨーロッパ	ユーロ	ポルトガル語	Flag of Portugal (official).svg	un		ユーラシア大陸の最西端にある<br>15世紀に大航海時代を先導し、ヴァスコ・ダ・ガマがインド航路を開いた<br>1543年に種子島へ鉄砲を伝えた。「パン」「カステラ」などはポルトガル語に由来する<br>コルクの生産は世界一
+pw	パラオ	Palau	Beluu er a Belau、Republic of Palau	ンゲルルムッド	7.5006	134.6242	コロール	17663	2025	オセアニア	アメリカ合衆国ドル	パラオ語、英語	Flag of Palau.svg	un		西太平洋の約340の島からなる<br>第一次世界大戦後は日本が委任統治し、コロールに南洋庁が置かれた<br>1994年にアメリカとの自由連合の下で独立。国旗は青地に黄色の丸
+py	パラグアイ	Paraguay	República del Paraguay（スペイン語）、Paraguái Tavakuairetã（グアラニー語）	アスンシオン	-25.2800	-57.6344	アスンシオン	7013078	2025	南アメリカ	グアラニー	スペイン語、グアラニー語	Flag of Paraguay.svg	un		南アメリカ中部の内陸国。パラグアイ川が国土を東西に分ける<br>スペイン語とともに先住民の言葉グアラニー語が広く使われる<br>19世紀の三国同盟戦争で人口の多くを失った<br>ブラジルとの国境に世界最大級のイタイプ・ダムがある
+qa	カタール	Qatar	دولة قطر	ドーハ	25.2861	51.5294	ドーハ	2972215	2025	アジア	カタール・リヤル	アラビア語	Flag of Qatar.svg	un		ペルシア湾に突き出た半島の国<br>天然ガスの埋蔵量は世界有数で、1人あたり GDP は世界最高水準<br>1971年にイギリスの保護下から独立
+re	レユニオン	Réunion											Flag of France.svg	territory		
+ro	ルーマニア	Romania	România	ブカレスト	44.4134	26.0978	ブカレスト	19020271	2025	ヨーロッパ	ルーマニア・レウ	ルーマニア語	Flag of Romania.svg	un		国名は「ローマ人の国」の意味。東ヨーロッパでは珍しくラテン系の言語を話す<br>カルパティア山脈が走り、ドナウ川が黒海に注ぐ所に広大なデルタがある<br>トランシルヴァニア地方はドラキュラ伝説の舞台
+rs	セルビア	Serbia	Република Србија、Republika Srbija	ベオグラード	44.8178	20.4569	ベオグラード	6549143	2025	ヨーロッパ	セルビア・ディナール	セルビア語	Flag of Serbia.svg	un		バルカン半島中央の内陸国。首都ベオグラードはドナウ川とサヴァ川の合流点にある<br>旧ユーゴスラビアの中心で、首都も同国の首都だった<br>1389年のコソボの戦いでオスマン帝国に敗れ、長くその支配を受けた
+ru	ロシア	Russia	Российская Федерация	モスクワ	55.7506	37.6175	モスクワ	143513328	2025	ヨーロッパ	ロシア・ルーブル	ロシア語	Flag of Russia.svg	un		面積は世界一で、世界の陸地の約8分の1を占める。11の標準時がある<br>ウラル山脈がヨーロッパとアジアの境とされる<br>世界で最も深い湖バイカル湖がある<br>1917年のロシア革命でソ連が成立し、1991年に解体した
+rw	ルワンダ	Rwanda	Republika y'u Rwanda（ルワンダ語）、République du Rwanda（フランス語）、Republic of Rwanda（英語）、Jamhuri ya Rwanda（スワヒリ語）	キガリ	-1.9525	30.1150	キガリ	14569341	2025	アフリカ	ルワンダ・フラン	ルワンダ語、フランス語、英語、スワヒリ語	Flag of Rwanda.svg	un		アフリカ中部の内陸国。丘が多く「千の丘の国」と呼ばれる<br>ドイツ、次いでベルギーの統治を経て1962年に独立<br>1994年の大虐殺で数十万人以上が犠牲になった<br>マウンテンゴリラの生息地
+sa	サウジアラビア	Saudi Arabia	المملكة العربية السعودية	リヤド	24.6383	46.7150	リヤド	36973555	2025	アジア	サウディ・リヤル	アラビア語	Flag of Saudi Arabia.svg	un		アラビア半島の大部分を占める。国土の大半が砂漠で、年中流れる川がない<br>イスラム教の2大聖地メッカとメディナがある<br>石油の埋蔵量と輸出量は世界有数。1932年にサウード家が建国した
+sb	ソロモン諸島	Solomon Islands	Solomon Islands	ホニアラ	-9.4333	159.9500	ホニアラ	838645	2025	オセアニア	ソロモン諸島ドル	英語、ピジン語	Flag of the Solomon Islands.svg	un		南太平洋メラネシアの島国。約1,000の島からなる<br>第二次世界大戦の激戦地ガダルカナル島がある<br>1978年にイギリスから独立
+sc	セーシェル	Seychelles	Repiblik Sesel（セーシェル・クレオール語）、Republic of Seychelles（英語）、République des Seychelles（フランス語）	ヴィクトリア	-4.6236	55.4544	ヴィクトリア	122730	2025	アフリカ	セーシェル・ルピー	セーシェル・クレオール語、英語、フランス語	Flag of Seychelles.svg	un		アフリカ東方のインド洋に浮かぶ115の島からなる。アフリカで最も人口が少ない国<br>世界最大の種子をつけるフタゴヤシや、アルダブラゾウガメで知られる<br>1976年にイギリスから独立
+sd	スーダン	Sudan	جمهورية السودان（アラビア語）、Republic of the Sudan（英語）	ハルツーム	15.6031	32.5265	オムドゥルマン	51662147	2025	アフリカ	スーダン・ポンド	アラビア語、英語	Flag of Sudan.svg	un		青ナイル川と白ナイル川が首都ハルツームで合流する<br>古代にクシュ王国が栄え、メロエにはエジプトより多い数のピラミッドが残る<br>2011年に南スーダンが分かれるまで、面積はアフリカ最大だった
+se	スウェーデン	Sweden	Konungariket Sverige	ストックホルム	59.3294	18.0686	ストックホルム	10596620	2025	ヨーロッパ	スウェーデン・クローナ	スウェーデン語	Flag of Sweden.svg	un		スカンディナヴィア半島の東側を占める。北欧で面積・人口とも最大<br>ノーベルの出身国で、ノーベル賞（平和賞を除く）は首都ストックホルムで授与される<br>1814年から200年以上、戦争をしていない<br>鉄鉱石と森林資源が豊富。高い税と手厚い福祉で知られる
+sg	シンガポール	Singapore	Republic of Singapore、Republik Singapura、新加坡共和国、新加坡共和國、சிங்கப்பூர் குடியரசு	シンガポール	1.3000	103.8000	シンガポール（都市国家）	6111175	2025	アジア	シンガポールドル	英語、マレー語、中国語、タミル語	Flag of Singapore.svg	un		マレー半島の南端にある島の都市国家。赤道のすぐ北にある<br>1819年にイギリスのラッフルズが貿易の拠点とした。1965年にマレーシアから分かれて独立<br>中国系、マレー系、インド系などが暮らし、公用語は4つ<br>世界有数の貿易港と金融の中心
+sh	セントヘレナ	Saint Helena, Ascension and Tristan da Cunha											Flag of the United Kingdom (1-2).svg	territory		
+si	スロベニア	Slovenia	Republika Slovenija	リュブリャナ	46.0514	14.5061	リュブリャナ	2130986	2025	ヨーロッパ	ユーロ	スロベニア語	Flag of Slovenia.svg	un		アルプス山脈の南東の端にある。旧ユーゴスラビアから1991年に最初に独立した<br>国土の約6割が森林<br>石灰岩の地形「カルスト」は、この国のクラス地方が語源。ポストイナ鍾乳洞がある
+sj	スバールバル諸島・ヤンマイエン島	Svalbard and Jan Mayen											Flag of Norway.svg	territory		
+sk	スロバキア	Slovakia	Slovenská republika	ブラチスラヴァ	48.1517	17.1093	ブラチスラヴァ	5413813	2025	ヨーロッパ	ユーロ	スロバキア語	Flag of Slovakia.svg	un		中央ヨーロッパの内陸国。1993年にチェコスロバキアが分かれて成立した<br>北部にカルパティア山脈のタトラ山地がある<br>首都ブラチスラヴァは、オーストリアとハンガリーの国境に接する
+sl	シエラレオネ	Sierra Leone	Republic of Sierra Leone	フリータウン	8.4872	-13.2356	フリータウン	8819794	2025	アフリカ	レオン	英語	Flag of Sierra Leone.svg	un		西アフリカの大西洋岸。国名は「ライオンの山」の意味<br>首都フリータウンは、18世紀末に解放された奴隷の入植地として建設された<br>ダイヤモンドを産出する。1961年にイギリスから独立
+sm	サンマリノ	San Marino	Repubblica di San Marino	サンマリノ	43.9320	12.4484	セラヴァッレ	34109	2025	ヨーロッパ	ユーロ	イタリア語	Flag of San Marino.svg	un		国土の周りをすべてイタリアに囲まれた小国。ティターノ山の上にある<br>301年の建国と伝えられ、現存する世界最古の共和国とされる<br>面積は世界で5番目に小さい
+sn	セネガル	Senegal	République du Sénégal	ダカール	14.6726	-17.4320	ダカール	18931966	2025	アフリカ	CFAフラン	フランス語	Flag of Senegal.svg	un		首都ダカールはアフリカ大陸の最西端ヴェルデ岬にある<br>沖合のゴレ島は奴隷貿易の拠点だった<br>国土の中にガンビアを抱え込む形になっている。1960年にフランスから独立<br>ラッカセイの産地
+so	ソマリア	Somalia	Jamhuuriyadda Federaalka Soomaaliya（ソマリ語）、جمهورية الصومال الفدرالية（アラビア語）	モガディシュ	2.0392	45.3419	モガディシュ	19654739	2025	アフリカ	ソマリア・シリング	ソマリ語	Flag of Somalia.svg	un		アフリカ東端の「アフリカの角」を占め、アフリカ大陸の本土で最も長い海岸線をもつ<br>北部はイギリス領、南部はイタリア領で、1960年に合わさって独立した<br>古くから乳香と没薬の産地。住民の大半がソマリ人
+sr	スリナム	Suriname	Republiek Suriname	パラマリボ	5.8667	-55.1667	パラマリボ	639850	2025	南アメリカ	スリナム・ドル	オランダ語	Flag of Suriname.svg	un		南アメリカの北岸にある。南アメリカの独立国で面積・人口とも最も小さい<br>南アメリカで唯一、オランダ語を公用語とする。1975年にオランダから独立<br>国土の約9割が熱帯雨林。ボーキサイトを産出する
+ss	南スーダン	South Sudan	Republic of South Sudan	ジュバ	4.8539	31.5825	ジュバ	12188788	2025	アフリカ	南スーダン・ポンド	英語	Flag of South Sudan.svg	un		2011年にスーダンから分かれて独立した、世界で最も新しい国<br>白ナイル川が流れ、世界最大級の湿地スッドがある<br>海のない内陸国で、石油を産出する
+st	サントメ・プリンシペ	São Tomé and Príncipe	República Democrática de São Tomé e Príncipe	サントメ	0.3375	6.7283	サントメ	240254	2025	アフリカ	ドブラ	ポルトガル語	Flag of São Tomé and Príncipe.svg	un		アフリカ中部、ギニア湾に浮かぶ2つの火山島からなる。赤道がすぐ南を通る<br>アフリカでセーシェルに次いで小さい国<br>無人島だったところへ15世紀にポルトガル人が入植。カカオの産地。1975年に独立
+sv	エルサルバドル	El Salvador	República de El Salvador	サンサルバドル	13.6976	-89.1912	サンサルバドル	6365503	2025	北アメリカ	アメリカ合衆国ドル	スペイン語	Flag of El Salvador.svg	un		中央アメリカで最も面積が小さく、人口密度が最も高い<br>中央アメリカで唯一、カリブ海に面していない<br>火山が多い。国名はスペイン語で「救世主」
+sx	シント・マールテン	Sint Maarten		フィリップスブルフ						北アメリカ			Flag of Sint Maarten.svg	territory		
+sy	シリア	Syria	اَلْجُمْهُورِيَّةُ ٱلْعَرَبِيَّةُ ٱلسُّورِيَّة	ダマスカス	33.5130	36.2920	ダマスカス	25620427	2025	アジア	シリア・ポンド	アラビア語、クルド語	Flag of Syria (2025-).svg	un		首都ダマスカスは、人が住み続けている世界最古級の都市の1つ<br>7〜8世紀にはイスラム帝国ウマイヤ朝の都が置かれた<br>古代の隊商都市パルミラの遺跡がある<br>フランスの委任統治を経て1946年に独立
+sz	エスワティニ	Eswatini (Swaziland)	Umbuso we Swatini（スワジ語）、Kingdom of Eswatini（英語）	ムババーネ	-26.3167	31.1333	ムババーネ	1256174	2025	アフリカ	リランゲニ	スワジ語、英語	Flag of Eswatini.svg	un		南アフリカとモザンビークに囲まれた内陸の小さな王国<br>2018年に国名をスワジランドからエスワティニに変えた<br>1968年にイギリスから独立。国王が強い権限をもつ
+tc	タークス・カイコス諸島	Turks and Caicos Islands								北アメリカ			Flag of the Turks and Caicos Islands.svg	territory		
+td	チャド	Chad	République du Tchad（フランス語）、جمهوريّة تشاد（アラビア語）	ンジャメナ	12.1100	15.0500	ンジャメナ	21003705	2025	アフリカ	CFAフラン	フランス語、アラビア語	Flag of Chad.svg	un		アフリカ中部の内陸国。北部はサハラ砂漠<br>国名のもとになったチャド湖は、20世紀後半に面積が大きく縮んだ<br>1960年にフランスから独立
+tf	仏領極南諸島	French Southern and Antarctic Lands											Flag of the French Southern and Antarctic Lands.svg	territory		
+tg	トーゴ	Togo	République Togolaise	ロメ	6.1300	1.2158	ロメ	8591626	2025	アフリカ	CFAフラン	フランス語	Flag of Togo (3-2).svg	un		西アフリカ、ギニア湾に面する南北に細長い国<br>ドイツ領ののち英仏が分割し、フランス側が1960年に独立した<br>リン鉱石を産出する
+th	タイ	Thailand	ราชอาณาจักรไทย	バンコク	13.7500	100.5167	バンコク	71619863	2025	アジア	バーツ	タイ語	Flag of Thailand.svg	un		東南アジアで唯一、欧米の植民地にならなかった<br>13世紀のスコータイ朝、14〜18世紀のアユタヤ朝を経て、現在の王朝は1782年に始まった<br>国民の9割以上が上座部仏教徒。1939年まで国名はシャム<br>チャオプラヤ川の流域で稲作が盛んで、米の輸出は世界有数
+tj	タジキスタン	Tajikistan	Ҷумҳурии Тоҷикистон（タジク語）、Республика Таджикистан（ロシア語）	ドゥシャンベ	38.5731	68.7864	ドゥシャンベ	10786734	2025	アジア	ソモニ	タジク語	Flag of Tajikistan.svg	un		中央アジアの内陸国。国土の9割以上が山地で、東部にパミール高原がある<br>中央アジアの旧ソ連諸国で唯一、ペルシア語に近い言葉（タジク語）を話す<br>1991年にソ連から独立
+tk	トケラウ	Tokelau											Flag of Tokelau.svg	territory		
+tl	東ティモール	Timor-Leste	República Democrática de Timor-Leste（ポルトガル語）、Repúblika Demokrátika Timór Lorosa'e（テトゥン語）	ディリ	-8.5536	125.5783	ディリ	1418517	2025	アジア	アメリカ合衆国ドル	ポルトガル語、テトゥン語	Flag of East Timor.svg	un		小スンダ列島のティモール島の東半分などからなる<br>ポルトガル領、次いでインドネシアによる占領を経て、2002年に独立した。21世紀で最初の独立国<br>国民の大半がカトリック教徒。コーヒー豆の産地
+tm	トルクメニスタン	Turkmenistan	Türkmenistan	アシガバート	37.9500	58.3833	アシガバート	7618847	2025	アジア	トルクメニスタン・マナト	トルクメン語	Flag of Turkmenistan.svg	un		中央アジアの国。国土の約8割をカラクム砂漠が占める<br>天然ガスの埋蔵量は世界有数<br>1995年に国連で永世中立国として認められた。シルクロードの都市メルヴの遺跡がある
+tn	チュニジア	Tunisia	الجمهورية التونسية	チュニス	36.8008	10.1800	チュニス	12348573	2025	アフリカ	チュニジア・ディナール	アラビア語	Flag of Tunisia.svg	un		アフリカ大陸の最北端にある。地中海に面する<br>古代にフェニキア人の都市カルタゴが栄え、ローマと地中海の覇権を争った（ポエニ戦争）<br>1956年にフランスから独立。オリーブの産地
+to	トンガ	Tonga	Puleʻanga Fakatuʻi ʻo Tonga（トンガ語）、Kingdom of Tonga（英語）	ヌクアロファ	-21.1343	-175.2018	ヌクアロファ	103742	2025	オセアニア	パアンガ	トンガ語、英語	Flag of Tonga.svg	un		南太平洋ポリネシアの約170の島からなる<br>太平洋の島国で唯一、植民地にならず王制が続いている<br>1970年にイギリスの保護下から独立。カボチャを日本へ輸出する
+tr	トルコ	Turkey	Türkiye Cumhuriyeti	アンカラ	39.9358	32.8387	イスタンブール	85878556	2025	アジア	トルコリラ	トルコ語	Flag of Turkey.svg	un		アジアとヨーロッパにまたがる。最大の都市イスタンブールはボスポラス海峡の両岸に広がる<br>イスタンブールはかつてコンスタンティノープルと呼ばれ、東ローマ帝国とオスマン帝国の都だった<br>1923年、ケマル・アタテュルクが共和国を建てた<br>奇岩のカッパドキア、古代都市トロイの遺跡がある
+tt	トリニダード・トバゴ	Trinidad and Tobago	Republic of Trinidad and Tobago	ポートオブスペイン	10.6667	-61.5167	チャグアナス	1367764	2025	北アメリカ	トリニダード・トバゴ・ドル	英語	Flag of Trinidad and Tobago.svg	un		カリブ海の最も南、ベネズエラのすぐ沖にあるトリニダード島とトバゴ島からなる<br>石油と天然ガスを産出。天然のアスファルトがわくピッチ湖がある<br>スティールパン（ドラム缶から作る楽器）とカリプソ音楽の発祥地<br>1962年にイギリスから独立
+tv	ツバル	Tuvalu	Tuvalu	フナフティ	-8.5048	179.1174	フナフティ	9492	2025	オセアニア	オーストラリア・ドル	ツバル語、英語	Flag of Tuvalu.svg	un		南太平洋ポリネシアの9つの環礁・島からなる。面積は世界で4番目に小さい<br>最高地点が海抜約5mで、海面上昇の影響を強く受ける<br>1978年にイギリスから独立。旧称エリス諸島
+tw	台湾	Taiwan	中華民國	台北	25.0375	121.5625	新北	23262544	2026	アジア	新台湾ドル	中国語（事実上）	Flag of the Republic of China.svg	other		九州の南西にある島。中央を北回帰線が通る<br>1895〜1945年は日本が統治した<br>最高峰の玉山（3,952m）は富士山より高い。半導体の生産で世界をリードする<br>日本は国として承認していないが、民間の交流は盛ん
+tz	タンザニア	Tanzania	Jamhuri ya Muungano wa Tanzania（スワヒリ語）、United Republic of Tanzania（英語）	ドドマ	-6.1835	35.7460	ダルエスサラーム	70545865	2025	アフリカ	タンザニア・シリング	スワヒリ語、英語	Flag of Tanzania.svg	un		アフリカ最高峰キリマンジャロ（5,895m）がある<br>1964年、大陸側のタンガニーカと島のザンジバルが合わさって成立した<br>セレンゲティ国立公園、アフリカ最大の湖ヴィクトリア湖、最も深いタンガニーカ湖に接する<br>人類の化石が多く見つかるオルドヴァイ峡谷がある
+ua	ウクライナ	Ukraine	Україна	キーウ	50.4500	30.5236	キーウ	38980376	2025	ヨーロッパ	フリヴニャ	ウクライナ語	Flag of Ukraine.svg	un		面積はヨーロッパでロシアに次いで2位<br>肥えた黒土（チェルノーゼム）が広がり、小麦やヒマワリの産地で「ヨーロッパの穀倉」と呼ばれる<br>9世紀に成立したキエフ公国（キエフ・ルーシ）は東スラヴ諸国の源流<br>1991年にソ連から独立
+ug	ウガンダ	Uganda	Republic of Uganda（英語）、Jamhuri ya Uganda（スワヒリ語）	カンパラ	0.3136	32.5811	カンパラ	51384894	2025	アフリカ	ウガンダ・シリング	英語、スワヒリ語	Flag of Uganda.svg	un		アフリカ東部の内陸国。赤道が通る<br>アフリカ最大の湖ヴィクトリア湖に面し、白ナイル川がここから流れ出す<br>チャーチルが「アフリカの真珠」と呼んだ。マウンテンゴリラの生息地<br>1962年にイギリスから独立
+um	合衆国領有小離島	United States Minor Outlying Islands											Flag of the United States.svg	territory		
+us	アメリカ合衆国	United States	United States of America	ワシントンD.C.	38.8950	-77.0367	ニューヨーク	341784857	2025	北アメリカ	アメリカ合衆国ドル	なし（法律上）、英語（連邦政府）	Flag of the United States (DDD-F-416E specifications).svg	un		50の州と首都ワシントン D.C. からなる連邦国家。1776年にイギリスからの独立を宣言<br>面積は世界3〜4位、人口は世界3位。経済規模は世界一<br>アラスカは1867年にロシアから買い取った。ハワイは1959年に50番目の州になった<br>トウモロコシと大豆の生産は世界有数
+uy	ウルグアイ	Uruguay	República Oriental del Uruguay	モンテビデオ	-34.9059	-56.1913	モンテビデオ	3384688	2025	南アメリカ	ウルグアイ・ペソ	スペイン語	Flag of Uruguay.svg	un		アルゼンチンとブラジルに挟まれた、南アメリカで2番目に小さい国<br>国土の大半がなだらかな草原で、牧畜が盛ん<br>1930年の第1回サッカー・ワールドカップの開催国で、初代優勝国
+uz	ウズベキスタン	Uzbekistan	Oʻzbekiston Respublikasi、Ўзбекистон Республикаси	タシュケント	41.3111	69.2797	タシュケント	37053428	2025	アジア	スム	ウズベク語	Flag of Uzbekistan.svg	un		中央アジアの内陸国。周りの国もすべて内陸国である「二重内陸国」<br>サマルカンド、ブハラ、ヒヴァはシルクロードの交易都市。サマルカンドは14世紀にティムール帝国の都になった<br>綿花の栽培が盛ん。そのための取水でアラル海が大きく縮んだ
+va	バチカン市国	Vatican City (Holy See)	Status Civitatis Vaticanae、Stato della Città del Vaticano	バチカン	41.9040	12.4530	バチカン（都市国家）	949	2024	ヨーロッパ	ユーロ	ラテン語	Flag of Vatican City (2023–present).svg	other		世界で最も小さい国（約0.44km²）。ローマ市内にある<br>ローマ教皇が治める、カトリック教会の中心<br>1929年のラテラノ条約でイタリアから独立した。国全体が世界遺産<br>警備はスイス人の衛兵が担う
+vc	セントビンセント及びグレナディーン諸島	Saint Vincent and the Grenadines	Saint Vincent and the Grenadines	キングスタウン	13.1553	-61.2274	キングスタウン	99924	2025	北アメリカ	東カリブ・ドル	英語	Flag of Saint Vincent and the Grenadines.svg	un		カリブ海の小アンティル諸島にある、セントビンセント島と北部グレナディーン諸島からなる<br>セントビンセント島に活火山スフリエール山がある<br>1979年にイギリスから独立
+ve	ベネズエラ	Venezuela	República Bolivariana de Venezuela	カラカス	10.5061	-66.9144	カラカス	28516896	2025	南アメリカ	ボリバル・デジタル	スペイン語	Flag of Venezuela.svg	un		国名は「小さなヴェネツィア」の意味。南アメリカの北岸にある<br>石油の埋蔵量は世界一とされる<br>落差979mで世界一のエンジェルフォール（アンヘルの滝）がある<br>南アメリカ独立の指導者シモン・ボリバルの出身地
+vg	英領ヴァージン諸島	British Virgin Islands								北アメリカ			Flag of the British Virgin Islands.svg	territory		
+vi	米領ヴァージン諸島	United States Virgin Islands								北アメリカ			Flag of the United States Virgin Islands.svg	territory		
+vn	ベトナム	Vietnam	Cộng hòa xã hội chủ nghĩa Việt Nam、(共和社會主義越南)	ハノイ	21.0245	105.8412	ホーチミン	101598527	2025	アジア	ドン	ベトナム語	Flag of Vietnam.svg	un		南北約1,650kmの S 字形の国土。北に紅河、南にメコン川の三角州がある<br>約1000年中国の支配を受け、19世紀後半にフランス領になった<br>1954年に南北に分かれ、ベトナム戦争を経て1976年に統一<br>コーヒー豆の生産は世界2位。米の輸出も多い
+vu	バヌアツ	Vanuatu	Ripablik blong Vanuatu（ビスラマ語）、Republic of Vanuatu（英語）、République du Vanuatu（フランス語）	ポートビラ	-17.7333	168.3167	ポートビラ	335169	2025	オセアニア	バツ	ビスラマ語、英語、フランス語	Flag of Vanuatu.svg	un		南太平洋メラネシアの約80の島からなる。旧称ニューヘブリディーズ<br>イギリスとフランスが共同で統治していたため、英語とフランス語も公用語。1980年に独立<br>バンジージャンプのもとになった成人の儀式ナゴールがある
+wf	ウォリス・フツナ	Wallis and Futuna								オセアニア			Flag of Wallis and Futuna.svg	territory		
+ws	サモア	Samoa	Malo Saʻoloto Tutoʻatasi o Sāmoa、Independent State of Samoa	アピア	-13.8333	-171.8333	アピア	219306	2025	オセアニア	タラ	サモア語、英語	Flag of Samoa.svg	un		南太平洋ポリネシアの島国。ウポル島とサバイイ島が中心<br>1962年、太平洋の島国で最初に独立した（ニュージーランドから）<br>『宝島』の作者スティーヴンソンが晩年を過ごした<br>2011年に日付変更線の西側へ移り、世界で最も早く日付が変わる国の1つになった
+xk	コソボ	Kosovo	Republika e Kosovës（アルバニア語）、Република Косово（セルビア語）	プリシュティナ	42.6667	21.1667	プリシュティナ	1576876	2025	ヨーロッパ	ユーロ	アルバニア語、セルビア語	Flag of Kosovo.svg	other		バルカン半島の内陸の小国。住民の約9割がアルバニア系<br>2008年にセルビアからの独立を宣言した。日本を含む約100か国が承認しているが、セルビアやロシアなどは認めていない<br>国連には加盟していない
+ye	イエメン	Yemen	الجمهورية اليمنية	サヌア	15.3500	44.2000	サナア	41773878	2025	アジア	イエメン・リアル	アラビア語	Flag of Yemen.svg	un		アラビア半島の南西端。紅海の出入口バブ・エル・マンデブ海峡に面する<br>古代には乳香の交易で栄え、「幸福のアラビア」と呼ばれた。シバの女王の国とも伝えられる<br>モカ港はコーヒー豆の積み出し港で、「モカ」の名の由来<br>1990年に南北イエメンが統一した
+yt	マヨット	Mayotte											Flag of Mayotte (Local).svg	territory		
+za	南アフリカ	South Africa	Republic of South Africa（英語）	プレトリア	-25.7464	28.1881	ヨハネスブルグ	64747319	2025	アフリカ	ランド	英語、アフリカーンス語、ズールー語、コサ語など計12言語	Flag of South Africa.svg	un	プレトリアは行政府の所在地。立法府はケープタウン、司法府はブルームフォンテーン	アフリカ大陸の最南端にある。喜望峰は1488年にバルトロメウ・ディアスが到達<br>金、プラチナ、ダイヤモンドなど鉱物資源が豊富<br>人種隔離政策アパルトヘイトが1991年に廃止され、1994年にマンデラが大統領になった<br>首都機能が行政・立法・司法で3つの都市に分かれる
+zm	ザンビア	Zambia	Republic of Zambia	ルサカ	-15.4167	28.2833	ルサカ	21913874	2025	アフリカ	ザンビア・クワチャ	英語	Flag of Zambia.svg	un		アフリカ南部の内陸国。国名はザンベジ川に由来する<br>ジンバブエとの国境に世界三大瀑布の1つヴィクトリアの滝がある<br>銅の産地（カッパーベルト）。1964年にイギリスから独立。旧称は北ローデシア
+zw	ジンバブエ	Zimbabwe	Republic of Zimbabwe	ハラレ	-17.8292	31.0522	ハラレ	16950795	2025	アフリカ	ジンバブエ・ゴールド	英語、ショナ語、ンデベレ語など計16言語	Flag of Zimbabwe.svg	un		国名は11〜15世紀の石造建築遺跡グレート・ジンバブエに由来する（「石の家」の意味）<br>ザンビアとの国境にヴィクトリアの滝がある<br>旧称は南ローデシア。1980年に独立した

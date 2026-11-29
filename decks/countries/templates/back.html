@@ -1,17 +1,23 @@
 <div class="slide">
   <div class="s-title">{{Name}}</div>
-  <div class="s-en">{{NameEn}}</div>
+  <div class="s-en">{{#NativeName}}<span class="s-native">{{NativeName}}</span>{{/NativeName}}<span>{{NameEn}}</span></div>
   <div class="s-sub">{{#Region}}<span class="tag">{{Region}}</span>{{/Region}}</div>
   <div class="s-figs">
     <div class="s-fig flag">{{Flag}}</div>
     <div class="s-fig map">{{MapWide}}</div>
   </div>
-  <dl class="s-facts">
-    {{#Capital}}<div class="s-row"><dt>首都</dt><dd><div class="s-big">{{Capital}}</div>{{#MapZoom}}<div class="s-rowfig map">{{MapZoom}}</div>{{/MapZoom}}</dd></div>{{/Capital}}
-    {{^Capital}}{{#MapZoom}}<div class="s-row"><dt>拡大図</dt><dd><div class="s-rowfig map">{{MapZoom}}</div></dd></div>{{/MapZoom}}{{/Capital}}
-    {{#Currency}}<div class="s-row"><dt>通貨</dt><dd>{{Currency}}</dd></div>{{/Currency}}
-    {{#Languages}}<div class="s-row"><dt>公用語</dt><dd>{{Languages}}</dd></div>{{/Languages}}
-    {{#Note}}<div class="s-row"><dt>補足</dt><dd>{{Note}}</dd></div>{{/Note}}
-  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      {{#Capital}}<div class="s-row"><dt>首都</dt><dd><div class="s-big">{{Capital}}</div>{{#Note}}<div class="s-small">{{Note}}</div>{{/Note}}{{#MapZoom}}<div class="s-rowfig map">{{MapZoom}}</div>{{/MapZoom}}</dd></div>{{/Capital}}
+      {{^Capital}}{{#MapZoom}}<div class="s-row"><dt>拡大図</dt><dd><div class="s-rowfig map">{{MapZoom}}</div></dd></div>{{/MapZoom}}{{/Capital}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#LargestCity}}<div class="s-row"><dt>最大の都市</dt><dd>{{LargestCity}}</dd></div>{{/LargestCity}}
+      {{#Population}}<div class="s-row"><dt>人口</dt><dd>{{Population}}</dd></div>{{/Population}}
+      {{#Languages}}<div class="s-row"><dt>公用語</dt><dd>{{Languages}}</dd></div>{{/Languages}}
+      {{#Currency}}<div class="s-row"><dt>通貨</dt><dd>{{Currency}}</dd></div>{{/Currency}}
+    </dl>
+  </div>
+  {{#Features}}<div class="s-notes"><div class="s-notes-h">覚えておきたい特徴</div>{{Features}}</div>{{/Features}}
   <div class="s-foot">{{#FlagCredit}}国旗: {{FlagCredit}}（Wikimedia Commons）　{{/FlagCredit}}{{Source}}</div>
 </div>

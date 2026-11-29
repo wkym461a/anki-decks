@@ -10,6 +10,7 @@ back = "back.html"
 fields = [
   "Code", "Name", "NameEn", "Capital", "Region", "Currency", "Languages",
   "Flag", "MapWide", "MapZoom", "Note", "FlagCredit", "Source",
+  "NativeName", "LargestCity", "Population", "Features",
 ]
 
 [[templates]]
