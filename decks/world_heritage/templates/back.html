@@ -1,0 +1,17 @@
+<div class="slide">
+  <div class="s-title">{{Name}}</div>
+  <div class="s-en">{{NameEn}}</div>
+  <div class="s-sub">
+    <span class="tag">{{Country}}</span><span class="tag">{{Category}}</span><span class="tag">{{Year}}年登録</span>{{#Danger}}<span class="tag danger">危機遺産</span>{{/Danger}}
+  </div>
+  <div class="s-figs">
+    {{#Photo}}<div class="s-fig photo">{{Photo}}</div>{{/Photo}}
+    <div class="s-fig map">{{Map}}</div>
+  </div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>登録基準</dt><dd class="s-big">{{Criteria}}</dd></div>
+    {{#Summary}}<div class="s-row"><dt>経緯</dt><dd>{{Summary}}</dd></div>{{/Summary}}
+    {{#Note}}<div class="s-row"><dt>補足</dt><dd>{{Note}}</dd></div>{{/Note}}
+  </dl>
+  <div class="s-foot">{{#PhotoCredit}}写真: {{PhotoCredit}}（Wikimedia Commons）　{{/PhotoCredit}}出典: {{Source}}</div>
+</div>

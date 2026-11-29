@@ -1,0 +1,21 @@
+# 国デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "country"
+deck_id = 1764381101
+model_id = 1764381102
+deck_name = "世界の国"
+model_name = "国（スライド）"
+output = "世界の国.apkg"
+back = "back.html"
+fields = [
+  "Code", "Name", "NameEn", "Capital", "Region", "Currency", "Languages",
+  "Flag", "MapWide", "MapZoom", "Note", "FlagCredit", "Source",
+]
+
+[[templates]]
+name = "国旗→国名"
+front = "front_flag.html"
+
+[[templates]]
+name = "国名→首都"
+front = "front_name.html"

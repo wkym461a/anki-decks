@@ -1,0 +1,7 @@
+# どれも作り直せるもの
+.venv/
+cache/
+build/
+decks/*/media/
+assets/fonts/
+__pycache__/

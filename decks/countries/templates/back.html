@@ -1,0 +1,17 @@
+<div class="slide">
+  <div class="s-title">{{Name}}</div>
+  <div class="s-en">{{NameEn}}</div>
+  <div class="s-sub">{{#Region}}<span class="tag">{{Region}}</span>{{/Region}}</div>
+  <div class="s-figs">
+    <div class="s-fig flag">{{Flag}}</div>
+    <div class="s-fig map">{{MapWide}}</div>
+    <div class="s-fig map">{{MapZoom}}</div>
+  </div>
+  <dl class="s-facts">
+    {{#Capital}}<div class="s-row"><dt>首都</dt><dd class="s-big">{{Capital}}</dd></div>{{/Capital}}
+    {{#Currency}}<div class="s-row"><dt>通貨</dt><dd>{{Currency}}</dd></div>{{/Currency}}
+    {{#Languages}}<div class="s-row"><dt>公用語</dt><dd>{{Languages}}</dd></div>{{/Languages}}
+    {{#Note}}<div class="s-row"><dt>補足</dt><dd>{{Note}}</dd></div>{{/Note}}
+  </dl>
+  <div class="s-foot">{{#FlagCredit}}国旗: {{FlagCredit}}（Wikimedia Commons）　{{/FlagCredit}}{{Source}}</div>
+</div>

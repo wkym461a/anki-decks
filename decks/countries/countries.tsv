@@ -1,0 +1,254 @@
+# 国の生データ（正本）。直すのはこのファイル。
+# scope: un=国連加盟国 / other=その他（デッキに入れる） / territory=属領など（デッキに入れない。地図のラベルと遺産の所在国名には使う）
+# flag: Wikimedia Commons のファイル名。空ならデッキに入らない
+code	name_ja	name_en	capital_ja	region	currency	languages	flag	scope	note
+ad	アンドラ	Andorra	アンドラ・ラ・ベリャ	ヨーロッパ			Flag of Andorra.svg	un	
+ae	アラブ首長国連邦	United Arab Emirates	アブダビ	アジア			Flag of the United Arab Emirates.svg	un	
+af	アフガニスタン	Afghanistan	カーブル	アジア			Flag of the Taliban.svg	un	
+ag	アンティグア・バーブーダ	Antigua and Barbuda	セイント・ジョンズ	北アメリカ			Flag of Antigua and Barbuda.svg	un	
+ai	アンギラ	Anguilla		北アメリカ			Flag of Anguilla.svg	territory	
+al	アルバニア	Albania	ティラナ	ヨーロッパ			Flag of Albania.svg	un	
+am	アルメニア	Armenia	イェレヴァン	アジア			Flag of Armenia.svg	un	
+ao	アンゴラ	Angola	ルアンダ	アフリカ			Flag of Angola.svg	un	
+aq	南極	Antarctica		南極			Flag of the Antarctic Treaty.svg	territory	
+ar	アルゼンチン	Argentina	ブエノスアイレス	南アメリカ			Flag of Argentina.svg	un	
+as	米領サモア	American Samoa		オセアニア			Flag of American Samoa.svg	territory	
+at	オーストリア	Austria	ウィーン	ヨーロッパ			Flag of Austria.svg	un	
+au	オーストラリア	Australia	キャンベラ	オセアニア			Flag of Australia (converted).svg	un	
+aw	アルバ	Aruba	オラニエスタッド	北アメリカ			Flag of Aruba.svg	territory	
+ax	オーランド諸島	Åland Islands		ヨーロッパ			Flag of Åland.svg	territory	
+az	アゼルバイジャン	Azerbaijan	バクー	アジア			Flag of Azerbaijan.svg	un	
+ba	ボスニア・ヘルツェゴビナ	Bosnia and Herzegovina	サラエヴォ	ヨーロッパ			Flag of Bosnia and Herzegovina.svg	un	
+bb	バルバドス	Barbados	ブリッジタウン	北アメリカ			Flag of Barbados.svg	un	
+bd	バングラデシュ	Bangladesh	ダッカ	アジア			Flag of Bangladesh.svg	un	
+be	ベルギー	Belgium	ブリュッセル	ヨーロッパ			Flag of Belgium.svg	un	
+bf	ブルキナファソ	Burkina Faso	ワガドゥグー	アフリカ			Flag of Burkina Faso.svg	un	
+bg	ブルガリア	Bulgaria	ソフィア	ヨーロッパ			Flag of Bulgaria.svg	un	
+bh	バーレーン	Bahrain	マナーマ	アジア			Flag of Bahrain.svg	un	
+bi	ブルンジ	Burundi	ギテガ	アフリカ			Flag of Burundi.svg	un	
+bj	ベナン	Benin	ポルトノボ	アフリカ			Flag of Benin.svg	un	
+bl	サン・バルテルミー	Saint Barthélemy		北アメリカ			Flag of Saint Barthélemy (local).svg	territory	
+bm	バミューダ	Bermuda		北アメリカ			Flag of Bermuda.svg	territory	
+bn	ブルネイ	Brunei	バンダルスリブガワン	アジア			Flag of Brunei.svg	un	
+bo	ボリビア	Bolivia	ラパス	南アメリカ			Flag of Bolivia.svg	un	憲法上の首都はスクレ。ラパスは政府の所在地
+bq	オランダ領カリブ	Caribbean Netherlands						territory	
+br	ブラジル	Brazil	ブラジリア	南アメリカ			Flag of Brazil.svg	un	
+bs	バハマ	Bahamas	ナッソー	北アメリカ			Flag of the Bahamas.svg	un	
+bt	ブータン	Bhutan	ティンプー	アジア			Flag of Bhutan.svg	un	
+bv	ブーベ島	Bouvet Island					Flag of Norway.svg	territory	
+bw	ボツワナ	Botswana	ハボローネ	アフリカ			Flag of Botswana.svg	un	
+by	ベラルーシ	Belarus	ミンスク	ヨーロッパ			Flag of Belarus.svg	un	
+bz	ベリーズ	Belize	ベルモパン	北アメリカ			Flag of Belize.svg	un	
+ca	カナダ	Canada	オタワ	北アメリカ			Flag of Canada (Pantone).svg	un	
+cc	ココス(キーリング)諸島	Cocos (Keeling) Islands					Flag of Australia (converted).svg	territory	
+cd	コンゴ民主共和国	DR Congo	キンシャサ	アフリカ			Flag of the Democratic Republic of the Congo.svg	un	
+cf	中央アフリカ共和国	Central African Republic	バンギ	アフリカ			Flag of the Central African Republic.svg	un	
+cg	コンゴ共和国	Republic of the Congo	ブラザヴィル	アフリカ			Flag of the Republic of the Congo.svg	un	
+ch	スイス	Switzerland	ベルン	ヨーロッパ			Flag of Switzerland.svg	un	
+ci	コートジボワール	Côte d'Ivoire (Ivory Coast)	ヤムスクロ	アフリカ			Flag of Côte d'Ivoire.svg	un	
+ck	クック諸島	Cook Islands	アバルア	オセアニア			Flag of the Cook Islands.svg	other	
+cl	チリ	Chile	サンティアゴ	南アメリカ			Flag of Chile.svg	un	
+cm	カメルーン	Cameroon	ヤウンデ	アフリカ			Flag of Cameroon.svg	un	
+cn	中国	China	北京	アジア			Flag of the People's Republic of China.svg	un	
+co	コロンビア	Colombia	ボゴタ	南アメリカ			Flag of Colombia.svg	un	
+cr	コスタリカ	Costa Rica	サンホセ	北アメリカ			Flag of Costa Rica.svg	un	
+cu	キューバ	Cuba	ハバナ	北アメリカ			Flag of Cuba.svg	un	
+cv	カーボベルデ	Cape Verde	プライア	アフリカ			Flag of Cape Verde (10-17).svg	un	
+cw	キュラソー	Curaçao	ウィレムスタッド	北アメリカ			Flag of Curaçao.svg	territory	
+cx	クリスマス島	Christmas Island					Flag of Christmas Island.svg	territory	
+cy	キプロス	Cyprus	ニコシア	アジア			Flag of Cyprus.svg	un	
+cz	チェコ	Czechia	プラハ	ヨーロッパ			Flag of the Czech Republic.svg	un	
+de	ドイツ	Germany	ベルリン	ヨーロッパ			Flag of Germany.svg	un	
+dj	ジブチ	Djibouti	ジブチ	アフリカ			Flag of Djibouti.svg	un	
+dk	デンマーク	Denmark	コペンハーゲン	ヨーロッパ			Flag of Denmark.svg	un	
+dm	ドミニカ国	Dominica	ロゾー	北アメリカ			Flag of Dominica.svg	un	
+do	ドミニカ共和国	Dominican Republic	サント・ドミンゴ	北アメリカ			Flag of the Dominican Republic.svg	un	
+dz	アルジェリア	Algeria	アルジェ	アフリカ			Flag of Algeria.svg	un	
+ec	エクアドル	Ecuador	キト	南アメリカ			Flag of Ecuador.svg	un	
+ee	エストニア	Estonia	タリン	ヨーロッパ			Flag of Estonia.svg	un	
+eg	エジプト	Egypt	カイロ	アフリカ			Flag of Egypt.svg	un	
+eh	西サハラ	Western Sahara		アフリカ				territory	
+er	エリトリア	Eritrea	アスマラ	アフリカ			Flag of Eritrea.svg	un	
+es	スペイン	Spain	マドリード	ヨーロッパ			Flag of Spain.svg	un	
+et	エチオピア	Ethiopia	アディスアベバ	アフリカ			Flag of Ethiopia.svg	un	
+fi	フィンランド	Finland	ヘルシンキ	ヨーロッパ			Flag of Finland.svg	un	
+fj	フィジー	Fiji	スバ	オセアニア			Flag of Fiji.svg	un	
+fk	フォークランド諸島	Falkland Islands		南アメリカ			Flag of the Falkland Islands.svg	territory	
+fm	ミクロネシア連邦	Micronesia	パリキール	オセアニア			Flag of the Federated States of Micronesia.svg	un	
+fo	フェロー諸島	Faroe Islands		ヨーロッパ			Flag of the Faroe Islands.svg	territory	
+fr	フランス	France	パリ	ヨーロッパ			Flag of France.svg	un	
+ga	ガボン	Gabon	リーブルヴィル	アフリカ			Flag of Gabon.svg	un	
+gb	イギリス	United Kingdom	ロンドン	ヨーロッパ			Flag of the United Kingdom (3-5).svg	un	
+gd	グレナダ	Grenada	セントジョージズ	北アメリカ			Flag of Grenada.svg	un	
+ge	ジョージア	Georgia	トビリシ	アジア			Flag of Georgia.svg	un	
+gf	仏領ギアナ	French Guiana					Flag of France.svg	territory	
+gg	ガーンジー	Guernsey		ヨーロッパ			Flag of Guernsey.svg	territory	
+gh	ガーナ	Ghana	アクラ	アフリカ			Flag of Ghana.svg	un	
+gi	ジブラルタル	Gibraltar					Flag of Gibraltar.svg	territory	
+gl	グリーンランド	Greenland	ヌーク	北アメリカ			Flag of Greenland.svg	territory	
+gm	ガンビア	Gambia	バンジュール	アフリカ			Flag of The Gambia.svg	un	
+gn	ギニア	Guinea	コナクリ	アフリカ			Flag of Guinea.svg	un	
+gp	グアドループ	Guadeloupe					Flag of France.svg	territory	
+gq	赤道ギニア	Equatorial Guinea	ラパス	アフリカ			Flag of Equatorial Guinea.svg	un	
+gr	ギリシャ	Greece	アテネ	ヨーロッパ			Flag of Greece.svg	un	
+gs	サウスジョージア・サウスサンドウィッチ諸島	South Georgia					Flag of South Georgia and the South Sandwich Islands.svg	territory	
+gt	グアテマラ	Guatemala	グアテマラシティ	北アメリカ			Flag of Guatemala.svg	un	
+gu	グアム	Guam		オセアニア			Flag of Guam.svg	territory	
+gw	ギニアビサウ	Guinea-Bissau	ビサウ	アフリカ			Flag of Guinea-Bissau.svg	un	
+gy	ガイアナ	Guyana	ジョージタウン	南アメリカ			Flag of Guyana.svg	un	
+hk	中華人民共和国香港特別行政区	Hong Kong		アジア			Flag of Hong Kong.svg	territory	
+hm	ハード島・マクドナルド諸島	Heard Island and McDonald Islands					Flag of Australia (converted).svg	territory	
+hn	ホンジュラス	Honduras	テグシガルパ	北アメリカ			Flag of Honduras (1949–2022, 2026–present).svg	un	
+hr	クロアチア	Croatia	ザグレブ	ヨーロッパ			Flag of Croatia.svg	un	
+ht	ハイチ	Haiti	ポルトープランス	北アメリカ			Flag of Haiti.svg	un	
+hu	ハンガリー	Hungary	ブダペスト	ヨーロッパ			Flag of Hungary.svg	un	
+id	インドネシア	Indonesia	ジャカルタ	アジア			Flag of Indonesia.svg	un	
+ie	アイルランド	Ireland	ダブリン	ヨーロッパ			Flag of Ireland.svg	un	
+il	イスラエル	Israel	エルサレム	アジア			Flag of Israel.svg	un	
+im	マン島	Isle of Man		ヨーロッパ			Flag of the Isle of Man.svg	territory	
+in	インド	India	ニューデリー	アジア			Flag of India.svg	un	
+io	英領インド洋地域	British Indian Ocean Territory					Flag of the Commissioner of the British Indian Ocean Territory.svg	territory	
+iq	イラク	Iraq	バグダード	アジア			Flag of Iraq.svg	un	
+ir	イラン	Iran	テヘラン	アジア			Flag of Iran.svg	un	
+is	アイスランド	Iceland	レイキャヴィーク	ヨーロッパ			Flag of Iceland.svg	un	
+it	イタリア	Italy	ローマ	ヨーロッパ			Flag of Italy.svg	un	
+je	ジャージー	Jersey		ヨーロッパ			Flag of Jersey.svg	territory	
+jm	ジャマイカ	Jamaica	キングストン	北アメリカ			Flag of Jamaica.svg	un	
+jo	ヨルダン	Jordan	アンマン	アジア			Flag of Jordan.svg	un	
+jp	日本	Japan	東京	アジア			Flag of Japan.svg	un	
+ke	ケニア	Kenya	ナイロビ	アフリカ			Flag of Kenya.svg	un	
+kg	キルギス	Kyrgyzstan	ビシュケク	アジア			Flag of Kyrgyzstan.svg	un	
+kh	カンボジア	Cambodia	プノンペン	アジア			Flag of Cambodia.svg	un	
+ki	キリバス	Kiribati	サウス・タラワ	オセアニア			Flag of Kiribati.svg	un	
+km	コモロ	Comoros	モロニ	アフリカ			Flag of the Comoros.svg	un	
+kn	セントクリストファー・ネーヴィス	Saint Kitts and Nevis	バセテール	北アメリカ			Flag of Saint Kitts and Nevis.svg	un	
+kp	北朝鮮	North Korea	平壌	アジア			Flag of North Korea (Naenara Oct 2026).svg	un	
+kr	韓国	South Korea	ソウル	アジア			Flag of South Korea.svg	un	
+kw	クウェート	Kuwait	クウェート	アジア			Flag of Kuwait.svg	un	
+ky	ケイマン諸島	Cayman Islands		北アメリカ			Flag of the Cayman Islands.svg	territory	
+kz	カザフスタン	Kazakhstan	アスタナ	アジア			Flag of Kazakhstan.svg	un	
+la	ラオス	Laos	ヴィエンチャン	アジア			Flag of Laos.svg	un	
+lb	レバノン	Lebanon	ベイルート	アジア			Flag of Lebanon.svg	un	
+lc	セントルシア	Saint Lucia	カストリーズ	北アメリカ			Flag of Saint Lucia.svg	un	
+li	リヒテンシュタイン	Liechtenstein	ファドゥーツ	ヨーロッパ			Flag of Liechtenstein.svg	un	
+lk	スリランカ	Sri Lanka	スリジャヤワルダナプラコッテ	アジア			Flag of Sri Lanka.svg	un	
+lr	リベリア	Liberia	モンロビア	アフリカ			Flag of Liberia.svg	un	
+ls	レソト	Lesotho	マセル	アフリカ			Flag of Lesotho.svg	un	
+lt	リトアニア	Lithuania	ヴィルニュス	ヨーロッパ			Flag of Lithuania.svg	un	
+lu	ルクセンブルク	Luxembourg	ルクセンブルク	ヨーロッパ			Flag of Luxembourg.svg	un	
+lv	ラトビア	Latvia	リガ	ヨーロッパ			Flag of Latvia.svg	un	
+ly	リビア	Libya	トリポリ	アフリカ			Flag of Libya.svg	un	
+ma	モロッコ	Morocco	ラバト	アフリカ			Flag of Morocco.svg	un	
+mc	モナコ	Monaco	モナコ	ヨーロッパ			Flag of Monaco.svg	un	
+md	モルドバ	Moldova	キシナウ	ヨーロッパ			Flag of Moldova.svg	un	
+me	モンテネグロ	Montenegro	ポドゴリツァ	ヨーロッパ			Flag of Montenegro.svg	un	
+mf	サン・マルタン	Saint Martin		北アメリカ			Flag of France.svg	territory	
+mg	マダガスカル	Madagascar	アンタナナリボ	アフリカ			Flag of Madagascar.svg	un	
+mh	マーシャル諸島	Marshall Islands	マジュロ	オセアニア			Flag of the Marshall Islands.svg	un	
+mk	北マケドニア	North Macedonia	スコピエ	ヨーロッパ			Flag of North Macedonia.svg	un	
+ml	マリ	Mali	バマコ	アフリカ			Flag of Mali.svg	un	
+mm	ミャンマー	Myanmar	ネピドー	アジア			Flag of Myanmar.svg	un	
+mn	モンゴル	Mongolia	ウランバートル	アジア			Flag of Mongolia.svg	un	
+mo	中華人民共和国マカオ特別行政区	Macau		アジア			Flag of Macau.svg	territory	
+mp	北マリアナ諸島	Northern Mariana Islands		オセアニア			Flag of the Northern Mariana Islands.svg	territory	
+mq	マルティニーク	Martinique					Flag-of-Martinique.svg	territory	
+mr	モーリタニア	Mauritania	ヌアクショット	アフリカ			Flag of Mauritania.svg	un	
+ms	モントセラト	Montserrat		北アメリカ			Flag of Montserrat.svg	territory	
+mt	マルタ	Malta	バレッタ	ヨーロッパ			Flag of Malta.svg	un	
+mu	モーリシャス	Mauritius	ポートルイス	アフリカ			Flag of Mauritius.svg	un	
+mv	モルディブ	Maldives	マレ	アジア			Flag of Maldives.svg	un	
+mw	マラウイ	Malawi	リロングウェ	アフリカ			Flag of Malawi.svg	un	
+mx	メキシコ	Mexico	メキシコシティ	北アメリカ			Flag of Mexico.svg	un	
+my	マレーシア	Malaysia	クアラルンプール	アジア			Flag of Malaysia.svg	un	
+mz	モザンビーク	Mozambique	マプト	アフリカ			Flag of Mozambique.svg	un	
+na	ナミビア	Namibia	ウィントフック	アフリカ			Flag of Namibia.svg	un	
+nc	ニューカレドニア	New Caledonia		オセアニア			Flag of FLNKS.svg	territory	
+ne	ニジェール	Niger	ニアメ	アフリカ			Flag of Niger.svg	un	
+nf	ノーフォーク島	Norfolk Island		オセアニア			Flag of Norfolk Island.svg	territory	
+ng	ナイジェリア	Nigeria	アブジャ	アフリカ			Flag of Nigeria.svg	un	
+ni	ニカラグア	Nicaragua	マナグア	北アメリカ			Flag of Nicaragua.svg	un	
+nl	オランダ	Netherlands	アムステルダム	ヨーロッパ			Flag of the Netherlands.svg	un	
+no	ノルウェー	Norway	オスロ	ヨーロッパ			Flag of Norway.svg	un	
+np	ネパール	Nepal	カトマンズ	アジア			Flag of Nepal.svg	un	
+nr	ナウル	Nauru	ヤレン	オセアニア			Flag of Nauru.svg	un	正式な首都は無く、ヤレン地区に政府機関がある
+nu	ニウエ	Niue	アロフィ	オセアニア			Flag of Niue.svg	other	
+nz	ニュージーランド	New Zealand	ウェリントン	オセアニア			Flag of New Zealand.svg	un	
+om	オマーン	Oman	マスカット	アジア			Flag of Oman.svg	un	
+pa	パナマ	Panama	パナマシティ	北アメリカ			Flag of Panama.svg	un	
+pe	ペルー	Peru	リマ	南アメリカ			Flag of Peru.svg	un	
+pf	仏領ポリネシア	French Polynesia		オセアニア			Flag of French Polynesia.svg	territory	
+pg	パプアニューギニア	Papua New Guinea	ポートモレスビー	オセアニア			Flag of Papua New Guinea.svg	un	
+ph	フィリピン	Philippines	マニラ	アジア			Flag of the Philippines.svg	un	
+pk	パキスタン	Pakistan	イスラマバード	アジア			Flag of Pakistan.svg	un	
+pl	ポーランド	Poland	ワルシャワ	ヨーロッパ			Flag of Poland.svg	un	
+pm	サンピエール島・ミクロン島	Saint Pierre and Miquelon		北アメリカ			Flag of Saint-Pierre and Miquelon.svg	territory	
+pn	ピトケアン諸島	Pitcairn Islands		オセアニア			Flag of the Pitcairn Islands.svg	territory	
+pr	プエルトリコ	Puerto Rico		北アメリカ			Flag of Puerto Rico.svg	territory	
+ps	パレスチナ	Palestine	ラマッラ	アジア			Flag of Palestine.svg	other	ラマッラは自治政府の所在地
+pt	ポルトガル	Portugal	リスボン	ヨーロッパ			Flag of Portugal (official).svg	un	
+pw	パラオ	Palau	ンゲルルムッド	オセアニア			Flag of Palau.svg	un	
+py	パラグアイ	Paraguay	アスンシオン	南アメリカ			Flag of Paraguay.svg	un	
+qa	カタール	Qatar	ドーハ	アジア			Flag of Qatar.svg	un	
+re	レユニオン	Réunion					Flag of France.svg	territory	
+ro	ルーマニア	Romania	ブカレスト	ヨーロッパ			Flag of Romania.svg	un	
+rs	セルビア	Serbia	ベオグラード	ヨーロッパ			Flag of Serbia.svg	un	
+ru	ロシア	Russia	モスクワ	ヨーロッパ			Flag of Russia.svg	un	
+rw	ルワンダ	Rwanda	キガリ	アフリカ			Flag of Rwanda.svg	un	
+sa	サウジアラビア	Saudi Arabia	リヤド	アジア			Flag of Saudi Arabia.svg	un	
+sb	ソロモン諸島	Solomon Islands	ホニアラ	オセアニア			Flag of the Solomon Islands.svg	un	
+sc	セーシェル	Seychelles	ヴィクトリア	アフリカ			Flag of Seychelles.svg	un	
+sd	スーダン	Sudan	ハルツーム	アフリカ			Flag of Sudan.svg	un	
+se	スウェーデン	Sweden	ストックホルム	ヨーロッパ			Flag of Sweden.svg	un	
+sg	シンガポール	Singapore	シンガポール	アジア			Flag of Singapore.svg	un	
+sh	セントヘレナ	Saint Helena, Ascension and Tristan da Cunha					Flag of the United Kingdom (1-2).svg	territory	
+si	スロベニア	Slovenia	リュブリャナ	ヨーロッパ			Flag of Slovenia.svg	un	
+sj	スバールバル諸島・ヤンマイエン島	Svalbard and Jan Mayen					Flag of Norway.svg	territory	
+sk	スロバキア	Slovakia	ブラチスラヴァ	ヨーロッパ			Flag of Slovakia.svg	un	
+sl	シエラレオネ	Sierra Leone	フリータウン	アフリカ			Flag of Sierra Leone.svg	un	
+sm	サンマリノ	San Marino	サンマリノ	ヨーロッパ			Flag of San Marino.svg	un	
+sn	セネガル	Senegal	ダカール	アフリカ			Flag of Senegal.svg	un	
+so	ソマリア	Somalia	モガディシュ	アフリカ			Flag of Somalia.svg	un	
+sr	スリナム	Suriname	パラマリボ	南アメリカ			Flag of Suriname.svg	un	
+ss	南スーダン	South Sudan	ジュバ	アフリカ			Flag of South Sudan.svg	un	
+st	サントメ・プリンシペ	São Tomé and Príncipe	サントメ	アフリカ			Flag of São Tomé and Príncipe.svg	un	
+sv	エルサルバドル	El Salvador	サンサルバドル	北アメリカ			Flag of El Salvador.svg	un	
+sx	シント・マールテン	Sint Maarten	フィリップスブルフ	北アメリカ			Flag of Sint Maarten.svg	territory	
+sy	シリア	Syria	ダマスカス	アジア			Flag of Syria (2025-).svg	un	
+sz	エスワティニ	Eswatini (Swaziland)	ムババーネ	アフリカ			Flag of Eswatini.svg	un	
+tc	タークス・カイコス諸島	Turks and Caicos Islands		北アメリカ			Flag of the Turks and Caicos Islands.svg	territory	
+td	チャド	Chad	ンジャメナ	アフリカ			Flag of Chad.svg	un	
+tf	仏領極南諸島	French Southern and Antarctic Lands					Flag of the French Southern and Antarctic Lands.svg	territory	
+tg	トーゴ	Togo	ロメ	アフリカ			Flag of Togo (3-2).svg	un	
+th	タイ	Thailand	バンコク	アジア			Flag of Thailand.svg	un	
+tj	タジキスタン	Tajikistan	ドゥシャンベ	アジア			Flag of Tajikistan.svg	un	
+tk	トケラウ	Tokelau					Flag of Tokelau.svg	territory	
+tl	東ティモール	Timor-Leste	ディリ	アジア			Flag of East Timor.svg	un	
+tm	トルクメニスタン	Turkmenistan	アシガバート	アジア			Flag of Turkmenistan.svg	un	
+tn	チュニジア	Tunisia	チュニス	アフリカ			Flag of Tunisia.svg	un	
+to	トンガ	Tonga	ヌクアロファ	オセアニア			Flag of Tonga.svg	un	
+tr	トルコ	Turkey	アンカラ	アジア			Flag of Turkey.svg	un	
+tt	トリニダード・トバゴ	Trinidad and Tobago	ポートオブスペイン	北アメリカ			Flag of Trinidad and Tobago.svg	un	
+tv	ツバル	Tuvalu	フナフティ	オセアニア			Flag of Tuvalu.svg	un	
+tw	台湾	Taiwan	台北	アジア			Flag of the Republic of China.svg	other	
+tz	タンザニア	Tanzania	ドドマ	アフリカ			Flag of Tanzania.svg	un	
+ua	ウクライナ	Ukraine	キーウ	ヨーロッパ			Flag of Ukraine.svg	un	
+ug	ウガンダ	Uganda	カンパラ	アフリカ			Flag of Uganda.svg	un	
+um	合衆国領有小離島	United States Minor Outlying Islands					Flag of the United States.svg	territory	
+us	アメリカ合衆国	United States	ワシントンD.C.	北アメリカ			Flag of the United States (DDD-F-416E specifications).svg	un	
+uy	ウルグアイ	Uruguay	モンテビデオ	南アメリカ			Flag of Uruguay.svg	un	
+uz	ウズベキスタン	Uzbekistan	タシュケント	アジア			Flag of Uzbekistan.svg	un	
+va	バチカン市国	Vatican City (Holy See)	バチカン	ヨーロッパ			Flag of Vatican City (2023–present).svg	other	
+vc	セントビンセント及びグレナディーン諸島	Saint Vincent and the Grenadines	キングスタウン	北アメリカ			Flag of Saint Vincent and the Grenadines.svg	un	
+ve	ベネズエラ	Venezuela	カラカス	南アメリカ			Flag of Venezuela.svg	un	
+vg	英領ヴァージン諸島	British Virgin Islands		北アメリカ			Flag of the British Virgin Islands.svg	territory	
+vi	米領ヴァージン諸島	United States Virgin Islands		北アメリカ			Flag of the United States Virgin Islands.svg	territory	
+vn	ベトナム	Vietnam	ハノイ	アジア			Flag of Vietnam.svg	un	
+vu	バヌアツ	Vanuatu	ポートビラ	オセアニア			Flag of Vanuatu.svg	un	
+wf	ウォリス・フツナ	Wallis and Futuna		オセアニア			Flag of Wallis and Futuna.svg	territory	
+ws	サモア	Samoa	アピア	オセアニア			Flag of Samoa.svg	un	
+xk	コソボ	Kosovo	プリシュティナ	ヨーロッパ			Flag of Kosovo.svg	other	
+ye	イエメン	Yemen	サヌア	アジア			Flag of Yemen.svg	un	
+yt	マヨット	Mayotte					Flag of Mayotte (Local).svg	territory	
+za	南アフリカ	South Africa	プレトリア	アフリカ			Flag of South Africa.svg	un	プレトリアは行政府の所在地。立法府はケープタウン、司法府はブルームフォンテーン
+zm	ザンビア	Zambia	ルサカ	アフリカ			Flag of Zambia.svg	un	
+zw	ジンバブエ	Zimbabwe	ハラレ	アフリカ			Flag of Zimbabwe.svg	un	

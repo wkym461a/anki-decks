@@ -1,0 +1,120 @@
+"""デッキの設定（deck.toml）とノートの一覧から、.apkg と確認用ページを作る。
+
+学習の記録を保つ決まり:
+- ノートの識別子（GUID）は「デッキの key ＋ 行の ID」から作る。ID を変えなければ、
+  作り直して取り込み直しても同じノートが上書きされ、学習の記録が残る。
+- ノートの型の ID（model_id）とデッキの ID（deck_id）は deck.toml に固定で書く。
+- 欄（fields）と問い方（templates）は、途中に挟まず末尾に足す。順番を変えると、
+  Anki が別の型とみなしたり、カードと学習の記録の対応がずれたりする。
+"""
+import html
+import re
+import tomllib
+from pathlib import Path
+
+import genanki
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILD_DIR = ROOT / "build"
+SHARED_CSS = Path(__file__).resolve().parent / "slide.css"
+
+
+def load_config(deck_dir):
+    deck_dir = Path(deck_dir)
+    config = tomllib.loads((deck_dir / "deck.toml").read_text(encoding="utf-8"))
+    tdir = deck_dir / "templates"
+    config["back_html"] = (tdir / config["back"]).read_text(encoding="utf-8")
+    for t in config["templates"]:
+        t["front_html"] = (tdir / t["front"]).read_text(encoding="utf-8")
+    css = SHARED_CSS.read_text(encoding="utf-8")
+    extra = deck_dir / "templates" / "style.css"  # そのデッキだけの見た目（無くてよい）
+    if extra.exists():
+        css += "\n" + extra.read_text(encoding="utf-8")
+    config["css"] = css
+    config["dir"] = deck_dir
+    return config
+
+
+def img(filename):
+    return f'<img src="{html.escape(filename)}">' if filename else ""
+
+
+def build(config, notes):
+    """notes は [{"id": ..., "fields": {欄名: 値}, "media": [ファイルのパス], "warn": 注意書き}]。"""
+    model = genanki.Model(
+        config["model_id"], config["model_name"],
+        fields=[{"name": n} for n in config["fields"]],
+        templates=[{"name": t["name"], "qfmt": t["front_html"], "afmt": config["back_html"]}
+                   for t in config["templates"]],
+        css=config["css"],
+    )
+    deck = genanki.Deck(config["deck_id"], config["deck_name"])
+    media = []
+    for n in notes:
+        unknown = set(n["fields"]) - set(config["fields"])
+        if unknown:
+            raise ValueError(f"deck.toml の fields に無い欄: {sorted(unknown)}")
+        deck.add_note(genanki.Note(
+            model=model,
+            guid=genanki.guid_for(config["key"], n["id"]),
+            fields=[str(n["fields"].get(f, "") or "") for f in config["fields"]],
+            tags=n.get("tags", []),
+        ))
+        media += [str(p) for p in n.get("media", [])]
+    BUILD_DIR.mkdir(exist_ok=True)
+    out = BUILD_DIR / config["output"]
+    genanki.Package(deck, media_files=sorted(set(media))).write_to_file(out)
+    cards = sum(len(note.cards) for note in deck.notes)
+    print(f"{len(deck.notes)} ノート / {cards} カード → {out}")
+    preview = write_preview(config, notes)
+    print(f"確認用ページ → {preview}")
+    return out
+
+
+# ---- 確認用ページ（Anki に入れる前に、表と裏の見た目と中身を一覧で確かめる） ----
+
+def render(template, fields):
+    """Anki のテンプレートのうち、{{欄}} {{#欄}}…{{/欄}} {{^欄}}…{{/欄}} だけを再現する。"""
+    def section(m):
+        filled = bool(str(fields.get(m.group(2), "")).strip())
+        show = filled if m.group(1) == "#" else not filled
+        return render(m.group(3), fields) if show else ""
+    out = re.sub(r"\{\{([#^])([^}]+)\}\}(.*?)\{\{/\2\}\}", section, template, flags=re.S)
+    return re.sub(r"\{\{([^#^/}][^}]*)\}\}", lambda m: str(fields.get(m.group(1), "")), out)
+
+
+def write_preview(config, notes):
+    media_rel = "../decks/" + config["dir"].name + "/media/"
+    fix = lambda s: s.replace('src="', f'src="{media_rel}')  # noqa: E731
+    parts = []
+    for n in notes:
+        warn = f'<span class="pv-warn">{html.escape(n["warn"])}</span>' if n.get("warn") else ""
+        parts.append(f'<h2 class="pv-h" id="n-{html.escape(str(n["id"]))}">{html.escape(str(n["id"]))} {warn}</h2>')
+        for t in config["templates"]:
+            front = render(t["front_html"], n["fields"])
+            if front.strip():
+                parts.append(f'<div class="pv-cap">表: {html.escape(t["name"])}</div>'
+                             f'<div class="card">{fix(front)}</div>')
+        parts.append('<div class="pv-cap">裏（共通）</div>'
+                     f'<div class="card">{fix(render(config["back_html"], n["fields"]))}</div>')
+    page = f"""<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>確認: {html.escape(config["deck_name"])}</title>
+<style>
+{config["css"]}
+body {{ margin: 0; background: #d9d6cf; }}
+.pv-top {{ font: 14px system-ui, sans-serif; padding: 12px 16px; background: #fff; }}
+.pv-h {{ font: 700 15px system-ui, sans-serif; margin: 28px 16px 4px; }}
+.pv-cap {{ font: 12px system-ui, sans-serif; color: #555; margin: 10px 16px 2px; }}
+.pv-warn {{ font-weight: 400; color: #b3261e; margin-left: 8px; }}
+</style></head><body>
+<div class="pv-top">{html.escape(config["deck_name"])} — {len(notes)} ノート。
+このページは見るだけ。直すのは生データ（TSV）で、ビルドし直すとここも更新される。</div>
+{chr(10).join(parts)}
+</body></html>
+"""
+    BUILD_DIR.mkdir(exist_ok=True)
+    out = BUILD_DIR / f'preview-{config["dir"].name}.html'
+    out.write_text(page, encoding="utf-8")
+    return out

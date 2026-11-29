@@ -1,0 +1,4 @@
+genanki
+geopandas
+matplotlib
+shapely
