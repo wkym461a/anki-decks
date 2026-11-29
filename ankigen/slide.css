@@ -42,8 +42,14 @@
   object-fit: contain; border-radius: 6px;
 }
 .s-fig.map img { background: #eaf2f8; }  /* 地図の余白は海の色でつなぐ */
-.s-fig.flag img { width: auto; max-width: 100%; max-height: 180px; margin: 0 auto;
-                  border: 1px solid #cfcabd; border-radius: 2px; background: none; }
+/* 国旗は元の縦横比のまま出す。切り取り（cover）や引き伸ばしをしない。
+   幅も高さも auto にし、上限だけ決める（比は <img> の width / height 属性から決まる） */
+.s-fig.flag img, .q-flag img {
+  display: block; margin: 0 auto; width: auto; height: auto;
+  object-fit: contain; box-sizing: content-box;
+  border: 1px solid #cfcabd; border-radius: 2px; background: none;
+}
+.s-fig.flag img { max-width: calc(100% - 2px); max-height: 180px; }
 
 .s-facts { margin: 0; }
 .s-row   { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid #ebe7de; }
@@ -77,9 +83,11 @@
 @media (min-width: 700px) {
   .s-figs { flex-direction: row; align-items: stretch; }
   .s-fig img { height: 300px; max-height: none; object-fit: cover; }
-  .s-fig.map img, .s-fig.flag img { object-fit: contain; }
-  .s-fig.flag { display: flex; align-items: center; justify-content: center; flex: 0 0 30%; }
-  .s-fig.flag img { height: auto; max-height: 220px; }
+  .s-fig.map img { object-fit: contain; }
+  .s-fig.flag { flex: 0 0 30%; align-self: center; }
+  .s-fig.flag img { height: auto; max-height: 220px; object-fit: contain; }
+  /* 国旗の隣の地図は、欄の幅いっぱいに出す（地名の文字を読みやすくするため） */
+  .s-fig.flag + .s-fig.map img { height: auto; }
   .s-cols { flex-direction: row; gap: 24px; }
   .s-col  { flex: 1 1 0; }
 }
@@ -89,7 +97,7 @@
 .q-label  { color: #7b7f86; font-size: 0.9em; margin-bottom: 12px; }
 .q-title  { font-size: 1.7em; font-weight: 700; line-height: 1.35; padding: 24px 0; }
 .q-photo img { max-width: 100%; max-height: 62vh; border-radius: 6px; }
-.q-flag img  { max-width: 80%; max-height: 40vh; border: 1px solid #cfcabd; }
+.q-flag img  { max-width: 80%; max-height: 40vh; }
 
 /* ---- 夜間モード（Anki が付ける印に合わせる） ---- */
 .card.nightMode, .card.night_mode, .nightMode .card, .night_mode .card {

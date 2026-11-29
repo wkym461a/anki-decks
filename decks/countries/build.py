@@ -90,7 +90,7 @@ def main():
                 "Region": r["region"],
                 "Currency": r["currency"],
                 "Languages": r["languages"],
-                "Flag": deck.img(flag),
+                "Flag": deck.img(flag, media.dir / flag),
                 "MapWide": deck.img(wide) if has_maps else "",
                 "MapZoom": deck.img(zoom) if has_maps else "",
                 "Note": r["note"],

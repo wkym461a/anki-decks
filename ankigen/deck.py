@@ -10,6 +10,7 @@
 """
 import html
 import re
+import struct
 import tomllib
 from pathlib import Path
 
@@ -36,8 +37,20 @@ def load_config(deck_dir):
     return config
 
 
-def img(filename):
-    return f'<img src="{html.escape(filename)}">' if filename else ""
+def img(filename, path=None):
+    """<img> タグを作る。path（PNG の実ファイル）を渡すと、元の画像の幅と高さを書き込む。
+
+    幅と高さがタグにあると、どの端末でも元の縦横比のまま表示される（国旗など、比が大事な画像用）。
+    """
+    if not filename:
+        return ""
+    size = ""
+    if path is not None:
+        head = Path(path).read_bytes()[:24]
+        if head[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", head[16:24])
+            size = f' width="{w}" height="{h}" style="aspect-ratio: {w} / {h};"'
+    return f'<img src="{html.escape(filename)}"{size}>'
 
 
 class _Note(genanki.Note):
