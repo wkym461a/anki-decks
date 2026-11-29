@@ -75,7 +75,7 @@ def main():
             if r["capital_ja"] and r.get("capital_lat") and r.get("capital_lon"):
                 capital = (r["capital_ja"], float(r["capital_lon"]), float(r["capital_lat"]))
             ok = maps.render_country_wide(code, names_ja, media.dir / wide) \
-                and maps.render_country_zoom(code, media.dir / zoom, capital)
+                and maps.render_country_zoom(code, media.dir / zoom, capital, names_ja)
             if not ok:
                 print(f"[warn] {code}: 国境データに無いので地図なし")
         has_maps = (media.dir / wide).exists() and (media.dir / zoom).exists()

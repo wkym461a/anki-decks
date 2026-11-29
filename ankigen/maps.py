@@ -1,8 +1,8 @@
 """白地図を描く（Natural Earth 1:50m の国境データから）。
 
 - 遺産用: 国を薄く塗り、位置に点を打つ。隅に世界全体の小さい図を入れる。
-- 国用: 広域図（周辺国の日本語ラベル付き、隅に世界全体の小さい図）と、拡大図（首都の
-  位置の印付き）の2枚。島国は拡大図だけだと周りに何もなく位置が分からないため、
+- 国用: 広域図（隅に世界全体の小さい図）と、拡大図（首都の位置の印付き）の2枚。
+  どちらにも、隣接国（色を少し濃くする）、海・湖・川・山の名前を、重ならない範囲で描き入れる。島国は拡大図だけだと周りに何もなく位置が分からないため、
   広域図は目印が2つ以上入るまで視野を広げる。
 
 経度180度またぎ・海外領土・極小国は、素直に外接する四角を取ると破綻するので個別に扱う。
@@ -13,6 +13,7 @@ import zipfile
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
 import matplotlib
 
 matplotlib.use("Agg")
@@ -29,8 +30,11 @@ FONT_PATH = ROOT / "assets" / "fonts" / "NotoSansCJK-Regular.ttc"
 CODE_COL = "ISO_A2_EH"  # 素の ISO_A2 は係争地域などで "-99" になるため、こちらを使う
 
 SEA, LAND, BORDER = "#eaf2f8", "#f1efe8", "#b0aca0"
+LAND_NEAR = "#e2d9c0"       # 隣接国の色（ほかの国より少し濃くして見分ける）
+WATER_TEXT, RIVER, PEAK = "#2f6592", "#7fb0d6", "#7a4a1e"
+PHYS_URL = "https://naciscdn.org/naturalearth/50m/physical/"
 TARGET, TARGET_EDGE, TARGET_PALE = "#d1362f", "#7a1f1a", "#f3c9a8"
-FIG_W, FIG_H, DPI = 5.0, 4.0, 130
+FIG_W, FIG_H, DPI = 5.0, 4.0, 170  # 850×680px。スマホで拡大しても文字が読める細かさ
 
 OUTLIER_DEG = 20.0          # 主要部分からこれ以上離れた部分は飛び地とみなし、視野の計算から外す
 LAND_VISIBLE_DEG2 = 0.4     # 周りの陸地がこの面積以上映って初めて「陸地が見える」とみなす
@@ -314,6 +318,309 @@ def render_site(points, codes, names_ja, out_path):
     _save(fig, out_path)
 
 
+# ---- 地理の注記（隣接国・海・湖・川・山） ----
+#
+# 載せるものは Natural Earth の「重要さの順位（scalerank。小さいほど重要）」で絞り、
+# 文字は重要な順に置いていく。先に置いた文字や印と重なるものは載せない（つぶれるのを防ぐ）。
+
+_layers = {}
+
+# 載せる山。Natural Earth の順位は世界地理での重要さと合わないので、名前で選ぶ。
+# PEAKS_MAJOR は世界の最高峰・各大陸の最高峰など（広域図にも載せる）、
+# PEAKS_MINOR は地域を代表する山（拡大図と、その国の中にあるときの広域図に載せる）。
+PEAKS_MAJOR = {"エベレスト", "K2", "アコンカグア", "デナリ", "キリマンジャロ", "エルブルス山", "モンブラン",
+               "コジオスコ", "プンチャック・ジャヤ", "ヴィンソン・マシフ", "富士山"}
+PEAKS_MINOR = {"ケニア山", "スタンリー山", "チンボラソ", "キナバル山", "ツブカル山", "ラス・ダシャン山",
+               "タバナントレニャナ山", "ボリバル山", "ホイットニー山", "エルバート山", "ベルーハ山",
+               "クリュチェフスカヤ山", "イスモイル・ソモニ峰", "ナンダ・デヴィ山", "ミニヤコンカ", "ダウラギリ"}
+# Natural Earth の 1:50m に入っていない山（名前, 標高, 経度, 緯度, 主要かどうか）
+EXTRA_PEAKS = [
+    ("富士山", 3776, 138.7274, 35.3606, True),
+    ("カンチェンジュンガ", 8586, 88.1470, 27.7030, False),
+    ("アララト山", 5137, 44.2983, 39.7019, False),
+    ("ダマーヴァンド山", 5609, 52.1090, 35.9550, False),
+    ("ポベーダ山", 7439, 80.1300, 42.0300, False),
+    ("アオラキ／クック山", 3724, 170.1420, -43.5950, False),
+    ("白頭山", 2744, 128.0550, 41.9930, False),
+    ("玉山", 3952, 120.9570, 23.4700, False),
+    ("ファンシーパン山", 3147, 103.7750, 22.3030, False),
+    ("ローガン山", 5959, -140.4050, 60.5670, False),
+    ("オリサバ山", 5636, -97.2680, 19.0300, False),
+    ("ワスカラン", 6768, -77.6040, -9.1220, False),
+    ("マウナ・ケア", 4207, -155.4680, 19.8210, False),
+    ("テイデ山", 3715, -16.6420, 28.2720, False),
+    ("オリンポス山", 2917, 22.3500, 40.0900, False),
+    ("カメルーン山", 4095, 9.1700, 4.2030, False),
+]
+# 川の名前のうち、河口の分流など細かすぎるもの
+_RIVER_SKIP = ("支流", "プロトカ", "ブランチ", "運河",
+               # 大河の上流部だけに付いた別名（本流の名前で十分なので載せない）
+               "沱沱河", "通天河", "金沙江", "センゲ川", "マクアン川", "ヤルン川", "カゲラ川", "ウカヤリ川",
+               "ルアラバ川", "ザ川", "ンマイ川", "イデル川", "ボルチャ川", "小アバイ川", "アルグン川")
+
+
+def layer(name):
+    """Natural Earth の自然地理のデータを読む（無ければ取ってくる）。列名は小文字にそろえる。"""
+    if name not in _layers:
+        d = ROOT / "cache" / name
+        shp = d / f"{name}.shp"
+        if not shp.exists():
+            d.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(PHYS_URL + name + ".zip", headers={"User-Agent": "anki-deck-builder/0.1"})
+            with urllib.request.urlopen(req, timeout=120) as res:
+                (d / "src.zip").write_bytes(res.read())
+            zipfile.ZipFile(d / "src.zip").extractall(d)
+        g = gpd.read_file(shp)
+        g.columns = [c if c == "geometry" else c.lower() for c in g.columns]
+        g = g[g.geometry.notna()]
+        _layers[name] = g
+    return _layers[name]
+
+
+class _Labeler:
+    """文字を、先に置いたものと重ならない場所にだけ置く。"""
+
+    def __init__(self, fig, ax, avoid=None):
+        self.ax, self.font = ax, jp_font()
+        ax.apply_aspect()
+        self.renderer = fig.canvas.get_renderer()
+        w, h = fig.get_size_inches() * fig.dpi
+        self.limit = (5, 5, w - 5, h - 5)
+        self.boxes = []
+        self.dark = None  # 濃い色で塗った範囲（対象の国）
+        if avoid:  # 隅の世界図の下には置かない
+            l, b, aw, ah = avoid
+            self.boxes.append((l * w - 4, b * h - 4, (l + aw) * w + 4, (b + ah) * h + 4))
+
+    def block(self, x, y, r=7):
+        """印（首都や山の位置）の上に文字が重ならないよう、場所を取っておく。"""
+        px, py = self.ax.transData.transform((x, y))
+        self.boxes.append((px - r, py - r, px + r, py + r))
+
+    def put(self, x, y, text, size, color, ha="center", va="center", dx=0, dy=0):
+        if self.font is None:
+            return False
+        # 赤く塗った国の上では色文字が読みにくいので、白い文字を色でふち取る
+        on_dark = self.dark is not None and self.dark.intersects(box(x - 1e-6, y - 1e-6, x + 1e-6, y + 1e-6))
+        fg, edge = ("#fff", color) if on_dark else (color, "#fff")
+        t = self.ax.annotate(
+            text, (x, y), xytext=(dx, dy), textcoords="offset points", annotation_clip=False,
+            fontproperties=self.font, fontsize=size, color=fg, ha=ha, va=va, zorder=9,
+            path_effects=[pe.withStroke(linewidth=2.6 if on_dark else 2.4, foreground=edge)])
+        bb = t.get_window_extent(self.renderer)
+        r = (bb.x0 - 3, bb.y0 - 2, bb.x1 + 3, bb.y1 + 2)
+        inside = r[0] >= self.limit[0] and r[1] >= self.limit[1] \
+            and r[2] <= self.limit[2] and r[3] <= self.limit[3]
+        clash = any(r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3] for o in self.boxes)
+        if not inside or clash:
+            t.remove()
+            return False
+        self.boxes.append(r)
+        return True
+
+    def put_beside(self, x, y, text, size, color, gap=6):
+        """点のまわり（右、左、上、下の順）で、空いている所に置く。"""
+        for ha, va, dx, dy in (("left", "center", gap, 0), ("right", "center", -gap, 0),
+                               ("center", "bottom", 0, gap), ("center", "top", 0, -gap)):
+            if self.put(x, y, text, size, color, ha, va, dx, dy):
+                return True
+        return False
+
+
+def _in_view(gdf, view, ref_x=None):
+    """視野にかかる行だけを取り出し、視野で切り取った形（clip 列）を付ける。"""
+    if ref_x is not None:
+        gdf = gdf.assign(geometry=gdf.geometry.apply(lambda g: shift_lon(g, ref_x)))
+    hit = gdf[gdf.geometry.intersects(view)].copy()
+    clips = []
+    for g in hit.geometry:
+        try:
+            clips.append(g.intersection(view))
+        except Exception:
+            clips.append(None)
+    hit["clip"] = clips
+    return _keep(hit, [c is not None and not c.is_empty for c in clips])
+
+
+def _keep(df, flags):
+    """flags が真の行だけ残す（0行でも列が消えないようにする）。"""
+    return df.loc[np.array(list(flags), dtype=bool)]
+
+
+def _annotate(fig, ax, plot_gdf, code, names_ja, extent, target, ref_x, detail, avoid=None, labeler=None):
+    """国の地図に、隣接国・海・湖・川・山を描き入れる。
+
+    detail が False なら広域図（世界的に重要なものだけ）、True なら拡大図（やや細かいものまで）。
+    """
+    x0, x1, y0, y1 = extent
+    view = box(x0, y0, x1, y1)
+    view_area = (x1 - x0) * (y1 - y0)
+    lab = labeler or _Labeler(fig, ax, avoid)
+    lab.dark = target
+    near = target.buffer(0.15)
+    seen = set()
+
+    # 隣接国を色で見分ける
+    others = plot_gdf[(plot_gdf[CODE_COL].str.lower() != code.lower()) & plot_gdf.geometry.intersects(view)]
+    is_neighbor = others.geometry.intersects(near)
+    if is_neighbor.any():
+        others[is_neighbor].plot(ax=ax, facecolor=LAND_NEAR, edgecolor=BORDER, linewidth=0.5, aspect=None, zorder=1.5)
+
+    # 湖は海と同じ色で抜く（国の形の上にも重ねる）
+    lakes = _in_view(layer("ne_50m_lakes"), view, ref_x)
+    lakes = _keep(lakes, [c.area > view_area * 0.0002 for c in lakes["clip"]])
+    if not lakes.empty:
+        lakes.plot(ax=ax, facecolor=SEA, edgecolor=RIVER, linewidth=0.3, aspect=None, zorder=3.5)
+
+    # 川
+    rivers = _in_view(layer("ne_50m_rivers_lake_centerlines"), view, ref_x)
+    rivers = rivers[rivers["name_ja"].notna() & (rivers["scalerank"] <= (5 if detail else 4))]
+    rivers = _keep(rivers, [not any(k in n for k in _RIVER_SKIP) for n in rivers["name_ja"]])
+    river_list = []
+    for name, grp in rivers.groupby("name_ja"):
+        geom = grp["clip"].union_all() if hasattr(grp["clip"], "union_all") else gpd.GeoSeries(list(grp["clip"])).union_all()
+        if geom.length < (x1 - x0) * 0.06:
+            continue  # 視野の端をかすめるだけの川は載せない
+        river_list.append((not geom.intersects(near), int(grp["scalerank"].min()), -geom.length, name, geom))
+    river_list.sort(key=lambda t: t[:3])
+    river_list = river_list[:5 if detail else 3]
+    for _, _, _, _, geom in river_list:
+        gpd.GeoSeries([geom]).plot(ax=ax, color=RIVER, linewidth=0.9, aspect=None, zorder=3.6)
+
+    # 山（世界や大陸を代表する山ほど順位が小さい）
+    peaks = layer("ne_50m_geography_regions_elevation_points")
+    peaks = peaks[(peaks["featurecla"] == "mountain") & peaks["name_ja"].notna()]
+    peak_list = [(1 if n in PEAKS_MAJOR else 2, n, float(e), g.x, g.y)
+                 for n, e, g in zip(peaks["name_ja"], peaks["elevation"], peaks.geometry)
+                 if n in PEAKS_MAJOR or n in PEAKS_MINOR]
+    peak_list += [(1 if major else 2, n, e, x, y) for n, e, x, y, major in EXTRA_PEAKS]
+    cands = []
+    for rank, name, elev, px, py in peak_list:
+        if ref_x is not None:
+            px = px - 360 if px - ref_x > 180 else px + 360 if ref_x - px > 180 else px
+        if not (x0 < px < x1 and y0 < py < y1):
+            continue
+        inside = near.intersects(box(px - 0.01, py - 0.01, px + 0.01, py + 0.01))
+        if rank == 1 or detail or inside:
+            cands.append((not inside, rank, -elev, name, elev, px, py))
+    cands.sort()
+    peak_draw = cands[:2 if not detail else 3]
+
+    # ここから文字。重要な順に置く
+    def countries(only_neighbors, size, color, limit, min_ratio):
+        rows = others[is_neighbor] if only_neighbors else others[~is_neighbor]
+        items = []
+        for c, g in zip(rows[CODE_COL], rows.geometry):
+            c = (c or "").lower()
+            if c not in names_ja or names_ja[c] in seen:
+                continue
+            clip = g.intersection(view)
+            if clip.is_empty or clip.area < view_area * min_ratio:
+                continue
+            items.append((clip.area, names_ja[c], clip))
+        n = 0
+        for _, name, clip in sorted(items, key=lambda t: -t[0]):
+            if n >= limit:
+                break
+            pts = [clip.representative_point()]
+            biggest = max(_parts(clip), key=lambda q: q.area) if clip.geom_type == "MultiPolygon" else clip
+            pts.append(biggest.representative_point())
+            placed = any(lab.put(p.x, p.y, name, size, color) for p in pts)
+            if not placed and only_neighbors:  # 隣接国は、形の中に置けなければすぐ横に置く
+                placed = lab.put_beside(pts[-1].x, pts[-1].y, name, size - 1, color, gap=7)
+            if placed:
+                seen.add(name)
+                n += 1
+
+    def seas():
+        marine = _in_view(layer("ne_50m_geography_marine_polys"), view, ref_x)
+        marine = marine[marine["name_ja"].notna() & ~marine["featurecla"].isin(["river", "reef"])]
+        items = []
+        for name, rank, clip in zip(marine["name_ja"], marine["scalerank"], marine["clip"]):
+            touch = clip.intersects(near)
+            ok = rank <= (4 if detail else 2) or (touch and rank <= (5 if detail else 3))
+            if not ok or clip.area < view_area * 0.004:
+                continue
+            items.append((not touch, int(rank), -clip.area, name, clip))
+        n = 0
+        for _, rank, _, name, clip in sorted(items, key=lambda t: t[:3]):
+            if n >= (6 if detail else 5) or name in seen:
+                continue
+            p = clip.representative_point()
+            if lab.put(p.x, p.y, name, 9 if rank == 0 else 8, WATER_TEXT):
+                seen.add(name)
+                n += 1
+
+    def lake_names():
+        items = []
+        for name, clip in zip(lakes["name_ja"], lakes["clip"]):
+            if not isinstance(name, str):
+                continue
+            touch = clip.intersects(near)
+            if clip.area >= view_area * (0.0015 if touch else 0.004):
+                items.append((not touch, -clip.area, name, clip))
+        n = 0
+        for _, _, name, clip in sorted(items, key=lambda t: t[:2]):
+            if n >= (4 if detail else 2) or name in seen:
+                continue
+            p = clip.representative_point()
+            if lab.put(p.x, p.y, name, 7, WATER_TEXT):
+                seen.add(name)
+                n += 1
+
+    def peak_names(major):
+        for _, rank, _, name, elev, px, py in peak_draw:
+            if (rank == 1) != major or name in seen:
+                continue
+            if lab.put_beside(px, py, f"{name} {int(elev):,}m", 7.5, PEAK, gap=5):
+                ax.plot(px, py, marker="^", markersize=6, markerfacecolor=PEAK,
+                        markeredgecolor="#fff", markeredgewidth=0.7, zorder=8)
+                lab.block(px, py, 6)
+                seen.add(name)
+
+    def range_names():
+        regions = _in_view(layer("ne_50m_geography_regions_polys"), view, ref_x)
+        regions = regions[(regions["featurecla"] == "Range/mtn") & regions["name_ja"].notna()]
+        items = []
+        for name, rank, clip in zip(regions["name_ja"], regions["scalerank"], regions["clip"]):
+            touch = clip.intersects(near)
+            if rank <= (2 if detail else 1) or (touch and rank <= (3 if detail else 2)):
+                if clip.area >= view_area * 0.002:
+                    items.append((not touch, int(rank), -clip.area, name, clip))
+        n = 0
+        for _, _, _, name, clip in sorted(items, key=lambda t: t[:3]):
+            if n >= (3 if detail else 2) or name in seen:
+                continue
+            p = clip.representative_point()
+            if lab.put(p.x, p.y, name, 7.5, PEAK):
+                seen.add(name)
+                n += 1
+
+    def river_names():
+        for _, _, _, name, geom in river_list:
+            line = max(_parts2(geom), key=lambda q: q.length)
+            for frac in (0.5, 0.35, 0.65, 0.2, 0.8):
+                p = line.interpolate(frac, normalized=True)
+                if lab.put(p.x, p.y, name, 7, WATER_TEXT, va="bottom", dy=2):
+                    break
+
+    # 世界や大陸の最高峰は場所が1点に決まるので最初に置く（国名は置き場所に融通がきく）
+    peak_names(True)
+    countries(True, 9, "#3a3a3a", 14, 0.0)        # 隣接国
+    seas()
+    peak_names(False)
+    countries(False, 7.5, "#8a8a8a", 5 if detail else 9, 0.012 if detail else 0.004)
+    range_names()
+    lake_names()
+    river_names()
+    return lab
+
+
+def _parts2(geom):
+    """線の集まりを1本ずつに分ける。"""
+    return list(geom.geoms) if hasattr(geom, "geoms") else [geom]
+
+
 def _prepare_country(code):
     gdf = world()
     row = gdf[gdf[CODE_COL].str.upper() == code.upper()]
@@ -321,7 +628,7 @@ def _prepare_country(code):
         return None
     zoom, full, shifted, main = zoom_geometry(row.geometry.iloc[0])
     plot_gdf = _shifted_world(gdf, zoom.centroid.x) if shifted else gdf
-    return zoom, full, main, plot_gdf
+    return zoom, full, main, plot_gdf, (zoom.centroid.x if shifted else None)
 
 
 def _draw_country(ax, plot_gdf, full, main, extent, marker_ratio, marker_size):
@@ -335,7 +642,7 @@ def _draw_country(ax, plot_gdf, full, main, extent, marker_ratio, marker_size):
                 markerfacecolor=TARGET, markeredgecolor="#fff", markeredgewidth=1.2, zorder=5)
 
 
-def render_country_zoom(code, out_path, capital=None):
+def render_country_zoom(code, out_path, capital=None, names_ja=None):
     """国の拡大図: 形が分かるところまで寄る。データに国が無ければ False。
 
     capital は (首都の名前, 経度, 緯度)。渡すと首都の位置に印と名前を描く。
@@ -343,7 +650,7 @@ def render_country_zoom(code, out_path, capital=None):
     prep = _prepare_country(code)
     if prep is None:
         return False
-    zoom, full, main, plot_gdf = prep
+    zoom, full, main, plot_gdf, shift_x = prep
     x0, x1, y0, y1 = _extent_with_context(plot_gdf, code, zoom)
     if capital:
         name, clon, clat = capital
@@ -354,19 +661,16 @@ def render_country_zoom(code, out_path, capital=None):
         y0, y1 = min(y0, clat - 1.5), max(y1, clat + 1.5)
     fig, ax, extent = _figure(x0, x1, y0, y1)
     _draw_country(ax, plot_gdf, full, main, extent, 0.05, 10)
+    lab = _Labeler(fig, ax)
     if capital:
         ax.plot(clon, clat, marker="o", markersize=9, markerfacecolor="#fff",
-                markeredgecolor="#222", markeredgewidth=1.4, zorder=7)
+                markeredgecolor="#222", markeredgewidth=1.4, zorder=10)
         ax.plot(clon, clat, marker="o", markersize=3.2, markerfacecolor="#222",
-                markeredgecolor="none", zorder=8)
-        font = jp_font()
-        if font is not None:
-            # 名前は印の右に。右端に近ければ左に出す
-            right = (clon - extent[0]) / (extent[1] - extent[0]) < 0.7
-            dx = (extent[1] - extent[0]) * 0.035 * (1 if right else -1)
-            ax.text(clon + dx, clat, name, fontproperties=font, fontsize=11, color="#111",
-                    ha="left" if right else "right", va="center", zorder=8,
-                    path_effects=[pe.withStroke(linewidth=3, foreground="#fff")])
+                markeredgecolor="none", zorder=11)
+        lab.block(clon, clat, 8)
+        lab.put_beside(clon, clat, name, 11, "#111", gap=8)
+    lab.block(main.centroid.x, main.centroid.y, 4)
+    _annotate(fig, ax, plot_gdf, code, names_ja or {}, extent, full, shift_x, detail=True, labeler=lab)
     _save(fig, out_path)
     return True
 
@@ -376,7 +680,7 @@ def render_country_wide(code, names_ja, out_path):
     prep = _prepare_country(code)
     if prep is None:
         return False
-    zoom, full, main, plot_gdf = prep
+    zoom, full, main, plot_gdf, shift_x = prep
     base = _extent_with_context(plot_gdf, code, zoom)
     width = WIDE_MIN_DEG
     for _ in range(4):
@@ -388,7 +692,9 @@ def render_country_wide(code, names_ja, out_path):
     fig, ax, extent = _figure(x0, x1, y0, y1)
     _draw_country(ax, plot_gdf, full, main, extent, 0.08, 7)
     inset = _inset_rect(main.centroid.x, main.centroid.y, extent)
-    _draw_labels(ax, labels, jp_font(), avoid=inset)
+    lab = _Labeler(fig, ax, avoid=inset)
+    lab.block(main.centroid.x, main.centroid.y, 6)
+    _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, shift_x, detail=False, labeler=lab)
     _inset_world(fig, inset, main.centroid.x, main.centroid.y, highlight=code)
     _save(fig, out_path)
     return True
