@@ -9,6 +9,7 @@ site_id	source	photo	caption	component	copyright	certainty
 660	unesco	site_0660_0019	法起寺の三重塔	法起寺	© Ko Hon Chiu Vincent	medium
 660	unesco	site_0660_0015	白い幕を掛けた法隆寺の仏堂	法隆寺	© Ko Hon Chiu Vincent	medium
 660	unesco	site_0660_0016	築地塀が続く法隆寺の石畳の参道	法隆寺	© Ko Hon Chiu Vincent	medium
+660	commons	Horyu-ji36s3200.jpg	法隆寺東院の八角円堂 夢殿	夢殿		high
 661	unesco	site_0661_0015	石垣の上にそびえる大天守と小天守	大天守	© Ko Hon Chiu Vincent	high
 661	unesco	site_0661_0026	櫓や塀の屋根越しに見る天守群の全景	櫓・渡櫓27棟、門15棟、塀32棟	© Himeji City	high
 661	unesco	site_0661_0007	狭間のある白い土塀と見上げる天守	櫓・渡櫓27棟、門15棟、塀32棟	© OUR PLACE The World Heritage Collection	high
@@ -28,10 +29,16 @@ site_id	source	photo	caption	component	copyright	certainty
 688	unesco	site_0688_0016	龍安寺の石庭	龍安寺	© UNESCO	high
 688	unesco	site_0688_0058	池越しに見る東寺の五重塔	教王護国寺（東寺）	© Ko Hon Chiu Vincent	high
 688	unesco	site_0688_0072	二条城の唐門と二の丸御殿	二条城	© Kyoto City	high
+688	commons	Ginkaku-ji after being restored in 2008.jpg	慈照寺の銀閣（観音殿）と池	慈照寺の銀閣		high
+688	commons	Enryakuji Konponchudo04n4272.jpg	紅葉越しに見る延暦寺 根本中堂	延暦寺の根本中堂		high
+688	commons	Kyoto Shimogamo-jinja Romon 7.jpg	下鴨神社の朱塗りの楼門	下鴨神社の楼門		high
+688	commons	西本願寺唐門 20230814.jpg	極彩色の彫刻で飾る西本願寺の唐門	西本願寺の唐門		high
 734	unesco	site_0734_0003	高台から見下ろす荻町の合掌造り集落	荻町集落	© Ko Hon Chiu Vincent	high
 734	unesco	site_0734_0001	水田の向こうに並ぶ合掌造りの家			high
 734	unesco	site_0734_0017	大きな岩と碑の後ろに並ぶ合掌造りの家	相倉集落	© Ko Hon Chiu Vincent	medium
 734	unesco	site_0734_0007	縄で縛った合掌造りの屋根裏の木組み		© Ko Hon Chiu Vincent	high
+734	commons	Gokayama suganuma (cropped).JPG	上から見た菅沼の合掌造り集落	菅沼集落		high
+734	commons	Ainokura in Gokayama area.jpg	水田と合掌造りの相倉集落	相倉集落		high
 775	unesco	site_0775_0001	鉄骨のドームが残る原爆ドーム	原爆ドーム（旧広島県産業奨励館）	© UNESCO	high
 775	unesco	site_0775_0004	元安川の対岸から見た原爆ドーム	原爆ドーム（旧広島県産業奨励館）	© UNESCO	high
 775	unesco	site_0775_0013	原爆死没者慰霊碑と奥に見える原爆ドーム	平和記念公園とその周辺	© Federica Leone	high
@@ -40,48 +47,78 @@ site_id	source	photo	caption	component	copyright	certainty
 776	unesco	site_0776_0003	海上の朱塗りの社殿と背後の五重塔	摂社客神社（本殿・幣殿・拝殿・祓殿）	© UNESCO	medium
 776	unesco	site_0776_0027	朱塗りの柱が続く廻廊	東廻廊・西廻廊	© Ko Hon Chiu Vincent	high
 776	unesco	site_0776_0026	廻廊から見た反橋	能舞台・反橋・五重塔・多宝塔・豊国神社本殿（千畳閣）	© Ko Hon Chiu Vincent	high
+776	commons	Itsukushima Island, Mt Misen, Torii of Itsukushima Shrine and Ferry for Miyajima Route 001.jpg	海から見た宮島の弥山と大鳥居	弥山		high
 870	unesco	site_0870_0029	東大寺 大仏殿（金堂）の正面	東大寺	© UNESCO	high
 870	unesco	site_0870_0021	興福寺の五重塔	興福寺	© Federica Leone	high
 870	unesco	site_0870_0041	薬師寺の金堂と東塔・西塔	薬師寺	© Ko Hon Chiu Vincent	high
 870	unesco	site_0870_0027	春日大社の朱塗りの楼門と石灯籠	春日大社	© UNESCO	high
 870	unesco	site_0870_0038	東大寺の大仏（盧舎那仏坐像）	東大寺	© Ko Hon Chiu Vincent	high
+870	commons	Toshodai-ji, kondou.jpg	唐招提寺 金堂の正面	唐招提寺の金堂		high
+870	commons	Heijokyo Suzakumon 05.JPG	復元された平城宮跡の朱雀門	平城宮跡の朱雀門		high
+870	commons	Gango-ji Gokurakubo.jpg	奈良 元興寺極楽坊の本堂	元興寺極楽坊		high
 913	unesco	site_0913_0026	日光東照宮の陽明門（正面）	日光東照宮	© Ko Hon Chiu Vincent	high
 913	unesco	site_0913_0025	日光東照宮の唐門	日光東照宮	© Ko Hon Chiu Vincent	high
 913	unesco	site_0913_0014	日光東照宮の上神庫（想像の象の彫刻）	日光東照宮	© Ko Hon Chiu Vincent	high
 913	unesco	site_0913_0028	輪王寺大猷院の皇嘉門	日光山輪王寺	© Ko Hon Chiu Vincent	high
 913	unesco	site_0913_0013	日光東照宮の石鳥居	日光東照宮	© Ko Hon Chiu Vincent	high
+913	commons	Shinkyo Bridge over the Daiya River at Nikko, Japan.jpg	大谷川に架かる朱塗りの神橋	神橋		high
+913	commons	Futarasan Shrine (Nikko) haiden.JPG	日光二荒山神社の拝殿	二荒山神社		high
+913	commons	Sanbutsudo in Snow.jpg	雪の日光山輪王寺 三仏堂	輪王寺三仏堂		high
 972	unesco	site_0972_0010	首里城正殿（正面）	首里城跡	© Ko Hon Chiu Vincent	high
 972	unesco	site_0972_0003	今帰仁城跡の曲線を描く石垣	今帰仁城跡	© Ko Hon Chiu Vincent	medium
 972	unesco	site_0972_0001	識名園の池と御殿・六角堂	識名園		high
 972	unesco	site_0972_0009	今帰仁城跡の平郎門	今帰仁城跡	© Ko Hon Chiu Vincent	medium
+972	commons	Sangui (Triangle Rock) of Sefa-Utaki 2.jpg	斎場御嶽 三庫理の三角形の岩	斎場御嶽		high
+972	commons	Katsuren Castle ruins.jpg	丘の上に石垣が連なる勝連城跡	勝連城跡		high
+972	commons	Nakagusuku Castle25bs3104.jpg	中城城跡の郭と曲線を描く石垣	中城城跡		high
+972	commons	Zakimi Burg, äußerer Ring.jpg	座喜味城跡の石垣とアーチ門	座喜味城跡		high
+972	commons	Tamaudun01s3s4592.jpg	玉陵の墓室（琉球王家の陵墓）	玉陵		high
+972	commons	Sonohyan-utaki, Tor.jpg	園比屋武御嶽石門の正面	園比屋武御嶽石門		high
 1142	unesco	site_1142_0004	熊野古道中辺路の大門坂（杉並木の石段）	熊野参詣道 中辺路	© Wakayama Tourism Federation	high
 1142	unesco	site_1142_0006	桜が咲く吉野山	吉野山	© Nara Prefecture	high
 1142	unesco	site_1142_0001	伊勢路の獅子岩	熊野参詣道 伊勢路	© Mie Prefectural Board of Education	high
 1142	unesco	site_1142_0005	中辺路の牛馬童子像	熊野参詣道 中辺路	© Wakayama Tourism Federation	high
 1142	unesco	site_1142_0003	伊勢路・馬越峠の石畳道	熊野参詣道 伊勢路	© Mie Prefectural Board of Education	high
 1142	unesco	site_1142_0027	小辺路・果無集落の尾根道	熊野参詣道 小辺路	© Nara Prefecture	high
+1142	commons	Inside the Kumano Hongu Taisha.jpg	熊野本宮大社の社殿と参拝者	熊野本宮大社		high
+1142	commons	Nachikatsuura Seiganto-ji Three-Storied Pagoda & Nachi Falls 03.jpg	青岸渡寺の三重塔と那智大滝	那智大滝		high
+1142	commons	Shingu Kumano Hayatama-taisha Haiden Exterior 04.jpg	熊野速玉大社の朱塗りの拝殿	熊野速玉大社		high
+1142	commons	Konpon Daito, Koyasan (3811155264).jpg	高野山 壇上伽藍の根本大塔	金剛峯寺の壇上伽藍（根本大塔）		high
+1142	commons	Kinpusenji zaodo.jpg	吉野山 金峯山寺の蔵王堂	金峯山寺の蔵王堂		high
 1193	unesco	site_1193_0007	流氷にとまるオオワシ		© Sayaka Takabayashi	high
 1193	unesco	site_1193_0003	川に入るヒグマ		© UNESCO	high
 1193	unesco	site_1193_0005	海に浮かぶ流氷	知床半島の沿岸海域	© UNESCO	high
 1193	unesco	site_1193_0009	岩礫地に咲くシレトコスミレ		© Sayaka Takabayashi	high
 1193	unesco	site_1193_0002	岩礁に上がったトドの群れ	知床半島の沿岸海域	© UNESCO	high
+1193	commons	140829 Ichiko of Shiretoko Goko Lakes Hokkaido Japan01s5.jpg	知床五湖の一湖と知床連山	知床連山と知床五湖		high
+1193	commons	140829 Furepe Falls Shiretoko Hokkaido Japan02s3.jpg	断崖から流れ落ちるフレペの滝	フレペの滝		high
 1246	unesco	site_1246_0003	銀山柵内の公開坑道（間歩）の内部	銀山柵内	© Haruo Inoue	high
 1246	unesco	site_1246_0001	銀を積み出した港の入り江（空撮）		© PREC Institute Inc.	medium
 1246	unesco	site_1246_0002	港と港町を真上から見た航空写真		© PREC Institute Inc.	medium
+1246	commons	Iwami Ginzan Silver Mine, Ryugenji Mabu Mine Shaft 002.JPG	木立の中の龍源寺間歩の入口	龍源寺間歩		high
+1246	commons	180504 Omori of Iwami Ginzan Silver Mine Oda Shimane pref Japan02bs4.jpg	赤瓦の屋根が並ぶ大森の町並み	大森の町並み		high
+1246	commons	180505 Yunotsu of Iwami Ginzan Silver Mine Oda Shimane pref Japan01s5.jpg	入り江に面した温泉津の町並み	温泉津の町並み		high
+1246	commons	180504 Rakan-ji of Iwami Ginzan Silver Mine Oda Shimane pref Japan03s5.jpg	羅漢寺 五百羅漢を納める石窟	羅漢寺五百羅漢		high
 1277	unesco	site_1277_0001	中尊寺金色堂の内陣	中尊寺	© Chûson-ji	high
 1277	unesco	site_1277_0002	毛越寺の浄土庭園（大泉が池）	毛越寺	© Kawashima Printing Company	high
 1277	unesco	site_1277_0006	紅葉の中尊寺経蔵	中尊寺	© Kawashima Printing Company	high
 1277	unesco	site_1277_0020	池に中島が映る浄土庭園の遺跡		© Hiraizumi Cultural Heritage Center	low
 1277	unesco	site_1277_0004	毛越寺庭園の遣水	毛越寺	© Kawashima Printing Company	high
+1277	commons	Chuson-ji Konjiki-do 201806.jpg	中尊寺金色堂の覆堂と参道	中尊寺金色堂の覆堂		high
+1277	commons	Muryoko-in Ato 202211a.jpg	無量光院跡の池と中島	無量光院跡		high
 1362	unesco	site_1362_0001	父島列島の入り組んだ海岸と島々		© Japan Wildlife Research Center	high
 1362	unesco	site_1362_0027	葉の上のカタマイマイの一種（固有の陸貝）		© Japan Ministry of the Environment	high
 1362	unesco	site_1362_0033	兄島の乾性低木林	兄島	© Japan Ministry of the Environment	high
 1362	unesco	site_1362_0010	海を泳ぐイルカの群れ		© Froschmann	high
 1362	unesco	site_1362_0024	固有植物シマギョクシンカの花		© Japan Ministry of the Environment	medium
+1362	commons	Ogasawara minamijima.jpg	南島の扇池と白い砂浜	南島の扇池		high
 1418	unesco	site_1418_0006	湖面に映る逆さ富士	富士山域	© Policy Planning Office, Minobu Town	medium
 1418	unesco	site_1418_0005	富士山本宮浅間大社の社殿	富士山本宮浅間大社	© PREC Institute Inc.	high
 1418	unesco	site_1418_0007	上空から見た河口湖と富士山	河口湖	© PREC Institute Inc.	high
 1418	unesco	site_1418_0008	茶畑越しの富士山		© Shizuoka Prefectural Tourism Association	high
+1418	commons	Mount Fuji and Miho no Matsubara 20170211-6.jpg	三保松原の海岸から望む富士山	三保松原		high
+1418	commons	N2 Shiraito Falls 2.jpg	幾筋もの水が落ちる白糸ノ滝	白糸ノ滝		high
+1418	commons	Oshino-Hakkai-Nakaike.jpg	忍野八海の池と茅葺き屋根、富士山	忍野八海		high
 1449	unesco	site_1449_0010	富岡製糸場の東置繭所（正面のアーチ）	富岡製糸場	© Gunma Prefecture	high
 1449	unesco	site_1449_0012	富岡製糸場の繰糸所（越屋根のある煉瓦の建物）	富岡製糸場	© Gunma Prefecture	medium
 1449	unesco	site_1449_0006	田島弥平旧宅（屋根に櫓のある養蚕農家）	田島弥平旧宅	© Gunma Prefecture	medium
@@ -93,12 +130,18 @@ site_id	source	photo	caption	component	copyright	certainty
 1484	unesco	site_1484_0015	官営八幡製鐵所 旧本事務所	官営八幡製鐵所	© Kitakyushu City	high
 1484	unesco	site_1484_0001	旧集成館の旧鹿児島紡績所技師館（異人館）	旧集成館	© Kagoshima City	high
 1484	unesco	site_1484_0007	三菱長崎造船所 占勝閣	三菱長崎造船所 占勝閣	© Mitsubisi Heavy Industries, Ltd. Nagasaki Shipyard & Machinery Works	high
+1484	commons	萩反射炉 02.jpg	石積みの煙突が残る萩反射炉	萩反射炉		high
+1484	commons	松下村塾.jpg	萩 松陰神社境内の松下村塾	松下村塾		high
+1484	commons	Glover House, Nagasaki, 20240814 1727 3543.jpg	長崎 旧グラバー住宅の正面	旧グラバー住宅		high
+1484	commons	Mitsubishi Nagasaki Giant Cantilever Crane.jpg	長崎造船所のジャイアント・カンチレバークレーン	ジャイアント・カンチレバークレーン		high
+1484	commons	Hashino-sanbankouroato.jpg	橋野鉄鉱山 三番高炉跡の石組み	橋野鉄鉱山の高炉跡		high
 1321	unesco	site_1321_0020	サヴォア邸の外観	サヴォア邸と庭師小屋	© FLC/ADAGP	high
 1321	unesco	site_1321_0036	ロンシャンの礼拝堂の外観	ロンシャンの礼拝堂	© AONDH	high
 1321	unesco	site_1321_0027	マルセイユのユニテ・ダビタシオン東面	マルセイユのユニテ・ダビタシオン	© FLC/ADAGP	high
 1321	unesco	site_1321_0043	ラ・トゥーレットの修道院の外観	ラ・トゥーレットの修道院	© FLC/ADAGP	high
 1321	unesco	site_1321_0039	チャンディガールの議会棟	チャンディガールのキャピトル・コンプレックス	© FLC/ADAGP	high
 1321	unesco	site_1321_0003	ラ・ロッシュ＝ジャンヌレ邸の外観	ラ・ロッシュ＝ジャンヌレ邸	© FLC/ADAGP	high
+1321	commons	National museum of western art05s3200.jpg	国立西洋美術館 本館の外観	国立西洋美術館		high
 1535	unesco	site_1535_0034	海上から見た沖ノ島	沖ノ島	© Preservation and Utilization Council of the Sacred Island of Okinoshima and the Associated Sites in the Munakata Region	medium
 1535	unesco	site_1535_0011	宗像大社辺津宮の本殿と拝殿	宗像大社辺津宮	© World Heritage Promotion Committee	high
 1535	unesco	site_1535_0002	大島の沖津宮遙拝所	宗像大社沖津宮遙拝所	© World Heritage Promotion Committee	high
@@ -111,6 +154,9 @@ site_id	source	photo	caption	component	copyright	certainty
 1495	unesco	site_1495_0011	久賀島の旧五輪教会堂	久賀島の集落	© Nagasaki Préfecture	high
 1495	unesco	site_1495_0008	野崎島の野首集落跡と旧野首教会	野崎島の集落跡	© Nagasaki Préfecture	high
 1495	unesco	site_1495_0001	原城跡の空撮	原城跡	© Nagasaki Préfecture	high
+1495	commons	Sakitsu Smakusa6.JPG	漁村の家並みに立つ﨑津教会	﨑津集落		high
+1495	commons	Kashiragashima Church.JPG	石造りの頭ヶ島天主堂	頭ヶ島天主堂		high
+1495	commons	黒島天主堂(2023年1月).jpg	煉瓦造りの黒島天主堂	黒島天主堂		high
 1593	unesco	site_1593_0005	仁徳天皇陵古墳（大仙古墳）の空撮	仁徳天皇陵古墳（大仙古墳）	© Sakai City Government	high
 1593	unesco	site_1593_0008	履中天皇陵古墳の空撮（紅葉の時期）	履中天皇陵古墳（上石津ミサンザイ古墳）	© Sakai City Government	high
 1593	unesco	site_1593_0004	秋のニサンザイ古墳（地上から）	ニサンザイ古墳（土師ニサンザイ古墳）	© Toshiyuki Yasuda	high
@@ -121,12 +167,16 @@ site_id	source	photo	caption	component	copyright	certainty
 1574	unesco	site_1574_0009	ノグチゲラ	沖縄島北部	© MOEJ	high
 1574	unesco	site_1574_0010	アマミイシカワガエル	奄美大島	© MOEJ	high
 1574	unesco	site_1574_0001	奄美大島の常緑広葉樹林	奄美大島	© Ministry of the Environment of Japan (MOEJ)	high
+1574	commons	Pentalagus furnessi 387708672.jpg	夜の林道のアマミノクロウサギ	アマミノクロウサギ		high
+1574	commons	Iriomote cat 2.jpg	見上げるイリオモテヤマネコ	イリオモテヤマネコ		high
 1632	unesco	site_1632_0004	三内丸山遺跡の大型掘立柱建物と大型竪穴建物（復元）	三内丸山遺跡	© Sannai Maruyama Jomon Culture Center	high
 1632	unesco	site_1632_0012	大湯環状列石の配石（立石と組石）	大湯環状列石	© Jomon Prehistoric Sites World Cultural Heritage Registration Promotion Headquarters	high
 1632	unesco	site_1632_0010	小牧野遺跡の環状列石（真上からの空撮）	小牧野遺跡	© Jomon Prehistoric Sites World Cultural Heritage Registration Promotion Headquarters	high
 1632	unesco	site_1632_0013	大森勝山遺跡の環状列石と岩木山	大森勝山遺跡	© Hirosaki City Board of Education	high
 1632	unesco	site_1632_0019	是川石器時代遺跡の赤い漆塗りの土器	是川石器時代遺跡	© Hachinohe City Board of Education	high
 1632	unesco	site_1632_0008	御所野遺跡の円筒土器	御所野遺跡	© Ichinohe Town Board of Education	high
+1632	commons	亀ヶ岡遺跡出土 遮光器土偶.JPG	亀ヶ岡遺跡出土の遮光器土偶	亀ヶ岡石器時代遺跡		high
+1632	commons	Isedotai Site 2021b.jpg	伊勢堂岱遺跡の環状列石と山並み	伊勢堂岱遺跡		high
 1698	unesco	site_1698_0016	相川金銀山の道遊の割戸（西から）	相川金銀山	© Niigata Prefecture	high
 1698	unesco	site_1698_0023	相川の鐘楼（時を知らせた鐘つき堂）	相川金銀山	© Sado City	medium
 1698	unesco	site_1698_0029	佐渡奉行所跡の製錬炉の遺構	相川金銀山	© Sado City	high
@@ -138,3 +188,7 @@ site_id	source	photo	caption	component	copyright	certainty
 1757	unesco	site_1757_0012	藤原宮跡の空撮（北西から）	藤原宮跡	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
 1757	unesco	site_1757_0004	寺院跡の塔の基壇に立つ十三重石塔		© Nara Prefecture (World Heritage Office, Regional Development Department)	low
 1757	unesco	site_1757_0001	飛鳥宮跡の空撮（南から）	飛鳥宮跡	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
+1757	commons	Takamatsuzuka 2014.JPG	整備された高松塚古墳の墳丘	高松塚古墳		high
+1757	commons	Kitora 201611a.jpg	キトラ古墳の墳丘と標柱	キトラ古墳		high
+1757	commons	Takamat1.jpg	高松塚古墳壁画 西壁女子群像	高松塚古墳壁画		high
+1757	commons	NoguchiObo TenmuJito-ryo 201909b.jpg	天武・持統天皇陵（野口王墓古墳）	天武・持統天皇陵		high
