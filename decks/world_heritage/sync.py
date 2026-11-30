@@ -59,7 +59,8 @@ def load_unesco(refresh=False):
         _download(UNESCO_JSON, jpath)
     if refresh or not xpath.exists():
         _download(UNESCO_XML, xpath)
-    # 新しい公開データでは登録基準が抜けている遺産があるので、古い XML の一覧で補う
+    # 新しい公開データ（JSON）は登録基準の (vi) が全件で抜けている（原爆ドームは空になる）。
+    # XML の一覧には入っているので、XML にある遺産は XML の値を採り、無い遺産だけ JSON の値を使う
     xml_criteria = {r.findtext("id_number"): (r.findtext("criteria_txt") or "")
                     for r in ET.parse(xpath).getroot().findall("row")}
     out = {}
@@ -78,7 +79,7 @@ def load_unesco(refresh=False):
             "countries": ",".join(c.lower() for c in (x.get("iso_codes") or [])),
             "category": CATEGORY_JA.get(x.get("category"), ""),
             "year": str(x.get("date_inscribed") or ""),
-            "criteria": x.get("criteria_txt") or xml_criteria.get(sid, ""),
+            "criteria": xml_criteria.get(sid) or x.get("criteria_txt") or "",
             "danger": "1" if str(x.get("danger")).lower() in ("true", "1") else "",
             "lat": f'{point["lat"]:.4f}' if point else "",
             "lon": f'{point["lon"]:.4f}' if point else "",
