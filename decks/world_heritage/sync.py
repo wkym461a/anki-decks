@@ -31,12 +31,14 @@ UNESCO_XML = "https://whc.unesco.org/en/list/xml/"
 USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"
 
 COLUMNS = ["id", "name_ja", "name_en", "countries", "category", "year", "criteria", "danger",
-           "lat", "lon", "summary", "note", "photo", "sources", "checked"]
+           "lat", "lon", "summary", "note", "photo", "sources", "checked", "points", "components_note"]
 COMMENT = (
     "世界遺産の生データ（正本）。直すのはこのファイル。1行が1件、id はユネスコの登録番号。\n"
     "name_ja=検定の公式テキストの表記 / countries=所在国の ISO コード（複数はカンマ区切り）\n"
     "danger=危機遺産なら 1 / photo=Wikimedia Commons のファイル名 / summary・note は <br> で改行\n"
     "checked=名前と経緯を公式テキストで確かめた日付（空は未確認）\n"
+    "points=覚えておきたいこと（<br> 区切りで箇条書き）/ components_note=構成資産の数え方の一言\n"
+    "構成資産の一覧は components.tsv、調べた出どころは sources.tsv\n"
     "name_en〜lon の空欄は sync.py がユネスコのデータから埋める"
 )
 CATEGORY_JA = {"Cultural": "文化遺産", "Natural": "自然遺産", "Mixed": "複合遺産"}

@@ -2,6 +2,8 @@
    直すのはこのファイルだけ。ビルドすると全デッキのカードに効く。 */
 
 .card {
+  --ans: #c2410c;          /* 問いの答えにあたる欄の色 */
+  --ans-bg: #fdecd8;       /* その下地 */
   margin: 0;
   padding: 12px;
   background: #f3f1ec;
@@ -68,6 +70,35 @@
 .s-notes-h { font-size: 0.8em; color: #7b7f86; margin-bottom: 2px; }
 .s-notes ul { margin: 0; padding-left: 1.2em; }
 .s-notes li { margin: 3px 0; line-height: 1.55; }
+/* 構成資産の一覧。見出し（地域など）ごとに、名前・場所・概要を並べる */
+.s-comp { margin-top: 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid #ebe7de; }
+.s-comp-note { font-size: 0.9em; font-weight: 700; margin-bottom: 4px; }
+.s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
+            font-size: 0.8em; font-weight: 700; break-after: avoid; }
+.s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
+.s-comp li { margin: 2px 0; line-height: 1.45; font-size: 0.9em; break-inside: avoid; }
+.s-comp .c-name { font-weight: 700; }
+.s-comp .c-place { margin-left: 6px; color: #7b7f86; font-size: 0.85em; }
+.s-comp .c-desc { display: block; color: #4a4f57; font-size: 0.88em; }
+
+/* ---- 答えの強調 ----
+   裏面はどの問い方でも同じスライドなので、問いの答えにあたる欄だけ色を付ける。
+   問い方ごとの枠（ans-◯◯。deck.toml の answer）の中で、対応する欄（a-◯◯）に効く。 */
+.ans-name .a-name, .ans-capital .a-capital {
+  color: var(--ans);
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);  /* 下半分に蛍光ペン風の下地 */
+  display: inline; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
+/* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
+.ans-summary .s-row.a-summary {
+  background: var(--ans-bg); border-top-color: transparent;
+  border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
+}
+.ans-summary .s-row.a-summary dt { color: var(--ans); font-weight: 700; }
+.ans-summary .s-row.a-summary + .s-row { border-top-color: transparent; }
+
 /* 行の中に置く図（首都の位置を描いた拡大図など） */
 .s-rowfig { margin: 6px 0 4px; }
 .s-rowfig img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 6px; }
@@ -90,6 +121,8 @@
   .s-fig.flag + .s-fig.map img { height: auto; }
   .s-cols { flex-direction: row; gap: 24px; }
   .s-col  { flex: 1 1 0; }
+  .s-comp-body { columns: 2; column-gap: 28px; }
+  .s-comp-body > .s-comp-g:first-child { margin-top: 0; }
 }
 
 /* ---- 表面: 問い ---- */
@@ -101,8 +134,13 @@
 
 /* ---- 夜間モード（Anki が付ける印に合わせる） ---- */
 .card.nightMode, .card.night_mode, .nightMode .card, .night_mode .card {
+  --ans: #ffa94d; --ans-bg: #4a3520;
   background: #1d1f23; color: #e6e3dc;
 }
+.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
+.nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
+.nightMode .s-comp-g, .night_mode .s-comp-g { background: #3d4149; }
+.nightMode .s-comp .c-desc, .night_mode .s-comp .c-desc { color: #c2c0b8; }
 .nightMode .slide, .night_mode .slide, .nightMode .q, .night_mode .q {
   background: #2a2d33; border-color: #3d4149;
 }

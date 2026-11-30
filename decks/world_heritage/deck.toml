@@ -10,16 +10,19 @@ back = "back.html"
 fields = [
   "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
   "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
+  "Points", "Components",
 ]
 
 [[templates]]
 name = "写真→名前"
 front = "front_photo.html"
 deck = "写真→名前"      # カードは「世界遺産::写真→名前」に入る
+answer = ["name"]        # 裏面で強調する欄（back.html の a-name）。問いの答えにあたるもの
 deck_id = 1764381211
 
 [[templates]]
 name = "名前→国・経緯"
 front = "front_name.html"
 deck = "名前→国・経緯"
+answer = ["country", "summary"]
 deck_id = 1764381212

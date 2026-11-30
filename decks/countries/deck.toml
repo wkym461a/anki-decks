@@ -17,10 +17,12 @@ fields = [
 name = "国旗→国名"
 front = "front_flag.html"
 deck = "国旗"            # カードは「世界の国::国旗」に入る
+answer = ["name"]        # 裏面で強調する欄（back.html の a-name）。問いの答えにあたるもの
 deck_id = 1764381111
 
 [[templates]]
 name = "国名→首都"
 front = "front_name.html"
 deck = "首都"
+answer = ["capital"]
 deck_id = 1764381112

@@ -37,6 +37,22 @@ def load_config(deck_dir):
     return config
 
 
+def back_html(config, template):
+    """その問い方の裏面。中身は共通のスライドで、問いの答えにあたる欄だけ強調する。
+
+    deck.toml の templates に answer = ["name"] のように書くと、スライド全体が
+    class="ans-name" の枠に入る。スライドの側で class="a-name" を付けた欄が、
+    slide.css の決まりで強調される（どの欄が答えかは問い方ごとに違うため）。
+    """
+    answer = template.get("answer") or []
+    if isinstance(answer, str):
+        answer = [answer]
+    if not answer:
+        return config["back_html"]
+    classes = " ".join(f"ans-{a}" for a in answer)
+    return f'<div class="{classes}">\n{config["back_html"]}</div>\n'
+
+
 def img(filename, path=None):
     """<img> タグを作る。path（PNG の実ファイル）を渡すと、元の画像の幅と高さを書き込む。
 
@@ -70,7 +86,7 @@ def build(config, notes):
     model = genanki.Model(
         config["model_id"], config["model_name"],
         fields=[{"name": n} for n in config["fields"]],
-        templates=[{"name": t["name"], "qfmt": t["front_html"], "afmt": config["back_html"]}
+        templates=[{"name": t["name"], "qfmt": t["front_html"], "afmt": back_html(config, t)}
                    for t in config["templates"]],
         css=config["css"],
     )
@@ -125,13 +141,23 @@ def write_preview(config, notes):
     for n in notes:
         warn = f'<span class="pv-warn">{html.escape(n["warn"])}</span>' if n.get("warn") else ""
         parts.append(f'<h2 class="pv-h" id="n-{html.escape(str(n["id"]))}">{html.escape(str(n["id"]))} {warn}</h2>')
+        backs = []  # 裏面は答えの強調だけが問い方ごとに違う。同じものは1回だけ出す
         for t in config["templates"]:
             front = render(t["front_html"], n["fields"])
-            if front.strip():
-                parts.append(f'<div class="pv-cap">表: {html.escape(t["name"])}</div>'
-                             f'<div class="card">{fix(front)}</div>')
-        parts.append('<div class="pv-cap">裏（共通）</div>'
-                     f'<div class="card">{fix(render(config["back_html"], n["fields"]))}</div>')
+            if not front.strip():
+                continue
+            parts.append(f'<div class="pv-cap">表: {html.escape(t["name"])}</div>'
+                         f'<div class="card">{fix(front)}</div>')
+            back = fix(render(back_html(config, t), n["fields"]))
+            for b in backs:
+                if b[1] == back:
+                    b[0].append(t["name"])
+                    break
+            else:
+                backs.append(([t["name"]], back))
+        for names, back in backs:
+            parts.append(f'<div class="pv-cap">裏: {html.escape("、".join(names))}</div>'
+                         f'<div class="card">{back}</div>')
     page = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

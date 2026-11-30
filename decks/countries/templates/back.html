@@ -1,5 +1,5 @@
 <div class="slide">
-  <div class="s-title">{{Name}}</div>
+  <div class="s-title a-name">{{Name}}</div>
   <div class="s-en">{{#NativeName}}<span class="s-native">{{NativeName}}</span>{{/NativeName}}<span>{{NameEn}}</span></div>
   <div class="s-sub">{{#Region}}<span class="tag">{{Region}}</span>{{/Region}}</div>
   <div class="s-figs">
@@ -8,7 +8,7 @@
   </div>
   <div class="s-cols">
     <dl class="s-facts s-col">
-      {{#Capital}}<div class="s-row"><dt>首都</dt><dd><div class="s-big">{{Capital}}</div>{{#Note}}<div class="s-small">{{Note}}</div>{{/Note}}{{#MapZoom}}<div class="s-rowfig map">{{MapZoom}}</div>{{/MapZoom}}</dd></div>{{/Capital}}
+      {{#Capital}}<div class="s-row"><dt>首都</dt><dd><div class="s-big a-capital">{{Capital}}</div>{{#Note}}<div class="s-small">{{Note}}</div>{{/Note}}{{#MapZoom}}<div class="s-rowfig map">{{MapZoom}}</div>{{/MapZoom}}</dd></div>{{/Capital}}
       {{^Capital}}{{#MapZoom}}<div class="s-row"><dt>拡大図</dt><dd><div class="s-rowfig map">{{MapZoom}}</div></dd></div>{{/MapZoom}}{{/Capital}}
     </dl>
     <dl class="s-facts s-col">

@@ -7,7 +7,9 @@
 写真は sites.tsv の photo 列（Wikimedia Commons のファイル名）から取り、credits.tsv に出どころを残す。
 """
 import argparse
+import html
 import sys
+import urllib.parse
 from pathlib import Path
 
 DECK_DIR = Path(__file__).resolve().parent
@@ -20,6 +22,49 @@ import sync  # noqa: E402
 PHOTO_WIDTH = 960
 
 
+def bullets(text):
+    """<br> 区切りの文を箇条書きにする。"""
+    items = [t.strip() for t in text.split("<br>") if t.strip()]
+    return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
+
+
+def components_html(note, rows):
+    """構成資産の一覧。rows は components.tsv のその遺産の行（並びは TSV の順）。"""
+    if not rows and not note:
+        return ""
+    out = [f'<div class="s-comp-note">{html.escape(note)}</div>'] if note else []
+    out.append('<div class="s-comp-body">')
+    group, open_ = None, False
+    for r in rows:
+        if r["group"] != group or not open_:
+            if open_:
+                out.append("</ul>")
+            group = r["group"]
+            if group:
+                out.append(f'<div class="s-comp-g">{html.escape(group)}</div>')
+            out.append("<ul>")
+            open_ = True
+        place = f'<span class="c-place">{html.escape(r["place"])}</span>' if r["place"] else ""
+        desc = f'<span class="c-desc">{html.escape(r["desc"])}</span>' if r["desc"] else ""
+        out.append(f'<li><span class="c-name">{html.escape(r["name"])}</span>{place}{desc}</li>')
+    if open_:
+        out.append("</ul>")
+    out.append("</div>")
+    return "".join(out)
+
+
+def source_line(sid, urls):
+    """出典の行。ユネスコのページと、調べた出どころのサイト名（同じサイトは1回）を並べる。"""
+    hosts = []
+    for u in urls:
+        host = urllib.parse.urlsplit(u).hostname or ""
+        host = host.removeprefix("www.")
+        if host and host != "whc.unesco.org" and host not in hosts:
+            hosts.append(host)
+    line = f"ユネスコ世界遺産センター whc.unesco.org/en/list/{sid}"
+    return line + ("、" + "、".join(hosts) if hosts else "")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
@@ -30,6 +75,11 @@ def main():
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
     notes = []
+    components, sources = {}, {}
+    for c in data.read_tsv(DECK_DIR / "components.tsv"):
+        components.setdefault(c["site_id"], []).append(c)
+    for s in data.read_tsv(DECK_DIR / "sources.tsv"):
+        sources.setdefault(s["site_id"], []).append(s["url"])
 
     for r in data.read_tsv(DECK_DIR / "sites.tsv"):
         sid = r["id"]
@@ -57,7 +107,7 @@ def main():
 
         warn = []
         if not r["checked"]:
-            warn.append("名前・経緯が未確認")
+            warn.append("名前・経緯・要点・構成資産が未確認")
         if not photo:
             warn.append("写真なし")
         notes.append({
@@ -76,7 +126,9 @@ def main():
                 "Photo": deck.img(photo),
                 "Map": deck.img(map_name),
                 "PhotoCredit": media.credit_line(photo) if photo else "",
-                "Source": r["sources"] or f"ユネスコ世界遺産センター whc.unesco.org/en/list/{sid}",
+                "Source": r["sources"] or source_line(sid, sources.get(sid, [])),
+                "Points": bullets(r.get("points", "")),
+                "Components": components_html(r.get("components_note", ""), components.get(sid, [])),
             },
             "tags": [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t],
             "media": files,
