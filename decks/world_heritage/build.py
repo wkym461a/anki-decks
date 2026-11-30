@@ -33,7 +33,11 @@ def components_html(note, rows):
     if not rows and not note:
         return ""
     out = [f'<div class="s-comp-note">{html.escape(note)}</div>'] if note else []
-    out.append('<div class="s-comp-body">')
+    if not rows:
+        return "".join(out)
+    # 一覧は長いので折りたたんでおき、見出しを押すと開く
+    out.append(f'<details class="s-comp-fold"><summary>一覧を開く（{len(rows)}件）</summary>'
+               '<div class="s-comp-body">')
     group, open_ = None, False
     for r in rows:
         if r["group"] != group or not open_:
@@ -49,7 +53,7 @@ def components_html(note, rows):
         out.append(f'<li><span class="c-name">{html.escape(r["name"])}</span>{place}{desc}</li>')
     if open_:
         out.append("</ul>")
-    out.append("</div>")
+    out.append("</div></details>")
     return "".join(out)
 
 

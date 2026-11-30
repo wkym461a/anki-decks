@@ -73,6 +73,15 @@
 /* 構成資産の一覧。見出し（地域など）ごとに、名前・場所・概要を並べる */
 .s-comp { margin-top: 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid #ebe7de; }
 .s-comp-note { font-size: 0.9em; font-weight: 700; margin-bottom: 4px; }
+/* 一覧は折りたたみ（<details>）。見出しを押すと開く。開いている間は見出しの字を「閉じる」に替える */
+.s-comp-fold > summary {
+  display: inline-block; margin-top: 2px; padding: 3px 12px; border-radius: 999px;
+  background: #ece7db; font-size: 0.85em; cursor: pointer; list-style: none; user-select: none;
+}
+.s-comp-fold > summary::-webkit-details-marker { display: none; }
+.s-comp-fold > summary::before { content: "＋ "; }
+.s-comp-fold[open] > summary::before { content: "－ "; }
+.s-comp-fold[open] > summary { margin-bottom: 6px; }
 .s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
             font-size: 0.8em; font-weight: 700; break-after: avoid; }
 .s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
@@ -139,7 +148,8 @@
 }
 .nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
 .nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
-.nightMode .s-comp-g, .night_mode .s-comp-g { background: #3d4149; }
+.nightMode .s-comp-g, .night_mode .s-comp-g,
+.nightMode .s-comp-fold > summary, .night_mode .s-comp-fold > summary { background: #3d4149; }
 .nightMode .s-comp .c-desc, .night_mode .s-comp .c-desc { color: #c2c0b8; }
 .nightMode .slide, .night_mode .slide, .nightMode .q, .night_mode .q {
   background: #2a2d33; border-color: #3d4149;
