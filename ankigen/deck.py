@@ -21,9 +21,9 @@ BUILD_DIR = ROOT / "build"
 SHARED_CSS = Path(__file__).resolve().parent / "slide.css"
 
 
-def load_config(deck_dir):
+def load_config(deck_dir, name="deck.toml"):
     deck_dir = Path(deck_dir)
-    config = tomllib.loads((deck_dir / "deck.toml").read_text(encoding="utf-8"))
+    config = tomllib.loads((deck_dir / name).read_text(encoding="utf-8"))
     tdir = deck_dir / "templates"
     config["back_html"] = (tdir / config["back"]).read_text(encoding="utf-8")
     for t in config["templates"]:
@@ -81,8 +81,26 @@ class _Note(genanki.Note):
             cursor.execute("UPDATE cards SET did = ? WHERE nid = ? AND ord = ?", (did, note_id, ord_))
 
 
-def build(config, notes):
-    """notes は [{"id": ..., "fields": {欄名: 値}, "media": [ファイルのパス], "warn": 注意書き}]。"""
+def build(config, notes, extra=()):
+    """notes は [{"id": ..., "fields": {欄名: 値}, "media": [ファイルのパス], "warn": 注意書き}]。
+
+    extra は [(設定, ノートの一覧)]。同じ .apkg に入れる、別のノートの型（1件の単位が違うカード用。
+    世界遺産の「構成資産1件が1ノート」など）。親デッキは config のものを使い、サブデッキだけ足す。
+    """
+    deck = genanki.Deck(config["deck_id"], config["deck_name"])
+    subdecks, media, count = [], [], [0, 0]
+    for c, ns in [(config, notes)] + list(extra):
+        _add_notes(c, ns, deck, config["deck_name"], subdecks, media, count)
+    BUILD_DIR.mkdir(exist_ok=True)
+    out = BUILD_DIR / config["output"]
+    genanki.Package([deck] + subdecks, media_files=sorted(set(media))).write_to_file(out)
+    print(f"{count[0]} ノート / {count[1]} カード → {out}")
+    preview = write_preview(config, notes, extra)
+    print(f"確認用ページ → {preview}")
+    return out
+
+
+def _add_notes(config, notes, deck, deck_name, subdecks, media, count):
     model = genanki.Model(
         config["model_id"], config["model_name"],
         fields=[{"name": n} for n in config["fields"]],
@@ -90,15 +108,13 @@ def build(config, notes):
                    for t in config["templates"]],
         css=config["css"],
     )
-    deck = genanki.Deck(config["deck_id"], config["deck_name"])
     # 問い方に deck（サブデッキ名）と deck_id があれば、そのカードは「親::サブ」に入れる。
     # 親デッキを選べば全部まとめて、サブデッキを選べばその問い方だけ学習できる。
-    subdecks, card_decks = [], {}
+    card_decks = {}
     for i, t in enumerate(config["templates"]):
         if t.get("deck"):
-            subdecks.append(genanki.Deck(t["deck_id"], f'{config["deck_name"]}::{t["deck"]}'))
+            subdecks.append(genanki.Deck(t["deck_id"], f'{deck_name}::{t["deck"]}'))
             card_decks[i] = t["deck_id"]
-    media = []
     for n in notes:
         unknown = set(n["fields"]) - set(config["fields"])
         if unknown:
@@ -112,14 +128,8 @@ def build(config, notes):
         note.card_decks = card_decks
         deck.add_note(note)
         media += [str(p) for p in n.get("media", [])]
-    BUILD_DIR.mkdir(exist_ok=True)
-    out = BUILD_DIR / config["output"]
-    genanki.Package([deck] + subdecks, media_files=sorted(set(media))).write_to_file(out)
-    cards = sum(len(note.cards) for note in deck.notes)
-    print(f"{len(deck.notes)} ノート / {cards} カード → {out}")
-    preview = write_preview(config, notes)
-    print(f"確認用ページ → {preview}")
-    return out
+        count[0] += 1
+        count[1] += len(note.cards)
 
 
 # ---- 確認用ページ（Anki に入れる前に、表と裏の見た目と中身を一覧で確かめる） ----
@@ -134,30 +144,41 @@ def render(template, fields):
     return re.sub(r"\{\{([^#^/}][^}]*)\}\}", lambda m: str(fields.get(m.group(1), "")), out)
 
 
-def write_preview(config, notes):
+def write_preview(config, notes, extra=()):
     media_rel = "../decks/" + config["dir"].name + "/media/"
     fix = lambda s: s.replace('src="', f'src="{media_rel}')  # noqa: E731
     parts = []
-    for n in notes:
-        warn = f'<span class="pv-warn">{html.escape(n["warn"])}</span>' if n.get("warn") else ""
-        parts.append(f'<h2 class="pv-h" id="n-{html.escape(str(n["id"]))}">{html.escape(str(n["id"]))} {warn}</h2>')
-        backs = []  # 裏面は答えの強調だけが問い方ごとに違う。同じものは1回だけ出す
-        for t in config["templates"]:
-            front = render(t["front_html"], n["fields"])
-            if not front.strip():
-                continue
-            parts.append(f'<div class="pv-cap">表: {html.escape(t["name"])}</div>'
-                         f'<div class="card">{fix(front)}</div>')
-            back = fix(render(back_html(config, t), n["fields"]))
-            for b in backs:
-                if b[1] == back:
-                    b[0].append(t["name"])
-                    break
-            else:
-                backs.append(([t["name"]], back))
-        for names, back in backs:
-            parts.append(f'<div class="pv-cap">裏: {html.escape("、".join(names))}</div>'
-                         f'<div class="card">{back}</div>')
+    total = len(notes) + sum(len(ns) for _, ns in extra)
+    for config_, n in [(config, n) for n in notes] + [(c, n) for c, ns in extra for n in ns]:
+        _preview_note(config_, n, parts, fix)
+    return _preview_page(config, total, parts)
+
+
+def _preview_note(config, n, parts, fix):
+    warn = f'<span class="pv-warn">{html.escape(n["warn"])}</span>' if n.get("warn") else ""
+    parts.append(f'<h2 class="pv-h" id="n-{html.escape(str(n["id"]))}">{html.escape(str(n["id"]))} {warn}</h2>')
+    backs = []  # 裏面は答えの強調だけが問い方ごとに違う。同じものは1回だけ出す
+    for t in config["templates"]:
+        fields = dict(n["fields"], Card=t["name"])  # {{Card}}（問い方の名前）も Anki と同じに出す
+        front = render(t["front_html"], fields)
+        if not front.strip():
+            continue
+        parts.append(f'<div class="pv-cap">表: {html.escape(t["name"])}</div>'
+                     f'<div class="card">{fix(front)}</div>')
+        back = fix(render(back_html(config, t), fields))
+        for b in backs:
+            if b[1] == back:
+                b[0].append(t["name"])
+                break
+        else:
+            backs.append(([t["name"]], back))
+    for names, back in backs:
+        parts.append(f'<div class="pv-cap">裏: {html.escape("、".join(names))}</div>'
+                     f'<div class="card">{back}</div>')
+
+
+
+def _preview_page(config, total, parts):
     page = f"""<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -170,7 +191,7 @@ body {{ margin: 0; background: #d9d6cf; }}
 .pv-cap {{ font: 12px system-ui, sans-serif; color: #555; margin: 10px 16px 2px; }}
 .pv-warn {{ font-weight: 400; color: #b3261e; margin-left: 8px; }}
 </style></head><body>
-<div class="pv-top">{html.escape(config["deck_name"])} — {len(notes)} ノート。
+<div class="pv-top">{html.escape(config["deck_name"])} — {total} ノート。
 このページは見るだけ。直すのは生データ（TSV）で、ビルドし直すとここも更新される。</div>
 {chr(10).join(parts)}
 </body></html>

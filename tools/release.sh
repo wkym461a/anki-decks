@@ -42,12 +42,13 @@ fi
 notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
-- world-heritage.apkg: 世界遺産
-- countries.apkg: 世界の国（国旗→国名、国名→首都）
+- world-heritage.apkg: 世界遺産（写真→登録名、構成資産→登録名）
+- countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 
-写真と国旗は Wikimedia Commons のもので、作者とライセンスは各カードの下と、
-リポジトリの decks/*/credits.tsv にあります。地図は Natural Earth、
-遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
+国旗と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
+リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
+ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
+地図は Natural Earth、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
 EOF
 )"
 

@@ -10,7 +10,7 @@
   </div>
   {{#Photos}}<script>
   // 写真が複数あるとき: 並んだ小さい写真を押すと、上の大きい写真と説明が入れ替わる。
-  // 「写真→名前」の裏面では、表面で出した写真を最初に出す（表面が sessionStorage に番号を残す）。
+  // 「写真」の裏面では、表面で出した写真を最初に出す（表面が sessionStorage に番号を残す）。
   (function () {
     var me = document.currentScript;
     var root = (me && me.closest && me.closest(".slide")) || document;
@@ -27,7 +27,7 @@
     var start = 0;
     try {
       var p = (sessionStorage.getItem("wh-pick") || "").split(":");
-      if ("{{Card}}" === "写真→名前" && p[0] === "{{ID}}" && items[+p[1]]) start = +p[1];
+      if ("{{Card}}" === "写真" && p[0] === "{{ID}}" && items[+p[1]]) start = +p[1];
     } catch (e) {}
     show(start);
   })();

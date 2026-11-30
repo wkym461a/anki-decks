@@ -1,0 +1,20 @@
+# 世界遺産の「構成資産→登録名」のカードの設定。構成資産1件が1ノート（components.tsv の1行）。
+# 遺産のカード（deck.toml）と同じ .apkg に入り、サブデッキ「世界遺産::構成資産」になる。
+# key・model_id・deck_id は変えない。fields と templates は末尾にだけ足す。
+key = "whc"
+model_id = 1764381203
+model_name = "世界遺産の構成資産（スライド）"
+back = "back.html"       # 裏面は遺産のカードと同じスライド
+fields = [
+  "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
+  "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
+  "Points", "Components", "Photos",
+  "Component", "ComponentPlace",
+]
+
+[[templates]]
+name = "構成資産"
+front = "front_component.html"
+deck = "構成資産"        # カードは「世界遺産::構成資産」に入る
+deck_id = 1764381213
+answer = ["name", "component"]

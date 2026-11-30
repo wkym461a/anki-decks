@@ -1,139 +1,140 @@
-# ユネスコ世界遺産センターのギャラリーから選んだ写真の一覧。自分用のビルド（build.py --private）だけが使う。
-# site_id は sites.tsv の id、photo はギャラリーの写真の ID（画像は cache/unesco-gallery/<id>/<photo>.webp。git に入れない）。
-# 並びはカードに出す順。caption=何が写っているか / component=対応する構成資産 / copyright=ギャラリーの権利者の表示
+# カードに足す写真の一覧（sites.tsv の photo 列の1枚に加えて出すもの）。並びはカードに出す順。
+# site_id は sites.tsv の id。source=出どころ（unesco / commons）
+# photo: unesco はユネスコ世界遺産センターのギャラリーの写真の ID（画像は cache/unesco-gallery/<id>/<photo>.webp。git に入れない）、
+#        commons は Wikimedia Commons のファイル名（ビルドのときに取り、credits.tsv に作者とライセンスが残る）
+# caption=何が写っているか / component=対応する構成資産 / copyright=ギャラリーの権利者の表示（unesco だけ）
 # certainty=説明の固有名の確かさ（high / medium / low）。AI が画像を見て付けた下書きなので、medium と low は確かめる。
-# 写真の権利は撮影者や提供団体にある。この写真を入れた .apkg は公開しない（Releases に置かない）。
-site_id	photo	caption	component	copyright	certainty
-660	site_0660_0020	法隆寺 西院伽藍の金堂と五重塔	法隆寺	© Horyu-Ji	high
-660	site_0660_0019	法起寺の三重塔	法起寺	© Ko Hon Chiu Vincent	medium
-660	site_0660_0015	白い幕を掛けた法隆寺の仏堂	法隆寺	© Ko Hon Chiu Vincent	medium
-660	site_0660_0016	築地塀が続く法隆寺の石畳の参道	法隆寺	© Ko Hon Chiu Vincent	medium
-661	site_0661_0015	石垣の上にそびえる大天守と小天守	大天守	© Ko Hon Chiu Vincent	high
-661	site_0661_0026	櫓や塀の屋根越しに見る天守群の全景	櫓・渡櫓27棟、門15棟、塀32棟	© Himeji City	high
-661	site_0661_0007	狭間のある白い土塀と見上げる天守	櫓・渡櫓27棟、門15棟、塀32棟	© OUR PLACE The World Heritage Collection	high
-661	site_0661_0010	大天守内部の板張りの階	大天守	© OUR PLACE The World Heritage Collection	medium
-662	site_0662_0002	縄文杉	特別天然記念物 屋久島スギ原始林	© Ministry of the Environment of Japan	medium
-662	site_0662_0021	苔に覆われたヤクスギの原生林	特別天然記念物 屋久島スギ原始林	© Ministry of the Environment	high
-662	site_0662_0003	山上の高層湿原と岩峰		© Ministry of the Environment of Japan	high
-662	site_0662_0009	木の股に座るヤクシマザル		© OUR PLACE The World Heritage Collection	high
-662	site_0662_0010	山頂に割れた巨岩がのる山		© OUR PLACE The World Heritage Collection	high
-663	site_0663_0003	黄葉したブナの原生林		© Evergreen	high
-663	site_0663_0007	小岳山頂から望む新緑の山並み		© ESAMI SAITO	high
-663	site_0663_0004	苔むしたブナの大木の根元		© Evergreen	high
-663	site_0663_0002	紅葉した山並みと手前のササ		© Evergreen	high
-688	site_0688_0008	鏡湖池に映る金閣（鹿苑寺）	鹿苑寺（金閣寺）	© UNESCO	high
-688	site_0688_0060	紅葉に囲まれた清水寺本堂の舞台	清水寺	© Ko Hon Chiu Vincent	high
-688	site_0688_0063	池越しに見る平等院鳳凰堂	平等院	© Ko Hon Chiu Vincent	high
-688	site_0688_0016	龍安寺の石庭	龍安寺	© UNESCO	high
-688	site_0688_0058	池越しに見る東寺の五重塔	教王護国寺（東寺）	© Ko Hon Chiu Vincent	high
-688	site_0688_0072	二条城の唐門と二の丸御殿	二条城	© Kyoto City	high
-734	site_0734_0003	高台から見下ろす荻町の合掌造り集落	荻町集落	© Ko Hon Chiu Vincent	high
-734	site_0734_0001	水田の向こうに並ぶ合掌造りの家			high
-734	site_0734_0017	大きな岩と碑の後ろに並ぶ合掌造りの家	相倉集落	© Ko Hon Chiu Vincent	medium
-734	site_0734_0007	縄で縛った合掌造りの屋根裏の木組み		© Ko Hon Chiu Vincent	high
-775	site_0775_0001	鉄骨のドームが残る原爆ドーム	原爆ドーム（旧広島県産業奨励館）	© UNESCO	high
-775	site_0775_0004	元安川の対岸から見た原爆ドーム	原爆ドーム（旧広島県産業奨励館）	© UNESCO	high
-775	site_0775_0013	原爆死没者慰霊碑と奥に見える原爆ドーム	平和記念公園とその周辺	© Federica Leone	high
-775	site_0775_0011	平和記念公園の池と奥の平和記念資料館	平和記念公園とその周辺	© Federica Leone	medium
-776	site_0776_0016	海に立つ朱塗りの大鳥居	大鳥居	© Ko Hon Chiu Vincent	high
-776	site_0776_0003	海上の朱塗りの社殿と背後の五重塔	摂社客神社（本殿・幣殿・拝殿・祓殿）	© UNESCO	medium
-776	site_0776_0027	朱塗りの柱が続く廻廊	東廻廊・西廻廊	© Ko Hon Chiu Vincent	high
-776	site_0776_0026	廻廊から見た反橋	能舞台・反橋・五重塔・多宝塔・豊国神社本殿（千畳閣）	© Ko Hon Chiu Vincent	high
-870	site_0870_0029	東大寺 大仏殿（金堂）の正面	東大寺	© UNESCO	high
-870	site_0870_0021	興福寺の五重塔	興福寺	© Federica Leone	high
-870	site_0870_0041	薬師寺の金堂と東塔・西塔	薬師寺	© Ko Hon Chiu Vincent	high
-870	site_0870_0027	春日大社の朱塗りの楼門と石灯籠	春日大社	© UNESCO	high
-870	site_0870_0038	東大寺の大仏（盧舎那仏坐像）	東大寺	© Ko Hon Chiu Vincent	high
-913	site_0913_0026	日光東照宮の陽明門（正面）	日光東照宮	© Ko Hon Chiu Vincent	high
-913	site_0913_0025	日光東照宮の唐門	日光東照宮	© Ko Hon Chiu Vincent	high
-913	site_0913_0014	日光東照宮の上神庫（想像の象の彫刻）	日光東照宮	© Ko Hon Chiu Vincent	high
-913	site_0913_0028	輪王寺大猷院の皇嘉門	日光山輪王寺	© Ko Hon Chiu Vincent	high
-913	site_0913_0013	日光東照宮の石鳥居	日光東照宮	© Ko Hon Chiu Vincent	high
-972	site_0972_0010	首里城正殿（正面）	首里城跡	© Ko Hon Chiu Vincent	high
-972	site_0972_0003	今帰仁城跡の曲線を描く石垣	今帰仁城跡	© Ko Hon Chiu Vincent	medium
-972	site_0972_0001	識名園の池と御殿・六角堂	識名園		high
-972	site_0972_0009	今帰仁城跡の平郎門	今帰仁城跡	© Ko Hon Chiu Vincent	medium
-1142	site_1142_0004	熊野古道中辺路の大門坂（杉並木の石段）	熊野参詣道 中辺路	© Wakayama Tourism Federation	high
-1142	site_1142_0006	桜が咲く吉野山	吉野山	© Nara Prefecture	high
-1142	site_1142_0001	伊勢路の獅子岩	熊野参詣道 伊勢路	© Mie Prefectural Board of Education	high
-1142	site_1142_0005	中辺路の牛馬童子像	熊野参詣道 中辺路	© Wakayama Tourism Federation	high
-1142	site_1142_0003	伊勢路・馬越峠の石畳道	熊野参詣道 伊勢路	© Mie Prefectural Board of Education	high
-1142	site_1142_0027	小辺路・果無集落の尾根道	熊野参詣道 小辺路	© Nara Prefecture	high
-1193	site_1193_0007	流氷にとまるオオワシ		© Sayaka Takabayashi	high
-1193	site_1193_0003	川に入るヒグマ		© UNESCO	high
-1193	site_1193_0005	海に浮かぶ流氷	知床半島の沿岸海域	© UNESCO	high
-1193	site_1193_0009	岩礫地に咲くシレトコスミレ		© Sayaka Takabayashi	high
-1193	site_1193_0002	岩礁に上がったトドの群れ	知床半島の沿岸海域	© UNESCO	high
-1246	site_1246_0003	銀山柵内の公開坑道（間歩）の内部	銀山柵内	© Haruo Inoue	high
-1246	site_1246_0001	銀を積み出した港の入り江（空撮）		© PREC Institute Inc.	medium
-1246	site_1246_0002	港と港町を真上から見た航空写真		© PREC Institute Inc.	medium
-1277	site_1277_0001	中尊寺金色堂の内陣	中尊寺	© Chûson-ji	high
-1277	site_1277_0002	毛越寺の浄土庭園（大泉が池）	毛越寺	© Kawashima Printing Company	high
-1277	site_1277_0006	紅葉の中尊寺経蔵	中尊寺	© Kawashima Printing Company	high
-1277	site_1277_0020	池に中島が映る浄土庭園の遺跡		© Hiraizumi Cultural Heritage Center	low
-1277	site_1277_0004	毛越寺庭園の遣水	毛越寺	© Kawashima Printing Company	high
-1362	site_1362_0001	父島列島の入り組んだ海岸と島々		© Japan Wildlife Research Center	high
-1362	site_1362_0027	葉の上のカタマイマイの一種（固有の陸貝）		© Japan Ministry of the Environment	high
-1362	site_1362_0033	兄島の乾性低木林	兄島	© Japan Ministry of the Environment	high
-1362	site_1362_0010	海を泳ぐイルカの群れ		© Froschmann	high
-1362	site_1362_0024	固有植物シマギョクシンカの花		© Japan Ministry of the Environment	medium
-1418	site_1418_0006	湖面に映る逆さ富士	富士山域	© Policy Planning Office, Minobu Town	medium
-1418	site_1418_0005	富士山本宮浅間大社の社殿	富士山本宮浅間大社	© PREC Institute Inc.	high
-1418	site_1418_0007	上空から見た河口湖と富士山	河口湖	© PREC Institute Inc.	high
-1418	site_1418_0008	茶畑越しの富士山		© Shizuoka Prefectural Tourism Association	high
-1449	site_1449_0010	富岡製糸場の東置繭所（正面のアーチ）	富岡製糸場	© Gunma Prefecture	high
-1449	site_1449_0012	富岡製糸場の繰糸所（越屋根のある煉瓦の建物）	富岡製糸場	© Gunma Prefecture	medium
-1449	site_1449_0006	田島弥平旧宅（屋根に櫓のある養蚕農家）	田島弥平旧宅	© Gunma Prefecture	medium
-1449	site_1449_0035	高山社跡（長屋門と母屋）	高山社跡	© Gunma Prefecture	medium
-1449	site_1449_0037	荒船風穴の石積み	荒船風穴	© Gunma Prefecture	medium
-1484	site_1484_0008	端島炭坑（軍艦島）の空撮	端島炭坑	© Nagasaki Prefecture	high
-1484	site_1484_0002	韮山反射炉と桜	韮山反射炉	© Izunokuni City	high
-1484	site_1484_0010	三池炭鉱 万田坑の櫓と炭車	三池炭鉱・三池港	© Arao City Board of Education	high
-1484	site_1484_0015	官営八幡製鐵所 旧本事務所	官営八幡製鐵所	© Kitakyushu City	high
-1484	site_1484_0001	旧集成館の旧鹿児島紡績所技師館（異人館）	旧集成館	© Kagoshima City	high
-1484	site_1484_0007	三菱長崎造船所 占勝閣	三菱長崎造船所 占勝閣	© Mitsubisi Heavy Industries, Ltd. Nagasaki Shipyard & Machinery Works	high
-1321	site_1321_0020	サヴォア邸の外観	サヴォア邸と庭師小屋	© FLC/ADAGP	high
-1321	site_1321_0036	ロンシャンの礼拝堂の外観	ロンシャンの礼拝堂	© AONDH	high
-1321	site_1321_0027	マルセイユのユニテ・ダビタシオン東面	マルセイユのユニテ・ダビタシオン	© FLC/ADAGP	high
-1321	site_1321_0043	ラ・トゥーレットの修道院の外観	ラ・トゥーレットの修道院	© FLC/ADAGP	high
-1321	site_1321_0039	チャンディガールの議会棟	チャンディガールのキャピトル・コンプレックス	© FLC/ADAGP	high
-1321	site_1321_0003	ラ・ロッシュ＝ジャンヌレ邸の外観	ラ・ロッシュ＝ジャンヌレ邸	© FLC/ADAGP	high
-1535	site_1535_0034	海上から見た沖ノ島	沖ノ島	© Preservation and Utilization Council of the Sacred Island of Okinoshima and the Associated Sites in the Munakata Region	medium
-1535	site_1535_0011	宗像大社辺津宮の本殿と拝殿	宗像大社辺津宮	© World Heritage Promotion Committee	high
-1535	site_1535_0002	大島の沖津宮遙拝所	宗像大社沖津宮遙拝所	© World Heritage Promotion Committee	high
-1535	site_1535_0006	大島の宗像大社中津宮の社殿	宗像大社中津宮	© World Heritage Promotion Committee	high
-1535	site_1535_0015	沖ノ島の沖津宮社殿と巨岩	沖ノ島	© World Heritage Promotion Committee	high
-1535	site_1535_0014	新原・奴山古墳群の古墳と鳥居	新原・奴山古墳群	© World Heritage Promotion Committee	medium
-1495	site_1495_0014	大浦天主堂	大浦天主堂	© Nagasaki Préfecture	high
-1495	site_1495_0005	外海の出津集落にある出津教会堂	外海の出津集落	© Nagasaki Préfecture	high
-1495	site_1495_0013	奈留島の江上天主堂	奈留島の江上集落（江上天主堂とその周辺）	© Nagasaki Préfecture	high
-1495	site_1495_0011	久賀島の旧五輪教会堂	久賀島の集落	© Nagasaki Préfecture	high
-1495	site_1495_0008	野崎島の野首集落跡と旧野首教会	野崎島の集落跡	© Nagasaki Préfecture	high
-1495	site_1495_0001	原城跡の空撮	原城跡	© Nagasaki Préfecture	high
-1593	site_1593_0005	仁徳天皇陵古墳（大仙古墳）の空撮	仁徳天皇陵古墳（大仙古墳）	© Sakai City Government	high
-1593	site_1593_0008	履中天皇陵古墳の空撮（紅葉の時期）	履中天皇陵古墳（上石津ミサンザイ古墳）	© Sakai City Government	high
-1593	site_1593_0004	秋のニサンザイ古墳（地上から）	ニサンザイ古墳（土師ニサンザイ古墳）	© Toshiyuki Yasuda	high
-1593	site_1593_0013	津堂城山古墳から出土した水鳥形埴輪	津堂城山古墳	© Fujiidera City Board of Education	high
-1593	site_1593_0025	古市エリアの大型前方後円墳（空撮）		© Habikino City	medium
-1574	site_1574_0012	ヤンバルクイナ	沖縄島北部	© Ministry of the Environment the Government of Japan	medium
-1574	site_1574_0006	西表島・仲間川のマングローブ林	西表島	© MOEJ	high
-1574	site_1574_0009	ノグチゲラ	沖縄島北部	© MOEJ	high
-1574	site_1574_0010	アマミイシカワガエル	奄美大島	© MOEJ	high
-1574	site_1574_0001	奄美大島の常緑広葉樹林	奄美大島	© Ministry of the Environment of Japan (MOEJ)	high
-1632	site_1632_0004	三内丸山遺跡の大型掘立柱建物と大型竪穴建物（復元）	三内丸山遺跡	© Sannai Maruyama Jomon Culture Center	high
-1632	site_1632_0012	大湯環状列石の配石（立石と組石）	大湯環状列石	© Jomon Prehistoric Sites World Cultural Heritage Registration Promotion Headquarters	high
-1632	site_1632_0010	小牧野遺跡の環状列石（真上からの空撮）	小牧野遺跡	© Jomon Prehistoric Sites World Cultural Heritage Registration Promotion Headquarters	high
-1632	site_1632_0013	大森勝山遺跡の環状列石と岩木山	大森勝山遺跡	© Hirosaki City Board of Education	high
-1632	site_1632_0019	是川石器時代遺跡の赤い漆塗りの土器	是川石器時代遺跡	© Hachinohe City Board of Education	high
-1632	site_1632_0008	御所野遺跡の円筒土器	御所野遺跡	© Ichinohe Town Board of Education	high
-1698	site_1698_0016	相川金銀山の道遊の割戸（西から）	相川金銀山	© Niigata Prefecture	high
-1698	site_1698_0023	相川の鐘楼（時を知らせた鐘つき堂）	相川金銀山	© Sado City	medium
-1698	site_1698_0029	佐渡奉行所跡の製錬炉の遺構	相川金銀山	© Sado City	high
-1698	site_1698_0025	石垣に転用された鉱石用の石臼		© Sado City	medium
-1698	site_1698_0010	西三川砂金山の集落と山（空撮）	西三川砂金山	© Sado City	high
-1757	site_1757_0006	石舞台古墳（巨石を積んだ石室）	石舞台古墳	© Asuka Village (Cultural Property Division, Office of Board of Education)	high
-1757	site_1757_0013	酒船石（溝とくぼみが彫られた石）	酒船石遺跡	© Asuka Village (Cultural Property Division, Office of Board of Education)	high
-1757	site_1757_0009	牽牛子塚古墳の空撮（復元された八角墳）	牽牛子塚古墳	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
-1757	site_1757_0012	藤原宮跡の空撮（北西から）	藤原宮跡	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
-1757	site_1757_0004	寺院跡の塔の基壇に立つ十三重石塔		© Nara Prefecture (World Heritage Office, Regional Development Department)	low
-1757	site_1757_0001	飛鳥宮跡の空撮（南から）	飛鳥宮跡	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
+site_id	source	photo	caption	component	copyright	certainty
+660	unesco	site_0660_0020	法隆寺 西院伽藍の金堂と五重塔	法隆寺	© Horyu-Ji	high
+660	unesco	site_0660_0019	法起寺の三重塔	法起寺	© Ko Hon Chiu Vincent	medium
+660	unesco	site_0660_0015	白い幕を掛けた法隆寺の仏堂	法隆寺	© Ko Hon Chiu Vincent	medium
+660	unesco	site_0660_0016	築地塀が続く法隆寺の石畳の参道	法隆寺	© Ko Hon Chiu Vincent	medium
+661	unesco	site_0661_0015	石垣の上にそびえる大天守と小天守	大天守	© Ko Hon Chiu Vincent	high
+661	unesco	site_0661_0026	櫓や塀の屋根越しに見る天守群の全景	櫓・渡櫓27棟、門15棟、塀32棟	© Himeji City	high
+661	unesco	site_0661_0007	狭間のある白い土塀と見上げる天守	櫓・渡櫓27棟、門15棟、塀32棟	© OUR PLACE The World Heritage Collection	high
+661	unesco	site_0661_0010	大天守内部の板張りの階	大天守	© OUR PLACE The World Heritage Collection	medium
+662	unesco	site_0662_0002	縄文杉	特別天然記念物 屋久島スギ原始林	© Ministry of the Environment of Japan	medium
+662	unesco	site_0662_0021	苔に覆われたヤクスギの原生林	特別天然記念物 屋久島スギ原始林	© Ministry of the Environment	high
+662	unesco	site_0662_0003	山上の高層湿原と岩峰		© Ministry of the Environment of Japan	high
+662	unesco	site_0662_0009	木の股に座るヤクシマザル		© OUR PLACE The World Heritage Collection	high
+662	unesco	site_0662_0010	山頂に割れた巨岩がのる山		© OUR PLACE The World Heritage Collection	high
+663	unesco	site_0663_0003	黄葉したブナの原生林		© Evergreen	high
+663	unesco	site_0663_0007	小岳山頂から望む新緑の山並み		© ESAMI SAITO	high
+663	unesco	site_0663_0004	苔むしたブナの大木の根元		© Evergreen	high
+663	unesco	site_0663_0002	紅葉した山並みと手前のササ		© Evergreen	high
+688	unesco	site_0688_0008	鏡湖池に映る金閣（鹿苑寺）	鹿苑寺（金閣寺）	© UNESCO	high
+688	unesco	site_0688_0060	紅葉に囲まれた清水寺本堂の舞台	清水寺	© Ko Hon Chiu Vincent	high
+688	unesco	site_0688_0063	池越しに見る平等院鳳凰堂	平等院	© Ko Hon Chiu Vincent	high
+688	unesco	site_0688_0016	龍安寺の石庭	龍安寺	© UNESCO	high
+688	unesco	site_0688_0058	池越しに見る東寺の五重塔	教王護国寺（東寺）	© Ko Hon Chiu Vincent	high
+688	unesco	site_0688_0072	二条城の唐門と二の丸御殿	二条城	© Kyoto City	high
+734	unesco	site_0734_0003	高台から見下ろす荻町の合掌造り集落	荻町集落	© Ko Hon Chiu Vincent	high
+734	unesco	site_0734_0001	水田の向こうに並ぶ合掌造りの家			high
+734	unesco	site_0734_0017	大きな岩と碑の後ろに並ぶ合掌造りの家	相倉集落	© Ko Hon Chiu Vincent	medium
+734	unesco	site_0734_0007	縄で縛った合掌造りの屋根裏の木組み		© Ko Hon Chiu Vincent	high
+775	unesco	site_0775_0001	鉄骨のドームが残る原爆ドーム	原爆ドーム（旧広島県産業奨励館）	© UNESCO	high
+775	unesco	site_0775_0004	元安川の対岸から見た原爆ドーム	原爆ドーム（旧広島県産業奨励館）	© UNESCO	high
+775	unesco	site_0775_0013	原爆死没者慰霊碑と奥に見える原爆ドーム	平和記念公園とその周辺	© Federica Leone	high
+775	unesco	site_0775_0011	平和記念公園の池と奥の平和記念資料館	平和記念公園とその周辺	© Federica Leone	medium
+776	unesco	site_0776_0016	海に立つ朱塗りの大鳥居	大鳥居	© Ko Hon Chiu Vincent	high
+776	unesco	site_0776_0003	海上の朱塗りの社殿と背後の五重塔	摂社客神社（本殿・幣殿・拝殿・祓殿）	© UNESCO	medium
+776	unesco	site_0776_0027	朱塗りの柱が続く廻廊	東廻廊・西廻廊	© Ko Hon Chiu Vincent	high
+776	unesco	site_0776_0026	廻廊から見た反橋	能舞台・反橋・五重塔・多宝塔・豊国神社本殿（千畳閣）	© Ko Hon Chiu Vincent	high
+870	unesco	site_0870_0029	東大寺 大仏殿（金堂）の正面	東大寺	© UNESCO	high
+870	unesco	site_0870_0021	興福寺の五重塔	興福寺	© Federica Leone	high
+870	unesco	site_0870_0041	薬師寺の金堂と東塔・西塔	薬師寺	© Ko Hon Chiu Vincent	high
+870	unesco	site_0870_0027	春日大社の朱塗りの楼門と石灯籠	春日大社	© UNESCO	high
+870	unesco	site_0870_0038	東大寺の大仏（盧舎那仏坐像）	東大寺	© Ko Hon Chiu Vincent	high
+913	unesco	site_0913_0026	日光東照宮の陽明門（正面）	日光東照宮	© Ko Hon Chiu Vincent	high
+913	unesco	site_0913_0025	日光東照宮の唐門	日光東照宮	© Ko Hon Chiu Vincent	high
+913	unesco	site_0913_0014	日光東照宮の上神庫（想像の象の彫刻）	日光東照宮	© Ko Hon Chiu Vincent	high
+913	unesco	site_0913_0028	輪王寺大猷院の皇嘉門	日光山輪王寺	© Ko Hon Chiu Vincent	high
+913	unesco	site_0913_0013	日光東照宮の石鳥居	日光東照宮	© Ko Hon Chiu Vincent	high
+972	unesco	site_0972_0010	首里城正殿（正面）	首里城跡	© Ko Hon Chiu Vincent	high
+972	unesco	site_0972_0003	今帰仁城跡の曲線を描く石垣	今帰仁城跡	© Ko Hon Chiu Vincent	medium
+972	unesco	site_0972_0001	識名園の池と御殿・六角堂	識名園		high
+972	unesco	site_0972_0009	今帰仁城跡の平郎門	今帰仁城跡	© Ko Hon Chiu Vincent	medium
+1142	unesco	site_1142_0004	熊野古道中辺路の大門坂（杉並木の石段）	熊野参詣道 中辺路	© Wakayama Tourism Federation	high
+1142	unesco	site_1142_0006	桜が咲く吉野山	吉野山	© Nara Prefecture	high
+1142	unesco	site_1142_0001	伊勢路の獅子岩	熊野参詣道 伊勢路	© Mie Prefectural Board of Education	high
+1142	unesco	site_1142_0005	中辺路の牛馬童子像	熊野参詣道 中辺路	© Wakayama Tourism Federation	high
+1142	unesco	site_1142_0003	伊勢路・馬越峠の石畳道	熊野参詣道 伊勢路	© Mie Prefectural Board of Education	high
+1142	unesco	site_1142_0027	小辺路・果無集落の尾根道	熊野参詣道 小辺路	© Nara Prefecture	high
+1193	unesco	site_1193_0007	流氷にとまるオオワシ		© Sayaka Takabayashi	high
+1193	unesco	site_1193_0003	川に入るヒグマ		© UNESCO	high
+1193	unesco	site_1193_0005	海に浮かぶ流氷	知床半島の沿岸海域	© UNESCO	high
+1193	unesco	site_1193_0009	岩礫地に咲くシレトコスミレ		© Sayaka Takabayashi	high
+1193	unesco	site_1193_0002	岩礁に上がったトドの群れ	知床半島の沿岸海域	© UNESCO	high
+1246	unesco	site_1246_0003	銀山柵内の公開坑道（間歩）の内部	銀山柵内	© Haruo Inoue	high
+1246	unesco	site_1246_0001	銀を積み出した港の入り江（空撮）		© PREC Institute Inc.	medium
+1246	unesco	site_1246_0002	港と港町を真上から見た航空写真		© PREC Institute Inc.	medium
+1277	unesco	site_1277_0001	中尊寺金色堂の内陣	中尊寺	© Chûson-ji	high
+1277	unesco	site_1277_0002	毛越寺の浄土庭園（大泉が池）	毛越寺	© Kawashima Printing Company	high
+1277	unesco	site_1277_0006	紅葉の中尊寺経蔵	中尊寺	© Kawashima Printing Company	high
+1277	unesco	site_1277_0020	池に中島が映る浄土庭園の遺跡		© Hiraizumi Cultural Heritage Center	low
+1277	unesco	site_1277_0004	毛越寺庭園の遣水	毛越寺	© Kawashima Printing Company	high
+1362	unesco	site_1362_0001	父島列島の入り組んだ海岸と島々		© Japan Wildlife Research Center	high
+1362	unesco	site_1362_0027	葉の上のカタマイマイの一種（固有の陸貝）		© Japan Ministry of the Environment	high
+1362	unesco	site_1362_0033	兄島の乾性低木林	兄島	© Japan Ministry of the Environment	high
+1362	unesco	site_1362_0010	海を泳ぐイルカの群れ		© Froschmann	high
+1362	unesco	site_1362_0024	固有植物シマギョクシンカの花		© Japan Ministry of the Environment	medium
+1418	unesco	site_1418_0006	湖面に映る逆さ富士	富士山域	© Policy Planning Office, Minobu Town	medium
+1418	unesco	site_1418_0005	富士山本宮浅間大社の社殿	富士山本宮浅間大社	© PREC Institute Inc.	high
+1418	unesco	site_1418_0007	上空から見た河口湖と富士山	河口湖	© PREC Institute Inc.	high
+1418	unesco	site_1418_0008	茶畑越しの富士山		© Shizuoka Prefectural Tourism Association	high
+1449	unesco	site_1449_0010	富岡製糸場の東置繭所（正面のアーチ）	富岡製糸場	© Gunma Prefecture	high
+1449	unesco	site_1449_0012	富岡製糸場の繰糸所（越屋根のある煉瓦の建物）	富岡製糸場	© Gunma Prefecture	medium
+1449	unesco	site_1449_0006	田島弥平旧宅（屋根に櫓のある養蚕農家）	田島弥平旧宅	© Gunma Prefecture	medium
+1449	unesco	site_1449_0035	高山社跡（長屋門と母屋）	高山社跡	© Gunma Prefecture	medium
+1449	unesco	site_1449_0037	荒船風穴の石積み	荒船風穴	© Gunma Prefecture	medium
+1484	unesco	site_1484_0008	端島炭坑（軍艦島）の空撮	端島炭坑	© Nagasaki Prefecture	high
+1484	unesco	site_1484_0002	韮山反射炉と桜	韮山反射炉	© Izunokuni City	high
+1484	unesco	site_1484_0010	三池炭鉱 万田坑の櫓と炭車	三池炭鉱・三池港	© Arao City Board of Education	high
+1484	unesco	site_1484_0015	官営八幡製鐵所 旧本事務所	官営八幡製鐵所	© Kitakyushu City	high
+1484	unesco	site_1484_0001	旧集成館の旧鹿児島紡績所技師館（異人館）	旧集成館	© Kagoshima City	high
+1484	unesco	site_1484_0007	三菱長崎造船所 占勝閣	三菱長崎造船所 占勝閣	© Mitsubisi Heavy Industries, Ltd. Nagasaki Shipyard & Machinery Works	high
+1321	unesco	site_1321_0020	サヴォア邸の外観	サヴォア邸と庭師小屋	© FLC/ADAGP	high
+1321	unesco	site_1321_0036	ロンシャンの礼拝堂の外観	ロンシャンの礼拝堂	© AONDH	high
+1321	unesco	site_1321_0027	マルセイユのユニテ・ダビタシオン東面	マルセイユのユニテ・ダビタシオン	© FLC/ADAGP	high
+1321	unesco	site_1321_0043	ラ・トゥーレットの修道院の外観	ラ・トゥーレットの修道院	© FLC/ADAGP	high
+1321	unesco	site_1321_0039	チャンディガールの議会棟	チャンディガールのキャピトル・コンプレックス	© FLC/ADAGP	high
+1321	unesco	site_1321_0003	ラ・ロッシュ＝ジャンヌレ邸の外観	ラ・ロッシュ＝ジャンヌレ邸	© FLC/ADAGP	high
+1535	unesco	site_1535_0034	海上から見た沖ノ島	沖ノ島	© Preservation and Utilization Council of the Sacred Island of Okinoshima and the Associated Sites in the Munakata Region	medium
+1535	unesco	site_1535_0011	宗像大社辺津宮の本殿と拝殿	宗像大社辺津宮	© World Heritage Promotion Committee	high
+1535	unesco	site_1535_0002	大島の沖津宮遙拝所	宗像大社沖津宮遙拝所	© World Heritage Promotion Committee	high
+1535	unesco	site_1535_0006	大島の宗像大社中津宮の社殿	宗像大社中津宮	© World Heritage Promotion Committee	high
+1535	unesco	site_1535_0015	沖ノ島の沖津宮社殿と巨岩	沖ノ島	© World Heritage Promotion Committee	high
+1535	unesco	site_1535_0014	新原・奴山古墳群の古墳と鳥居	新原・奴山古墳群	© World Heritage Promotion Committee	medium
+1495	unesco	site_1495_0014	大浦天主堂	大浦天主堂	© Nagasaki Préfecture	high
+1495	unesco	site_1495_0005	外海の出津集落にある出津教会堂	外海の出津集落	© Nagasaki Préfecture	high
+1495	unesco	site_1495_0013	奈留島の江上天主堂	奈留島の江上集落（江上天主堂とその周辺）	© Nagasaki Préfecture	high
+1495	unesco	site_1495_0011	久賀島の旧五輪教会堂	久賀島の集落	© Nagasaki Préfecture	high
+1495	unesco	site_1495_0008	野崎島の野首集落跡と旧野首教会	野崎島の集落跡	© Nagasaki Préfecture	high
+1495	unesco	site_1495_0001	原城跡の空撮	原城跡	© Nagasaki Préfecture	high
+1593	unesco	site_1593_0005	仁徳天皇陵古墳（大仙古墳）の空撮	仁徳天皇陵古墳（大仙古墳）	© Sakai City Government	high
+1593	unesco	site_1593_0008	履中天皇陵古墳の空撮（紅葉の時期）	履中天皇陵古墳（上石津ミサンザイ古墳）	© Sakai City Government	high
+1593	unesco	site_1593_0004	秋のニサンザイ古墳（地上から）	ニサンザイ古墳（土師ニサンザイ古墳）	© Toshiyuki Yasuda	high
+1593	unesco	site_1593_0013	津堂城山古墳から出土した水鳥形埴輪	津堂城山古墳	© Fujiidera City Board of Education	high
+1593	unesco	site_1593_0025	古市エリアの大型前方後円墳（空撮）		© Habikino City	medium
+1574	unesco	site_1574_0012	ヤンバルクイナ	沖縄島北部	© Ministry of the Environment the Government of Japan	medium
+1574	unesco	site_1574_0006	西表島・仲間川のマングローブ林	西表島	© MOEJ	high
+1574	unesco	site_1574_0009	ノグチゲラ	沖縄島北部	© MOEJ	high
+1574	unesco	site_1574_0010	アマミイシカワガエル	奄美大島	© MOEJ	high
+1574	unesco	site_1574_0001	奄美大島の常緑広葉樹林	奄美大島	© Ministry of the Environment of Japan (MOEJ)	high
+1632	unesco	site_1632_0004	三内丸山遺跡の大型掘立柱建物と大型竪穴建物（復元）	三内丸山遺跡	© Sannai Maruyama Jomon Culture Center	high
+1632	unesco	site_1632_0012	大湯環状列石の配石（立石と組石）	大湯環状列石	© Jomon Prehistoric Sites World Cultural Heritage Registration Promotion Headquarters	high
+1632	unesco	site_1632_0010	小牧野遺跡の環状列石（真上からの空撮）	小牧野遺跡	© Jomon Prehistoric Sites World Cultural Heritage Registration Promotion Headquarters	high
+1632	unesco	site_1632_0013	大森勝山遺跡の環状列石と岩木山	大森勝山遺跡	© Hirosaki City Board of Education	high
+1632	unesco	site_1632_0019	是川石器時代遺跡の赤い漆塗りの土器	是川石器時代遺跡	© Hachinohe City Board of Education	high
+1632	unesco	site_1632_0008	御所野遺跡の円筒土器	御所野遺跡	© Ichinohe Town Board of Education	high
+1698	unesco	site_1698_0016	相川金銀山の道遊の割戸（西から）	相川金銀山	© Niigata Prefecture	high
+1698	unesco	site_1698_0023	相川の鐘楼（時を知らせた鐘つき堂）	相川金銀山	© Sado City	medium
+1698	unesco	site_1698_0029	佐渡奉行所跡の製錬炉の遺構	相川金銀山	© Sado City	high
+1698	unesco	site_1698_0025	石垣に転用された鉱石用の石臼		© Sado City	medium
+1698	unesco	site_1698_0010	西三川砂金山の集落と山（空撮）	西三川砂金山	© Sado City	high
+1757	unesco	site_1757_0006	石舞台古墳（巨石を積んだ石室）	石舞台古墳	© Asuka Village (Cultural Property Division, Office of Board of Education)	high
+1757	unesco	site_1757_0013	酒船石（溝とくぼみが彫られた石）	酒船石遺跡	© Asuka Village (Cultural Property Division, Office of Board of Education)	high
+1757	unesco	site_1757_0009	牽牛子塚古墳の空撮（復元された八角墳）	牽牛子塚古墳	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
+1757	unesco	site_1757_0012	藤原宮跡の空撮（北西から）	藤原宮跡	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high
+1757	unesco	site_1757_0004	寺院跡の塔の基壇に立つ十三重石塔		© Nara Prefecture (World Heritage Office, Regional Development Department)	low
+1757	unesco	site_1757_0001	飛鳥宮跡の空撮（南から）	飛鳥宮跡	© Asuka-Fujiwara World Heritage Inscription Promotion Council	high

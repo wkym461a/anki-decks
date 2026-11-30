@@ -10,6 +10,7 @@ import argparse
 import html
 import sys
 import urllib.parse
+import zlib
 from pathlib import Path
 
 DECK_DIR = Path(__file__).resolve().parent
@@ -29,15 +30,17 @@ def bullets(text):
     return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
 
 
-def components_html(note, rows):
-    """構成資産の一覧。rows は components.tsv のその遺産の行（並びは TSV の順）。"""
+def components_html(note, rows, hit=None):
+    """構成資産の一覧。rows は components.tsv のその遺産の行（並びは TSV の順）。
+
+    hit に構成資産の名前を渡すと、一覧を開いた状態にして、その1件に印を付ける。"""
     if not rows and not note:
         return ""
     out = [f'<div class="s-comp-note">{html.escape(note)}</div>'] if note else []
     if not rows:
         return "".join(out)
     # 一覧は長いので折りたたんでおき、見出しを押すと開く
-    out.append(f'<details class="s-comp-fold"><summary>一覧を開く（{len(rows)}件）</summary>'
+    out.append(f'<details class="s-comp-fold"{" open" if hit else ""}><summary>一覧を開く（{len(rows)}件）</summary>'
                '<div class="s-comp-body">')
     group, open_ = None, False
     for r in rows:
@@ -51,7 +54,8 @@ def components_html(note, rows):
             open_ = True
         place = f'<span class="c-place">{html.escape(r["place"])}</span>' if r["place"] else ""
         desc = f'<span class="c-desc">{html.escape(r["desc"])}</span>' if r["desc"] else ""
-        out.append(f'<li><span class="c-name">{html.escape(r["name"])}</span>{place}{desc}</li>')
+        mark = ' class="hit"' if hit and r["name"] == hit else ""
+        out.append(f'<li{mark}><span class="c-name">{html.escape(r["name"])}</span>{place}{desc}</li>')
     if open_:
         out.append("</ul>")
     out.append("</div></details>")
@@ -98,22 +102,17 @@ def source_line(sid, urls):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
-    ap.add_argument("--private", action="store_true",
-                    help="自分用。ユネスコのギャラリーの写真（photos.tsv）も入れる。公開しない")
     args = ap.parse_args()
 
     config = deck.load_config(DECK_DIR)
+    comp_config = deck.load_config(DECK_DIR, "components.toml")
     gallery = {}
-    if args.private:
-        # 出力を別の名前にして、公開用（Releases に置くもの）と取り違えないようにする
-        config["output"] = "world-heritage-private.apkg"
-        config["preview"] = "preview-world_heritage-private.html"
-        for p in data.read_tsv(DECK_DIR / "photos.tsv"):
-            gallery.setdefault(p["site_id"], []).append(p)
+    for p in data.read_tsv(DECK_DIR / "photos.tsv"):
+        gallery.setdefault(p["site_id"], []).append(p)
     names_ja = {r["code"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
-    notes = []
+    notes, comp_notes = [], []
     components, sources = {}, {}
     for c in data.read_tsv(DECK_DIR / "components.tsv"):
         components.setdefault(c["site_id"], []).append(c)
@@ -136,10 +135,17 @@ def main():
         if photo and gallery.get(sid):
             figures.append(figure(photo, "", media.credit_line(photo) + "（Wikimedia Commons）"))
             for p in gallery[sid]:
-                name = gallery_photo(media.dir, sid, p["photo"])
+                if p["source"] == "commons":
+                    # 同じ遺産の中で重ならない名前にする（Commons のファイル名から決まる）
+                    stem = f"wh_{sid}_c{zlib.crc32(p['photo'].encode('utf-8')):08x}"
+                    name = media.ensure(stem, p["photo"], PHOTO_WIDTH)
+                    credit = media.credit_line(name) + "（Wikimedia Commons）" if name else ""
+                else:
+                    name = gallery_photo(media.dir, sid, p["photo"])
+                    credit = p["copyright"] + "（ユネスコ世界遺産センター）"
                 if name:
                     files.append(media.dir / name)
-                    figures.append(figure(name, p["caption"], p["copyright"] + "（ユネスコ世界遺産センター）"))
+                    figures.append(figure(name, p["caption"], credit))
 
         codes = [c for c in r["countries"].split(",") if c]
         map_name = f"wh_{sid}_map.png"
@@ -159,33 +165,42 @@ def main():
             warn.append("名前・経緯・要点・構成資産が未確認")
         if not photo:
             warn.append("写真なし")
-        notes.append({
-            "id": sid,
-            "fields": {
-                "ID": sid,
-                "Name": r["name_ja"],
-                "NameEn": r["name_en"],
-                "Country": "・".join(names_ja.get(c, c.upper()) for c in codes),
-                "Category": r["category"],
-                "Year": r["year"],
-                "Criteria": r["criteria"],
-                "Danger": "危機遺産" if r["danger"] else "",
-                "Summary": r["summary"],
-                "Note": r["note"],
-                "Photo": deck.img(photo),
-                "Map": deck.img(map_name),
-                "PhotoCredit": media.credit_line(photo) if photo else "",
-                "Source": r["sources"] or source_line(sid, sources.get(sid, [])),
-                "Points": bullets(r.get("points", "")),
-                "Components": components_html(r.get("components_note", ""), components.get(sid, [])),
-                "Photos": "".join(figures) if len(figures) > 1 else "",
-            },
-            "tags": [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t],
-            "media": files,
-            "warn": "、".join(warn),
-        })
+        fields = {
+            "ID": sid,
+            "Name": r["name_ja"],
+            "NameEn": r["name_en"],
+            "Country": "・".join(names_ja.get(c, c.upper()) for c in codes),
+            "Category": r["category"],
+            "Year": r["year"],
+            "Criteria": r["criteria"],
+            "Danger": "危機遺産" if r["danger"] else "",
+            "Summary": r["summary"],
+            "Note": r["note"],
+            "Photo": deck.img(photo),
+            "Map": deck.img(map_name),
+            "PhotoCredit": media.credit_line(photo) if photo else "",
+            "Source": r["sources"] or source_line(sid, sources.get(sid, [])),
+            "Points": bullets(r.get("points", "")),
+            "Components": components_html(r.get("components_note", ""), components.get(sid, [])),
+            "Photos": "".join(figures) if len(figures) > 1 else "",
+        }
+        tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
+        notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn)})
 
-    deck.build(config, notes)
+        # 構成資産1件が1ノートの「構成資産→登録名」。裏面は同じスライドで、一覧を開いてその1件に印を付ける
+        for c in components.get(sid, []):
+            if c.get("quiz") == "0":
+                continue
+            comp_notes.append({
+                "id": f'{sid}:{c["name"]}',
+                "fields": dict(fields, **{
+                    "Component": c["name"], "ComponentPlace": c["place"],
+                    "Components": components_html(r.get("components_note", ""), components[sid], hit=c["name"]),
+                }),
+                "tags": tags + ["構成資産"], "media": files, "warn": "",
+            })
+
+    deck.build(config, notes, extra=[(comp_config, comp_notes)])
 
 
 if __name__ == "__main__":

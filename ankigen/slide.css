@@ -108,6 +108,10 @@
   display: inline; padding: 0 2px;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+/* 構成資産の一覧の中で、問いに出した1件 */
+.ans-component .s-comp li.hit { background: var(--ans-bg); border-left: 4px solid var(--ans);
+                                border-radius: 4px; padding: 2px 8px; list-style: none; margin-left: -1.2em; }
+.ans-component .s-comp li.hit .c-name { color: var(--ans); }
 .ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
 /* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
 .ans-summary .s-row.a-summary {
@@ -147,6 +151,8 @@
 .q        { text-align: center; }
 .q-label  { color: #7b7f86; font-size: 0.9em; margin-bottom: 12px; }
 .q-title  { font-size: 1.7em; font-weight: 700; line-height: 1.35; padding: 24px 0; }
+.q-title + .q-sub { margin-top: -18px; padding-bottom: 20px; color: #7b7f86; }
+.q-map img { max-width: 100%; max-height: 70vh; border-radius: 6px; background: #eaf2f8; }
 .q-photo img { max-width: 100%; max-height: 62vh; border-radius: 6px; }
 .q-flag img  { max-width: 80%; max-height: 40vh; }
 

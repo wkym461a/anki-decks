@@ -26,3 +26,10 @@ front = "front_name.html"
 deck = "首都"
 answer = ["capital"]
 deck_id = 1764381112
+
+[[templates]]
+name = "地図→国名"
+front = "front_map.html"
+deck = "地図"
+deck_id = 1764381113
+answer = ["name"]
