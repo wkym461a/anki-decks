@@ -176,6 +176,6 @@ body {{ margin: 0; background: #d9d6cf; }}
 </body></html>
 """
     BUILD_DIR.mkdir(exist_ok=True)
-    out = BUILD_DIR / f'preview-{config["dir"].name}.html'
+    out = BUILD_DIR / (config.get("preview") or f'preview-{config["dir"].name}.html')
     out.write_text(page, encoding="utf-8")
     return out

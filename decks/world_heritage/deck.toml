@@ -10,7 +10,7 @@ back = "back.html"
 fields = [
   "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
   "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
-  "Points", "Components",
+  "Points", "Components", "Photos",
 ]
 
 [[templates]]

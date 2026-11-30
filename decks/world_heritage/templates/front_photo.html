@@ -2,5 +2,19 @@
 <div class="q">
   <div class="q-label">この世界遺産の名前は？</div>
   <div class="q-photo">{{Photo}}</div>
+  {{#Photos}}<div class="q-pool" hidden>{{Photos}}</div>
+  <script>
+  // 写真が複数あるとき: 毎回ちがう1枚を出す（1枚だけだと、その写真を覚えてしまうため）。
+  // どれを出したかを残し、裏面で同じ写真を最初に出す。動かない環境では1枚目のまま。
+  (function () {
+    var me = document.currentScript;
+    var root = (me && me.closest && me.closest(".q")) || document;
+    var img = root.querySelector(".q-photo img"), pool = root.querySelectorAll(".q-pool img");
+    if (!img || !pool.length) return;
+    var i = Math.floor(Math.random() * pool.length);
+    img.src = pool[i].src;
+    try { sessionStorage.setItem("wh-pick", "{{ID}}:" + i); } catch (e) {}
+  })();
+  </script>{{/Photos}}
 </div>
 {{/Photo}}

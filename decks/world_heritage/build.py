@@ -20,6 +20,7 @@ from ankigen import commons, data, deck, maps  # noqa: E402
 import sync  # noqa: E402
 
 PHOTO_WIDTH = 960
+GALLERY_DIR = ROOT / "cache" / "unesco-gallery"
 
 
 def bullets(text):
@@ -57,6 +58,31 @@ def components_html(note, rows):
     return "".join(out)
 
 
+def figure(name, caption, credit):
+    """写真の一覧の1枚分。説明と権利者は、選んだときに大きい写真の下に出る。"""
+    return (f'<figure>{deck.img(name)}<figcaption>{html.escape(caption)}'
+            f'<span class="g-cr">{html.escape(credit)}</span></figcaption></figure>')
+
+
+def gallery_photo(media_dir, sid, photo_id):
+    """ユネスコのギャラリーの写真を、カード用の JPEG にして media/ に置く。返すのはファイル名。
+
+    元の画像は cache/unesco-gallery/<登録番号>/<写真の ID>.webp（git に入れない）。無ければ None。
+    """
+    name = f"wh_{sid}_u{photo_id.rsplit('_', 1)[-1]}.jpg"
+    out = media_dir / name
+    if not out.exists():
+        src = GALLERY_DIR / sid / f"{photo_id}.webp"
+        if not src.exists():
+            print(f"[warn] {sid}: ギャラリーの写真が無い {src}")
+            return None
+        from PIL import Image
+        im = Image.open(src).convert("RGB")
+        im.thumbnail((PHOTO_WIDTH, PHOTO_WIDTH))
+        im.save(out, quality=85)
+    return name
+
+
 def source_line(sid, urls):
     """出典の行。ユネスコのページと、調べた出どころのサイト名（同じサイトは1回）を並べる。"""
     hosts = []
@@ -72,9 +98,18 @@ def source_line(sid, urls):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
+    ap.add_argument("--private", action="store_true",
+                    help="自分用。ユネスコのギャラリーの写真（photos.tsv）も入れる。公開しない")
     args = ap.parse_args()
 
     config = deck.load_config(DECK_DIR)
+    gallery = {}
+    if args.private:
+        # 出力を別の名前にして、公開用（Releases に置くもの）と取り違えないようにする
+        config["output"] = "world-heritage-private.apkg"
+        config["preview"] = "preview-world_heritage-private.html"
+        for p in data.read_tsv(DECK_DIR / "photos.tsv"):
+            gallery.setdefault(p["site_id"], []).append(p)
     names_ja = {r["code"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
@@ -95,6 +130,16 @@ def main():
         photo = media.ensure(f"wh_{sid}_photo", r["photo"], PHOTO_WIDTH) if r["photo"] else None
         if photo:
             files.append(media.dir / photo)
+
+        # 写真が複数あるときの一覧（Photos 欄）。1枚目は Photo 欄と同じ Commons の写真
+        figures = []
+        if photo and gallery.get(sid):
+            figures.append(figure(photo, "", media.credit_line(photo) + "（Wikimedia Commons）"))
+            for p in gallery[sid]:
+                name = gallery_photo(media.dir, sid, p["photo"])
+                if name:
+                    files.append(media.dir / name)
+                    figures.append(figure(name, p["caption"], p["copyright"] + "（ユネスコ世界遺産センター）"))
 
         codes = [c for c in r["countries"].split(",") if c]
         map_name = f"wh_{sid}_map.png"
@@ -133,6 +178,7 @@ def main():
                 "Source": r["sources"] or source_line(sid, sources.get(sid, [])),
                 "Points": bullets(r.get("points", "")),
                 "Components": components_html(r.get("components_note", ""), components.get(sid, [])),
+                "Photos": "".join(figures) if len(figures) > 1 else "",
             },
             "tags": [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t],
             "media": files,

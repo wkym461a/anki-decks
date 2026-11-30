@@ -5,9 +5,33 @@
     <span class="tag a-country">{{Country}}</span><span class="tag">{{Category}}</span><span class="tag">{{Year}}年登録</span>{{#Danger}}<span class="tag danger">危機遺産</span>{{/Danger}}
   </div>
   <div class="s-figs">
-    {{#Photo}}<div class="s-fig photo">{{Photo}}</div>{{/Photo}}
+    {{#Photo}}<div class="s-fig photo"><div class="g-main">{{Photo}}</div><div class="g-maincap"></div>{{#Photos}}<div class="s-gal">{{Photos}}</div>{{/Photos}}</div>{{/Photo}}
     <div class="s-fig map">{{Map}}</div>
   </div>
+  {{#Photos}}<script>
+  // 写真が複数あるとき: 並んだ小さい写真を押すと、上の大きい写真と説明が入れ替わる。
+  // 「写真→名前」の裏面では、表面で出した写真を最初に出す（表面が sessionStorage に番号を残す）。
+  (function () {
+    var me = document.currentScript;
+    var root = (me && me.closest && me.closest(".slide")) || document;
+    var main = root.querySelector(".g-main img"), cap = root.querySelector(".g-maincap");
+    var items = root.querySelectorAll(".s-gal figure");
+    if (!main || !items.length) return;
+    function show(i) {
+      var f = items[i], c = f.querySelector("figcaption");
+      main.src = f.querySelector("img").src;
+      cap.innerHTML = c ? c.innerHTML : "";
+      for (var k = 0; k < items.length; k++) items[k].className = k === i ? "on" : "";
+    }
+    for (var k = 0; k < items.length; k++) (function (i) { items[i].onclick = function () { show(i); }; })(k);
+    var start = 0;
+    try {
+      var p = (sessionStorage.getItem("wh-pick") || "").split(":");
+      if ("{{Card}}" === "写真→名前" && p[0] === "{{ID}}" && items[+p[1]]) start = +p[1];
+    } catch (e) {}
+    show(start);
+  })();
+  </script>{{/Photos}}
   <dl class="s-facts">
     <div class="s-row"><dt>登録基準</dt><dd class="s-big">{{Criteria}}</dd></div>
     {{#Summary}}<div class="s-row a-summary"><dt>経緯</dt><dd>{{Summary}}</dd></div>{{/Summary}}
