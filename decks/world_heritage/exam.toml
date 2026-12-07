@@ -1,0 +1,23 @@
+# 「世界遺産検定2級」デッキの設定。検定の形式（4択）の問題で、1問が1ノート（questions.txt の1問）。
+# 裏面は、問いと答えの下に、遺産のカードと同じスライド（templates/back.html）を出し、根拠の箇所を強調する。
+# key・deck_id・model_id は変えない（変えると学習の記録が切れる）。fields と templates は末尾にだけ足す。
+key = "whx2"
+deck_id = 1765065601
+model_id = 1765065602
+deck_name = "世界遺産検定2級"
+model_name = "世界遺産検定2級（4択とスライド）"
+output = "wh-kentei2.apkg"
+preview = "preview-wh-kentei2.html"
+back = "back_exam.html"   # 問いと答えの部分だけ。スライドは build.py が back.html を後ろにつなぐ
+fields = [
+  "QID", "Type", "Stem", "Choices", "Fixed", "Explain",
+  "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
+  "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
+  "Points", "Components", "Photos",
+]
+
+[[templates]]
+name = "4択"
+front = "front_exam.html"
+deck = "日本の遺産"       # カードは「世界遺産検定2級::日本の遺産」に入る
+deck_id = 1765065611

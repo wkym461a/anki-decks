@@ -176,3 +176,41 @@
 .nightMode .s-notes, .night_mode .s-notes { background: #33363d; }
 .nightMode .s-row .rank, .night_mode .s-row .rank { background: #3d4149; }
 .nightMode .s-en .s-native, .night_mode .s-en .s-native { color: #c2c0b8; }
+
+/* ---- 検定の形式の問題（4択） ----
+   表面は問いと選択肢。裏面は同じ問いに答えの色を付け、その下に遺産のスライドを出す。 */
+.q.x-q { text-align: left; }
+.x-q .q-label { margin-bottom: 8px; }
+.x-stem { font-size: 1.05em; font-weight: 700; line-height: 1.7; }
+.x-ph { text-decoration: underline; text-underline-offset: 3px; }
+.x-choices { list-style: none; margin: 12px 0 0; padding: 0; }
+.x-choices li {
+  display: flex; gap: 8px; margin: 8px 0; padding: 9px 12px; cursor: pointer;
+  border: 1px solid #dcd8ce; border-radius: 8px; line-height: 1.5;
+}
+.x-choices .x-no { flex: 0 0 auto; color: #7b7f86; }
+.x-choices li.pick { border-color: #22252a; box-shadow: inset 0 0 0 1px #22252a; }
+/* 裏面: 答えの選択肢に色。選んだものが違っていたら、それに取り消しの色 */
+.x-back .x-choices li { cursor: default; }
+.x-back .x-choices li[data-ok] { border-color: var(--ans); background: var(--ans-bg); font-weight: 700; }
+.x-back .x-choices li[data-ok] .x-no { color: var(--ans); }
+.x-back .x-choices li.pick:not([data-ok]) { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e;
+                                            color: #b3261e; text-decoration: line-through; }
+.x-result { font-weight: 700; margin-top: 6px; }
+.x-result.ok { color: #1a7f37; }
+.x-result.ng { color: #b3261e; }
+.x-explain { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f6f3ec; font-size: 0.95em; }
+.x-hint { margin-top: 8px; color: #7b7f86; font-size: 0.8em; }
+.x-back { margin-bottom: 12px; }
+/* スライドの中の、問いの根拠にあたる箇所 */
+mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
+          border-bottom: 2px solid var(--ans);
+          -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s-title mark.hl, .s-big mark.hl { color: var(--ans); }
+.s-sub .tag mark.hl { background: var(--ans); color: #fff; border: 0; border-radius: 999px; padding: 0 6px; font-weight: 700; }
+.s-notes li:has(mark.hl), .s-comp li:has(mark.hl) { list-style: none; margin-left: -1.2em; padding: 2px 8px;
+                                                    border-left: 4px solid var(--ans); border-radius: 4px; }
+.nightMode .x-choices li, .night_mode .x-choices li { border-color: #3d4149; }
+.nightMode .x-choices li.pick, .night_mode .x-choices li.pick { border-color: #e6e3dc; box-shadow: inset 0 0 0 1px #e6e3dc; }
+.nightMode .x-explain, .night_mode .x-explain { background: #33363d; }
+.nightMode .s-sub .tag mark.hl, .night_mode .s-sub .tag mark.hl { color: #1d1f23; }

@@ -43,6 +43,7 @@ notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
 - world-heritage.apkg: 世界遺産（写真→登録名、構成資産→登録名）
+- wh-kentei2.apkg: 世界遺産検定2級（検定の形式の4択。裏面は遺産のスライドで、根拠の箇所に色が付く）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 
 国旗と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
@@ -52,5 +53,5 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg \
+gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"

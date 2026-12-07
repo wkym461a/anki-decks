@@ -1,0 +1,30 @@
+<div class="q x-q x-back">
+  <div class="q-label">世界遺産検定2級の形式（{{Type}}）</div>
+  <div class="x-stem">{{Stem}}</div>
+  <ol class="x-choices" data-fixed="{{Fixed}}">{{Choices}}</ol>
+  <div class="x-result"></div>
+  {{#Explain}}<div class="x-explain">{{Explain}}</div>{{/Explain}}
+  <div class="x-hint">根拠は下のスライドの色を付けた箇所</div>
+  <script>
+  // 表面と同じ並びに戻し、表面で選んだ選択肢があれば当たり外れを出す。答えの色付けは CSS（data-ok）。
+  (function () {
+    var me = document.currentScript;
+    var root = (me && me.closest && me.closest(".x-q")) || document;
+    var ol = root.querySelector(".x-choices"), res = root.querySelector(".x-result");
+    if (!ol) return;
+    var items = [].slice.call(ol.children), state = null, i;
+    try { state = JSON.parse(sessionStorage.getItem("wh-exam") || "null"); } catch (e) {}
+    if (!state || state.id !== "{{QID}}" || !state.order || state.order.length !== items.length) return;
+    for (i = 0; i < state.order.length; i++) {
+      ol.appendChild(items[state.order[i]]);
+      items[state.order[i]].querySelector(".x-no").textContent = "①②③④".charAt(i);
+    }
+    if (state.pick >= 0 && items[state.pick]) {
+      var ok = !!items[state.pick].getAttribute("data-ok");
+      items[state.pick].className = "pick";
+      res.textContent = ok ? "正解" : "不正解";
+      res.className = "x-result " + (ok ? "ok" : "ng");
+    }
+  })();
+  </script>
+</div>

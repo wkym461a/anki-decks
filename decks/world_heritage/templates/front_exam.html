@@ -1,0 +1,37 @@
+<div class="q x-q">
+  <div class="q-label">世界遺産検定2級の形式（{{Type}}）</div>
+  <div class="x-stem">{{Stem}}</div>
+  <ol class="x-choices" data-fixed="{{Fixed}}">{{Choices}}</ol>
+  <script>
+  // 選択肢の並びを毎回混ぜる（位置で覚えてしまわないため。文中に①〜④を埋めた問題は混ぜない）。
+  // 選択肢を押すと選んだ印が付き、裏面で当たり外れが出る。並びと選んだものは裏面に引き継ぐ。
+  // 動かない環境では、元の並びのまま出る。
+  (function () {
+    var me = document.currentScript;
+    var root = (me && me.closest && me.closest(".x-q")) || document;
+    var ol = root.querySelector(".x-choices");
+    if (!ol) return;
+    var items = [].slice.call(ol.children), order = [], i;
+    for (i = 0; i < items.length; i++) order.push(i);
+    if (!ol.getAttribute("data-fixed")) {
+      for (i = order.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = order[i];
+        order[i] = order[j]; order[j] = t;
+      }
+    }
+    var state = { id: "{{QID}}", order: order, pick: -1 };
+    function save() { try { sessionStorage.setItem("wh-exam", JSON.stringify(state)); } catch (e) {} }
+    for (i = 0; i < order.length; i++) {
+      ol.appendChild(items[order[i]]);
+      items[order[i]].querySelector(".x-no").textContent = "①②③④".charAt(i);
+    }
+    for (i = 0; i < items.length; i++) (function (k) {
+      items[k].onclick = function () {
+        for (var n = 0; n < items.length; n++) items[n].className = n === k ? "pick" : "";
+        state.pick = k; save();
+      };
+    })(i);
+    save();
+  })();
+  </script>
+</div>

@@ -4,6 +4,7 @@
     .venv/bin/python decks/world_heritage/build.py --maps     # 地図をすべて描き直す
 
 生データ: sites.tsv（遺産）、../countries/countries.tsv（国名）、templates/（カードの HTML）。
+検定の形式の問題（questions.txt → build/wh-kentei2.apkg）も一緒に作る。書式は exam.py。
 写真は sites.tsv の photo 列（Wikimedia Commons のファイル名）から取り、credits.tsv に出どころを残す。
 """
 import argparse
@@ -18,6 +19,7 @@ ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(DECK_DIR))
 from ankigen import commons, data, deck, maps  # noqa: E402
+import exam  # noqa: E402
 import sync  # noqa: E402
 
 PHOTO_WIDTH = 960
@@ -113,6 +115,7 @@ def main():
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
     notes, comp_notes = [], []
+    slides = {}  # 検定の形式の問題の裏面に使う、遺産ごとのスライドの欄
     components, sources = {}, {}
     for c in data.read_tsv(DECK_DIR / "components.tsv"):
         components.setdefault(c["site_id"], []).append(c)
@@ -186,6 +189,8 @@ def main():
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
         notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn)})
+        slides[sid] = {"fields": fields, "tags": tags, "media": files,
+                       "warn": "" if r["checked"] else "根拠のデータが未確認"}
 
         # 構成資産1件が1ノートの「構成資産→登録名」。裏面は同じスライドで、一覧を開いてその1件に印を付ける
         for c in components.get(sid, []):
@@ -201,6 +206,11 @@ def main():
             })
 
     deck.build(config, notes, extra=[(comp_config, comp_notes)])
+
+    # 検定の形式の問題（別の .apkg）。裏面は、問いと答えの下に上と同じスライドをつなぐ
+    exam_config = deck.load_config(DECK_DIR, "exam.toml")
+    exam_config["back_html"] += config["back_html"]
+    deck.build(exam_config, exam.notes(exam.read_questions(DECK_DIR / "questions.txt"), slides))
 
 
 if __name__ == "__main__":
