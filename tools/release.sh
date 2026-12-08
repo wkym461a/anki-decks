@@ -32,6 +32,7 @@ fi
 
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
+.venv/bin/python decks/elements/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -45,13 +46,15 @@ Anki で開くと取り込めます（画像も入っています）。
 - world-heritage.apkg: 世界遺産（写真→登録名、構成資産→登録名）
 - wh-kentei2.apkg: 世界遺産検定2級（検定の形式の4択。裏面は遺産のスライドで、根拠の箇所に色が付く）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
+- elements.apkg: 元素（記号→名前、名前→記号、周期表→名前）
 
 国旗と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
 ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
 地図は Natural Earth、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
+元素の数値と分類は PubChem の周期表データによります。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg \
+gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"

@@ -1,0 +1,22 @@
+/* ---- 元素デッキだけの見た目 ---- */
+/* 見出し: 周期表の1マス風の札（原子番号と記号）と、名前 */
+.e-head { display: flex; gap: 14px; align-items: center; }
+.e-tile {
+  flex: 0 0 auto; position: relative; width: 84px; height: 84px; box-sizing: border-box;
+  border: 2px solid #cfcabd; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.e-tile .e-no { position: absolute; top: 3px; left: 7px; font-size: 0.75em; color: #7b7f86; line-height: 1.2; }
+.e-tile .e-sym { font-size: 2.1em; font-weight: 700; line-height: 1; padding-top: 8px; }
+.e-headtext { min-width: 0; }
+/* 周期表の図 */
+.e-table { margin: 12px 0; text-align: center; }
+.e-table img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.e-cap { margin-top: 2px; font-size: 0.72em; color: #8a8e95; }
+.q .e-table { margin: 0; }
+/* 表面の元素記号は大きく */
+.q-title.q-symbol { font-size: 4em; line-height: 1.1; }
+/* 答えの強調: 記号（札ごと色を付ける）。名前は共通の .ans-name .a-name が効く */
+.ans-symbol .e-tile:has(.a-symbol) { border-color: var(--ans); background: var(--ans-bg); }
+.ans-symbol .a-symbol { color: var(--ans); }
+.nightMode .e-tile, .night_mode .e-tile { border-color: #3d4149; }
+.nightMode .ans-symbol .e-tile, .night_mode .ans-symbol .e-tile { border-color: var(--ans); }

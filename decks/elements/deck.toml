@@ -1,0 +1,36 @@
+# 元素デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "element"
+deck_id = 1765152001
+model_id = 1765152002
+deck_name = "元素"
+model_name = "元素（スライド）"
+output = "elements.apkg"
+back = "back.html"
+fields = [
+  "Number", "Symbol", "Name", "NameEn", "Category", "Kind", "State",
+  "GroupPeriod", "AtomicWeight", "Shells", "ElectronConfig",
+  "Melting", "Boiling", "Density", "SymbolFrom", "Origin", "Points",
+  "TableFront", "TableBack", "Source",
+]
+
+[[templates]]
+name = "記号→名前"
+front = "front_symbol.html"
+deck = "記号→名前"       # カードは「元素::記号→名前」に入る
+answer = ["name"]        # 裏面で強調する欄（back.html の a-name）
+deck_id = 1765152011
+
+[[templates]]
+name = "名前→記号"
+front = "front_name.html"
+deck = "名前→記号"
+answer = ["symbol"]
+deck_id = 1765152012
+
+[[templates]]
+name = "周期表→名前"
+front = "front_table.html"
+deck = "周期表"
+answer = ["name", "symbol"]
+deck_id = 1765152013

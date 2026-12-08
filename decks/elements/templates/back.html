@@ -1,0 +1,28 @@
+<div class="slide">
+  <div class="e-head">
+    <div class="e-tile"><span class="e-no">{{Number}}</span><span class="e-sym a-symbol">{{Symbol}}</span></div>
+    <div class="e-headtext">
+      <div class="s-title a-name">{{Name}}</div>
+      <div class="s-en">{{NameEn}}</div>
+      <div class="s-sub">{{#Category}}<span class="tag">{{Category}}</span>{{/Category}}{{#Kind}}<span class="tag">{{Kind}}</span>{{/Kind}}{{#State}}<span class="tag">常温で{{State}}</span>{{/State}}</div>
+    </div>
+  </div>
+  {{#TableBack}}<div class="e-table">{{TableBack}}<div class="e-cap">赤: この元素　薄い橙: 同じ分類の元素</div></div>{{/TableBack}}
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>原子番号</dt><dd><span class="s-big">{{Number}}</span></dd></div>
+      {{#GroupPeriod}}<div class="s-row"><dt>族・周期</dt><dd>{{GroupPeriod}}</dd></div>{{/GroupPeriod}}
+      <div class="s-row"><dt>原子量</dt><dd>{{#AtomicWeight}}{{AtomicWeight}}{{/AtomicWeight}}{{^AtomicWeight}}<span class="s-small">安定同位体がなく、決まった値がない</span>{{/AtomicWeight}}</dd></div>
+      {{#Shells}}<div class="s-row"><dt>電子殻</dt><dd>{{Shells}}{{#ElectronConfig}}<div class="s-small">{{ElectronConfig}}</div>{{/ElectronConfig}}</dd></div>{{/Shells}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#Melting}}<div class="s-row"><dt>融点</dt><dd>{{Melting}}</dd></div>{{/Melting}}
+      {{#Boiling}}<div class="s-row"><dt>沸点</dt><dd>{{Boiling}}</dd></div>{{/Boiling}}
+      {{#Density}}<div class="s-row"><dt>密度</dt><dd>{{Density}}</dd></div>{{/Density}}
+      {{#SymbolFrom}}<div class="s-row"><dt>記号の由来</dt><dd>{{SymbolFrom}}</dd></div>{{/SymbolFrom}}
+    </dl>
+  </div>
+  {{#Origin}}<dl class="s-facts"><div class="s-row"><dt>名前の由来</dt><dd>{{Origin}}</dd></div></dl>{{/Origin}}
+  {{#Points}}<div class="s-notes"><div class="s-notes-h">覚えておきたいこと</div>{{Points}}</div>{{/Points}}
+  <div class="s-foot">{{Source}}</div>
+</div>
