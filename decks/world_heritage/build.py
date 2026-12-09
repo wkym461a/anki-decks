@@ -134,9 +134,12 @@ def main():
             files.append(media.dir / photo)
 
         # 写真が複数あるときの一覧（Photos 欄）。1枚目は Photo 欄と同じ Commons の写真
-        figures = []
+        # ユネスコのギャラリーの写真は自由に使えるライセンスではないので、サイト（GitHub Pages）には
+        # 載せない。public は Wikimedia Commons の写真だけの一覧
+        figures, public = [], []
         if photo and gallery.get(sid):
             figures.append(figure(photo, "", media.credit_line(photo) + "（Wikimedia Commons）"))
+            public.append(figures[-1])
             for p in gallery[sid]:
                 if p["source"] == "commons":
                     # 同じ遺産の中で重ならない名前にする（Commons のファイル名から決まる）
@@ -149,6 +152,8 @@ def main():
                 if name:
                     files.append(media.dir / name)
                     figures.append(figure(name, p["caption"], credit))
+                    if p["source"] == "commons":
+                        public.append(figures[-1])
 
         codes = [c for c in r["countries"].split(",") if c]
         map_name = f"wh_{sid}_map.png"
@@ -188,8 +193,10 @@ def main():
             "Photos": "".join(figures) if len(figures) > 1 else "",
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
-        notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn)})
-        slides[sid] = {"fields": fields, "tags": tags, "media": files,
+        on_site = {"fields": {"Photos": "".join(public) if len(public) > 1 else ""}}
+        notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn),
+                      "site": on_site})
+        slides[sid] = {"fields": fields, "tags": tags, "media": files, "site": on_site,
                        "warn": "" if r["checked"] else "根拠のデータが未確認"}
 
         # 構成資産1件が1ノートの「構成資産→登録名」。裏面は同じスライドで、一覧を開いてその1件に印を付ける

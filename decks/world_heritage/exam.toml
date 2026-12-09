@@ -21,3 +21,13 @@ name = "4択"
 front = "front_exam.html"
 deck = "日本の遺産"       # カードは「世界遺産検定2級::日本の遺産」に入る
 deck_id = 1765065611
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "wh-kentei2"
+order = 2
+lead = "世界遺産検定2級の形式にならった4択190問（日本の遺産27件）。選択肢を押すと、答えと、根拠に色を付けたスライドが出ます。"
+status = "問題と選択肢は過去問の写しではありません。誤りの選択肢は AI の下書きで、根拠のデータも公式テキストと照らし合わせていません。"
+mode = "quiz"
+group = "Name"
+search = ["Name", "Type"]

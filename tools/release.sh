@@ -8,6 +8,7 @@
 #   配る・端末へ持っていくための置き場が Releases。
 # - 先に生データをコミットして push しておく。タグは今の main の先頭に付く。
 # - 要 gh（GitHub CLI）とログイン（gh auth login）。
+# - 終わったら、デッキの中身を見るサイト（GitHub Pages）も同じ内容で公開し直す（tools/pages.sh）。
 # - 添付するファイル名は英数字にする（GitHub は日本語のファイル名を別の文字に置き換える）。
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -30,6 +31,7 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
   exit 1
 fi
 
+export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク先を、これから作るリリースにする
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
 .venv/bin/python decks/elements/build.py
@@ -58,3 +60,5 @@ EOF
 
 gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
+
+tools/pages.sh --no-build

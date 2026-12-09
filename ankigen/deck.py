@@ -97,6 +97,12 @@ def build(config, notes, extra=()):
     print(f"{count[0]} ノート / {count[1]} カード → {out}")
     preview = write_preview(config, notes, extra)
     print(f"確認用ページ → {preview}")
+    # サイト（GitHub Pages）のページ。[site] のあるデッキの、全件のビルドのときだけ作る
+    if config.get("site") and not config["output"].startswith("sample-"):
+        from ankigen import site
+        ways = [t["name"] for c in [config] + [c for c, _ in extra] for t in c["templates"]]
+        page = site.write_deck(config, notes, {"notes": count[0], "cards": count[1], "ways": ways, "apkg": out})
+        print(f"サイトのページ → {page}")
     return out
 
 

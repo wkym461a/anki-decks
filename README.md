@@ -14,6 +14,9 @@
 | 元素 | `decks/elements/elements.tsv` | 記号→名前、名前→記号、周期表（赤く塗ったマス）→名前 | 118元素。数値と分類は PubChem。日本語名・原子量・由来・「覚えておきたいこと」は AI の下書きで未確認 |
 | 世界の国 | `decks/countries/countries.tsv` | 国旗→国名、国名→首都、地図→国名 | 199か国・地域。国名の表記の基準は未決定（今は CLDR の表記）。特徴の箇条書きは AI の下書きで未確認 |
 
+デッキの中身は、サイトでそのまま見られる: <https://wkym461a.github.io/anki-decks/>
+（下の「デッキの中身を見るサイト」）。
+
 1件の対象が1ノート。問い方は同じノートのカードの種類として持ち、裏面はどの問い方でも
 共通の「1枚スライド」（写真と地図は画像、文字は文字のまま）。
 ただし、**問いの答えにあたる欄だけは、問い方ごとに色を付けて強調する**（国旗→国名なら国名、
@@ -95,6 +98,28 @@ tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むとき
 ```
 
 生データのコミットと push を済ませてから実行する。要 `gh`（GitHub CLI）とログイン（`gh auth login`）。
+
+`release.sh` は、最後にサイト（下）も同じ内容で公開し直す。
+
+### デッキの中身を見るサイト（GitHub Pages）
+
+<https://wkym461a.github.io/anki-decks/> に、全デッキの中身を載せている。Anki が無くても読める。
+
+- トップページはデッキの一覧と `.apkg` へのリンク。デッキごとのページは、一覧（遺産は写真、国は国旗、
+  元素は周期表）と、裏面と同じスライドを全件並べたもの。名前などで絞り込める。
+  `…/elements/#26` や `…/countries/#jp` のように、ID を付けるとその1件に飛ぶ。
+- 世界遺産検定2級のページは、問いを出し、選択肢を押すと答えと根拠のスライドに替わる。
+- デッキをビルドすると `build/site/` にページができる（`deck.toml` の `[site]` があるデッキ。
+  書き方は `ankigen/site.py` の先頭）。枠の見た目は `ankigen/site.css`、動きは `ankigen/site.js`。
+- **ユネスコのギャラリーの写真は、サイトには載せない**（自由に使えるライセンスではないため。
+  `.apkg` には入る）。サイトに出る写真は Wikimedia Commons のものだけ。
+
+```bash
+tools/pages.sh              # デッキを作り直して公開する（リリースを作らずにサイトだけ更新するとき）
+tools/pages.sh --no-build   # 今の build/site/ をそのまま公開する
+```
+
+公開先は `gh-pages` ブランチ。毎回、履歴のない1コミットで上書きする（画像が約80MBあるため）。
 
 ### 世界遺産を足す
 
@@ -229,6 +254,7 @@ tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むとき
 ankigen/            共通の部品
   slide.css           全デッキ共通の見た目（裏面のスライドと表面の問い）
   deck.py             deck.toml とノートの一覧から .apkg と確認用ページを作る
+  site.py             デッキの中身を見るサイト（GitHub Pages）のページを作る。site.css と site.js はその見た目と動き
   maps.py             白地図を描く（遺産は点、国は塗り。広域図には世界全体の小さい図、拡大図には首都の印。
                       国の地図には隣接国・海・湖・川・山の名前も、重ならない範囲で入れる）
   commons.py          Wikimedia Commons から画像を取り、ライセンスと作者を記録する
@@ -240,8 +266,10 @@ decks/<デッキ>/
   credits.tsv         画像の出どころ（自動で書かれる）
   media/              画像（git 管理外。credits.tsv と生データから取り直せる）
   build.py            デッキを作る
+tools/release.sh    .apkg を GitHub の Releases に置く
+tools/pages.sh      サイトを GitHub Pages に公開する（tools/site.py がトップページを作る）
 tools/shot.py       確認用ページの画面写真を撮る（PC 幅とスマホ幅の見た目の点検用）
-build/              出力（git 管理外）
+build/              出力（git 管理外）。build/site/ がサイト
 cache/              取ってきた元データ（git 管理外）
 ```
 

@@ -22,3 +22,13 @@ deck_id = 1764381211
 
 # 「名前→国・経緯」（deck_id = 1764381212）は 2026-11-30 にやめた。この ID は使い回さない。
 # 「構成資産→登録名」は、構成資産1件が1ノートなので別の型（components.toml）。
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "world-heritage"
+order = 1
+lead = "日本の世界遺産27件。写真・地図・登録基準・経緯・構成資産を、1件1枚のスライドにまとめたもの。"
+status = "名前・経緯・要点・構成資産は AI が調べて書いた下書きで、公式テキストと照らし合わせていません。"
+mode = "slide"
+index = '{{Photo}}<span class="ix-name">{{Name}}</span>'
+search = ["Name", "NameEn", "Country", "Category"]

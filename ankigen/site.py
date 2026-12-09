@@ -1,0 +1,240 @@
+"""デッキの中身をブラウザで見るサイト（GitHub Pages 用）を作る。出力は build/site/。
+
+- デッキのページ（build/site/<slug>/）は、デッキをビルドすると一緒にできる（deck.build が呼ぶ）。
+  deck.toml に [site] の表があるデッキだけが対象。
+- トップページは tools/site.py が作る。公開は tools/pages.sh。
+
+deck.toml の [site]:
+    slug   = "elements"      ページの置き場所（URL になる。変えるとリンクが切れる）
+    order  = 4               トップページとメニューでの並び
+    lead   = "..."           ひとことの説明
+    status = "..."           未確認の内容などの注意書き
+    mode   = "slide"         slide: 裏面のスライドを並べる / quiz: 表面（問い）を出し、押すと裏面に替わる
+    index  = "{{Name}}"      一覧の1件分の HTML（カードと同じ {{欄}} の書き方）。無ければ group の見出しだけの一覧
+    group  = "Region"        この欄の値ごとに見出しを付けてまとめる（無くてよい）
+    search = ["Name"]        絞り込みの対象にする欄
+    layout = "table"         一覧を表の形に置く（ノートの site.style で場所を決める。元素の周期表用）
+
+ノートの "site"（無くてよい）:
+    {"fields": {欄: 値}}     サイトでだけ差し替える欄（サイトに載せない写真を外す、など）
+    {"style": "..."}         一覧の1件に付ける style
+
+画像は、ページに実際に出るものだけを <slug>/media/ に写す。
+"""
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import tomllib
+from pathlib import Path
+
+from ankigen import deck
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE_DIR = ROOT / "build" / "site"
+ASSETS = ["site.css", "site.js"]
+SITE_NAME = "暗記用 Anki デッキ"
+
+
+def repo_url():
+    """GitHub のリポジトリの URL（origin から）。"""
+    url = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"],
+                         capture_output=True, text=True).stdout.strip()
+    m = re.search(r"github\.com[:/](.+?)(?:\.git)?$", url)
+    return f"https://github.com/{m.group(1)}" if m else ""
+
+
+def release_tag():
+    """.apkg を置いてあるリリースのタグ。release.sh は、これから作るタグを ANKI_RELEASE で渡す。"""
+    tag = os.environ.get("ANKI_RELEASE", "")
+    if not tag:
+        try:
+            tag = subprocess.run(["gh", "release", "list", "--limit", "1", "--json", "tagName", "-q", ".[0].tagName"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=30).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            tag = ""
+    return tag
+
+
+def apkg_url(output):
+    repo, tag = repo_url(), release_tag()
+    return f"{repo}/releases/download/{tag}/{output}" if tag else f"{repo}/releases"
+
+
+def all_sites():
+    """[site] のあるデッキの設定を、並び順で返す（メニュー用）。"""
+    sites = []
+    for path in sorted((ROOT / "decks").glob("*/*.toml")):
+        config = tomllib.loads(path.read_text(encoding="utf-8"))
+        if "site" in config:
+            sites.append(dict(config["site"], name=config.get("site", {}).get("name") or config["deck_name"]))
+    return sorted(sites, key=lambda s: s.get("order", 99))
+
+
+def page(title, body, up="", css="", current=""):
+    """サイトの1ページ。up はトップまでの相対パス（デッキのページなら "../"）。"""
+    links = "".join(
+        f'<a href="{up}{s["slug"]}/"{" class=\"on\"" if s["slug"] == current else ""}>{html.escape(s["name"])}</a>'
+        for s in all_sites())
+    style = f"<style>\n{css}\n</style>\n" if css else ""
+    return f"""<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+{style}<link rel="stylesheet" href="{up}site.css">
+</head><body>
+<header class="st-bar"><a class="st-home" href="{up or './'}">{SITE_NAME}</a><nav>{links}</nav></header>
+{body}
+<footer class="st-foot"><a href="{repo_url()}">GitHub のリポジトリ</a>（生データと作り方）</footer>
+<script src="{up}site.js"></script>
+</body></html>
+"""
+
+
+def copy_assets():
+    SITE_DIR.mkdir(parents=True, exist_ok=True)
+    for name in ASSETS:
+        shutil.copyfile(Path(__file__).resolve().parent / name, SITE_DIR / name)
+    (SITE_DIR / ".nojekyll").write_text("")
+
+
+def _text(value):
+    return html.unescape(re.sub(r"<[^>]*>", " ", str(value)))
+
+
+def _key(fields, names):
+    return html.escape(" ".join(_text(fields.get(f, "")) for f in names).lower(), quote=True)
+
+
+def write_deck(config, notes, stats):
+    """デッキのページを作る。stats は {"notes": 数, "cards": 数, "ways": [問い方の名前], "apkg": .apkg のパス}。"""
+    site = config.get("site")
+    if not site:
+        return None
+    out_dir = SITE_DIR / site["slug"]
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    (out_dir / "media").mkdir(parents=True)
+    copy_assets()
+
+    quiz = site.get("mode") == "quiz"
+    search = site.get("search", [])
+    groups = {}  # {見出し: [(ノート, 欄)]}。並びは最初に出てきた順
+    for n in notes:
+        fields = dict(n["fields"], **n.get("site", {}).get("fields", {}))
+        # 見出しは文字だけで比べる（検定の問題では、欄に根拠の強調のタグが入ることがある）
+        group = _text(fields.get(site["group"], "")).strip() if site.get("group") else ""
+        groups.setdefault(group, []).append((n, fields))
+
+    index, entries = [], []
+    for g, (group, members) in enumerate(groups.items()):
+        head = f'<h2 class="st-gh" id="g-{g}">{html.escape(group)}<span>{len(members)}</span></h2>' if group else ""
+        if site.get("index"):
+            items = "".join(
+                f'<a class="ix" href="#{html.escape(str(n["id"]))}" data-k="{_key(f, search)}"'
+                f'{" style=\"" + n["site"]["style"] + "\"" if n.get("site", {}).get("style") else ""}>'
+                f'{deck.render(site["index"], f)}</a>' for n, f in members)
+            index.append(f'<div class="st-grp">{head.replace(" id=", " data-id=")}<div class="ix-list">{items}</div></div>')
+        else:
+            index.append(f'<a class="ix ix-g" href="#g-{g}" data-k="{html.escape(group.lower(), quote=True)}">'
+                         f'{html.escape(group)}<span>{len(members)}</span></a>')
+        cards = []
+        for n, f in members:
+            nid = html.escape(str(n["id"]))
+            if quiz:
+                t = config["templates"][0]
+                f = dict(f, Card=t["name"])
+                cards.append(
+                    f'<section class="st-entry sq" id="{nid}" data-k="{_key(f, search)}">'
+                    f'<div class="sq-id">{nid}</div>'
+                    f'<div class="card"><div class="sq-front">{deck.render(t["front_html"], f)}</div></div>'
+                    f'<button class="sq-show" type="button">答えを見る</button>'
+                    f'<template>{deck.render(deck.back_html(config, t), f)}</template></section>')
+            else:
+                cards.append(f'<section class="st-entry" id="{nid}" data-k="{_key(f, search)}">'
+                             f'<div class="card">{deck.render(config["back_html"], f)}</div></section>')
+        entries.append(f'<div class="st-grp">{head}{"".join(cards)}</div>')
+
+    size = f'{stats["apkg"].stat().st_size / 1e6:.0f} MB'
+    status = f'<p class="st-status">{html.escape(site["status"])}</p>' if site.get("status") else ""
+    legend = "".join(f'<span><i style="background:{c}"></i>{html.escape(label)}</span>'
+                     for label, c in site.get("legend", []))
+    body = f"""<main class="st-main">
+<div class="st-head">
+  <h1>{html.escape(config["deck_name"])}</h1>
+  <p class="st-lead">{html.escape(site.get("lead", ""))}</p>
+  {status}
+  <p class="st-get"><a class="st-btn" href="{apkg_url(config["output"])}">Anki 用のデッキ（.apkg・{size}）</a>
+  <span>{stats["notes"]} ノート・{stats["cards"]} カード（{html.escape("、".join(stats["ways"]))}）</span></p>
+</div>
+<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
+<nav class="st-index ix-{site["slug"]}{" ix-table" if site.get("layout") == "table" else ""}">{"".join(index)}</nav>
+{f'<div class="st-legend">{legend}</div>' if legend else ""}
+<div class="st-entries">{"".join(entries)}</div>
+</main>
+<a class="st-top" href="#" aria-label="上へ">↑</a>"""
+
+    # 画像は、ページに出るものだけを写す。<img> は画面に入るときに読み込む
+    used = set(re.findall(r'<img src="([^"]+)"', body))
+    for name in used:
+        shutil.copyfile(config["dir"] / "media" / name, out_dir / "media" / name)
+    body = body.replace('<img src="', '<img loading="lazy" src="media/')
+    (out_dir / "index.html").write_text(
+        page(f'{config["deck_name"]} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
+        encoding="utf-8")
+    meta = dict(site, name=config["deck_name"], notes=stats["notes"], cards=stats["cards"],
+                ways=stats["ways"], output=config["output"], size=size)
+    meta.pop("legend", None)
+    (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out_dir / "index.html"
+
+
+def write_index():
+    """トップページ。デッキの一覧は、できているデッキのページ（meta.json）から作る。"""
+    copy_assets()
+    metas = sorted((json.loads(p.read_text(encoding="utf-8")) for p in SITE_DIR.glob("*/meta.json")),
+                   key=lambda m: m.get("order", 99))
+    repo, tag = repo_url(), release_tag()
+    cards = "".join(f"""<article class="tp-deck">
+  <h2><a href="{m["slug"]}/">{html.escape(m["name"])}</a></h2>
+  <p>{html.escape(m.get("lead", ""))}</p>
+  <p class="tp-ways">{"".join(f"<span>{html.escape(w)}</span>" for w in m["ways"])}</p>
+  <p class="tp-n">{m["notes"]} ノート・{m["cards"]} カード</p>
+  {f'<p class="st-status">{html.escape(m["status"])}</p>' if m.get("status") else ""}
+  <p class="tp-act"><a class="st-btn" href="{m["slug"]}/">中身を見る</a>
+  <a class="st-btn sub" href="{apkg_url(m["output"])}">.apkg（{m["size"]}）</a></p>
+</article>""" for m in metas)
+    body = f"""<main class="st-main">
+<div class="st-head">
+  <h1>{SITE_NAME}</h1>
+  <p class="st-lead">丸暗記したいものを、生データから自動で <a href="https://apps.ankiweb.net/">Anki</a> のデッキにしています。
+  1件が1枚のスライドで、問い方（写真→名前、国旗→国名など）ごとにカードになります。このサイトでは、デッキの中身をそのまま見られます。</p>
+  <p class="st-status">どのデッキも試作版です。名前や説明に、公式の資料と照らし合わせていない AI の下書きを含みます。</p>
+</div>
+<div class="tp-decks">{cards}</div>
+<section class="tp-sec">
+  <h2>使い方</h2>
+  <ul>
+    <li>.apkg を Anki（PC・スマホ）で開くと取り込めます。画像も入っています。</li>
+    <li>カードは問い方ごとのサブデッキに分かれます。親のデッキを選ぶと全部まとめて、サブデッキを選ぶとその問い方だけ学習できます。</li>
+    <li>新しい版を取り込み直しても、同じカードが上書きされ、学習の記録は残ります。</li>
+    <li>配っている版: <a href="{repo}/releases">{html.escape(tag) if tag else "Releases"}</a></li>
+  </ul>
+</section>
+<section class="tp-sec">
+  <h2>データの出どころと権利</h2>
+  <ul>
+    <li>遺産の登録年・登録基準・座標: ユネスコ世界遺産センターの公開データ</li>
+    <li>遺産の写真と国旗: Wikimedia Commons。作者とライセンスは各スライドの下と、リポジトリの <code>decks/*/credits.tsv</code> にあります。</li>
+    <li>地図: Natural Earth（パブリックドメイン）</li>
+    <li>国の基本情報: ウィキペディア日本語版、世界銀行、Wikidata</li>
+    <li>元素の数値と分類: PubChem の周期表データ</li>
+    <li>台湾・パレスチナ・コソボなどは、国境データが独立した形と国コードを持つので含めています。政治的な見解を示す意図はありません。</li>
+  </ul>
+</section>
+</main>"""
+    out = SITE_DIR / "index.html"
+    out.write_text(page(SITE_NAME, body), encoding="utf-8")
+    return out

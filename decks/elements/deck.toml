@@ -34,3 +34,14 @@ front = "front_table.html"
 deck = "周期表"
 answer = ["name", "symbol"]
 deck_id = 1765152013
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "elements"
+order = 4
+lead = "118元素。周期表での位置、族と周期、原子量、電子配置、融点・沸点・密度、記号と名前の由来。"
+status = "数値と分類は PubChem によります。日本語名・原子量・由来・「覚えておきたいこと」は AI の下書きで、確かめていません。"
+mode = "slide"
+layout = "table"
+index = '<span class="ix-no">{{Number}}</span><span class="ix-sym">{{Symbol}}</span><span class="ix-name">{{Name}}</span>'
+search = ["Name", "NameEn", "Symbol", "Category", "Number"]

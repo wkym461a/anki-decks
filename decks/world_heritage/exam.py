@@ -146,6 +146,7 @@ def notes(questions, sites):
         })
         out.append({
             "id": q["id"], "fields": fields, "media": site["media"], "warn": site.get("warn", ""),
+            "site": site.get("site", {}),
             "tags": site["tags"] + ["検定2級", "形式::" + TYPES[q["type"]]],
         })
     if errors:

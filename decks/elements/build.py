@@ -18,6 +18,12 @@ from ankigen import data, deck, ptable  # noqa: E402
 
 SHELL_NAMES = "KLMNOPQ"
 RANGES = [(1, 20), (21, 36), (37, 56), (57, 86), (87, 118)]  # タグ「範囲::1-20」など。小分けに覚えるため
+# サイト（GitHub Pages）の一覧で、分類ごとにマスに付ける色
+CATEGORY_COLORS = {
+    "アルカリ金属": "#f7c6c1", "アルカリ土類金属": "#f9dcb0", "遷移金属": "#f6eeb0", "その他の金属": "#d3e8c0",
+    "半金属": "#bfe6da", "非金属": "#bcdcf2", "ハロゲン": "#cfd0f5", "貴ガス": "#e6cdf0",
+    "ランタノイド": "#f5cfe0", "アクチノイド": "#e6d5c3",
+}
 SOURCE = ("数値と分類: PubChem　原子量: 4桁の原子量表にならった下書き　"
           "由来と「覚えておきたいこと」: AI の下書き（未確認）")
 
@@ -68,6 +74,7 @@ def main():
     only = {int(c) for c in args.only.split(",") if c.strip()}
 
     config_ = deck.load_config(DECK_DIR)
+    config_["site"]["legend"] = list(CATEGORY_COLORS.items())
     if only:
         config_["output"] = "sample-" + config_["output"]
     rows = data.read_tsv(DECK_DIR / "elements.tsv")
@@ -88,7 +95,11 @@ def main():
             table.save(z, media_dir / back, show_symbols=True)
         lo, hi = next(rg for rg in RANGES if rg[0] <= z <= rg[1])
         group = int(r["group"])
+        pos = ptable.position(z)  # 下の2段（ランタノイドとアクチノイド）は、1行あけて9行目と10行目
+        cell = (f"grid-column:{pos.col};grid-row:{int(pos.row + 0.5) if pos.fblock else pos.row};"
+                f"background:{CATEGORY_COLORS.get(r['category'], '#dedad0')}")
         notes.append({
+            "site": {"style": cell},
             "id": str(z),
             "fields": {
                 "Number": str(z),
