@@ -24,7 +24,9 @@ trap 'rm -rf "$tmp"' EXIT
 cp -r build/site/. "$tmp/"
 git -C "$tmp" init -q -b gh-pages
 git -C "$tmp" add -A
-git -C "$tmp" commit -q -m "サイトを更新（main $head）"
+# 作者は、このリポジトリの設定を引き継ぐ（一時フォルダには設定が無いため）
+git -C "$tmp" -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" \
+  commit -q -m "サイトを更新（main $head）"
 git -C "$tmp" push -q -f "$remote" gh-pages
 
 repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
