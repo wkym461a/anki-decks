@@ -17,14 +17,14 @@ fields = [
 [[templates]]
 name = "記号→名前"
 front = "front_symbol.html"
-deck = "記号→名前"       # カードは「元素::記号→名前」に入る
+deck = "記号"            # カードは「元素::記号」に入る。サブデッキ名は、問いに出すもの
 answer = ["name"]        # 裏面で強調する欄（back.html の a-name）
 deck_id = 1765152011
 
 [[templates]]
 name = "名前→記号"
 front = "front_name.html"
-deck = "名前→記号"
+deck = "名前"
 answer = ["symbol"]
 deck_id = 1765152012
 
