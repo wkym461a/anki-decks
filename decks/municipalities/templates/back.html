@@ -1,0 +1,22 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="m-kana"><span class="a-kana">{{Kana}}</span></div>
+  <div class="s-sub"><span class="tag a-pref">{{Pref}}</span>{{#District}}<span class="tag">{{District}}</span>{{/District}}<span class="tag">{{Kind}}</span>{{Badges}}</div>
+  <div class="s-figs">
+    {{#MapWide}}<div class="s-fig map">{{MapWide}}</div>{{/MapWide}}
+    {{#MapZoom}}<div class="s-fig map">{{MapZoom}}<div class="m-cap">灰色は、ほかの都道府県の市町村</div></div>{{/MapZoom}}
+  </div>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      {{#Population}}<div class="s-row"><dt>人口</dt><dd>{{Population}}</dd></div>{{/Population}}
+      {{#Area}}<div class="s-row"><dt>面積</dt><dd>{{Area}}</dd></div>{{/Area}}
+      {{#Density}}<div class="s-row"><dt>人口密度</dt><dd>{{Density}}</dd></div>{{/Density}}
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>隣の市町村</dt><dd>{{#Neighbors}}{{Neighbors}}{{/Neighbors}}{{^Neighbors}}<span class="s-small">陸で接する市町村はない</span>{{/Neighbors}}</dd></div>
+      {{#SameName}}<div class="s-row"><dt>同じ名前</dt><dd>{{SameName}}</dd></div>{{/SameName}}
+    </dl>
+  </div>
+  {{#Points}}<div class="s-notes"><div class="s-notes-h">覚えておきたいこと</div>{{Points}}</div>{{/Points}}
+  <div class="s-foot">{{Source}}</div>
+</div>

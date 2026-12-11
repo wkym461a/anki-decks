@@ -2,3 +2,4 @@ genanki
 geopandas
 matplotlib
 shapely
+openpyxl

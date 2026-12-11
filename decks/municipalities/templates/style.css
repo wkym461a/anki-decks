@@ -1,0 +1,13 @@
+/* ---- 市町村デッキだけの見た目 ---- */
+.m-kana { margin-top: 2px; color: #4a4f57; }
+.m-cap { margin-top: 2px; font-size: 0.72em; color: #8a8e95; }
+.m-other { color: #7b7f86; }
+.m-other .m-pref { font-size: 0.85em; }
+/* 答えの強調: 読みは名前と同じ蛍光ペン風、都道府県は札ごと色を付ける。名前は共通の .ans-name .a-name が効く */
+.ans-kana .a-kana {
+  color: var(--ans); font-size: 1.25em; font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px;
+}
+.ans-pref .s-sub .tag.a-pref { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .m-kana, .night_mode .m-kana { color: #c2c0b8; }
+.nightMode .ans-pref .s-sub .tag.a-pref, .night_mode .ans-pref .s-sub .tag.a-pref { color: #1d1f23; }

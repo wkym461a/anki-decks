@@ -1,0 +1,187 @@
+"""市町村デッキを作る。
+
+    .venv/bin/python decks/municipalities/build.py             # 足りない地図だけ描いて .apkg を作る
+    .venv/bin/python decks/municipalities/build.py --maps      # 地図をすべて描き直す（数分かかる）
+    .venv/bin/python decks/municipalities/build.py --only 112232,131041   # 一部の市町村だけ（見た目の確認用）
+
+生データ: municipalities.tsv、templates/（カードの HTML）。公的な表から取れる欄は sync.py が埋める。
+地図は都道府県ごとに並行して描く（ankigen/jpmaps.py）。
+"""
+import argparse
+import sys
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+DECK_DIR = Path(__file__).resolve().parent
+ROOT = DECK_DIR.parent.parent
+sys.path.insert(0, str(ROOT))
+from ankigen import data, deck, jpmaps  # noqa: E402
+
+# 地方（タグ「地方::関東」など。都道府県コードの範囲で決める）
+REGIONS = [(1, "北海道"), (7, "東北"), (14, "関東"), (23, "中部"), (30, "近畿"), (35, "中国"), (39, "四国"), (47, "九州・沖縄")]
+SOURCE = ("名前・読み: 総務省「全国地方公共団体コード」　人口: 総務省「住民基本台帳に基づく人口」　"
+          "面積: 国土地理院「全国都道府県市区町村別面積調」　"
+          "地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成")
+
+
+def region(code):
+    return next(name for last, name in REGIONS if int(code[:2]) <= last)
+
+
+def people(n):
+    if n >= 100_000:
+        return f"約{round(n / 10_000):,}万人"
+    if n >= 10_000:
+        return f"約{n / 10_000:.1f}万人"
+    return f"{n:,}人"
+
+
+def ymd(date):
+    y, m, d = date.split("-")
+    return f"{y}年{int(m)}月{int(d)}日"
+
+
+def ranks(rows, key):
+    """{コード: (全国での順位, 都道府県の中での順位)}。大きい順。"""
+    national = {r["code"]: i for i, r in enumerate(sorted(rows, key=lambda r: -float(r[key])), 1)}
+    local, seen = {}, Counter()
+    for r in sorted(rows, key=lambda r: -float(r[key])):
+        seen[r["pref"]] += 1
+        local[r["code"]] = seen[r["pref"]]
+    return {c: (national[c], local[c]) for c in national}
+
+
+def draw(job):
+    """1つの都道府県の地図を描く（別のプロセスで動く）。job は (都道府県, [(コード5桁, 都道府県の図, 拡大図)])。"""
+    pref, items = job
+    p = jpmaps.Prefecture(pref)
+    for code, wide, zoom in items:
+        p.save_wide(code, wide)
+        p.save_zoom(code, zoom)
+    p.close()
+    return pref, len(items)
+
+
+def bullets(text):
+    items = [t.strip() for t in text.split("<br>") if t.strip()]
+    return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
+    ap.add_argument("--only", default="", help="この団体コードだけ作る（カンマ区切り）")
+    args = ap.parse_args()
+    only = {c.strip() for c in args.only.split(",") if c.strip()}
+
+    config = deck.load_config(DECK_DIR)
+    if only:
+        config["output"] = "sample-" + config["output"]
+    rows = [r for r in data.read_tsv(DECK_DIR / "municipalities.tsv") if r.get("skip") != "1"]
+    media_dir = DECK_DIR / "media"
+    media_dir.mkdir(exist_ok=True)
+    shapes = jpmaps.shapes()
+    by_code = {r["code"][:5]: r for r in rows}
+
+    # 地図（無いものだけ。都道府県ごとにまとめて、並行して描く）
+    jobs = defaultdict(list)
+    for r in rows:
+        if only and r["code"] not in only:
+            continue
+        code = r["code"][:5]
+        if code not in shapes.index:
+            print(f"[warn] {r['code']} {r['name']}: 境界データに無いので地図なし")
+            continue
+        wide, zoom = media_dir / f"muni_{r['code']}_wide.png", media_dir / f"muni_{r['code']}_zoom.png"
+        if args.maps or not wide.exists() or not zoom.exists():
+            jobs[r["pref"]].append((code, wide, zoom))
+    if jobs:
+        print(f"地図を描く: {sum(len(v) for v in jobs.values())} 件")
+        with ProcessPoolExecutor() as pool:
+            for pref, n in pool.map(draw, sorted(jobs.items(), key=lambda kv: -len(kv[1]))):
+                print(f"  {pref} {n} 件")
+
+    # 順位と隣の市町村は、--only で一部だけ作るときも、全部の市町村の中で数える
+    pop_rank = ranks([r for r in rows if r["population"]], "population")
+    area_rank = ranks([r for r in rows if r["area"]], "area")
+    in_pref = Counter(r["pref"] for r in rows)
+    same = defaultdict(list)
+    for r in rows:
+        same[r["name"]].append(r)
+    neighbors = jpmaps.neighbors()
+    order = {r["code"][:5]: i for i, r in enumerate(rows)}
+
+    notes = []
+    for r in rows:
+        if only and r["code"] not in only:
+            continue
+        code, pref = r["code"], r["pref"]
+        wide, zoom = media_dir / f"muni_{code}_wide.png", media_dir / f"muni_{code}_zoom.png"
+        has_maps = wide.exists() and zoom.exists()
+        local = f"{pref}の{in_pref[pref]}市町村中"
+
+        population = area = density = ""
+        if r["population"]:
+            n = int(r["population"])
+            nat, loc = pop_rank[code]
+            population = (f'<span class="num">{people(n)}</span>'
+                          f'<span class="rank">全国{len(rows):,}市町村中 {nat:,}位</span><span class="rank">{local} {loc}位</span>'
+                          f'<div class="s-small">{n:,}人（{ymd(r["population_date"])}。住民基本台帳）</div>')
+        if r["area"]:
+            nat, loc = area_rank[code]
+            note = "。境界が決まっていない所があるため参考値" if r.get("area_note") else ""
+            area = (f'<span class="num">{float(r["area"]):,.2f} km²</span>'
+                    f'<span class="rank">全国{len(rows):,}市町村中 {nat:,}位</span><span class="rank">{local} {loc}位</span>'
+                    f'<div class="s-small">{ymd(r["area_date"])}{note}</div>')
+        if r["population"] and r["area"]:
+            d = int(r["population"]) / float(r["area"])
+            density = f'{d:,.0f}人/km²' if d >= 10 else f'{d:.1f}人/km²'
+
+        near = sorted((c for c in neighbors.get(code[:5], []) if c in by_code), key=lambda c: order[c])
+        inside = [by_code[c]["name"] for c in near if by_code[c]["pref"] == pref]
+        outside = defaultdict(list)
+        for c in near:
+            if by_code[c]["pref"] != pref:
+                outside[by_code[c]["pref"]].append(by_code[c]["name"])
+        parts = (["、".join(inside)] if inside else []) + [
+            f'<span class="m-other"><span class="m-pref">（{p}）</span>{"、".join(names)}</span>'
+            for p, names in outside.items()]
+        others = [x for x in same[r["name"]] if x["code"] != code]
+        badges = "".join(f'<span class="tag">{t}</span>' for t, on in (
+            ("政令指定都市", r["designated"]), ("都道府県庁の所在地", r["capital"])) if on)
+
+        tags = [f"都道府県::{pref}", f"地方::{region(code)}", f"種別::{r['kind']}"]
+        tags += ["政令指定都市"] if r["designated"] else []
+        tags += ["都道府県庁の所在地"] if r["capital"] else []
+        tags += ["難読"] if r["hard"] == "1" else []
+        notes.append({
+            "id": code,
+            "fields": {
+                "Code": code,
+                "Name": r["name"],
+                "Kana": r["kana"],
+                "Pref": pref,
+                "District": "・".join(x for x in (r["subpref"], r["county"]) if x),
+                "Kind": r["kind"],
+                "Badges": badges,
+                "MapWide": deck.img(wide.name) if has_maps else "",
+                "MapZoom": deck.img(zoom.name) if has_maps else "",
+                "Population": population,
+                "Area": area,
+                "Density": density,
+                "Neighbors": "　".join(parts),
+                "SameName": "、".join(f'{x["pref"]}{x["name"]}（{x["kana"]}）' for x in others),
+                "Hard": "1" if r["hard"] == "1" else "",
+                "Points": bullets(r.get("points", "")),
+                "Source": SOURCE,
+            },
+            "media": [wide, zoom] if has_maps else [],
+            "tags": tags,
+            "warn": "" if has_maps else "地図なし",
+        })
+    deck.build(config, notes)
+
+
+if __name__ == "__main__":
+    main()

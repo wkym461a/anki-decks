@@ -1,0 +1,47 @@
+# 市町村デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "municipality"
+deck_id = 1765440001
+model_id = 1765440002
+deck_name = "日本の市町村"
+model_name = "市町村（スライド）"
+output = "municipalities.apkg"
+back = "back.html"
+fields = [
+  "Code", "Name", "Kana", "Pref", "District", "Kind", "Badges",
+  "MapWide", "MapZoom", "Population", "Area", "Density",
+  "Neighbors", "SameName", "Hard", "Points", "Source",
+]
+
+# サブデッキ名は、問いに出すものの名前にする
+[[templates]]
+name = "地図→名前"
+front = "front_map.html"
+deck = "地図"            # カードは「日本の市町村::地図」に入る
+answer = ["name"]        # 裏面で強調する欄（back.html の a-name）
+deck_id = 1765440011
+
+[[templates]]
+name = "名前→都道府県"
+front = "front_name.html"
+deck = "名前"
+answer = ["pref"]
+deck_id = 1765440012
+
+[[templates]]
+name = "難読地名→読み"   # municipalities.tsv の hard が 1 の行だけカードになる
+front = "front_reading.html"
+deck = "難読地名"
+answer = ["kana"]
+deck_id = 1765440013
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "municipalities"
+order = 5
+lead = "全国1,741の市町村と東京23区。都道府県の中での位置、周りの市町村、読み、人口、面積。"
+status = "名前・読み・人口・面積は総務省と国土地理院の表によります。「難読地名」に入れる地名の選び方は AI の下書きです。境界は2021年1月時点のデータを軽くしたもので、細かい形は正確ではありません。"
+mode = "slide"
+group = "Pref"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "Kana", "Pref", "District"]

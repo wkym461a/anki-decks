@@ -35,6 +35,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
 .venv/bin/python decks/elements/build.py
+.venv/bin/python decks/municipalities/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -49,16 +50,19 @@ Anki で開くと取り込めます（画像も入っています）。
 - wh-kentei2.apkg: 世界遺産検定2級（検定の形式の4択。裏面は遺産のスライドで、根拠の箇所に色が付く）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - elements.apkg: 元素（記号→名前、名前→記号、周期表→名前）
+- municipalities.apkg: 日本の市町村（地図→名前、名前→都道府県、難読地名→読み）
 
 国旗と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
 ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
 地図は Natural Earth、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
 元素の数値と分類は PubChem の周期表データによります。
+市町村の名前・読み・人口は総務省、面積は国土地理院の表によります。市町村の地図は「国土数値情報（行政区域データ）」
+（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成しました。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg \
+gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build
