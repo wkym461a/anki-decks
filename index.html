@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗記用 Anki デッキ</title>
+<link rel="stylesheet" href="site.css">
+</head><body>
+<header class="st-bar"><a class="st-home" href="./">暗記用 Anki デッキ</a><nav><a href="world-heritage/">世界遺産</a><a href="wh-kentei2/">世界遺産検定2級</a><a href="countries/">世界の国</a><a href="elements/">元素</a><a href="municipalities/">日本の市町村</a></nav></header>
+<main class="st-main">
+<div class="st-head">
+  <h1>暗記用 Anki デッキ</h1>
+  <p class="st-lead">丸暗記したいものを、生データから自動で <a href="https://apps.ankiweb.net/">Anki</a> のデッキにしています。
+  1件が1枚のスライドで、問い方（写真→名前、国旗→国名など）ごとにカードになります。このサイトでは、デッキの中身をそのまま見られます。</p>
+  <p class="st-status">どのデッキも試作版です。名前や説明に、公式の資料と照らし合わせていない AI の下書きを含みます。</p>
+</div>
+<div class="tp-decks"><article class="tp-deck">
+  <h2><a href="world-heritage/">世界遺産</a></h2>
+  <p>世界遺産327件（日本の27件と、世界遺産検定2級の範囲の世界の300件）。写真・地図・登録基準・経緯・要点を、1件1枚のスライドにまとめたもの。</p>
+  <p class="tp-ways"><span>写真</span><span>構成資産</span></p>
+  <p class="tp-n">559 ノート・559 カード</p>
+  <p class="st-status">経緯・要点・構成資産は AI が書いた下書きで、公式テキストと照らし合わせていません。世界の300件は出どころを調べずに書いています。</p>
+  <p class="tp-act"><a class="st-btn" href="world-heritage/">中身を見る</a>
+  <a class="st-btn sub" href="https://github.com/wkym461a/anki-decks/releases/download/v0.11.0/world-heritage.apkg">.apkg（152 MB）</a></p>
+</article><article class="tp-deck">
+  <h2><a href="wh-kentei2/">世界遺産検定2級</a></h2>
+  <p>世界遺産検定2級の形式にならった4択190問（日本の遺産27件）。選択肢を押すと、答えと、根拠に色を付けたスライドが出ます。</p>
+  <p class="tp-ways"><span>4択</span></p>
+  <p class="tp-n">190 ノート・190 カード</p>
+  <p class="st-status">問題と選択肢は過去問の写しではありません。誤りの選択肢は AI の下書きで、根拠のデータも公式テキストと照らし合わせていません。</p>
+  <p class="tp-act"><a class="st-btn" href="wh-kentei2/">中身を見る</a>
+  <a class="st-btn sub" href="https://github.com/wkym461a/anki-decks/releases/download/v0.11.0/wh-kentei2.apkg">.apkg（47 MB）</a></p>
+</article><article class="tp-deck">
+  <h2><a href="countries/">世界の国</a></h2>
+  <p>199の国と地域。国旗・地図・首都・人口・公用語・通貨と、覚えておきたい特徴。</p>
+  <p class="tp-ways"><span>国旗→国名</span><span>国名→首都</span><span>地図→国名</span></p>
+  <p class="tp-n">199 ノート・597 カード</p>
+  <p class="st-status">国名の表記の基準は未決定です（今は CLDR の表記）。特徴の箇条書きは AI の下書きで、確かめていません。</p>
+  <p class="tp-act"><a class="st-btn" href="countries/">中身を見る</a>
+  <a class="st-btn sub" href="https://github.com/wkym461a/anki-decks/releases/download/v0.11.0/countries.apkg">.apkg（57 MB）</a></p>
+</article><article class="tp-deck">
+  <h2><a href="elements/">元素</a></h2>
+  <p>118元素。周期表での位置、族と周期、原子量、電子配置、融点・沸点・密度、記号と名前の由来。</p>
+  <p class="tp-ways"><span>記号→名前</span><span>名前→記号</span><span>周期表→名前</span></p>
+  <p class="tp-n">118 ノート・354 カード</p>
+  <p class="st-status">数値と分類は PubChem によります。日本語名・原子量・由来・「覚えておきたいこと」は AI の下書きで、確かめていません。</p>
+  <p class="tp-act"><a class="st-btn" href="elements/">中身を見る</a>
+  <a class="st-btn sub" href="https://github.com/wkym461a/anki-decks/releases/download/v0.11.0/elements.apkg">.apkg（9 MB）</a></p>
+</article><article class="tp-deck">
+  <h2><a href="municipalities/">日本の市町村</a></h2>
+  <p>全国1,741の市町村と東京23区。都道府県の中での位置、周りの市町村、読み、市章、人口、面積。</p>
+  <p class="tp-ways"><span>地図→名前</span><span>名前→都道府県</span><span>難読地名→読み</span></p>
+  <p class="tp-n">1741 ノート・3955 カード</p>
+  <p class="st-status">名前・読み・人口・面積は総務省と国土地理院の表によります。市章と制定の日付は日本語版ウィキペディアの表から機械的に取ったもので、1件ずつは確かめていません。「難読地名」に入れる地名の選び方は AI の下書きです。境界は2021年1月時点のデータを軽くしたもので、細かい形は正確ではありません。</p>
+  <p class="tp-act"><a class="st-btn" href="municipalities/">中身を見る</a>
+  <a class="st-btn sub" href="https://github.com/wkym461a/anki-decks/releases/download/v0.11.0/municipalities.apkg">.apkg（155 MB）</a></p>
+</article></div>
+<section class="tp-sec">
+  <h2>使い方</h2>
+  <ul>
+    <li>.apkg を Anki（PC・スマホ）で開くと取り込めます。画像も入っています。</li>
+    <li>カードは問い方ごとのサブデッキに分かれます。親のデッキを選ぶと全部まとめて、サブデッキを選ぶとその問い方だけ学習できます。</li>
+    <li>新しい版を取り込み直しても、同じカードが上書きされ、学習の記録は残ります。</li>
+    <li>配っている版: <a href="https://github.com/wkym461a/anki-decks/releases">v0.11.0</a></li>
+  </ul>
+</section>
+<section class="tp-sec">
+  <h2>データの出どころと権利</h2>
+  <ul>
+    <li>遺産の登録年・登録基準・座標: ユネスコ世界遺産センターの公開データ</li>
+    <li>遺産の写真・国旗・市町村章: Wikimedia Commons。作者とライセンスは各スライドの下と、リポジトリの <code>decks/*/credits.tsv</code> にあります。</li>
+    <li>地図: Natural Earth（パブリックドメイン）</li>
+    <li>国の基本情報: ウィキペディア日本語版、世界銀行、Wikidata</li>
+    <li>元素の数値と分類: PubChem の周期表データ</li>
+    <li>市町村の名前・読み・人口: 総務省。面積: 国土地理院。市町村章と制定の日付: ウィキペディア日本語版、Wikidata。地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成</li>
+    <li>台湾・パレスチナ・コソボなどは、国境データが独立した形と国コードを持つので含めています。政治的な見解を示す意図はありません。</li>
+  </ul>
+</section>
+</main>
+<footer class="st-foot"><a href="https://github.com/wkym461a/anki-decks">GitHub のリポジトリ</a>（生データと作り方）</footer>
+<script src="site.js"></script>
+</body></html>

@@ -1,0 +1,25 @@
+{
+ "slug": "countries",
+ "order": 3,
+ "lead": "199の国と地域。国旗・地図・首都・人口・公用語・通貨と、覚えておきたい特徴。",
+ "status": "国名の表記の基準は未決定です（今は CLDR の表記）。特徴の箇条書きは AI の下書きで、確かめていません。",
+ "mode": "slide",
+ "group": "Region",
+ "index": "{{Flag}}<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "Capital",
+  "Region"
+ ],
+ "name": "世界の国",
+ "notes": 199,
+ "cards": 597,
+ "ways": [
+  "国旗→国名",
+  "国名→首都",
+  "地図→国名"
+ ],
+ "output": "countries.apkg",
+ "size": "57 MB"
+}
