@@ -1,5 +1,10 @@
 /* ---- 市町村デッキだけの見た目 ---- */
 .m-kana { margin-top: 2px; color: #4a4f57; }
+/* 名前の左に市章。黒一色で背景が透明の章が多いので、夜の色でも見えるよう白い札に載せる */
+.m-head { display: flex; align-items: center; gap: 12px; }
+.m-names { flex: 1 1 0; min-width: 0; }
+.m-emblem { flex: 0 0 auto; padding: 5px; background: #fff; border: 1px solid #ebe7de; border-radius: 8px; line-height: 0; }
+.m-emblem img { display: block; width: auto; height: auto; max-width: 84px; max-height: 64px; object-fit: contain; }
 .m-cap { margin-top: 2px; font-size: 0.72em; color: #8a8e95; }
 .m-other { color: #7b7f86; }
 .m-other .m-pref { font-size: 0.85em; }

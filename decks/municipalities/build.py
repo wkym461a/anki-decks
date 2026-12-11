@@ -5,6 +5,8 @@
     .venv/bin/python decks/municipalities/build.py --only 112232,131041   # 一部の市町村だけ（見た目の確認用）
 
 生データ: municipalities.tsv、templates/（カードの HTML）。公的な表から取れる欄は sync.py が埋める。
+市章は municipalities.tsv の emblem 列（Wikimedia Commons のファイル名）から取り、credits.tsv に出どころを残す
+（初回は1,741枚を1秒おきに取るので30分ほどかかる。2回目からは足りないものだけ）。
 地図は都道府県ごとに並行して描く（ankigen/jpmaps.py）。
 """
 import argparse
@@ -16,13 +18,17 @@ from pathlib import Path
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import data, deck, jpmaps  # noqa: E402
+from ankigen import commons, data, deck, jpmaps  # noqa: E402
 
 # 地方（タグ「地方::関東」など。都道府県コードの範囲で決める）
 REGIONS = [(1, "北海道"), (7, "東北"), (14, "関東"), (23, "中部"), (30, "近畿"), (35, "中国"), (39, "四国"), (47, "九州・沖縄")]
 SOURCE = ("名前・読み: 総務省「全国地方公共団体コード」　人口: 総務省「住民基本台帳に基づく人口」　"
           "面積: 国土地理院「全国都道府県市区町村別面積調」　"
           "地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成")
+
+
+EMBLEM_WIDTH = 250  # Commons が用意している標準の幅。カードでは小さく出す
+EMBLEM_NAMES = {"市": "市章", "町": "町章", "村": "村章", "特別区": "区章"}
 
 
 def region(code):
@@ -38,8 +44,8 @@ def people(n):
 
 
 def ymd(date):
-    y, m, d = date.split("-")
-    return f"{y}年{int(m)}月{int(d)}日"
+    """2026-01-01 → 2026年1月1日。年だけ・年月だけでもよい。"""
+    return "".join(f"{int(n)}{unit}" for n, unit in zip(date.split("-"), "年月日"))
 
 
 def ranks(rows, key):
@@ -102,6 +108,20 @@ def main():
             for pref, n in pool.map(draw, sorted(jobs.items(), key=lambda kv: -len(kv[1]))):
                 print(f"  {pref} {n} 件")
 
+    # 市章（無いものだけ取る。先にまとめて Commons に問い合わせておく）
+    media = commons.Media(DECK_DIR)
+    wanted = [(f"muni_{r['code']}_emblem", r["emblem"]) for r in rows
+              if r.get("emblem") and (not only or r["code"] in only)]
+    media.prefetch(wanted, EMBLEM_WIDTH)
+    emblems = {}
+    try:
+        for i, (stem, title) in enumerate(wanted, 1):
+            emblems[stem] = media.ensure(stem, title, EMBLEM_WIDTH)
+            if media.known and i % 100 == 0:
+                print(f"  市章 {i}/{len(wanted)}", flush=True)
+    finally:
+        media.save()
+
     # 順位と隣の市町村は、--only で一部だけ作るときも、全部の市町村の中で数える
     pop_rank = ranks([r for r in rows if r["population"]], "population")
     area_rank = ranks([r for r in rows if r["area"]], "area")
@@ -151,6 +171,11 @@ def main():
         badges = "".join(f'<span class="tag">{t}</span>' for t, on in (
             ("政令指定都市", r["designated"]), ("都道府県庁の所在地", r["capital"])) if on)
 
+        emblem = emblems.get(f"muni_{code}_emblem")
+        emblem_name = EMBLEM_NAMES[r["kind"]]
+        if not emblem:
+            print(f"[warn] {code} {r['name']}: {emblem_name}なし")
+
         tags = [f"都道府県::{pref}", f"地方::{region(code)}", f"種別::{r['kind']}"]
         tags += ["政令指定都市"] if r["designated"] else []
         tags += ["都道府県庁の所在地"] if r["capital"] else []
@@ -175,8 +200,12 @@ def main():
                 "Hard": "1" if r["hard"] == "1" else "",
                 "Points": bullets(r.get("points", "")),
                 "Source": SOURCE,
+                "Emblem": deck.img(emblem, media.dir / emblem) if emblem else "",
+                "EmblemName": emblem_name,
+                "EmblemDate": f'{ymd(r["emblem_date"])}制定' if emblem and r.get("emblem_date") else "",
+                "EmblemCredit": media.credit_line(emblem) if emblem else "",
             },
-            "media": [wide, zoom] if has_maps else [],
+            "media": ([wide, zoom] if has_maps else []) + ([media.dir / emblem] if emblem else []),
             "tags": tags,
             "warn": "" if has_maps else "地図なし",
         })

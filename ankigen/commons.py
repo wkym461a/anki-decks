@@ -59,27 +59,46 @@ def _author(meta):
     return ""
 
 
+def file_infos(titles, width):
+    """Commons のファイルをまとめて調べる（1回の問い合わせで50件まで）。{ファイル名: file_info と同じ dict}。
+
+    無いファイルは結果に入らない。ファイル名は、空白区切り・先頭大文字にそろえたもので引く（normalize）。
+    """
+    out = {}
+    titles = sorted({normalize(t) for t in titles})
+    for i in range(0, len(titles), 50):
+        query = urllib.parse.urlencode({
+            "action": "query", "format": "json", "formatversion": 2,
+            "titles": "|".join(f"File:{t}" for t in titles[i:i + 50]),
+            "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": width,
+        })
+        for page in json.loads(_get(f"{API}?{query}"))["query"]["pages"]:
+            if "imageinfo" not in page:
+                continue
+            info = page["imageinfo"][0]
+            meta = {k: v.get("value", "") for k, v in info.get("extmetadata", {}).items()}
+            out[normalize(page["title"].split(":", 1)[1])] = {
+                "thumb_url": info.get("thumburl") or info["url"],
+                "mime": info.get("mime", ""),
+                "author": _author(meta),
+                "license": _plain(meta.get("LicenseShortName")),
+                "license_url": meta.get("LicenseUrl", ""),
+                "source_url": info.get("descriptionurl", ""),
+            }
+        if i + 50 < len(titles):
+            time.sleep(1.0)
+    return out
+
+
+def normalize(title):
+    """Commons のファイル名を、Commons が返す形（空白区切り・先頭大文字）にそろえる。"""
+    title = " ".join(title.replace("_", " ").split())
+    return title[:1].upper() + title[1:]
+
+
 def file_info(title, width):
     """Commons のファイル1件について、縮小版の URL とライセンス情報を返す。無ければ None。"""
-    title = title.replace("_", " ")
-    query = urllib.parse.urlencode({
-        "action": "query", "format": "json", "titles": f"File:{title}",
-        "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": width,
-    })
-    pages = json.loads(_get(f"{API}?{query}"))["query"]["pages"]
-    page = next(iter(pages.values()))
-    if "imageinfo" not in page:
-        return None
-    info = page["imageinfo"][0]
-    meta = {k: v.get("value", "") for k, v in info.get("extmetadata", {}).items()}
-    return {
-        "thumb_url": info.get("thumburl") or info["url"],
-        "mime": info.get("mime", ""),
-        "author": _author(meta),
-        "license": _plain(meta.get("LicenseShortName")),
-        "license_url": meta.get("LicenseUrl", ""),
-        "source_url": info.get("descriptionurl", ""),
-    }
+    return file_infos([title], width).get(normalize(title))
 
 
 class Media:
@@ -90,6 +109,22 @@ class Media:
         self.dir.mkdir(parents=True, exist_ok=True)
         self.credits_path = Path(deck_dir) / "credits.tsv"
         self.credits = {r["file"]: r for r in data.read_tsv(self.credits_path)}
+        self.known = {}  # prefetch で先に調べた {ファイル名: 情報}
+
+    def has(self, stem, commons_title):
+        """その画像が、指定どおりのものとして media/ にもうあるか。"""
+        commons_title = commons_title.replace("_", " ").strip()
+        return any(name.rsplit(".", 1)[0] == stem and c["commons_title"] == commons_title
+                   and (self.dir / name).exists() for name, c in self.credits.items())
+
+    def prefetch(self, items, width):
+        """これから ensure する (stem, Commons のファイル名) を、まとめて Commons に問い合わせておく。
+
+        件数が多いデッキ用。1件ずつ問い合わせるより、相手のサーバーへの問い合わせが 1/50 で済む。
+        """
+        need = [t for stem, t in items if t.strip() and not self.has(stem, t)]
+        if need:
+            self.known.update(file_infos(need, width))
 
     def ensure(self, stem, commons_title, width):
         """Commons の画像を media/<stem>.<拡張子> に用意し、ファイル名を返す。取れなければ None。
@@ -105,7 +140,7 @@ class Media:
             if name.rsplit(".", 1)[0] == stem and credit["commons_title"] == commons_title \
                     and (self.dir / name).exists():
                 return name
-        info = file_info(commons_title, width)
+        info = self.known.get(normalize(commons_title)) or file_info(commons_title, width)
         if info is None:
             print(f"[warn] Commons に見つからない: {commons_title}")
             return None
@@ -122,7 +157,9 @@ class Media:
             "license": info["license"], "license_url": info["license_url"],
             "source_url": info["source_url"],
         }
-        self.save()
+        self.fetched = getattr(self, "fetched", 0) + 1
+        if self.fetched % 25 == 0 or not self.known:
+            self.save()  # 件数が多いときは、毎回は書かない（最後に save() を呼ぶ）
         time.sleep(1.0)  # 相手のサーバーに続けて負荷をかけない
         return name
 

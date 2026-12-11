@@ -1,6 +1,11 @@
 <div class="slide">
-  <div class="s-title a-name">{{Name}}</div>
-  <div class="m-kana"><span class="a-kana">{{Kana}}</span></div>
+  <div class="m-head">
+    {{#Emblem}}<div class="m-emblem">{{Emblem}}</div>{{/Emblem}}
+    <div class="m-names">
+      <div class="s-title a-name">{{Name}}</div>
+      <div class="m-kana"><span class="a-kana">{{Kana}}</span></div>
+    </div>
+  </div>
   <div class="s-sub"><span class="tag a-pref">{{Pref}}</span>{{#District}}<span class="tag">{{District}}</span>{{/District}}<span class="tag">{{Kind}}</span>{{Badges}}</div>
   <div class="s-figs">
     {{#MapWide}}<div class="s-fig map">{{MapWide}}</div>{{/MapWide}}
@@ -15,8 +20,9 @@
     <dl class="s-facts s-col">
       <div class="s-row"><dt>隣の市町村</dt><dd>{{#Neighbors}}{{Neighbors}}{{/Neighbors}}{{^Neighbors}}<span class="s-small">陸で接する市町村はない</span>{{/Neighbors}}</dd></div>
       {{#SameName}}<div class="s-row"><dt>同じ名前</dt><dd>{{SameName}}</dd></div>{{/SameName}}
+      {{#EmblemDate}}<div class="s-row"><dt>{{EmblemName}}</dt><dd>{{EmblemDate}}</dd></div>{{/EmblemDate}}
     </dl>
   </div>
   {{#Points}}<div class="s-notes"><div class="s-notes-h">覚えておきたいこと</div>{{Points}}</div>{{/Points}}
-  <div class="s-foot">{{Source}}</div>
+  <div class="s-foot">{{#Emblem}}{{EmblemName}}: {{#EmblemCredit}}{{EmblemCredit}}（Wikimedia Commons）{{/EmblemCredit}}{{^EmblemCredit}}Wikimedia Commons{{/EmblemCredit}}　{{/Emblem}}{{Source}}</div>
 </div>

@@ -8,6 +8,8 @@
 - 人口: 総務省「住民基本台帳に基づく人口、人口動態及び世帯数」（市区町村別・総計）
 - 境界（地図用）: スマートニュース メディア研究所「市区町村・選挙区 地形データ」
   （国土交通省 国土数値情報（行政区域）を軽くしたもの）。build.py が読む。
+- 市章（市町村章）と制定の日付: 日本語版ウィキペディアの各市町村の記事にある基礎情報の表。
+  表に無いものは Wikidata の紋章の画像。どちらも Wikimedia Commons のファイル名で、画像は build.py が取る。
 
 総務省の表にある市町村は、無ければ行を足す。**埋めるのは空欄だけ**で、手で入れた値は書き換えない
 （表と違えば報告する）。取り直したい欄は空にしてから実行する。
@@ -15,9 +17,13 @@
 """
 import csv
 import io
+import json
+import re
 import ssl
 import sys
 import unicodedata
+import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -26,7 +32,7 @@ import openpyxl
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import data, jpmaps  # noqa: E402
+from ankigen import commons, data, jpmaps  # noqa: E402
 
 CACHE = ROOT / "cache" / "municipalities"
 CODES_URL = "https://www.soumu.go.jp/main_content/000925835.xlsx"      # 令和6年1月1日現在の団体
@@ -36,10 +42,10 @@ AREA_URL = "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_07_mencho.csv" 
 AREA_DATE = "2026-07-01"
 
 COLUMNS = ["code", "skip", "pref", "name", "kana", "kind", "county", "subpref", "designated", "capital",
-           "population", "population_date", "area", "area_date", "area_note", "hard", "points", "checked"]
+           "population", "population_date", "area", "area_date", "area_note", "emblem", "emblem_date", "hard", "points", "checked"]
 COMMENT = """市町村の生データ（正本）。直すのはこのファイル。
 code（総務省の団体コード6桁）がカードの ID。変えない。
-sync.py が公的な表から埋める欄: pref, name, kana, kind, county（郡）, subpref（北海道の振興局）, designated（政令指定都市は 1）, capital（都道府県庁の所在地は 1）, population, area
+sync.py が公的な表から埋める欄: pref, name, kana, kind, county（郡）, subpref（北海道の振興局）, designated（政令指定都市は 1）, capital（都道府県庁の所在地は 1）, population, area, emblem（市章。Wikimedia Commons のファイル名）, emblem_date（市章を制定した日。年だけ・年月だけのこともある）
 skip が 1 の行はデッキに入れない（北方領土の6村は 1 にしてある。入れるなら 0 と書く）
 手で書く欄: hard（読みが難しいものに 1。「難読地名」のカードになる）, points（覚えておきたいこと。<br> 区切りの箇条書き）, checked（確かめた日付）"""
 
@@ -121,11 +127,89 @@ def load_area():
     return out
 
 
+WIKIDATA = "https://query.wikidata.org/sparql"
+JAWIKI = "https://ja.wikipedia.org/w/api.php"
+# 団体コード（P429）を持つ項目の、日本語版ウィキペディアの記事名と、紋章（P94）・印章（P158）・ロゴ（P154）の画像
+EMBLEM_QUERY = """SELECT ?code ?title ?p ?img WHERE {
+  ?item wdt:P429 ?code .
+  OPTIONAL { ?a schema:about ?item ; schema:isPartOf <https://ja.wikipedia.org/> ; schema:name ?title . }
+  OPTIONAL { VALUES ?p { wdt:P94 wdt:P158 wdt:P154 } ?item ?p ?img . }
+}"""
+FILE_LINK = re.compile(r"\[\[\s*(?:File|ファイル|画像|Image)\s*:\s*([^|\]\n]+)", re.I)
+
+
+def infobox(text, *keys):
+    """基礎情報の表（テンプレートの引数）から、keys のうち最初に見つかった欄の値を返す。"""
+    for key in keys:
+        m = re.search(rf"^\s*\|\s*{key}\s*=[ \t]*(.*)$", text, re.M)
+        if m and m.group(1).strip():
+            return m.group(1).strip()
+    return ""
+
+
+def emblem_date(text):
+    """「松島[[市町村章|町章]]<br />[[1963年]][[12月16日]]制定」→ 1963-12-16。日付が1つだけのときに取る。"""
+    text = re.sub(r"<ref[^>]*/>|<ref.*?</ref>|<!--.*?-->", "", text)
+    text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
+    text = re.sub(r"[（(][^）)]*[）)]|<[^>]+>|\s", "", text)   # 「（昭和31年）」と <br /> を捨てる
+    found = re.findall(r"(\d{4})年(?:(\d{1,2})月(?:(\d{1,2})日)?)?", text)
+    if len(found) != 1:
+        return ""
+    y, m, d = found[0]
+    return "-".join([y] + [x.zfill(2) for x in (m, d) if x])
+
+
+def load_emblems(codes):
+    """{団体コード: (市章の Commons のファイル名, 制定の日付)}。
+
+    市町村章の欄は、合併前の旧い章や旗ではなく今の章が入っている日本語版ウィキペディアを先に見る。
+    """
+    path = CACHE / "wikidata_emblems.json"
+    if not path.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        query = urllib.parse.urlencode({"query": EMBLEM_QUERY, "format": "json"})
+        path.write_bytes(commons._get(f"{WIKIDATA}?{query}"))   # 混んでいると断られる。待ってやり直す
+    titles, wikidata = {}, {}
+    order = {"P94": 0, "P158": 1, "P154": 2}
+    found = [{k: v["value"] for k, v in b.items()} for b in json.loads(path.read_bytes())["results"]["bindings"]]
+    for r in sorted(found, key=lambda r: order.get(r.get("p", "").rsplit("/", 1)[-1], 9)):
+        if r.get("title"):
+            titles.setdefault(r["code"], r["title"])
+        if "Special:FilePath/" in r.get("img", ""):
+            wikidata.setdefault(r["code"], urllib.parse.unquote(r["img"].split("Special:FilePath/", 1)[1]))
+
+    # 記事の冒頭（基礎情報の表がある節）を50件ずつ取る。途中で止まっても、取れた分は残す
+    path = CACHE / "jawiki_infobox.json"
+    texts = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    need = sorted({titles[c] for c in codes if c in titles} - set(texts))
+    for i in range(0, len(need), 50):
+        query = urllib.parse.urlencode({
+            "action": "query", "format": "json", "formatversion": 2, "prop": "revisions", "rvprop": "content",
+            "rvslots": "main", "rvsection": 0, "titles": "|".join(need[i:i + 50])})
+        pages = json.loads(commons._get(f"{JAWIKI}?{query}"))["query"]["pages"]
+        for page in pages:
+            texts[page["title"]] = page["revisions"][0]["slots"]["main"]["content"] if "revisions" in page else ""
+        path.write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
+        time.sleep(3)
+
+    out = {}
+    for code in codes:
+        text = texts.get(titles.get(code, ""), "")
+        # 1つの欄に旗と章が並んでいる記事がある。旗でないものを取る。正章と略章があれば先に書いてある正章
+        files = [f.strip() for f in FILE_LINK.findall(infobox(text, "紋章", "市章", "区章"))]
+        files = [f for f in files if not f.lower().startswith("flag")] or files
+        name = files[0] if files else wikidata.get(code, "")
+        if name:
+            out[code] = (commons.normalize(name), emblem_date(infobox(text, "紋章の説明", "市章の説明", "区章の説明")))
+    return out
+
+
 def main():
     path = DECK_DIR / "municipalities.tsv"
     rows = {r["code"]: r for r in data.read_tsv(path)}
     codes, population, area = load_codes(), load_population(), load_area()
     subprefs = jpmaps.subprefectures()
+    emblems = load_emblems([c for c in codes if c not in NORTHERN])
     added = filled = 0
     for code, official in codes.items():
         if code not in rows:
@@ -143,13 +227,15 @@ def main():
             values.update(population=people, population_date=POP_DATE)
         if km2:
             values.update(area=km2, area_date=AREA_DATE, area_note=note)
+        if code in emblems and not r.get("emblem"):   # 章を手で入れた行には、日付も足さない
+            values.update(emblem=emblems[code][0], emblem_date=emblems[code][1])
         for k, v in values.items():
             if not r.get(k) and v:
                 r[k] = v
                 filled += 1
             elif k in ("pref", "name", "kana") and r[k] != v:
                 print(f"[違い] {code}: {k} が {r[k]}（表は {v}）")
-        for k in ("population", "area"):
+        for k in ("population", "area", "emblem"):
             if not r.get(k) and r.get("skip") != "1":
                 print(f"[warn] {code} {r['pref']}{r['name']}: {k} が取れない")
     for code in sorted(set(rows) - set(codes)):
