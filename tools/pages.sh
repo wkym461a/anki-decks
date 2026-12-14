@@ -15,7 +15,6 @@ if [ "${1:-}" != "--no-build" ]; then
   .venv/bin/python decks/countries/build.py
   .venv/bin/python decks/elements/build.py
   .venv/bin/python decks/municipalities/build.py
-.venv/bin/python decks/hazmat/build.py
 fi
 .venv/bin/python tools/site.py
 

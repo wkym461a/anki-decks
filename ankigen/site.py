@@ -146,7 +146,7 @@ def write_deck(config, notes, stats):
         for n, f in members:
             nid = html.escape(str(n["id"]))
             if quiz:
-                # 問い方が科目ごとに分かれている型（危険物の一問一答）では、そのノートのカードになる問い方を使う
+                # 問い方が科目ごとに分かれている型では、そのノートのカードになる問い方を使う
                 t = next((t for t in config["templates"] if deck.render(t["front_html"], f).strip()),
                          config["templates"][0])
                 f = dict(f, Card=t["name"])
@@ -236,7 +236,6 @@ def write_index():
     <li>国の基本情報: ウィキペディア日本語版、世界銀行、Wikidata</li>
     <li>元素の数値と分類: PubChem の周期表データ</li>
     <li>市町村の名前・読み・人口: 総務省。面積: 国土地理院。市町村章と制定の日付: ウィキペディア日本語版、Wikidata。地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成</li>
-    <li>危険物の品名の定義と指定数量: 消防法、危険物の規制に関する政令（e-Gov 法令検索）。物質の数値は AI の下書きで、PubChem の値と見比べたもの</li>
     <li>台湾・パレスチナ・コソボなどは、国境データが独立した形と国コードを持つので含めています。政治的な見解を示す意図はありません。</li>
   </ul>
 </section>
