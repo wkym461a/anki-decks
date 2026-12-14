@@ -181,9 +181,9 @@ def write_deck(config, notes, stats):
 <a class="st-top" href="#" aria-label="上へ">↑</a>"""
 
     # 画像は、ページに出るものだけを写す。<img> は画面に入るときに読み込む
-    used = set(re.findall(r'<img src="([^"]+)"', body))
-    for name in used:
-        shutil.copyfile(config["dir"] / "media" / name, out_dir / "media" / name)
+    # （変数の名前を name にしない。ページの名前を上書きして、<title> が画像のファイル名になる）
+    for image in set(re.findall(r'<img src="([^"]+)"', body)):
+        shutil.copyfile(config["dir"] / "media" / image, out_dir / "media" / image)
     body = body.replace('<img src="', '<img loading="lazy" src="media/')
     (out_dir / "index.html").write_text(
         page(f'{name} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),

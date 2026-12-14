@@ -234,25 +234,38 @@ def _inset_rect(lon, lat, extent):
     return left, bottom, w, h
 
 
+_world_wrap = None
+
+
+def _wrapped(geoms):
+    """形を経度方向に3つ並べる（−360・0・+360）。世界図をどの経度で切っても欠けないようにする。"""
+    return gpd.GeoSeries([g for dx in (-360, 0, 360) for g in geoms.translate(xoff=dx) if g is not None])
+
+
 def _inset_world(fig, rect, lon, lat, highlight=None):
     """隅に世界全体の小さい図を重ね、今の位置に点を打つ。
 
+    世界図は、今の位置が左右の中央に来るように切る（ヨーロッパ中心で固定すると、
+    太平洋の国が端に寄り、まわりの陸地とのつながりが分からないため）。
     highlight は国コード。渡すと点の代わりにその国を塗り、小さい国は輪で囲む。
     """
+    global _world_wrap
+    if _world_wrap is None:
+        _world_wrap = _wrapped(world().geometry)
     ax = fig.add_axes(list(rect))
     ax.set_facecolor("#ffffff")
-    world().plot(ax=ax, facecolor="#cfcbbf", edgecolor="none", aspect=None)
+    _world_wrap.plot(ax=ax, facecolor="#cfcbbf", edgecolor="none", aspect=None)
     small = True
     if highlight is not None:
-        # 経度をずらす前の元の形を使う（ずらした形は世界図の端をまたいでしまう）
+        # 経度をずらす前の元の形を使う（3つ並べるので、どこで切っても全部の部分が映る）
         row = world()[world()[CODE_COL].str.upper() == highlight.upper()]
-        row.plot(ax=ax, facecolor=TARGET, edgecolor="none", aspect=None, zorder=3)
+        _wrapped(row.geometry).plot(ax=ax, facecolor=TARGET, edgecolor="none", aspect=None, zorder=3)
         main = max(_parts(row.geometry.iloc[0]), key=lambda g: g.area)
         bx0, by0, bx1, by1 = main.bounds
         small = (bx1 - bx0) < 14 and (by1 - by0) < 14
-    ax.set_xlim(-180, 180)
-    ax.set_ylim(-90, 90)
     wlon = ((lon + 180) % 360) - 180
+    ax.set_xlim(wlon - 180, wlon + 180)
+    ax.set_ylim(-90, 90)
     if highlight is None:
         ax.plot(wlon, lat, marker="o", markersize=5, markerfacecolor=TARGET,
                 markeredgecolor="#fff", markeredgewidth=0.8, zorder=5)
