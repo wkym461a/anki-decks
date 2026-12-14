@@ -808,7 +808,9 @@ def _dot_islands(ax, plot_gdf, code, extent):
 
 
 def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
-    """小さな島国: 小さくて見えない島を赤い輪で囲み、答えの面ではまわりの小さい国・地域を点線の輪と名前で示す。
+    """小さな島国: 小さくて見えない島を赤い輪で囲み、答えの面ではまわりの小さい国・地域の名前を島のそばに書く。
+
+    輪では囲まない（島が多い所では、輪だらけになって島が見えない）。
 
     names_ja が None なら問いの面。対象の国だけを描く。
     ほかの国の離れた島（マルティニークなど）は、国名をかっこに入れて「（フランス）」と書く。
@@ -835,8 +837,11 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
             clips.append((c, g, clip))
     # 大きく映る国は、ふつうの国名で示す。それと陸続きの小さい国（ベリーズなど）は輪で囲まない
     big = [clip.buffer(0.05) for _, _, clip in clips if clip.area >= view_area * 0.004]
+    big_codes = {c for c, _, clip in clips if clip.area >= view_area * 0.004}
     for c, g, clip in clips:
         if clip.area >= view_area * 0.004 or any(clip.intersects(b) for b in big):
+            continue
+        if c in big_codes:  # 同じ国が別の行にも入っている（オーストラリアの離島など）。国名が2つ出るので書かない
             continue
         if g.area < view_area * 0.004:
             name = names_ja.get(c) if names_ja else ""
@@ -846,20 +851,18 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
                 continue
             clip = MultiPolygon(isles) if len(isles) > 1 else isles[0]
             name = f"（{names_ja[c]}）" if names_ja and c in names_ja else ""
-        small.append((clip.centroid.distance(full.centroid), name, clip.buffer(r * 0.8)))
-    small.sort(key=lambda t: t[0])
-    for _, _, ring in small:
-        gpd.GeoSeries([ring.boundary]).plot(ax=ax, color="#8a8578", linewidth=0.8, linestyle=(0, (3, 2)),
-                                            aspect=None, zorder=2.2)
-    for _, name, ring in small:
         if not name:
             continue
-        bx0, by0, bx1, by1 = max(_parts(ring), key=lambda q: q.area).bounds
-        mx, my = (bx0 + bx1) / 2, (by0 + by1) / 2
-        _ = lab.put(mx, by1, name, 7.5, "#555", va="bottom", dy=2) \
-            or lab.put(mx, by0, name, 7.5, "#555", va="top", dy=-2) \
-            or lab.put(bx1, my, name, 7.5, "#555", ha="left", dx=3) \
-            or lab.put(bx0, my, name, 7.5, "#555", ha="right", dx=-3)
+        # 離れた島のかたまりごとに名前を置く（キリバスのように、1つの国が遠く離れた島々に分かれていることがある）
+        groups = _parts(unary_union([q.buffer(r * 6) for q in _parts(clip)]))
+        groups = sorted(groups, key=lambda q: -q.area)[:3]
+        for k, grp in enumerate(groups):
+            isles = [q for q in _parts(clip) if q.intersects(grp)]
+            spot = max(isles, key=lambda q: q.area).centroid
+            small.append((k, spot.distance(full.centroid), name, spot))
+    small.sort(key=lambda t: t[:2])  # どの国も1つ目のかたまりを先に。対象の国に近い順
+    for _, _, name, spot in small:
+        lab.put_beside(spot.x, spot.y, name, 8, "#4a4a4a", gap=4)
 
 
 def render_country_wide(code, names_ja, out_path, names=True):
