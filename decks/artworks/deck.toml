@@ -1,0 +1,38 @@
+# 美術作品デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "artwork"
+deck_id = 1765930001
+model_id = 1765930002
+deck_name = "美術作品"
+model_name = "美術作品（スライド）"
+output = "artworks.apkg"
+back = "back.html"
+fields = [
+  "ID", "Name", "NameEn", "Creator", "CreatorEn", "Year", "Type", "Collection", "Location", "Country",
+  "Movement", "Image", "Fame", "ImageCredit", "Source",
+]
+
+[[templates]]
+name = "画像→作品名"
+front = "front_name.html"
+deck = "作品名"          # カードは「美術作品::作品名」に入る
+answer = ["name"]        # 裏面で強調する欄（back.html の a-name）
+deck_id = 1765930011
+
+# 作者が分かっている作品だけ（表面を {{#Creator}} で包んである）
+[[templates]]
+name = "画像→作者"
+front = "front_creator.html"
+deck = "作者"
+answer = ["creator"]
+deck_id = 1765930012
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "artworks"
+order = 5
+lead = "有名な美術作品300件（絵画・彫刻・版画など）。ウィキペディアの記事がある言語版の数が多い順に、Wikidata から選んだもの。"
+status = "作品名・作者・年・所蔵先は Wikidata の値そのままで、確かめていません。訳語の揺れや、作品ではないものが混ざっていることがあります。"
+mode = "slide"
+index = '{{Image}}<span class="ix-name">{{Name}}</span>'
+search = ["Name", "NameEn", "Creator", "CreatorEn", "Type", "Collection", "Location", "Country"]

@@ -1,0 +1,315 @@
+# 有名な美術作品（sync.py が Wikidata から作る。機械的に取れる欄は毎回書き直される）。
+# id=Wikidata の番号。変えない（カードの ID）。links=記事がある言語版の数。rank=その多い順。
+# 手で直してよい欄: name_ja（日本語の作品名）、image_fix（image の代わりに使う Commons のファイル名）、
+# skip（1 でデッキに入れない）、note（覚え書き。カードには出ない）。
+# name_ja が空の作品は、Wikidata に日本語名が無い（裏面は英語名になる）。
+id	rank	links	name_ja	name_en	creator	creator_en	year	type	collection	location	country	movement	image	image_fix	jawiki	skip	note
+Q9202	1	159	自由の女神像	Statue of Liberty	フレデリク・バルトルディ、ギュスターヴ・エッフェル、リチャード・モリス・ハント	Frédéric Auguste Bartholdi, Gustave Eiffel, Richard Morris Hunt	1886年	巨像、塑像		リバティ島	アメリカ合衆国	新古典主義	Statue of Liberty and a sightseeing boat, Liberty Island, New York.jpg		自由の女神像 (ニューヨーク)		
+Q12418	2	147	モナ・リザ	Mona Lisa	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1500年代	絵画作品	ルーヴル美術館絵画部門	モナ・リザの間	フランス	イタリア・ルネサンス	Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg		モナ・リザ		
+Q41553	3	94	ロドス島の巨像	Colossus of Rhodes	リンドスのカレス	Chares of Lindos	紀元前284年	巨像、失われた彫刻作品			ギリシャ	Hellenistic sculpture	Colosse de Rhodes (Barclay).jpg		ロドス島の巨像		
+Q79961	4	94	コルコバードのキリスト像	Christ the Redeemer	ポール・ランドスキ、Carlos Oswald	Paul Landowski, Carlos Oswald	1920年	巨像、塑像		コルコバード	ブラジル	アール・デコ	Christ the Redeemer - Cristo Redentor.jpg		コルコバードのキリスト像		
+Q46239	5	93	オリンピアのゼウス像	Statue of Zeus at Olympia	ペイディアス	Phidias	紀元前430年代	巨像、失われた彫刻作品		ゼウス神殿	ギリシャ		Le Jupiter Olympien ou l'art de la sculpture antique.jpg		オリンピアのゼウス像		
+Q128910	6	89	最後の晩餐	The Last Supper	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1490年代	壁画	サンタ・マリア・デッレ・グラツィエ教会	サンタ・マリア・デッレ・グラツィエ教会	イタリア	ルネサンス、盛期ルネサンス	Leonardo da Vinci (1452-1519) - The Last Supper (1495-1498).jpg		最後の晩餐 (レオナルド・ダ・ヴィンチ)		
+Q484458	7	87	バーミヤン渓谷の仏立像	Buddhas of Bamiyan				失われた彫刻作品			アフガニスタン	グレコ・ブッディスト美術	Buddha of Bamiyan.jpg		バーミヤン渓谷の文化的景観と古代遺跡群		
+Q130958	8	85	ギザの大スフィンクス	The Great Sphinx			紀元前26世紀	スフィンクス像		メンフィスとその墓地遺跡	エジプト		Great Sphinx of Giza May 2015.JPG		ギザの大スフィンクス		
+Q214619	9	84	人魚姫の像	The Little Mermaid	エドヴァル・エリクセン	Edvard Eriksen	1913年	彫刻作品		ランゲリニー	デンマーク		Petite sirène de Copenhague (conforme à la loi danoise).JPG		人魚姫の像		
+Q179900	10	82	ダビデ像	David	ミケランジェロ・ブオナローティ	Michelangelo	1500年代	塑像、大理石彫刻	アカデミア美術館	アカデミア美術館、シニョリーア広場	イタリア	盛期ルネサンス、イタリアのルネサンス彫刻	Michelangelo's David - right view 2.jpg		ダビデ像 (ミケランジェロ)		
+Q471379	11	80	叫び	The Scream	エドヴァルド・ムンク	Edvard Munch	1893年	絵画（複数の版がある）	オスロ国立美術館	ノルウェー国立美術館		表現主義	Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg		叫び (エドヴァルド・ムンク)		
+Q45585	12	77	星月夜	The Starry Night	フィンセント・ファン・ゴッホ	Vincent van Gogh	1889年	絵画作品	ニューヨーク近代美術館	ニューヨーク近代美術館		ポスト印象派	Van Gogh - Starry Night - Google Art Project.jpg	VanGogh-starry night ballance1.jpg	星月夜		Wikidata の画像は大きすぎて、Commons が縮小版を作れない
+Q151952	13	73	ミロのヴィーナス	Venus de Milo			紀元前2世紀	塑像	Department of Greek, Etruscan, and Roman Antiquities of the Louvre	展示室345	フランス	Hellenistic sculpture	Vénus de Milo - Musée du Louvre AGER LL 299 ; N 527 ; Ma 399.jpg		ミロのヴィーナス		
+Q185372	14	72	真珠の耳飾りの少女	Girl with a Pearl Earring	ヨハネス・フェルメール	Johannes Vermeer	1665年	絵画作品	マウリッツハイス美術館	マウリッツハイス美術館	オランダ	オランダ黄金時代の絵画	1665 Girl with a Pearl Earring.jpg		真珠の耳飾りの少女		
+Q175036	15	71	ゲルニカ	Guernica	パブロ・ピカソ	Pablo Picasso	1937年	絵画作品	ソフィア王妃芸術センター	ソフィア王妃芸術センター		キュビスム	Mural del "Guernica" de Picasso.jpg		ゲルニカ (絵画)		
+Q215486	16	71	ウィトルウィウス的人体図	Vitruvian Man	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1490年	素描作品	アカデミア美術館	ヴェネツィア	イタリア	盛期ルネサンス	Da Vinci Vitruve Luc Viatour.jpg		ウィトルウィウス的人体図		
+Q7604504	17	71	統一の像	Statue of Unity			2018年	巨像、塑像			インド		Statue of Unity.jpg		統一の像		
+Q180012	18	70	ベヒストゥン碑文	Behistun inscription			紀元前6世紀	磨崖のレリーフ		Bisotun	イラン	アケメネス朝美術	کتیبه داریوش ( بیستون(.jpg		ベヒストゥン碑文		
+Q131397	19	68	ヴィレンドルフのヴィーナス	Venus of Willendorf				彫刻作品	ウィーン自然史博物館	オーストリア	オーストリア	後期旧石器時代の芸術	Venus von Willendorf 01.jpg		ヴィレンドルフのヴィーナス		
+Q152072	20	68	小便小僧		Hiëronymus Duquesnoy the Elder	Hiëronymus Duquesnoy the Elder	1619年	彫刻作品	ブリュッセル市	ペンタゴン	ベルギー	バロック	Bruxelles Manneken Pis.jpg		小便小僧		
+Q185382	21	68	トレヴィの泉	Trevi Fountain	ニコラ・サルヴィ	Nicola Salvi	1732年	彫刻作品		Piazza di Trevi	イタリア		Trevi Fountain - Roma.jpg		トレヴィの泉		
+Q29530	22	67	民衆を導く自由の女神	Liberty Leading the People	ウジェーヌ・ドラクロワ	Eugène Delacroix	1830年	絵画作品	ルーヴル美術館絵画部門	展示室700	フランス	ロマン主義	La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg		民衆を導く自由の女神		
+Q252485	23	63	富嶽三十六景 神奈川沖浪裏	The Great Wave off Kanagawa	葛飾北斎	Katsushika Hokusai	1830年代	木版画	東京国立博物館、アムステルダム国立美術館、ホノルル美術館、Centre Céramique、メトロポリタン美術館、大英博物館、東京富士美術館、ヴィクトリア国立美術館、ハンブルク美術工芸博物館、シカゴ美術館、ロサンゼルス・カウンティ美術館、Maidstone Museum and Bentlif Art Gallery、オーストリア応用美術博物館				Katsushika Hokusai - The Great Wave off the Coast of Kanagawa LCCN2008660568.jpg		神奈川沖浪裏		
+Q186953	24	62	アテナイの学堂	The School of Athens	ラファエロ・サンティ	Raphael	1512年	フレスコ画	バチカン美術館、バチカン宮殿	バチカン宮殿、バチカン	バチカン	盛期ルネサンス	"The School of Athens" by Raffaello Sanzio da Urbino.jpg		アテナイの学堂		
+Q500242	25	61	アダムの創造	The Creation of Adam	ミケランジェロ・ブオナローティ	Michelangelo	1511年	フレスコ画	バチカン美術館	システィーナ礼拝堂	バチカン	盛期ルネサンス	The Creation of Adam perspective fix.jpg		アダムの創造		
+Q219831	26	59	夜警	The Night Watch	レンブラント・ファン・レイン	Rembrandt	1642年	絵画作品	アムステルダム国立美術館、アムステルダム博物館	Nightwatch hall	オランダ	オランダ黄金時代の絵画	La ronda de noche, por Rembrandt van Rijn.jpg		夜警 (絵画)		
+Q18201640	27	58	ウィキペディアモニュメント	Wikipedia Monument	ミヒラン・ハコビアン	Mihran Hakobjan	2014年	彫刻作品		plac Frankfurcki	ポーランド		Wikipedia Monument 2.JPG		ウィキペディアモニュメント		
+Q151047	28	57	ヴィーナスの誕生	The Birth of Venus	サンドロ・ボッティチェッリ	Sandro Botticelli	1485年	絵画作品	ウフィツィ美術館	Uffizi Gallery - Room 11-12, Botticelli's, Florence, Italy	イタリア	Early Renaissance	Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg		ヴィーナスの誕生		
+Q208758	29	57	ラス・メニーナス	Las Meninas	ディエゴ・ベラスケス	Diego Velázquez	1656年	絵画作品	プラド美術館	プラド美術館、王宮	スペイン	バロック	Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg		ラス・メニーナス		
+Q235242	30	57	ピエタ	Pietà	ミケランジェロ・ブオナローティ	Michelangelo	1499年	彫刻作品	サン・ピエトロ大聖堂	サン・ピエトロ大聖堂	バチカン	盛期ルネサンス	Michelangelo's Pieta 5450 cropncleaned edit.jpg		ピエタ (ミケランジェロ)		
+Q154469	31	54	ジャガイモを食べる人々	The Potato Eaters	フィンセント・ファン・ゴッホ	Vincent van Gogh	1885年	絵画作品	ファン・ゴッホ美術館	ファン・ゴッホ美術館	オランダ	ポスト印象派	De aardappeleters - s0005V1962 - Van Gogh Museum.jpg		ジャガイモを食べる人々		
+Q216402	32	54	サモトラケのニケ	Winged Victory of Samothrace			紀元前2世紀	塑像	Department of Greek, Etruscan, and Roman Antiquities of the Louvre	ルーヴル美術館	フランス	Hellenistic sculpture	Victoire de Samothrace - Musee du Louvre - 20190812.jpg		サモトラケのニケ		
+Q1601986	33	54	母なる祖国像	The Motherland Calls	エヴゲニ・ヴチェティチ、ニコライ・ニーキチン	Yevgeny Vuchetich, Nikolai Nikitin	1959年	巨像、塑像		ママエフ・クルガン	ロシア		Волгоград. Мамев курган. Родина-мать зовет.jpg		母なる祖国像		
+Q208120		52	カリアティード	caryatid	アメデオ・モディリアーニ	Amedeo Modigliani		塑像					Porch of the Maidens (Caryatids) 4.jpg		カリアティード	1	建築の柱の一種で、1つの作品ではない
+Q328523	34	52	印象・日の出	Impression, Sunrise	クロード・モネ	Claude Monet	1872年	絵画作品	マルモッタン・モネ美術館	マルモッタン・モネ美術館、ポルト＝ヴェッキオ		印象派	Monet - Impression, Sunrise.jpg		印象・日の出		
+Q1752990	35	52	ソクラテスの死	The Death of Socrates	ジャック＝ルイ・ダヴィッド	Jacques-Louis David	1787年	絵画作品	メトロポリタン美術館	メトロポリタン美術館		Neoclassical painting、アカデミック美術	The Death of Socrates MET DP-13139-001.jpg		ソクラテスの死		
+Q334138	36	51	世界の起源	L'Origine du monde	ギュスターヴ・クールベ	Gustave Courbet	1866年	絵画作品	オルセー美術館	オルセー美術館		写実主義	Origin-of-the-World.jpg		世界の起源		
+Q567861	37	51	最後の審判	The Last Judgment	ミケランジェロ・ブオナローティ	Michelangelo	16世紀	フレスコ画	バチカン美術館、システィーナ礼拝堂	システィーナ礼拝堂、バチカン	バチカン	マニエリスム	Last Judgement (Michelangelo).jpg		最後の審判 (ミケランジェロ)		
+Q698487	38	51	接吻	The Kiss	グスタフ・クリムト	Gustav Klimt	1907年	絵画作品	オーストリア・ギャラリー	オーストリア・ギャラリー		アール・ヌーヴォー	The Kiss - Gustav Klimt - Google Cultural Institute.jpg		接吻 (クリムト)		
+Q474338	39	50	白貂を抱く貴婦人	Lady with an Ermine	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1490年	絵画作品	チャルトリスキ美術館	チャルトリスキ美術館		盛期ルネサンス	Lady with an Ermine - Leonardo da Vinci - Google Art Project.jpg		白貂を抱く貴婦人		
+Q1892745	40	50	サルバトール・ムンディ	Salvator Mundi	レオナルド・ダ・ヴィンチ、レオナルド派	Leonardo da Vinci, Leonardeschi	1500年	絵画作品	ルーヴル・アブダビ	Doughty House、ルーヴル・アブダビ		イタリア・ルネサンス	Leonardo da Vinci, Salvator Mundi, c.1500, oil on walnut, 45.4 × 65.6 cm.jpg		サルバトール・ムンディ (レオナルド・ダ・ヴィンチ)		
+Q157541	41	49	ひまわり	Sunflowers	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	連作画		フィラデルフィア美術館、ファン・ゴッホ美術館、SOMPO美術館、個人蔵		ポスト印象派	Vincent Willem van Gogh 127.jpg		ひまわり (絵画)		
+Q319296	42	49	マダラの騎士像	Madara Rider			8世紀				ブルガリア		JEŹDZIEC Z MADARY.JPG		マダラの騎士像		
+Q321303	43	49	快楽の園	The Garden of Earthly Delights	ヒエロニムス・ボス	Hieronymus Bosch	15世紀	絵画作品	プラド美術館	プラド美術館	スペイン	初期フランドル派	The Garden of Earthly Delights by Bosch High Resolution 2.jpg		快楽の園		
+Q269342	44	48	岩窟の聖母	Virgin of the Rocks	レオナルド・ダ・ヴィンチ	Leonardo da Vinci		絵画（複数の版がある）				ルネサンス	Leonardo Da Vinci - Vergine delle Rocce (Louvre).jpg		岩窟の聖母		
+Q311243	45	48	雲海の上の旅人	Wanderer above the Sea younes non non non ci je ne le connais plus je t envoie moi	カスパー・ダーヴィト・フリードリヒ	Caspar David Friedrich	1817年	絵画作品	ハンブルク美術館	ハンブルク美術館			Friedrich, Caspar David - Wanderer über dem Nebelmeer.jpg		雲海の上の旅人		
+Q212616	46	47	メデューズ号の筏	The Raft of the Medusa	テオドール・ジェリコー	Théodore Géricault	1819年	絵画作品	ルーヴル美術館絵画部門	展示室700	フランス	ロマン主義	JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19).jpg		メデューズ号の筏		
+Q465762	47	47	ラオコーン像	Laocoön and His Sons	ロドスのアゲサンドロス、Athanadoros、Polydoros	Agesander of Rhodes, Athanadoros, Polydoros	紀元前1世紀	彫刻作品	ピオ・クレメンティーノ美術館	ピオ・クレメンティーノ美術館	バチカン	Hellenistic sculpture	Laocoön and his sons group.jpg		ラオコーン像		
+Q478271	48	46	トルコのスルタンへ手紙を書くザポロージェ・コサック	Reply of the Zaporozhian Cossacks	イリヤ・レーピン	Ilya Repin	1890年代	絵画作品	ロシア美術館	ロシア美術館			Ilja Jefimowitsch Repin - Reply of the Zaporozhian Cossacks - Yorck.jpg		トルコのスルタンへ手紙を書くザポロージャ・コサック		
+Q152509	49	45	草上の昼食	Luncheon on the Grass	エドゥアール・マネ	Édouard Manet	1863年	絵画作品	オルセー美術館	オルセー美術館		写実主義	Edouard Manet - Luncheon on the Grass - Google Art Project.jpg		草上の昼食		
+Q152867	50	45	裸のマハ	La maja desnuda	フランシスコ・デ・ゴヤ	Francisco Goya	18世紀	絵画作品	プラド美術館	プラド美術館		ロマン主義	Maja desnuda (museo del Prado).jpg		裸のマハ		
+Q154987	51	45	戦勝記念塔	Siegessäule	Moritz Schulz、アレクサンダー・カランドレリ、Albert Wolff、Friedrich Drake、Karl Philipp Franz Keil、アントン・フォン・ヴェルナー	Moritz Schulz, Alexander Calandrelli, Albert Wolff, Friedrich Drake, Karl Philipp Franz Keil, Anton von Werner	1873年	彫刻作品		ベルリン・ティーアガルテン	ドイツ		Siegessaeule Berlin09072023.png		戦勝記念塔 (ベルリン)		
+Q464782	52	45	アメリカン・ゴシック	American Gothic	グラント・ウッド	Grant Wood	1930年	絵画作品	シカゴ美術館	シカゴ美術館		リージョナリズム	Grant Wood - American Gothic (1930).jpg		アメリカン・ゴシック		
+Q661378	53	45	テュルプ博士の解剖学講義	The Anatomy Lesson of Dr. Nicolaes Tulp	レンブラント・ファン・レイン	Rembrandt	1632年	絵画作品	マウリッツハイス美術館	マウリッツハイス美術館	オランダ	オランダ黄金時代の絵画	Rembrandt - The Anatomy Lesson of Dr Nicolaes Tulp.jpg		テュルプ博士の解剖学講義		
+Q924174	54	45	魯山大仏	Spring Temple Buddha			2008年	仏像、巨像			中華人民共和国		Spring Temple Buddha 1.jpg		魯山大仏		
+Q1091086	55	45	マドリード、1808年5月3日	The Third of May 1808	フランシスコ・デ・ゴヤ	Francisco Goya	1814年	絵画作品	プラド美術館	プラド美術館	スペイン	ロマン主義	Francisco de Goya y Lucientes - Los fusilamientos del tres de mayo - 1814.jpg		1808年5月3日、マドリード		
+Q152445	56	44	ユナイテッドバディーベア	United Buddy Bears				彫刻のシリーズ			ドイツ		United Buddy Bears (14387568857).jpg		ユナイテッドバディーベア		
+Q167605	57	44	牛乳を注ぐ女	The Milkmaid	ヨハネス・フェルメール	Johannes Vermeer	1660年	絵画作品	アムステルダム国立美術館	Gallery of Honour	オランダ	オランダ黄金時代の絵画	Johannes Vermeer - Het melkmeisje - Google Art Project.jpg		牛乳を注ぐ女		
+Q227494	58	44	富嶽三十六景	Thirty-six Views of Mount Fuji	葛飾北斎	Katsushika Hokusai	1830年	版画のシリーズ					Red Fuji southern wind clear morning.jpg		富嶽三十六景		
+Q683274	59	44	ムーラン・ド・ラ・ギャレット	Bal du moulin de la Galette	ピエール＝オーギュスト・ルノワール	Pierre-Auguste Renoir	1876年	絵画作品	オルセー美術館	リュクサンブール美術館、ジュ・ド・ポーム国立美術館、オルセー美術館			Renoir, Pierre-Auguste - Dance at Le Moulin de la Galette, 1876.jpg		ムーラン・ド・ラ・ギャレットの舞踏会		
+Q750209	60	44	メムノンの巨像	Colossi of Memnon				巨像、塑像		テーベのネクロポリス	エジプト		Colossi of Memnon May 2015 2.JPG		メムノンの巨像		
+Q17023954	61	44	医師ガシェの肖像	Portrait paintings of Dr. Gachet	フィンセント・ファン・ゴッホ	Vincent van Gogh	1890年	連作画					Portrait of Dr. Gachet.jpg		医師ガシェの肖像		
+Q220859	62	43	アルノルフィーニ夫妻像	Arnolfini Portrait	ヤン・ファン・エイク	Jan van Eyck	1434年	絵画作品	ナショナル・ギャラリー	Room 52 - Creating Illusion: Netherlandish Painting 1420–1480		初期フランドル派	Van Eyck - Arnolfini Portrait.jpg		アルノルフィーニ夫妻像		
+Q408623	63	43	カピトリヌスの雌狼	Capitoline Wolf			紀元前5世紀	彫刻作品	カピトリーノ美術館	カピトリーノ美術館	イタリア		Lupa Capitolina, Rome.jpg		カピトリーノの牝狼		
+Q582172	64	43	ネフェルティティの胸像	Bust of Queen Nefertiti	トトメス	Thutmose	紀元前1350年	彫刻作品	エジプト博物館	新博物館、旧博物館	古代エジプト	エジプト美術	Nofretete Neues Museum.jpg		ネフェルティティの胸像		
+Q634122	65	43	カラスのいる麦畑	Wheatfield with Crows	フィンセント・ファン・ゴッホ	Vincent van Gogh	1890年	絵画作品	ファン・ゴッホ美術館	ファン・ゴッホ美術館	オランダ	ポスト印象派	Korenveld met kraaien - s0149V1962 - Van Gogh Museum.jpg		カラスのいる麦畑		
+Q724377	66	43	ファンゴッホの寝室	Bedroom in Arles	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	連作画					Vincent van Gogh - De slaapkamer - Google Art Project.jpg		ファンゴッホの寝室		
+Q737062	67	43	オランピア	Olympia	エドゥアール・マネ	Édouard Manet	1863年	絵画作品	オルセー美術館	オルセー美術館	フランス	写実主義	Edouard Manet - Olympia - Google Art Project 3.jpg		オランピア (絵画)		
+Q2282256	68	43	アイリス	Irises	フィンセント・ファン・ゴッホ	Vincent van Gogh	1889年	絵画作品	J・ポール・ゲティ美術館	ゲッティ・センター		ポスト印象派	Irises-Vincent van Gogh.jpg		アイリス (絵画)		
+Q412	69	42	パイオニア探査機の金属板	Pioneer plaque			1972年	彫刻版画		外太陽系	アメリカ合衆国		GPN-2000-001621-x.jpg		パイオニア探査機の金属板		
+Q476458	70	42	ホラティウス兄弟の誓い	The Oath of the Horatii	ジャック＝ルイ・ダヴィッド	Jacques-Louis David	1784年	絵画作品	ルーヴル美術館絵画部門	ダリュの間		Neoclassical painting	Le Serment des Horaces - Jacques-Louis David - Musée du Louvre Peintures INV 3692 ; MR 1432.jpg		ホラティウス兄弟の誓い		
+Q549847	71	42	プリマヴェーラ	Primavera	サンドロ・ボッティチェッリ	Sandro Botticelli	1480年代	絵画作品	ウフィツィ美術館	ウフィツィ美術館、メディチ・リッカルディ宮殿、Bedroom of Lorenzo il Magnifico of Palazzo Medici	イタリア	Early Renaissance	Sandro Botticelli - La Primavera - Google Art Project.jpg		プリマヴェーラ		
+Q1333433	72	42	聖テレジアの法悦	Ecstasy of Saint Teresa	ジャン・ロレンツォ・ベルニーニ	Gian Lorenzo Bernini	1647年	彫刻作品	サンタ・マリア・デッラ・ヴィットーリア教会	Cornaro chapel	イタリア	Baroque sculpture	Ecstasy of Saint Teresa September 2015-2a.jpg		聖テレジアの法悦		
+Q523974	73	40	デルフト眺望	View of Delft	ヨハネス・フェルメール	Johannes Vermeer	1660年代	絵画作品	マウリッツハイス美術館	マウリッツハイス美術館	オランダ	オランダ黄金時代の絵画	Johannes Vermeer - View of Delft - 92 - Mauritshuis.jpg		デルフト眺望		
+Q608761	74	40	我らの山	We Are Our Mountains	サルギス・バグダサリヤン	Sargis Baghdasaryan	1967年	野外彫刻			アゼルバイジャン		We Are Our Mountains - 2017 - 0.JPG		我らの山		
+Q636537	75	40	マラーの死	The Death of Marat	ジャック＝ルイ・ダヴィッド	Jacques-Louis David	1793年	絵画作品	ベルギー王立美術館	ベルギー王立美術館	ベルギー	Neoclassical painting	Jacques-Louis David - Marat assassinated - Google Art Project 2.jpg		マラーの死		
+Q672444	76	40	青銅の騎士	Bronze Horseman	エティエンヌ・モーリス・ファルコネ	Étienne Maurice Falconet	1768年	モニュメント彫刻		デカブリスト広場	ロシア	ロココ	The Bronze Horseman (St. Petersburg, Russia).jpg		青銅の騎士		
+Q727875	77	40	ウルビーノのヴィーナス	Venus of Urbino	ティツィアーノ・ヴェチェッリオ	Titian	1538年	絵画作品	ウフィツィ美術館	ウフィツィ美術館	イタリア	ヴェネツィア派	Tiziano's Venere di Urbino (from The History BLog).jpg		ウルビーノのヴィーナス		
+Q1025704	78	40	夜のカフェテラス	Café Terrace at Night	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	絵画作品	クレラー・ミュラー美術館	クレラー・ミュラー美術館	フランス	ポスト印象派	Van Gogh - Terrace of a Café at Night (Place du Forum) 1888.jpg		夜のカフェテラス		
+Q1267893	79	40	ジネーヴラ・デ・ベンチの肖像	Ginevra de' Benci	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1470年代	絵画作品	ナショナル・ギャラリー・オブ・アート	ナショナル・ギャラリー・オブ・アート		Early Renaissance、Florentine Renaissance art	Ginevra de' Benci - National Gallery of Art.jpg		ジネーヴラ・デ・ベンチの肖像		
+Q133732	80	39	円盤投げ	Discobolus	ミュロン	Myron	紀元前450年代	塑像					Discobolus in National Roman Museum Palazzo Massimo alle Terme.JPG				日本語名は Wikidata に無く、AI が付けた
+Q500985	81	39	雪中の狩人	The Hunters in the Snow	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1565年	絵画作品	美術史美術館	美術史美術館		北方ルネサンス	Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg		雪中の狩人		
+Q563727	82	39	聖アンナと聖母子	The Virgin and Child with Saint Anne	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	16世紀	絵画作品	ルーヴル美術館絵画部門	展示室710		盛期ルネサンス、Florentine Renaissance art	Sainte Anne Leonard.jpg		聖アンナと聖母子		
+Q604761	83	39	青衣の少年	The Blue Boy	トマス・ゲインズバラ	Thomas Gainsborough	1770年	絵画作品	ハンティントン・ライブラリー	ハンティントン・ライブラリー	アメリカ合衆国	ロマン主義	Thomas Gainsborough - The Blue Boy (c. 1770).jpg		青衣の少年		
+Q627114	84	39	労働者と集団農場の少女	Worker and Kolkhoz Woman	ヴェラ・ムーヒナ	Vera Mukhina	1937年	巨像		全ロシア博覧センター	ロシア	動脈性高血圧、Art Industrial School	Рабочий и колхозница Павильон СССР Париж 1937 (Колоризованная) (cropped).png				
+Q734834	85	39	ヘントの祭壇画	Ghent Altarpiece	ヤン・ファン・エイク、フーベルト・ファン・エイク	Jan van Eyck, Hubert van Eyck	1432年	有翼祭壇、絵画作品	聖バーフ大聖堂、Solly Collection、ボーデ博物館、ミュンヘン中央美術品収集所	聖バーフ大聖堂、Ghent City Hall、ベルギー王立美術館、ポー、ノイシュヴァンシュタイン城、Bergungsort Salzbergwerk Altaussee	ベルギー	初期フランドル派	Ghent Altarpiece Google Art Project.jpg		ヘントの祭壇画		
+Q1245354	86	39	フォリー・ベルジェールのバー	A Bar at the Folies-Bergère	エドゥアール・マネ	Édouard Manet	1882年	絵画作品	コートールド・ギャラリー	コートールド・ギャラリー	イギリス	印象派	Un bar aux Folies-Bergère d'E. Manet (Fondation Vuitton, Paris) (33539037428).jpg		フォリー・ベルジェールのバー		
+Q83872	87	38	ナイトホークス	Nighthawks	エドワード・ホッパー	Edward Hopper	1942年	絵画作品	シカゴ美術館	シカゴ美術館		アメリカ写実主義	Nighthawks by Edward Hopper 1942.jpg		ナイトホークス (絵画)		
+Q217796	88	38	ルイス島のチェス駒	Lewis chessmen			12世紀	彫刻のシリーズ	スコットランド博物館、大英博物館	スコットランド博物館、大英博物館、ルイス島	イギリス		NMSLewisChessmen28.jpg		ルイス島のチェス駒		
+Q328079	89	38	システィーナの聖母	Sistine Madonna	ラファエロ・サンティ	Raphael	1510年代	絵画作品	ドレスデン美術館	アルテ・マイスター絵画館	ドイツ	盛期ルネサンス	Raphael - The Sistine Madonna - Google Arts & Culture.jpg		システィーナの聖母		
+Q533619	90	38	ネーデルラントの諺	Netherlandish Proverbs	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1559年	絵画作品	絵画館	絵画館		北方ルネサンス	Pieter Bruegel (der Ältere) (ca. 1525 - 1569) - Die niederländischen Sprichwörter - 1720 - Gemäldegalerie.jpg		ネーデルラントの諺		
+Q552113	91	38	ドルニ・ヴェストニッツェのヴィーナス	Venus of Dolní Věstonice			紀元前29千年紀	彫刻作品		モラビア博物館	チェコ共和国	後期旧石器時代の芸術	Vestonicka venuse edit.jpg				
+Q674846	92	38	夜のカフェ	The Night Café	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	絵画作品	イエール大学美術館	イエール大学美術館		新印象派	Van Gogh - The Night Café (1888).jpg		夜のカフェ		
+Q1126741	93	38	アガメムノンのマスク	Mask of Agamemnon			紀元前16世紀	デスマスク	アテネ国立考古学博物館	アテネ国立考古学博物館			Athens — Mask of Agamemnon.jpg		アガメムノンのマスク		
+Q1133420	94	38	ブレダの開城	The Surrender of Breda	ディエゴ・ベラスケス	Diego Velázquez	1635年	絵画作品	プラド美術館	プラド美術館、王宮	スペイン	バロック	Velazquez-The Surrender of Breda.jpg		ブレダの開城		
+Q1142058	95	38	ブノアの聖母	Benois Madonna	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	15世紀	絵画作品	エルミタージュ美術館	エルミタージュ美術館		Early Renaissance	Leonardo, Madonna Benois.JPG		ブノアの聖母		
+Q1231009	96	38	ナポレオン一世の戴冠式と皇妃ジョゼフィーヌの戴冠	The Coronation of Napoleon	ジャック＝ルイ・ダヴィッド	Jacques-Louis David	1807年	絵画作品	ルーヴル美術館絵画部門	ダリュの間、Sacre Hall			Le Sacre de Napoléon - Jacques-Louis David - Musée du Louvre Peintures INV 3699 ; MR 1437.jpg		ナポレオン一世の戴冠式と皇妃ジョゼフィーヌの戴冠		
+Q1464531	97	38	ローヌ川の星月夜	Starry Night Over the Rhône	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	絵画作品	オルセー美術館、Frans Buffa & sons	オルセー美術館	フランス	ポスト印象派	Vincent van Gogh - Starry Night - Google Art Project.jpg		ローヌ川の星月夜		
+Q500812	98	37	眠れるヴィーナス	Sleeping Venus	ジョルジョーネ、ティツィアーノ・ヴェチェッリオ	Giorgione, Titian	16世紀	絵画作品	ドレスデン美術館	アルテ・マイスター絵画館		盛期ルネサンス、ヴェネツィア派	Giorgione - Sleeping Venus - Google Art Project 2.jpg		眠れるヴィーナス		
+Q619135	99	37	ベルヴェデーレのアポロン	Apollo Belvedere	レオカレス	Leochares	120年代	塑像	バチカン美術館	バチカン美術館	バチカン	Greek late classical period	Apollo of the Belvedere.jpg		ベルヴェデーレのアポロン		
+Q699091	100	37	バベルの塔	The Tower of Babel	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1563年	絵画（複数の版がある）					Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg		バベルの塔 (ブリューゲル)		
+Q724954	101	37	メシャ碑文	Mesha Stele	メシャ	Mesha	紀元前840年	彫刻作品	ルーヴル美術館近東古代美術部門	展示室303	ヨルダン		F4171 Louvre stele de Mesha AO5066 rwk.jpg		メシャ碑文		
+Q786806	102	37	太陽の石	Aztec sun stone	メシカ	Mexica	16世紀	彫刻作品	メキシコ国立人類学博物館	メキシコ国立人類学博物館、メキシコシティ・メトロポリタン大聖堂	メキシコ		Piedra del Sol.tif		太陽の石		
+Q874538		37	ファラリスの雄牛	bull of Phalaris	Perilaus	Perilaus		塑像					Pierre Woeiriot Phalaris.jpg		ファラリスの雄牛	1	古代の処刑の道具
+Q1070896	103	37	第九の波涛	The Ninth Wave	イヴァン・アイヴァゾフスキー	Ivan Aivazovsky	1850年	絵画作品	ロシア美術館	ロシア美術館			Hovhannes Aivazovsky - The Ninth Wave - Google Art Project.jpg		第九の波		
+Q1150997	104	37	我が子を食らうサトゥルヌス	Saturn Devouring His Son	フランシスコ・デ・ゴヤ	Francisco Goya	1820年代	絵画作品	プラド美術館	プラド美術館		ロマン主義	Francisco de Goya, Saturno devorando a su hijo (1819-1823).jpg		我が子を食らうサトゥルヌス		
+Q1170315	105	37	黒の正方形	Black Square (1915)	カジミール・マレーヴィチ	Kazimir Malevich	1915年	絵画作品	トレチャコフ美術館	トレチャコフ美術館	ロシア	シュプレマティスム	Чёрный супрематический квадрат. 1915. ГТГ.png		黒の正方形		
+Q1213917	106	37	オーヴェルの教会	The Church at Auvers	フィンセント・ファン・ゴッホ	Vincent van Gogh	1890年	絵画作品	オルセー美術館	オルセー美術館	フランス	ポスト印象派	Vincent van Gogh - The Church in Auvers-sur-Oise, View from the Chevet - Google Art Project.jpg		オーヴェルの教会		
+Q1926628	107	37	赤い葡萄畑	The Red Vineyard	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	絵画作品	プーシキン美術館	プーシキン美術館			Vincent van Gogh - Red Vineyard at Arles (1888).jpg		赤い葡萄畑		
+Q2200610	108	37	黄色い家	The Yellow House	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	絵画作品	ファン・ゴッホ美術館	ファン・ゴッホ美術館	オランダ		Vincent van Gogh - The yellow house ('The street').jpg		黄色い家		
+Q175628	109	36	ヴォルガの舟曳き	Barge Haulers on the Volga	イリヤ・レーピン	Ilya Repin	1870年	絵画作品	ロシア美術館	ロシア美術館		移動派	Ilya Repin - Barge Haulers on the Volga - Google Art Project.jpg		ヴォルガの船曳き		
+Q205259	110	36	リアーチェのブロンズ像	Riace bronzes	ギリシャ人	Greeks	紀元前460年	彫刻作品	国立マグナ・グラエキア博物館	国立マグナ・グラエキア博物館、レッジョ・ディ・カラブリア			Reggio Calabria - Museo archeologico nazionale - Bronzi di Riace - 11.jpg				
+Q656434	111	36	ミラノの貴婦人の肖像	La Belle Ferronnière	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1495年	絵画作品	ルーヴル美術館絵画部門	展示室710		盛期ルネサンス	La Belle Ferronière - Google Arts.jpg		ラ・ベル・フェロニエール		
+Q702658	112	36	ライオンマン	Lion man of the Hohlenstein Stadel			紀元前35千年紀	彫刻作品	Museum Ulm	Museum Ulm、ドイツ	ドイツ	後期旧石器時代の芸術	Loewenmensch1.jpg		ライオンマン		
+Q1044742	113	36	グランド・ジャット島の日曜日の午後	A Sunday Afternoon on the Island of La Grande Jatte	ジョルジュ・スーラ	Georges Seurat	1884年	絵画作品	シカゴ美術館	シカゴ美術館		ポスト印象派、点描、分色主義	A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg		グランド・ジャット島の日曜日の午後		
+Q1137682	114	36	トロンハイムの太陽の馬車	Trundholm Sun Chariot			紀元前1400年	彫刻作品	デンマーク国立博物館	デンマーク国立博物館	デンマーク		Solvognen DO-6865 2000.jpg				
+Q83809		35	トーテムポール	totem pole				彫刻作品					Totem RMBC 1.jpg		トーテムポール	1	一般名詞で、1つの作品ではない
+Q208760	115	35	マーライオン	Merlion	Lim Nang Seng	Lim Nang Seng	1972年	彫刻作品			シンガポール		Singapore Merlion BCT.jpg		マーライオン		
+Q354396	116	35	アデーレ・ブロッホ＝バウアーの肖像 I	Portrait of Adele Bloch-Bauer I	グスタフ・クリムト	Gustav Klimt	1907年	絵画作品	ノイエ・ガレリエ	ノイエ・ガレリエ	アメリカ合衆国	アール・ヌーヴォー	Gustav Klimt, 1907, Adele Bloch-Bauer I, Neue Galerie New York.jpg		アデーレ・ブロッホ＝バウアーの肖像 I		
+Q573619	117	35	ヤスナ・グラの聖母	Black Madonna of Częstochowa			1380年代	イコン	ヤスナ・グラ修道院	ヤスナ・グラ修道院、コンスタンティノープル、エルサレム、ベルズ	ポーランド		Obraz Matki Bożej Częstochowskiej bez ram.jpg		ヤスナ・グラの聖母		
+Q747322		35	マドローダム	Madurodam			1952年	彫刻作品			オランダ		Madurodam pays bas.JPG		マドローダム	1	ミニチュアの公園
+Q783215	118	35	洗礼者ヨハネ	Saint John the Baptist	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1510年代	絵画作品	ルーヴル美術館絵画部門	ルーヴル美術館		盛期ルネサンス	Leonardo da Vinci - Saint John the Baptist C2RMF retouched.jpg		洗礼者聖ヨハネ (レオナルド・ダ・ヴィンチ)		
+Q844675	119	35	システィーナ礼拝堂天井画	Sistine Chapel ceiling	ミケランジェロ・ブオナローティ	Michelangelo	1508年	フレスコ画の連作、天井画	バチカン美術館	システィーナ礼拝堂	バチカン	盛期ルネサンス	CAPPELLA SISTINA Ceiling.jpg		システィーナ礼拝堂天井画		
+Q848790	120	35	瀕死のガラティア人	Dying Gaul			紀元前230年代	塑像	カピトリーノ美術館	Hall of the Galatian	イタリア	Hellenistic sculpture	0 Galata Morente - Musei Capitolini (1).jpg				
+Q930137	121	35	テンペスタ	The Tempest	ジョルジョーネ	Giorgione	1500年代	絵画作品	アカデミア美術館、Vendramin Collection、Manfrin Collection	Hall VIII		盛期ルネサンス、ヴェネツィア派	Giorgione - Das Gewitter.jpg		テンペスタ		
+Q1989744	122	35	モーゼ像 (ミケランジェロ)	Moses	ミケランジェロ・ブオナローティ	Michelangelo	1510年代	彫刻作品		サン･ピエトロ・イン・ヴィンコリ	イタリア	盛期ルネサンス	Michelangelo's Moses (Rome).jpg				
+Q9048095	123	35	ツタンカーメンのマスク	mask of Tutankhamun			紀元前1323年	デスマスク		エジプト考古学博物館			Funerary mask of Tutankhamun - 2015.jpg		ツタンカーメンのマスク		
+Q17277950	124	35	カード遊びをする人々	The Card Players	ポール・セザンヌ	Paul Cézanne	1890年代	連作画	コートールド・ギャラリー		フランス		Paul Cézanne, Les joueurs de carte (1892-95).jpg		カード遊びをする人々		
+Q19665		34	ローランド像	Bremen Roland				巨像、ローラント (像)			ドイツ		00 1398 Hansestadt Bremen.jpg			1	各地にある像の総称
+Q152360	125	34	小便少女		Denis-Adrien Debouvrie	Denis-Adrien Debouvrie	1985年	彫刻作品		Îlot Sacré	ベルギー		Bruksela, Jeanneke Pis - Siusiająca dziewczynka.jpg		小便少女		
+Q249449	126	34	ラファエロの間	Raphael Rooms	ラファエロ・サンティ	Raphael	1508年	フレスコ画の連作		バチカン美術館	バチカン	盛期ルネサンス	Raffael Stanza della Segnatura.jpg		ラファエロの間		
+Q470763	127	34	アフリカ・ルネサンスの像	African Renaissance Monument	万寿台海外開発会社	Mansudae Overseas Projects	2008年	巨像		マメール	セネガル	社会主義リアリズム	The African Renaissance Monument.jpg		アフリカ・ルネサンスの像		
+Q540488	128	34	オルナンの埋葬	A Burial at Ornans	ギュスターヴ・クールベ	Gustave Courbet	19世紀	絵画作品	オルセー美術館	オルセー美術館		写実主義	Gustave Courbet - A Burial at Ornans - Google Art Project.jpg		オルナンの埋葬		
+Q729490	129	34	真実の口	Bocca della Verità				彫刻作品		サンタ・マリア・イン・コスメディン教会	イタリア		Età imperiale, chiusino a forma di mascherone di divinità fluviale, detta bocca della verità, collocata qui nel 1632.jpg		真実の口		
+Q1212937	130	34	大使たち	The Ambassadors	ハンス・ホルバイン	Hans Holbein the Younger	1533年	絵画作品	ナショナル・ギャラリー	Room 4 The Spectacle of Portraiture: European Painting 1500–1600		マニエリスム	Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg		大使たち		
+Q1404282		34	コンドアの岩絵遺跡群	Kondoa Rock Art Sites				連作画			タンザニア		Kondoa mchoro mwambani 2012 Tamino.jpg		コンドアの岩絵遺跡群	1	岩絵の遺跡群
+Q1638622	131	34	東方三博士の礼拝	Adoration of the Magi	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1482年	絵画作品	ウフィツィ美術館	ウフィツィ美術館、room A15 mathematics		Early Renaissance、Florentine Renaissance art	Leonardo da Vinci, Adoration, c1481, Uffizi.jpg		東方三博士の礼拝 (レオナルド・ダ・ヴィンチ)		
+Q1978815	132	34	グランド・オダリスク	Grande Odalisque	ドミニク・アングル	Jean-Auguste-Dominique Ingres	1814年	絵画作品	ルーヴル美術館絵画部門	ダリュの間			La grande odalisque - Jean-Auguste Dominique Ingres - Musée du Louvre Peintures RF 1158.jpg		グランド・オダリスク		
+Q1989780	133	34	マドンナ	Madonna	エドヴァルド・ムンク	Edvard Munch	1894年	連作画					Edvard Munch - Madonna (1894-1895).jpg		マドンナ (エドヴァルド・ムンク)		
+Q2629559	134	34	ぶらんこ	The Swing	ジャン・オノレ・フラゴナール	Jean-Honoré Fragonard	1760年代	絵画作品	ウォレス・コレクション	ウォレス・コレクション		ロココ	Fragonard, The Swing.jpg		ぶらんこ (フラゴナール)		
+Q4195595	135	34	イワン雷帝とその息子	Ivan the Terrible and his son Ivan on November 16, 1581	イリヤ・レーピン	Ilya Repin	1883年	絵画作品	トレチャコフ美術館	トレチャコフ美術館			Iván el Terrible y su hijo, por Iliá Repin.jpg		イワン雷帝とその息子		
+Q59201	136	33	サン＝ベルナール峠を越えるボナパルト	Napoleon Crossing the Alps	ジャック＝ルイ・ダヴィッド	Jacques-Louis David	1801年	連作画	マルメゾン城、リュエイユ＝マルメゾン		フランス	新古典主義	David - Napoleon crossing the Alps - Malmaison2.jpg		サン＝ベルナール峠を越えるボナパルト		
+Q326503	137	33	眠り	The Sleepers	ギュスターヴ・クールベ	Gustave Courbet	1866年	絵画作品	パリ市立プティ・パレ美術館	プティ・パレ			Gustave Courbet - Le Sommeil (1866), Paris, Petit Palais.jpg		眠り (クールベの絵画)		
+Q528079	138	33	天壇大仏	Tian Tan Buddha			1990年	塑像		昂坪	中華人民共和国		Tian Tan Buddha by Beria.jpg		天壇大仏		
+Q544315	139	33	天文学者	The Astronomer	ヨハネス・フェルメール	Johannes Vermeer	1664年	絵画作品	ルーヴル美術館絵画部門	ルーヴル美術館		バロック	Johannes Vermeer - The Astronomer - 1668.jpg		天文学者 (フェルメールの絵画)		
+Q567833	140	33	ブルッヘの聖母	Madonna of Bruges	ミケランジェロ・ブオナローティ	Michelangelo	1503年	塑像、彫刻作品	聖母教会、ミュンヘン中央美術品収集所	聖母教会	ベルギー	盛期ルネサンス	Madonna Michelangelo Bruges - JPG2 (cropped).jpg				
+Q588695	141	33	絵画芸術	The Art of Painting	ヨハネス・フェルメール	Johannes Vermeer	1660年代	絵画作品	美術史美術館、総統美術館、ミュンヘン中央美術品収集所	美術史美術館		オランダ黄金時代の絵画	Jan Vermeer - The Art of Painting - Google Art Project.jpg		絵画芸術 (フェルメールの絵画)		
+Q618535	142	33	クニドスのアプロディーテー	Aphrodite of Knidos	プラクシテレス	Praxiteles	紀元前300年代	失われた彫刻作品、神像		クニドス		Greek late classical period	Cnidus Aphrodite Altemps Inv8619.jpg		クニドスのアプロディーテー		
+Q766782	143	33	ユダヤの花嫁	The Jewish Bride	レンブラント・ファン・レイン	Rembrandt	1660年代	絵画作品	アムステルダム国立美術館、アムステルダム博物館、collection Adriaan van der Hoop	アムステルダム国立美術館、collection Adriaan van der Hoop、Gallery of Honour		オランダ黄金時代の絵画、バロック絵画	Rembrandt Harmensz. van Rijn - Portret van een paar als oudtestamentische figuren, genaamd 'Het Joodse bruidje' - Google Art Project.jpg		ユダヤの花嫁		
+Q890678	144	33	われわれはどこから来たのか われわれは何者か われわれはどこへ行くのか	Where Do We Come From? What Are We? Where Are We Going?	ポール・ゴーギャン	Paul Gauguin	1890年代	絵画作品	ボストン美術館	ボストン美術館		ポスト印象派	Gauguin - Where Do We Come From? What Are We? Where Are We Going? (1897-98).jpg		我々はどこから来たのか 我々は何者か 我々はどこへ行くのか		
+Q907387	145	33	マルクス・アウレリウス・アントニヌス騎馬像	equestrian statue of Marcus Aurelius			173年	騎馬像	Palazzo Nuovo、カピトリーノ美術館	Lateran、カンピドーリオ広場、Marcus Aurelius Exedra	イタリア		Equestrian statue of Marcus Aurelius (Rome).jpg		マルクス・アウレリウス騎馬像		
+Q969377	146	33	聖マタイの召命	The Calling of Saint Matthew	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1600年	絵画作品	サン・ルイジ・デイ・フランチェージ教会	Contarelli Chapel			Caravaggio — The Calling of Saint Matthew.jpg		聖マタイの召命		
+Q1065493	147	33	オフィーリア	Ophelia	ジョン・エヴァレット・ミレー	John Everett Millais	1851年	絵画作品	ナショナル・ギャラリー、テート・ギャラリー	テイト・ブリテン	イギリス	ラファエル前派	John Everett Millais - Ophelia - Google Art Project.jpg		オフィーリア (絵画)		
+Q1161218	148	33	Fallen Astronaut	Fallen Astronaut	ポール・ヘイドンク	Paul Van Hoeydonck	1971年	彫刻作品		ハドリー山			Fallen Astronaut.jpg		Fallen Astronaut		
+Q1189907	149	33	睡蓮	Water Lilies	クロード・モネ	Claude Monet	1914年	連作画		フランス	フランス	印象派	Claude Monet Seerosen um 1915 Neue Pinakothek-4.jpg		睡蓮 (モネ)		
+Q1283024	150	33	ヴィーナスの誕生	The Birth of Venus	ウィリアム・アドルフ・ブグロー	William-Adolphe Bouguereau	1879年	絵画作品	オルセー美術館	リュクサンブール美術館、ナント美術館、オルセー美術館		アカデミック美術	William-Adolphe Bouguereau (1825-1905) - The Birth of Venus (1879).jpg		ヴィーナスの誕生 (ブグロー)		
+Q1632877	151	33	花山壁画	Rock Paintings of Hua Mountain				壁画			中華人民共和国		Rock painting hua mountain 2.jpg		左江花山の岩絵の文化的景観		
+Q4523656	152	33	シギルの偶像	Shigir Idol			紀元前95世紀	彫刻作品	Sverdlovsk Regional Natural History Museum、Museum of History and Archaeology of the Middle Urals		ロシア	先史芸術	Shigir Idol (May 2024) - 1.jpg		シギルの偶像		
+Q48441	153	32	ソビエト連邦戦没者顕彰碑	Soviet War Memorial	エヴゲニ・ヴチェティチ	Yevgeny Vuchetich	1949年	モニュメント彫刻		トレプトウ公園	ドイツ		TreptowEhrenmal10.JPG				
+Q185255	154	32	カナの婚礼	The Wedding at Cana	パオロ・ヴェロネーゼ	Paolo Veronese	1560年代	絵画作品	ルーヴル美術館絵画部門	モナ・リザの間	フランス	マニエリスム、ヴェネツィア派	Les Noces de Cana - Paolo Veronese - Musée du Louvre Peintures INV 142 ; MR 384.jpg		カナの婚礼 (ヴェロネーゼ)		
+Q500951	155	32	黄色いキリスト	The Yellow Christ	ポール・ゴーギャン	Paul Gauguin	1889年	絵画作品	オルブライト＝ノックス美術館	オルブライト＝ノックス美術館		象徴主義、クロワゾニスム、ポスト印象派、印象派、プリミティヴィスム、ポン＝タヴァン派	Paul Gauguin - The Yellow Christ (Le Christ jaune) 1889.jpg		黄色いキリスト		
+Q546241	156	32	ウラジーミルの生神女	Theotokos of Vladimir			1125年	イコン、絵画作品	トレチャコフ美術館	トレチャコフ美術館			Vladimirskaja ikona Božiej Materi.jpg		ウラジーミルの生神女		
+Q546297	157	32	死せるキリスト	Lamentation of Christ	アンドレア・マンテーニャ	Andrea Mantegna	1483年	絵画作品	ブレラ美術館	ブレラ美術館	イタリア	Early Renaissance	Lamentación sobre Cristo muerto, por Andrea Mantegna.jpg		死せるキリスト (マンテーニャ)		
+Q841762	158	32	アレクサンドロスのモザイク	Alexander Mosaic	エレトリアのフィロクセノス	Philoxenus of Eretria	紀元前2世紀	モザイク	ナポリ国立考古学博物館	ナポリ国立考古学博物館	イタリア	ヘレニズム・モザイク	Alexandermosaic.jpg		アレクサンドロス・モザイク		
+Q1061035	159	32	イメージの裏切り	The Treachery of Images	ルネ・マグリット	René Magritte	1929年	絵画作品	ロサンゼルス・カウンティ美術館	ロサンゼルス・カウンティ美術館	アメリカ合衆国	シュルレアリスム	Magritte treachery.jpg		イメージの裏切り		
+Q1134365	160	32	ダブリンの尖塔	Spire of Dublin			2003年	彫刻作品			アイルランド		The Spire.jpg		ダブリンの尖塔		
+Q2246489	161	32	ガラリアの海の嵐	The Storm on the Sea of Galilee	レンブラント・ファン・レイン	Rembrandt	1633年	失われた絵画作品、絵画作品	イザベラ・スチュワート・ガードナー美術館			オランダ黄金時代の絵画	Rembrandt Christ in the Storm on the Lake of Galilee.jpg		ガリラヤの海の嵐		
+Q153441	162	31	ラ・フォルナリーナ	La fornarina	ラファエロ・サンティ	Raphael	16世紀	絵画作品	国立古典絵画館	パラッツォ・バルベリーニ		盛期ルネサンス	Raffaello Sanzio - La Fornarina (ca. 1519-1520).jpg		ラ・フォルナリーナ		
+Q254170		31	水晶髑髏	Crystal skull			1881年	彫刻作品	大英博物館	大英博物館			Crystal skull british museum random9834672.jpg		水晶髑髏	1	一般名詞で、1つの作品ではない
+Q275349	163	31	鏡のヴィーナス	Rokeby Venus	ディエゴ・ベラスケス	Diego Velázquez	1644年	絵画作品	ナショナル・ギャラリー	ナショナル・ギャラリー			Diego Velázquez - Rokeby Venus.jpg		鏡のヴィーナス		
+Q478807	164	31	アレッツォのキメラ	Chimera of Arezzo				彫刻作品	フィレンツェ国立考古学博物館		イタリア	エトルスク美術	Chimera d'arezzo, fi, 04.JPG		アレッツォのキメラ		
+Q586035	165	31	小路	The Little Street	ヨハネス・フェルメール	Johannes Vermeer	1658年	絵画作品	アムステルダム国立美術館	Gallery of Honour	オランダ	オランダ黄金時代の絵画	Johannes Vermeer - Gezicht op huizen in Delft, bekend als 'Het straatje' - Google Art Project.jpg		小路 (フェルメールの絵画)		
+Q636751	166	31	アレクサンドロス石棺	Alexander Sarcophagus			紀元前4世紀	彫刻作品	イスタンブル考古学博物館		トルコ	Hellenistic sculpture	Alexander Sarcophagus, Istanbul Archaeological Museums 2024 (1).jpg		アレクサンドロス石棺		
+Q644856	167	31	死の勝利	The Triumph of Death	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1560年代	絵画作品	プラド美術館	プラド美術館		初期フランドル派	The Triumph of Death by Pieter Bruegel the Elder.jpg		死の勝利 (ブリューゲル)		
+Q687182	168	31	灰色と黒のアレンジメント-母の肖像	Whistler's Mother	ジェームズ・マクニール・ホイッスラー	James McNeill Whistler	1871年	絵画作品	オルセー美術館	オルセー美術館		トーナリズム	Whistlers Mother high res.jpg				
+Q698015	169	31	カーネーションを持つ聖母	Madonna of the Carnation	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1475年	絵画作品	バイエルン州立絵画コレクション	Alte Pinakothek, upper floor, gallery IV	ドイツ	Early Renaissance、Florentine Renaissance art	LEONARDO-DA-VINCI - MADONNA-MIT-DER-NELKE-7779 917154 BSTGS.jpg		カーネーションの聖母 (レオナルド・ダ・ヴィンチ)		
+Q735085	170	31	ダヴィデ像	David	ドナテッロ	Donatello	1440年	塑像	バルジェロ美術館	バルジェロ美術館		Early Renaissance、盛期ルネサンス	Donatello - David - Florença.jpg		ダヴィデ像 (ドナテッロ)		
+Q1147179	171	31	グルジアの母	Kartlis Deda	Elguja Amashukeli	Elguja Amashukeli	1958年	巨像		トビリシ	ジョージア		Kartlis Deda - Mother of a Kartli or Mother of a Georgian - Photo by Mostafa Meraji 03.jpg				
+Q1217213	172	31	受胎告知	Annunciation	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1472年	絵画作品	ウフィツィ美術館	ウフィツィ美術館、Territorial Abbey of Monte Oliveto Maggiore、Monte San Martino		イタリア・ルネサンス	Annunciation (Leonardo) (cropped).jpg		受胎告知 (レオナルド・ダ・ヴィンチ)		
+Q1325290	173	31	エンジェル・オブ・ザ・ノース	Angel of the North	アントニー・ゴームリー	Antony Gormley	1998年	彫刻作品		Low Eighton	イギリス	現代美術	Fly-Angel.jpg		エンジェル・オブ・ザ・ノース		
+Q1473546	174	31	聖家族	Doni Tondo	ミケランジェロ・ブオナローティ	Michelangelo	1500年代	絵画作品	ウフィツィ美術館	ウフィツィ美術館		盛期ルネサンス	Tondo Doni 2015.png		聖家族 (ミケランジェロ)		
+Q2070605	175	31	アテーナー・パルテノス	Athena Parthenos	ペイディアス	Phidias	紀元前440年代	巨像、失われた彫刻作品		パルテノン神殿	ギリシャ		NashvilleParthenon9.jpg		アテナ・パルテノス像		
+Q2666439	176	31	松林の朝	Morning in a Pine Forest	イヴァン・シーシキン、コンスタンティン・サヴィツキー	Ivan Shishkin, Konstantin Savitsky	1889年	絵画作品	トレチャコフ美術館	トレチャコフ美術館			Shishkin, Ivan - Morning in a Pine Forest.jpg		松林の朝		
+Q3869871	177	31	いつ結婚するの	When Will You Marry?	ポール・ゴーギャン	Paul Gauguin	1892年	絵画作品	Staechelin collection	バーゼル市立美術館			Paul Gauguin, Nafea Faa Ipoipo? (When Will You Marry?) 1892, oil on canvas, 101 x 77 cm.jpg		いつ結婚するの		
+Q14866847	178	31	モンマジュールの夕暮れ	Sunset at Montmajour	フィンセント・ファン・ゴッホ	Vincent van Gogh	1888年	絵画作品		ノルウェー王国	オランダ		Sunset at Montmajour 1888 Van Gogh.jpg		モンマジュールの夕暮れ		
+Q312522	179	30	ホーレ・フェルスのヴィーナス	Venus of Hohle Fels			紀元前35,000年ごろ	彫刻作品	Museum für Urgeschichte und Eiszeitkunst		ドイツ	後期旧石器時代の芸術	VenusHohlefels2.jpg		ホーレ・フェルスのヴィーナス		
+Q471289	180	30	傷ついた天使	The Wounded Angel	ヒューゴ・シンベリ	Hugo Simberg	1903年	絵画作品	フィンランド国立美術館	アテネウム美術館	フィンランド	象徴主義	The Wounded Angel - Hugo Simberg.jpg		傷ついた天使		
+Q512755	181	30	放蕩息子の帰還	Return of the Prodigal Son	レンブラント・ファン・レイン	Rembrandt	1668年	絵画作品	エルミタージュ美術館	エルミタージュ美術館	ロシア		Rembrandt Harmensz van Rijn - Return of the Prodigal Son - Google Art Project.jpg		放蕩息子の帰還 (レンブラント)		
+Q524447	182	30	ウルのスタンダード	Standard of Ur			0年	モザイク	大英博物館	大英博物館	イギリス	シュメール語	Denis Bourez - British Museum, London (8747049029) (2).jpg		ウルのスタンダード		
+Q589099	183	30	クラウド・ゲート	Cloud Gate	アニッシュ・カプーア	Anish Kapoor	2004年	彫刻作品		ミレニアム・パーク	アメリカ合衆国		A public square in Chicago (9326033069).jpg		クラウド・ゲート		
+Q603751	184	30	農民の婚宴	The Peasant Wedding	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1568年	絵画作品	美術史美術館	美術史美術館、Bergungsort Salzbergwerk Altaussee		北方ルネサンス	Pieter Bruegel the Elder - Peasant Wedding - Google Art Project.jpg		農民の婚宴		
+Q667124	185	30	プリマポルタのアウグストゥス	Augustus of Prima Porta			紀元前20年	塑像	バチカン美術館	バチカン美術館	バチカン		Augustus of Prima Porta (inv. 2290).jpg		プリマポルタのアウグストゥス		
+Q849063	186	30	ブラセンプーイのヴィーナス	Venus of Brassempouy			紀元前25千年紀	彫刻作品	フランス国立考古学博物館	フランス国立考古学博物館		後期旧石器時代の芸術	Venus de Brassempouy.jpg				
+Q920030	187	30	カルロス4世の家族	Charles IV of Spain and His Family	フランシスコ・デ・ゴヤ	Francisco Goya	1800年	絵画作品	プラド美術館	プラド美術館、王宮		ロマン主義	La familia de Carlos IV, por Francisco de Goya.jpg		カルロス4世の家族		
+Q984058	188	30	アラクネの寓話	Las Hilanderas	ディエゴ・ベラスケス	Diego Velázquez	17世紀	絵画作品	プラド美術館	プラド美術館			Velazquez-las hilanderas.jpg		アラクネの寓話		
+Q1059211	189	30	キリストの洗礼	The Baptism of Christ	アンドレア・デル・ヴェロッキオ、レオナルド・ダ・ヴィンチ	Andrea del Verrocchio, Leonardo da Vinci	1470年代	絵画作品	ウフィツィ美術館	Room A35 Leonardo			Verrocchio and Leonardo, Baptism of Christ, c1470-75, Uffizi.jpg		キリストの洗礼 (ヴェロッキオの絵画)		
+Q1133821	190	30	サルダナパールの死	Death of Sardanapalus	ウジェーヌ・ドラクロワ	Eugène Delacroix	1827年	絵画作品	ルーヴル美術館絵画部門	展示室700		ロマン主義	La Mort de Sardanapale - Eugène Delacroix - Musée du Louvre Peintures RF 2346.jpg		サルダナパールの死		
+Q1139250	191	30	クレイジー・ホース記念碑	Crazy Horse Memorial	コルチャック・ジオルコウスキー	Korczak Ziolkowski	1948年	モニュメント彫刻		Thunderhead Mountain	アメリカ合衆国		Crazy Horse Memorial from Visitors Center.jpg		クレイジー・ホース記念碑		
+Q1167178	192	30	画家のアトリエ	The Painter's Studio	ギュスターヴ・クールベ	Gustave Courbet	1850年代	絵画作品	オルセー美術館	オルセー美術館		写実主義	Courbet LAtelier du peintre.jpg		画家のアトリエ		
+Q1167907	193	30	舟遊びをする人々の昼食	Luncheon of the Boating Party	ピエール＝オーギュスト・ルノワール	Pierre-Auguste Renoir	1880年代	絵画作品	フィリップス・コレクション	フィリップス・コレクション		印象派	Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project.jpg		舟遊びをする人々の昼食		
+Q1192570	194	30	盲人の寓話	The Blind Leading the Blind	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1568年	絵画作品	カポディモンテ美術館	カポディモンテ美術館		初期フランドル派	Bruegel, Pieter (I) - Blind leading the blind Google Art Project.jpeg		盲人の寓話		
+Q1206847	195	30	泉 (デュシャン)	Fountain	マルセル・デュシャン	Marcel Duchamp	1917年	彫刻作品					Duchamp Fountaine.jpg		泉 (デュシャン)		
+Q1239950	196	30	アブサントを飲む人	L'Absinthe	エドガー・ドガ	Edgar Degas	1875年	絵画作品	オルセー美術館	オルセー美術館	フランス	印象派	Edgar Degas - In a Café - Google Art Project 2.jpg				
+Q1327676	197	30	リッタの聖母	Madonna Litta	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1490年	絵画作品	エルミタージュ美術館	エルミタージュ美術館		Early Renaissance	Leonardo da Vinci attributed - Madonna Litta.jpg		リッタの聖母		
+Q1502138	198	30	エメラルド仏	Emerald Buddha			15世紀	塑像、彫刻作品		Chapel of the Emerald Buddha	タイ王国		พระเเก้วมรกตเครื่องทรงฤดูร้อน.jpg		エメラルド仏		
+Q2366825	199	30	乾草の車	The Hay Wain	ジョン・コンスタブル	John Constable	1821年	絵画作品	ナショナル・ギャラリー	ナショナル・ギャラリー	イギリス	ロマン主義	John Constable - The Hay Wain (1821).jpg		乾草の車		
+Q2727560	200	30	洗礼者聖ヨハネの斬首	The Beheading of Saint John the Baptist	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1608年	絵画作品	聖ヨハネ准司教座聖堂	聖ヨハネ准司教座聖堂	マルタ	バロック	La decapitación de San Juan Bautista, por Caravaggio.jpg		洗礼者聖ヨハネの斬首 (カラヴァッジョ)		
+Q94802	201	29	オルガス伯の埋葬	The Burial of the Count of Orgaz	エル・グレコ	El Greco	1586年	絵画作品	サント・トメ教会	サント・トメ教会		マニエリスム	El Greco - The Burial of the Count of Orgaz.JPG		オルガス伯の埋葬		
+Q267971	202	29	トリトンの噴水	Triton Fountain	ジャン・ロレンツォ・ベルニーニ	Gian Lorenzo Bernini		彫刻作品		バルベリーニ広場	イタリア	バロック	Fontana del Tritone,Rome.jpg				
+Q318947	203	29	エマオの晩餐	Supper at Emmaus	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1601年	絵画作品	ナショナル・ギャラリー	Room 32 Baroque Splendour: Italian Painting 1600–1700	イタリア	バロック	Caravaggio - Supper at Emmaus - National Gallery London.jpeg		エマオの晩餐 (カラヴァッジョ、ロンドン)		
+Q500554	204	29	悲しむ老人	At Eternity's Gate	フィンセント・ファン・ゴッホ	Vincent van Gogh	1890年	絵画作品	クレラー・ミュラー美術館	クレラー・ミュラー美術館			At Eternity's Gate - Vincent Van Gogh.jpg		悲しむ老人		
+Q540173	205	29	カザンの生神女	Our Lady of Kazan				イコン					Kazan moscow.jpg		カザンの生神女		
+Q669994	206	29	死の島	Isle of the Dead	アルノルト・ベックリン	Arnold Böcklin	1886年	連作画	ライプツィヒ造形美術館、旧国立美術館、ベルリン			象徴主義	Arnold Böcklin - Die Toteninsel III (Alte Nationalgalerie, Berlin).jpg		死の島 (ベックリン)		
+Q717956	207	29	ユニスフィア	Unisphere	ギルモア・クラーク、Peter Muller-Munk Associates	Gilmore David Clarke, Peter Muller-Munk Associates	1964年	彫刻作品		フラッシング・メドウズ・コロナ・パーク	アメリカ合衆国		Unisphere in summer.jpg		ユニスフィア		
+Q761739	208	29	オンパロス	Omphalos				彫刻作品					Omphalos museum.jpg		オンパロス		
+Q1215604	209	29	泉	The Source	ドミニク・アングル、アレクサンドル・デゴッフ、ポール・バルズ	Jean-Auguste-Dominique Ingres, Alexandre Desgoffe, Paul Balze	1856年	絵画作品	ルーヴル美術館絵画部門、オルセー美術館	オルセー美術館	フランス	新古典主義	Jean Auguste Dominique Ingres - The Spring - Google Art Project 2.jpg		泉 (絵画)		
+Q1345100	210	29	クリプトス	Kryptos	ジム・サンボーン	Jim Sanborn	1990年	彫刻作品		ジョージ・ブッシュ情報センター	アメリカ合衆国		Kryptos sculptor.jpg		クリプトス		
+Q1651874	211	29	太陽系儀の講義	A Philosopher Lecturing on the Orrery	ジョセフ・ライト	Joseph Wright of Derby	1766年	絵画作品	ダービー博物館・美術館	ダービー博物館・美術館	イギリス		Wright of Derby, The Orrery.jpg		太陽系儀の講義		
+Q1988253	212	29	黒い絵	Black Paintings	フランシスコ・デ・ゴヤ	Francisco Goya	1820年代	連作画	プラド美術館	プラド美術館			Quintasordo.svg		黒い絵		
+Q2030685	213	29	聖母の結婚	The Marriage of the Virgin	ラファエロ・サンティ	Raphael	1504年	絵画作品	ブレラ美術館	ブレラ美術館	イタリア	盛期ルネサンス	Raffaello - Spozalizio - Web Gallery of Art.jpg		聖母の結婚 (ラファエロ)		
+Q2290433	214	29	キオス島の虐殺	The Massacre at Chios	ウジェーヌ・ドラクロワ	Eugène Delacroix	1824年	絵画作品	ルーヴル美術館絵画部門	展示室700			Scène des massacres de Scio, Eugène Delacroix - Musée du Louvre Peintures INV 3823 ; C3.jpg		キオス島の虐殺		
+Q2293905	215	29	メドゥーサの首 (カラヴァッジョ)	Medusa	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1590年代	絵画作品	ウフィツィ美術館	ウフィツィ美術館	イタリア		Caravaggio - Medusa - Google Art Project.jpg		メドゥーサの首 (カラヴァッジョ)		
+Q2344505	216	29	ヒワの聖母	Madonna of the Goldfinch	ラファエロ・サンティ	Raphael	1500年代	絵画作品	ウフィツィ美術館	ウフィツィ美術館		盛期ルネサンス	Madonna of the Goldfinch (by Raffaello Sanzio) – Galleria degli Uffizi, Florence.jpg		ヒワの聖母		
+Q2410932	217	29	神よ、この死に至る愛の中で我を生き延びさせ給え	My God, Help Me to Survive This Deadly Love	ドミトリー・ヴルーベリ	Dmitri Vrubel	1990年	壁画	イーストサイドギャラリー	イーストサイドギャラリー、ベルリン	ドイツ		Mühlenstrasse, Berlini Fal (East Side Gallery) a Hedwig-Wachenheim-Strasse-val szemben. Dmitri Vrubel alkotása- Mein Gott hilf mir, diese tödliche Liebe zu überleben (Istenem segíts, hogy Fortepan 30070).jpg		神よ、この死に至る愛の中で我を生き延びさせ給え		
+Q2470123	218	29	ホロフェルネスの首を斬るユーディット	Judith Beheading Holofernes	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1599年	絵画作品	国立古典絵画館	パラッツォ・バルベリーニ	イタリア	バロック	Judith Beheading Holofernes - Caravaggio.jpg		ホロフェルネスの首を斬るユディト (カラヴァッジョ)		
+Q2546309	219	29	自画像 (デューラー)	Self-Portrait with Fur-Trimmed Robe	アルブレヒト・デューラー		1500年	絵画作品	バイエルン州立絵画コレクション	Alte Pinakothek, upper floor, gallery I、ニュルンベルク	ドイツ	ドイツのルネサンス期	Dürer Alte Pinakothek.jpg		自画像 (デューラー、1500年)		
+Q2629423	220	29	読書する娘	A Young Girl Reading	ジャン・オノレ・フラゴナール	Jean-Honoré Fragonard	1770年	絵画作品	ナショナル・ギャラリー・オブ・アート	ナショナル・ギャラリー・オブ・アート		ロココ	Fragonard, The Reader.jpg		読書する娘		
+Q334360	221	28	楡の木のある僧院	The Abbey in the Oakwood	カスパー・ダーヴィト・フリードリヒ	Caspar David Friedrich	1800年代	絵画作品	旧国立美術館	旧国立美術館			Caspar David Friedrich - Abtei im Eichwald - Google Art Project.jpg				
+Q474024	222	28	愛の勝利	Amor Vincit Omnia	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1600年代	絵画作品	絵画館	絵画館	ドイツ	バロック絵画	Caravaggio - Cupid as Victor - Google Art Project.jpg		愛の勝利		
+Q523268	223	28	ハヴィス・アマンダ	Havis Amanda	ヴィッレ・ヴァルグレン	Ville Vallgren	1906年	彫刻作品	ヘルシンキ美術館	カウッパトリ	フィンランド		"Havis Amanda", la statue de la fontaine de Vallgren (Helsinki) (2744386193).jpg		ハヴィス・アマンダ		
+Q588892	224	28	蛇の柱	Serpent Column			紀元前5世紀	彫刻作品		イスタンブール、コンスタンティノープル競馬場、デルポイ	トルコ		Snake column Hippodrome Constantinople 2007.jpg				
+Q664245	225	28	ヘルマン記念像	Hermannsdenkmal	エルンスト・フォン・バンデル	Ernst von Bandel	1875年	巨像、彫刻作品		トイトブルクの森	ドイツ		Hermannsdenkmal 2015.jpg				
+Q733893	226	28	聖ペテロの椅子	Chair of Saint Peter	ジャン・ロレンツォ・ベルニーニ	Gian Lorenzo Bernini	17世紀	レレドス、彫刻作品		サン・ピエトロ大聖堂、バチカン	バチカン	バロック	Saint Peter's Basilica Papal Altar 2020 P03.jpg				
+Q775407	227	28	バルコニー	The Balcony	エドゥアール・マネ	Édouard Manet	1868年	絵画作品	オルセー美術館	オルセー美術館			Edouard Manet - The Balcony - Google Art Project.jpg		バルコニー (マネの絵画)		
+Q877191	228	28	三人の哲学者	The Three Philosophers	ジョルジョーネ	Giorgione	1500年代	絵画作品	美術史美術館	美術史美術館	オーストリア		Giorgione - Three Philosophers - Google Art Project.jpg		三人の哲学者		
+Q883994	229	28	トレドの風景	View of Toledo	エル・グレコ	El Greco	1596年	絵画作品	メトロポリタン美術館	メトロポリタン美術館	スペイン	マニエリスム	El Greco View of Toledo.jpg		トレド風景		
+Q910365		28	カブレラ・ストーン	Ica stones			1960年代	彫刻			ペルー		Ica stones11.JPG		カブレラ・ストーン	1	彫刻された石の一群（真贋に疑い）
+Q928267	230	28	タリン解放者の記念碑	Bronze Soldier of Tallinn	Enn Roos	Enn Roos	1947年	彫刻作品		Defence Forces Cemetery of Tallinn	エストニア		Bronze Soldier of Tallinn, 2007.jpg				
+Q945850	231	28	アポロンとダプネ	Apollo and Daphne	ジャン・ロレンツォ・ベルニーニ	Gian Lorenzo Bernini	1620年代	彫刻作品	ボルゲーゼ美術館	ボルゲーゼ美術館	イタリア	バロック	Apollo and Daphne (Bernini) (cropped).jpg		アポロンとダフネ (ベルニーニ)		
+Q1122842	232	28	絞首台の上のかささぎ	The Magpie on the Gallows	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1568年	絵画作品	ダルムシュタット州立博物館	ダルムシュタット州立博物館	ドイツ		Die Elster auf dem Galgen.jpg		絞首台の上のカササギ		
+Q1136305	233	28	槍を持つ人	Doryphoros	ポリュクレイトス	Polykleitos	紀元前450年代	塑像			イタリア	Classical Greek sculpture	02 10 2024 Photo Paolo Villa-Napoli-mann-Museo Archeologico-FO232526tris-Arte Greca copia romana-Policleto Doriforo Polykleitos Doryphoros from Pompeii-marmo marble carrara.jpg				
+Q1195035	234	28	接吻	The Kiss	フランチェスコ・アイエツ	Francesco Hayez	1859年	絵画作品	ブレラ美術館	ブレラ美術館	イタリア	Troubadour style painting	El Beso (Pinacoteca de Brera, Milán, 1859).jpg				日本語名は Wikidata に無く、AI が付けた
+Q1217003	235	28	見知らぬ女	Portrait of an Unknown Woman	イヴァン・クラムスコイ	Ivan Kramskoi	1883年	絵画作品	トレチャコフ美術館	トレチャコフ美術館			Kramskoy Portrait of a Woman.jpg		見知らぬ女		
+Q1230882	236	28	デルフィの御者	Charioteer of Delphi			紀元前478年	塑像	デルポイ考古学博物館	デルポイ考古学博物館	ギリシャ	severe style	Auriga de Delfos (474 a.C.), Museo Arqueològic de Delfos (Grècia).jpg				
+Q1471650	237	28	黒色オベリスク	Black Obelisk of Shalmaneser III				彫刻作品	大英博物館	大英博物館			The Black Obelisk of Shalmaneser III, 9th century BC, from Nimrud, Iraq. The British Museum.jpg		黒色オベリスク		
+Q2293936	238	28	病めるバッカス	Self-Portrait as Bacchus	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1595年	絵画作品	ボルゲーゼ美術館	Room 8 - room of Silen	イタリア	バロック絵画	Young Sick Bacchus-Caravaggio (1593).jpg		病めるバッカス		
+Q2338404	239	28	音楽家の肖像	Portrait of a Musician	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1485年	絵画作品	アンブロシアーナ絵画館	アンブロシアーナ絵画館	イタリア	Early Renaissance、Florentine Renaissance art	Leonardo da Vinci - Portrait of a Musician - Pinacoteca Ambrosiana.jpg		音楽家の肖像		
+Q2735507	240	28	着衣のマハ	The Clothed Maja	フランシスコ・デ・ゴヤ	Francisco Goya	1800年	絵画作品	プラド美術館、王立サン・フェルナンド美術アカデミー	プラド美術館			Goya Maja ubrana2.jpg		着衣のマハ		
+Q194137	241	27	氷の海	The Sea of Ice	カスパー・ダーヴィト・フリードリヒ	Caspar David Friedrich	1820年代	絵画作品	ハンブルク美術館	ハンブルク美術館		ロマン主義	1823 Friedrich Das Eismeer anagoria.JPG		氷海		
+Q529923	242	27	ヤズルカヤ	Yazılıkaya			紀元前13世紀	彫刻作品			トルコ		Chamber A, Yazilikaya 01.jpg		ヤズルカヤ		
+Q549953	243	27	聖体の論議	Disputation of the Holy Sacrament	ラファエロ・サンティ	Raphael	1509年	フレスコ画	バチカン美術館	バチカン宮殿		盛期ルネサンス	Disputa del Sacramento (Rafael).jpg		聖体の論議		
+Q552005		27	シエラ・デ・サン・フランシスコの岩絵群	Rock Paintings of Sierra de San Francisco				連作画			メキシコ		Baja California Sur.jpg		シエラ・デ・サン・フランシスコの岩絵群	1	岩絵の遺跡群
+Q568847	244	27	十字架降架	The Descent from the Cross	ロヒール・ファン・デル・ウェイデン	Rogier van der Weyden	1435年	絵画作品	プラド美術館	プラド美術館、Chapel of Our-Lady-Outside、エル・エスコリアル修道院、エル・パルド墓地		初期フランドル派	El Descendimiento, by Rogier van der Weyden, from Prado in Google Earth.jpg		十字架降架 (ファン・デル・ウェイデンの絵画)		
+Q597114	245	27	聖母の死	Death of the Virgin	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1600年代	絵画作品	ルーヴル美術館絵画部門	ルーヴル美術館		バロック絵画	Death of the Virgin-Caravaggio (1606).jpg		聖母の死 (カラヴァッジョ)		
+Q700251	246	27	窓辺で手紙を読む女	Girl Reading a Letter at an Open Window	ヨハネス・フェルメール	Johannes Vermeer	1650年代	絵画作品	ドレスデン美術館	アルテ・マイスター絵画館		オランダ黄金時代の絵画	Jan Vermeer van Delft - Brieflezend meisje bij het venster (ca. 1657-59).jpg		窓辺で手紙を読む女		
+Q755221	247	27	アテナ・プロマコスの像	Athena Promachos	ペイディアス	Phidias	紀元前450年代	巨像、失われた彫刻作品		アテナイのアクロポリス、コンスタンティノープル	ギリシャ		Atena Promacos.jpg		アテナ・プロマコスの像		
+Q969367	248	27	天秤を持つ女	Woman Holding a Balance	ヨハネス・フェルメール	Johannes Vermeer	1665年	絵画作品	ナショナル・ギャラリー・オブ・アート	ナショナル・ギャラリー・オブ・アート		オランダ黄金時代の絵画	Johannes Vermeer - Woman Holding a Balance - Google Art Project.jpg		天秤を持つ女		
+Q1165021	249	27	チンギス・ハーン騎馬像	Genghis Khan Equestrian Statue			2008年	巨像、騎馬像			モンゴル国		Chinggis Khaan statue Complex.jpg				日本語名は Wikidata に無く、AI が付けた
+Q1200522	250	27	戦争の惨禍	The Disasters of War	フランシスコ・デ・ゴヤ	Francisco Goya	1810年	版画のシリーズ		スペイン	スペイン	ロマン主義	Goya-Guerra (02).jpg				
+Q1219263	251	27	眠るジプシー女	The Sleeping Gypsy	アンリ・ルソー	Henri Rousseau	1897年	絵画作品	ニューヨーク近代美術館、John Quinn Art Collection	ニューヨーク近代美術館		素朴派	La Bohémienne endormie.jpg		眠るジプシー女		
+Q1639016	252	27	マザー・アルバニア	Mother Albania	クリスタク・ラマ、Muntaz Dhrami、Shaban Hadëri	Kristaq Rama, Muntaz Dhrami, Shaban Hadëri	1971年	巨像、塑像		National Martyrs Cemetery of Albania	アルバニア		Tirana – Mother Albania 2.jpg				
+Q1899740	253	27	聖母被昇天 (ティツィアーノ)	Assumption of the Virgin	ティツィアーノ・ヴェチェッリオ	Titian	1510年代	絵画作品、レレドス	サンタ・マリア・グロリオーザ・デイ・フラーリ聖堂	サンタ・マリア・グロリオーザ・デイ・フラーリ聖堂	イタリア	盛期ルネサンス、ヴェネツィア派	Tizian 041.jpg		聖母被昇天 (ティツィアーノ)		
+Q2027662	254	27	トルコ風呂	The Turkish Bath	ドミニク・アングル	Jean-Auguste-Dominique Ingres	1862年	絵画作品	ルーヴル美術館絵画部門	展示室940		オリエンタリズム	Le Bain Turc, by Jean Auguste Dominique Ingres, from C2RMFFXD.jpg		トルコ風呂 (絵画)		
+Q2293953	255	27	ヴィーナスとマルス (ボッティチェッリ)	Venus and Mars	サンドロ・ボッティチェッリ	Sandro Botticelli	1485年	絵画作品、スパッリエーラ	ナショナル・ギャラリー	Room 62 The Family Palace: Painting in Florence 1400‒1500		Early Renaissance	Botticelli - Venus and Mars2.jpeg		ヴィーナスとマルス (ボッティチェッリ)		
+Q2294441	256	27	ダナエ	Danaë	レンブラント・ファン・レイン	Rembrandt	1636年	絵画作品	エルミタージュ美術館、Crozat Collection	エルミタージュ美術館		オランダ黄金時代の絵画	Rembrandt Harmensz. van Rijn 026.jpg		ダナエ (レンブラントの絵画)		
+Q2302517	257	27	この人を見よ	Ecce Homo	エリアス・ガルシア・マルティネス	Elías García Martínez	1930年	フレスコ画	サントゥアリオ・デ・ミセリコルディア	サントゥアリオ・デ・ミセリコルディア	スペイン		Elias Garcia Martinez - Ecce Homo.jpg		この人を見よ (エリアス・ガルシア・マルティネス)		
+Q2354251	258	27	ダンテの小舟	The Barque of Dante	ウジェーヌ・ドラクロワ	Eugène Delacroix	1822年	絵画作品	ルーヴル美術館絵画部門	展示室700	フランス	ロマン主義	Eugène Delacroix - The Barque of Dante.jpg		ダンテの小舟		
+Q2521909	259	27	ポンペイ最後の日 (ブリューロフの絵画)	The Last Day of Pompeii	カール・ブリューロフ	Karl Bryullov	1833年	絵画作品	ロシア美術館、デミドフ・コレクション	ロシア美術館			Karl Brullov - The Last Day of Pompeii - Google Art Project.jpg		ポンペイ最後の日 (ブリューロフの絵画)		
+Q2664039	260	27	マダムXの肖像	Madame X	ジョン・シンガー・サージェント		1884年	絵画作品	メトロポリタン美術館	メトロポリタン美術館		アカデミック美術	Sargent MadameX.jpeg		マダムXの肖像		
+Q10602562	261	27	ノーラ・フエネット	Norra skenet	Ernst Nordin	Ernst Nordin	1969年	彫刻作品		ウメオ大学	スウェーデン		Tirake Metal Che Zaad.jpg		ノーラ・フエネット		
+Q178754	262	26	絶えざる御助けの聖母	Our Lady of Perpetual Help			14世紀	イコン		聖アルフォンソ・デ・リゴリ教会			Nossa Senhora do Perpetuo Socorro HD.jpg		絶えざる御助けの聖母		
+Q210277	263	26	テュイルリー公園の音楽会	Music in the Tuileries	エドゥアール・マネ	Édouard Manet	1862年	絵画作品	ナショナル・ギャラリー、ヒュー・レーン・ギャラリー	ナショナル・ギャラリー			MANET - Música en las Tullerías (National Gallery, Londres, 1862).jpg		テュイルリー公園の音楽会		
+Q405814	264	26	愚者の船 (ボスの絵画)	Ship of Fools	ヒエロニムス・ボス	Hieronymus Bosch	1500年代	絵画作品	ルーヴル美術館絵画部門	展示室815		初期フランドル派	Jheronimus Bosch 011.jpg		愚者の船 (ボスの絵画)		
+Q733404	265	26	ガッタメラータ	Erasmo of Narni				騎馬像					Gattamelata head.jpg		ガッタメラータ		
+Q794077	266	26	聖愛と俗愛	Sacred and Profane Love	ティツィアーノ・ヴェチェッリオ	Titian	1510年代	絵画作品	ボルゲーゼ美術館、ボルゲーゼ・コレクション	ボルゲーゼ美術館	イタリア	ヴェネツィア派、盛期ルネサンス	Tiziano - Amor Sacro y Amor Profano (Galería Borghese, Roma, 1514)FXD.jpg		聖愛と俗愛		
+Q860129	267	26	チャージング・ブル	Charging Bull	アルトゥーロ・ディ・モディカ	Arturo Di Modica	1989年	彫刻作品		ボウリング・グリーン	アメリカ合衆国		Bowling Green td (2018-12-13) 06 - 26 Broadway, Charging Bull.jpg		チャージング・ブル		
+Q926536	268	26	ベルフォールのライオン	Lion of Belfort	フレデリク・バルトルディ	Frédéric Auguste Bartholdi	1879年	モニュメント彫刻			フランス		LionBelfort.jpg				日本語名は Wikidata に無く、AI が付けた
+Q933182	269	26	自由の像	Liberty Statue	Zsigmond Kisfaludi Strobl	Zsigmond Kisfaludi Strobl		彫刻作品			ハンガリー		Budapest Gellért socha svobody 1.jpg		自由の像		
+Q1111051	270	26	ヴァンドーム広場の円柱	Colonne Vendôme			19世紀	彫刻作品			フランス		Vendome Column A.jpg				日本語名は Wikidata に無く、AI が付けた
+Q1163663	271	26	ロス・カプリチョス	Caprichos	フランシスコ・デ・ゴヤ	Francisco Goya	1799年	版画のシリーズ				ロマン主義	The sleep of reason produces monsters LACMA 63.11.43.jpg				
+Q1167796	272	26	空気ポンプの実験	An Experiment on a Bird in the Air Pump	ジョセフ・ライト	Joseph Wright of Derby	1768年	絵画作品	ナショナル・ギャラリー	ナショナル・ギャラリー		ロマン主義	An Experiment on a Bird in an Air Pump by Joseph Wright of Derby, 1768.jpg		空気ポンプと鳥の実験		
+Q1167932	273	26	ベルシャザルの酒宴	Belshazzar's Feast	レンブラント・ファン・レイン	Rembrandt	1636年	絵画作品	ナショナル・ギャラリー	ナショナル・ギャラリー		オランダ黄金時代の絵画	Rembrandt-Belsazar.jpg		ベルシャザルの饗宴 (レンブラント)		
+Q1247110	274	26	イカロスの墜落のある風景	Landscape with the Fall of Icarus	ピーテル・ブリューゲル	Pieter Bruegel the Elder	2千年紀	絵画作品	ベルギー王立美術館	Oldmasters Museum		北方ルネサンス	Pieter Bruegel the Elder - Landscape with the Fall of Icarus - Brussels, Royal Museums of Fine Arts of Belgium - Google Arts & Culture.jpg		イカロスの墜落のある風景		
+Q1368055	275	26	落穂拾い	The Gleaners	ジャン＝フランソワ・ミレー	Jean-François Millet	1857年	絵画作品	オルセー美術館	オルセー美術館		バルビゾン派	Jean-François Millet - Des glaneuses.jpg		落穂拾い (絵画)		
+Q1403946	276	26	海兵隊戦争記念碑	Marine Corps War Memorial	フェリックス・ド・ウェルドン、Horace W. Peaslee	Felix de Weldon, Horace W. Peaslee	1954年	彫刻作品		アーリントン・リッジ公園	アメリカ合衆国		Marine Corp Memorial Iwo Jima.jpg		海兵隊戦争記念碑		
+Q1516449	277	26	宰相ロランの聖母	Madonna of Chancellor Rolin	ヤン・ファン・エイク	Jan van Eyck	15世紀	絵画作品	ルーヴル美術館絵画部門	展示室818		初期フランドル派	The Virgin with Chancellor Rolin by Jan van Eyck (Louvre).webp		宰相ロランの聖母		
+Q1518432	278	26	幼児ディオニュソスを抱くヘルメス	Hermes and the Infant Dionysus	プラクシテレス	Praxiteles	紀元前330年	塑像	オリンピア考古学博物館	オリンピア	ギリシャ	Greek late classical period	02 2020 Grecia photo Paolo Villa FO190024 (Museo archeologico di Olimpia - Statua Ermes con Dioniso Bambino scolpita da Prassitele, Arte pre Ellenistica, senza gimp)-edit.jpg				
+Q2011510	279	26	バッカス	Bacchus	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1590年代	絵画作品	ウフィツィ美術館	Caravaggio, hall 90	イタリア	バロック絵画	Bacchus by Caravaggio 1.jpg		バッカス (カラヴァッジョ)		
+Q2045726	280	26	アンギアーリの戦い	The Battle of Anghiari	レオナルド・ダ・ヴィンチ	Leonardo da Vinci	1503年	失われた絵画作品、フレスコ画、絵画作品	ヴェッキオ宮殿		イタリア	盛期ルネサンス	Peter Paul Ruben's copy of the lost Battle of Anghiari.jpg		アンギアーリの戦い (絵画)		
+Q2164298	281	26	ザ・スフィア	The Sphere	フリッツ・ケーニッヒ	Fritz Koenig	1971年	彫刻作品		リバティ・パーク (マンハッタン)	アメリカ合衆国		The Sphere in Liberty Park 2 vc.jpg		ザ・スフィア		
+Q2339059	282	26	雨、蒸気、速度 – グレート・ウェスタン鉄道	Rain, Steam and Speed – The Great Western Railway	ジョーゼフ・マロード・ウィリアム・ターナー	J. M. W. Turner	1844年	絵画作品	ナショナル・ギャラリー	ナショナル・ギャラリー	イギリス	印象派	J. M. W. Turner - Rain, Steam and Speed – The Great Western Railway.jpg		雨、蒸気、速度――グレート・ウェスタン鉄道		
+Q2352789	283	26	プロセルピナの略奪	The Rape of Proserpina	ジャン・ロレンツォ・ベルニーニ	Gian Lorenzo Bernini	1624年	彫刻作品	ボルゲーゼ美術館	ボルゲーゼ美術館	イタリア	バロック	The Rape of Proserpina (Rome).jpg		プロセルピナの略奪		
+Q2570221	284	26	テトラルキア像	Portrait of the Four Tetrarchs			290年代	彫刻作品		サン・マルコ広場	イタリア		(Venice) Statue of the four tetrarchs St. Mark's Basilica.jpg				
+Q2610675	285	26	女占い師	The Fortune Teller	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1594年	絵画作品	ルーヴル美術館絵画部門	ルーヴル美術館、展示室712		バロック絵画	The Fortune Teller-Caravaggio (Louvre).jpg		女占い師 (カラヴァッジョ)		
+Q2697937	286	26	キャンベル・スープ缶	Campbell's Soup Cans	アンディ・ウォーホル	Andy Warhol	1962年	絵画作品	ニューヨーク近代美術館	ニューヨーク近代美術館		ポップ・アート	Campbell's Soup Cans by Andy Warhol.jpg		キャンベルのスープ缶		
+Q10509958	287	26	緑の火	Grön eld	Vicke Lindstrand	Vicke Lindstrand	1970年	彫刻作品		Järnvägstorget	スウェーデン		Grön eld-2007-08-31.jpg				日本語名は Wikidata に無く、AI が付けた
+Q45130	288	25	地理学者	The Geographer	ヨハネス・フェルメール	Johannes Vermeer	1668年	絵画作品	シュテーデル美術館	シュテーデル美術館		オランダ黄金時代の絵画	Johannes Vermeer, Der Geograf, 1669.png		地理学者 (フェルメールの絵画)		
+Q166937	289	25	青衣の女	Woman in Blue Reading a Letter	ヨハネス・フェルメール	Johannes Vermeer	1664年	絵画作品	アムステルダム国立美術館、アムステルダム博物館	アムステルダム国立美術館	オランダ	オランダ黄金時代の絵画	Vermeer, Johannes - Woman reading a letter - ca. 1662-1663.jpg		青衣の女		
+Q187531	290	25	ミーニンとポジャルスキーの像	Monument to Minin and Pozharsky	Ivan Martos	Ivan Martos	1818年	彫刻群		赤の広場	ロシア		0340 - Moskau 2015 (26399133935).jpg				
+Q243248	291	25	東海道五十三次	The Fifty-three Stations of the Tōkaidō	歌川広重	Utagawa Hiroshige	1833年	版画のシリーズ					Tokaido53 Hara.jpg		東海道五十三次 (浮世絵)		
+Q432253	292	25	サン＝タドレスのテラス	Garden at Sainte-Adresse	クロード・モネ	Claude Monet	1867年	絵画作品	メトロポリタン美術館	メトロポリタン美術館		印象派	Claude Monet - Jardin à Sainte-Adresse.jpg				
+Q488825	293	25	東方三博士の礼拝	Adoration of the Magi	サンドロ・ボッティチェッリ	Sandro Botticelli	1470年代	絵画作品	ウフィツィ美術館	ウフィツィ美術館	イタリア	Early Renaissance	Zanobi-Altar.jpg		東方三博士の礼拝 (ボッティチェッリ、フィレンツェ)		
+Q570188	294	25	至聖三者	Trinity	アンドレイ・ルブリョフ	Andrei Rublev	1420年代	イコン	至聖三者聖セルギイ大修道院	Old Katholikon of the Trinity Lavra			Andrey Rublev - Св. Троица - Google Art Project.jpg		至聖三者 (ルブリョフによるイコン)		
+Q663133	295	25	トランプ詐欺師	The Cardsharps	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1590年代	絵画作品	キンベル美術館	キンベル美術館	アメリカ合衆国	バロック	Caravaggio - The Cardsharps (1596-97) Kimbell Art Museum.jpg		トランプ詐欺師		
+Q685916	296	25	聖ペテロの磔刑	Crucifixion of Saint Peter	ミケランジェロ・メリージ・ダ・カラヴァッジオ	Caravaggio	1600年	絵画作品	サンタ・マリア・デル・ポポロ教会	Cerasi Chapel		バロック絵画	Crucifixion of Saint Peter-Caravaggio (c.1600).jpg		聖ペテロの磔刑 (カラヴァッジョ)		
+Q688214	297	25	嘆きのライオン	Lion Monument	バーテル・トーヴァルセン、Lukas Ahorn	Bertel Thorvaldsen, Lukas Ahorn	1821年	彫刻作品			スイス	新古典主義	Loewe3.JPG				
+Q774967	298	25	メディチ家のヴィーナス	Venus de' Medici	Cleomenes	Cleomenes	紀元前50年代	塑像	ウフィツィ美術館	ウフィツィ美術館		Hellenistic sculpture	Cleomene di Apollodoro, venere medici, I secolo ac ca.jpg		メディチ家のヴィーナス		
+Q776175	299	25	穀物の収穫	The Harvesters	ピーテル・ブリューゲル	Pieter Bruegel the Elder	1565年	絵画作品	メトロポリタン美術館	メトロポリタン美術館		北方ルネサンス	Pieter Bruegel the Elder- The Harvesters - Google Art Project.jpg		穀物の収穫 (ブリューゲル)		
+Q856764	300	25	タンタンのビーナス	Venus of Tan-Tan			紀元前400,000年ごろ	彫刻作品				art of the Middle Paleolithic	Venus of Tan-Tan - 1.jpg				

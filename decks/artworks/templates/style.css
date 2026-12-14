@@ -1,0 +1,9 @@
+/* ---- 美術作品デッキだけの見た目 ---- */
+/* 作品の画像は切り取らず、全体を見せる */
+.s-fig.art img { max-height: 70vh; width: auto; max-width: 100%; height: auto; object-fit: contain; }
+/* 答えの強調: 作者の行に、下地と左の線 */
+.ans-creator .s-row.a-creator {
+  background: var(--ans-bg); border-top-color: transparent;
+  border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
+}
+.ans-creator .s-row.a-creator dt, .ans-creator .s-row.a-creator .s-big { color: var(--ans); font-weight: 700; }
