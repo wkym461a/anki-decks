@@ -1,7 +1,8 @@
 """白地図を描く（Natural Earth 1:50m の国境データから）。
 
 - 遺産用: 国を薄く塗り、位置に点を打つ。隅に世界全体の小さい図を入れる。
-- 国用: 広域図（隅に世界全体の小さい図）と、拡大図（首都の位置の印付き）の2枚。
+- 国用: 広域図（隅に世界全体の小さい図）と、拡大図（首都の位置の印付き）。広域図は、国名ありと国名なし（問いの面用）の2枚。
+  小さな島国は、広域図で島々を赤い輪でまとめて囲み、まわりの小さい国・地域を点線の輪で示す。
   どちらにも、隣接国（色を少し濃くする）、海・湖・川・山の名前を、重ならない範囲で描き入れる。島国は拡大図だけだと周りに何もなく位置が分からないため、
   広域図は目印が2つ以上入るまで視野を広げる。
 
@@ -20,6 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager as fm  # noqa: E402
+from shapely.affinity import translate  # noqa: E402
 from shapely.geometry import MultiPolygon, box  # noqa: E402
 from shapely.ops import transform  # noqa: E402
 
@@ -444,6 +446,8 @@ def _in_view(gdf, view, ref_x=None):
     """視野にかかる行だけを取り出し、視野で切り取った形（clip 列）を付ける。"""
     if ref_x is not None:
         gdf = gdf.assign(geometry=gdf.geometry.apply(lambda g: shift_lon(g, ref_x)))
+        # 経度をそろえるときに裂けた川は除く（頂点ごとに動かすので、切れ目をまたぐ川は視野を横切る直線になる）
+        gdf = _keep(gdf, [not ("Line" in g.geom_type and g.bounds[2] - g.bounds[0] > 180) for g in gdf.geometry])
     hit = gdf[gdf.geometry.intersects(view)].copy()
     clips = []
     for g in hit.geometry:
@@ -460,10 +464,12 @@ def _keep(df, flags):
     return df.loc[np.array(list(flags), dtype=bool)]
 
 
-def _annotate(fig, ax, plot_gdf, code, names_ja, extent, target, ref_x, detail, avoid=None, labeler=None):
+def _annotate(fig, ax, plot_gdf, code, names_ja, extent, target, ref_x, detail, avoid=None, labeler=None,
+              names=True):
     """国の地図に、隣接国・海・湖・川・山を描き入れる。
 
     detail が False なら広域図（世界的に重要なものだけ）、True なら拡大図（やや細かいものまで）。
+    names が False なら、文字は海の名前だけにする（問いの面の地図。国名や山・川の名前は答えの手がかりになる）。
     """
     x0, x1, y0, y1 = extent
     view = box(x0, y0, x1, y1)
@@ -618,6 +624,9 @@ def _annotate(fig, ax, plot_gdf, code, names_ja, extent, target, ref_x, detail, 
                     break
 
     # 世界や大陸の最高峰は場所が1点に決まるので最初に置く（国名は置き場所に融通がきく）
+    if not names:
+        seas()
+        return lab
     peak_names(True)
     countries(True, 9, "#3a3a3a", 14, 0.0)        # 隣接国
     seas()
@@ -688,8 +697,123 @@ def render_country_zoom(code, out_path, capital=None, names_ja=None):
     return True
 
 
-def render_country_wide(code, names_ja, out_path):
-    """国の広域図: 周辺国に日本語ラベルを描き、世界のどこにあるかを示す。"""
+ISLAND_MAX_DEG = 3.0        # 主な島の差し渡しがこれより小さく、陸続きの国が無い国を「小さな島国」として扱う
+ISLAND_MIN_DEG = 40.0       # 小さな島国の広域図の、最小の横幅
+ISLAND_DENSE_DEG = 24.0     # 同じく、まわりに小さい国・地域が密集している所（カリブ海の東の縁）での最小の横幅
+
+
+def _island_setup(code):
+    """小さな島国なら (全部の島, 経度をそろえた世界, 視野の中央の経度, 視野) を返す。それ以外は None。
+
+    小さな島国は、いちばん大きい島ではなく、全部の島の広がりの中央に視野を置く。
+    経度は、島ごとに丸ごと ±360 して中央の近くに寄せる（頂点ごとに動かすと、切れ目をまたぐ形が裂ける）。
+    """
+    gdf = world()
+    row = gdf[gdf[CODE_COL].str.upper() == code.upper()]
+    if row.empty:
+        return None
+    geom = row.geometry.iloc[0]
+    main = max(_parts(geom), key=lambda p: p.area)
+    bx0, by0, bx1, by1 = main.bounds
+    if max(bx1 - bx0, by1 - by0) >= ISLAND_MAX_DEG:
+        return None
+    others = gdf[gdf[CODE_COL].str.upper() != code.upper()]
+    if others.geometry.intersects(geom.buffer(0.15)).any():
+        return None
+
+    def whole(g, cx):
+        ps = []
+        for q in _parts(g):
+            d = q.centroid.x - cx
+            ps.append(translate(q, xoff=-360 if d > 180 else 360 if d < -180 else 0))
+        return MultiPolygon(ps) if len(ps) > 1 else ps[0]
+
+    full = whole(geom, main.centroid.x)
+    bx0, by0, bx1, by1 = full.bounds
+    cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2
+    plot_gdf = gdf.assign(geometry=gdf.geometry.apply(lambda g: whole(g, cx) if g is not None else g))
+    crowd = sum(1 for g in others.geometry if g is not None and g.area < 1.0 and g.distance(geom) < 8.0)
+    min_w = ISLAND_DENSE_DEG if crowd >= 5 else ISLAND_MIN_DEG  # 密集している所は、寄らないと輪が重なる
+    w = max((bx1 - bx0) * 1.5, min_w)
+    h = max((by1 - by0) * 1.5, min_w * 0.8)
+    return full, plot_gdf, cx, (cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2)
+
+
+def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
+    """小さな島国: 持っている島々を赤い輪でまとめて囲み、まわりの小さい国・地域を点線の輪で示す。
+
+    names_ja を渡すと、点線の輪に名前を付ける（答えの面）。None なら輪だけ（問いの面）。
+    ほかの国の離れた島（マルティニークなど）は、国名をかっこに入れて「（フランス）」と書く。
+    """
+    x0, x1, y0, y1 = extent
+    view = box(x0, y0, x1, y1)
+    view_area = (x1 - x0) * (y1 - y0)
+    inner = box(x0 + (x1 - x0) * 0.01, y0 + (y1 - y0) * 0.01, x1 - (x1 - x0) * 0.01, y1 - (y1 - y0) * 0.01)
+    r = (x1 - x0) * 0.013
+    halo = full.buffer(r)
+    gpd.GeoSeries([halo]).plot(ax=ax, facecolor=TARGET, alpha=0.22, edgecolor="none", aspect=None, zorder=2.5)
+    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color=TARGET, linewidth=1.3, aspect=None, zorder=2.6)
+    gpd.GeoSeries([full]).plot(ax=ax, facecolor=TARGET, edgecolor=TARGET_EDGE, linewidth=0.6, zorder=3, aspect=None)
+    for hp in _parts(halo):  # 赤い輪の上には文字を置かない
+        lab.boxes.append(tuple(ax.transData.transform(hp.bounds[:2])) + tuple(ax.transData.transform(hp.bounds[2:])))
+    small, clips = [], []
+    for c, g in zip(plot_gdf[CODE_COL], plot_gdf.geometry):
+        c = (c or "").lower()
+        if c == code.lower() or g is None or not g.intersects(view):
+            continue
+        try:
+            clip = g.intersection(view)
+        except Exception:
+            continue
+        if not clip.is_empty:
+            clips.append((c, g, clip))
+    # 大きく映る国は、ふつうの国名で示す。それと陸続きの小さい国（ベリーズなど）は輪で囲まない
+    big = [clip.buffer(0.05) for _, _, clip in clips if clip.area >= view_area * 0.004]
+    for c, g, clip in clips:
+        if clip.area >= view_area * 0.004 or any(clip.intersects(b) for b in big):
+            continue
+        if g.area < view_area * 0.004:
+            name = names_ja.get(c) if names_ja else ""
+        else:  # 大きい国の離れた島。視野の端で切れている部分（本土の端など）は除く
+            isles = [q for q in _parts(clip) if q.geom_type == "Polygon" and q.within(inner)]
+            if not isles:
+                continue
+            clip = MultiPolygon(isles) if len(isles) > 1 else isles[0]
+            name = f"（{names_ja[c]}）" if names_ja and c in names_ja else ""
+        small.append((clip.centroid.distance(full.centroid), name, clip.buffer(r * 0.8)))
+    small.sort(key=lambda t: t[0])
+    for _, _, ring in small:
+        gpd.GeoSeries([ring.boundary]).plot(ax=ax, color="#8a8578", linewidth=0.8, linestyle=(0, (3, 2)),
+                                            aspect=None, zorder=2.2)
+    for _, name, ring in small:
+        if not name:
+            continue
+        bx0, by0, bx1, by1 = max(_parts(ring), key=lambda q: q.area).bounds
+        mx, my = (bx0 + bx1) / 2, (by0 + by1) / 2
+        _ = lab.put(mx, by1, name, 7.5, "#555", va="bottom", dy=2) \
+            or lab.put(mx, by0, name, 7.5, "#555", va="top", dy=-2) \
+            or lab.put(bx1, my, name, 7.5, "#555", ha="left", dx=3) \
+            or lab.put(bx0, my, name, 7.5, "#555", ha="right", dx=-3)
+
+
+def render_country_wide(code, names_ja, out_path, names=True):
+    """国の広域図: 世界のどこにあるかを示す。
+
+    names が True なら周辺国に日本語の名前を描く（答えの面）。False なら国名を描かない（問いの面）。
+    """
+    island = _island_setup(code)
+    if island is not None:
+        full, plot_gdf, cx, base = island
+        fig, ax, extent = _figure(*base)
+        plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
+        cy = (extent[2] + extent[3]) / 2
+        inset = _inset_rect(cx, cy, extent)
+        lab = _Labeler(fig, ax, avoid=inset)
+        _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja if names else None)
+        _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, cx, detail=False, labeler=lab, names=names)
+        _inset_world(fig, inset, cx, cy, highlight=code)
+        _save(fig, out_path)
+        return True
     prep = _prepare_country(code)
     if prep is None:
         return False
@@ -707,7 +831,7 @@ def render_country_wide(code, names_ja, out_path):
     inset = _inset_rect(main.centroid.x, main.centroid.y, extent)
     lab = _Labeler(fig, ax, avoid=inset)
     lab.block(main.centroid.x, main.centroid.y, 6)
-    _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, shift_x, detail=False, labeler=lab)
+    _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, shift_x, detail=False, labeler=lab, names=names)
     _inset_world(fig, inset, main.centroid.x, main.centroid.y, highlight=code)
     _save(fig, out_path)
     return True

@@ -69,17 +69,18 @@ def main():
         if not flag:
             print(f"[skip] {code}: 国旗なし")
             continue
-        wide, zoom = f"country_{code}_wide.png", f"country_{code}_zoom.png"
-        if args.maps or not (media.dir / wide).exists() or not (media.dir / zoom).exists():
+        wide, zoom, quiz = (f"country_{code}_{kind}.png" for kind in ("wide", "zoom", "quiz"))
+        if args.maps or not all((media.dir / f).exists() for f in (wide, zoom, quiz)):
             capital = None
             if r["capital_ja"] and r.get("capital_lat") and r.get("capital_lon"):
                 capital = (r["capital_ja"], float(r["capital_lon"]), float(r["capital_lat"]))
             ok = maps.render_country_wide(code, names_ja, media.dir / wide) \
+                and maps.render_country_wide(code, names_ja, media.dir / quiz, names=False) \
                 and maps.render_country_zoom(code, media.dir / zoom, capital, names_ja)
             if not ok:
                 print(f"[warn] {code}: 国境データに無いので地図なし")
-        has_maps = (media.dir / wide).exists() and (media.dir / zoom).exists()
-        files = [media.dir / flag] + ([media.dir / wide, media.dir / zoom] if has_maps else [])
+        has_maps = all((media.dir / f).exists() for f in (wide, zoom, quiz))
+        files = [media.dir / flag] + ([media.dir / f for f in (wide, zoom, quiz)] if has_maps else [])
         notes.append({
             "id": code,
             "fields": {
@@ -101,6 +102,7 @@ def main():
                 "Population": population_text(r["population"], r.get("population_year", ""),
                                               pop_rank[code], len(ranked)) if r.get("population") else "",
                 "Features": bullets(r.get("features", "")),
+                "MapQuiz": deck.img(quiz) if has_maps else "",
             },
             "media": files,
             "tags": [r["region"].replace(" ", "_")] if r["region"] else [],

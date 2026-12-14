@@ -11,6 +11,7 @@ fields = [
   "Code", "Name", "NameEn", "Capital", "Region", "Currency", "Languages",
   "Flag", "MapWide", "MapZoom", "Note", "FlagCredit", "Source",
   "NativeName", "LargestCity", "Population", "Features",
+  "MapQuiz",   # 問いの面の地図（国名を描かない）。MapWide は答えの面（国名あり）
 ]
 
 [[templates]]
