@@ -22,7 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager as fm  # noqa: E402
-from shapely.affinity import translate  # noqa: E402
+from shapely.affinity import scale, translate  # noqa: E402
 from shapely.geometry import MultiPolygon, box  # noqa: E402
 from shapely.ops import transform, unary_union  # noqa: E402
 from shapely.prepared import prep  # noqa: E402
@@ -730,10 +730,15 @@ def render_country_zoom(code, out_path, capital=None, names_ja=None):
 ISLAND_MAX_DEG = 3.0        # 主な島の差し渡しがこれより小さく、陸続きの国が無い国を「小さな島国」として扱う
 ISLAND_MIN_DEG = 40.0       # 小さな島国の広域図の、最小の横幅
 ISLAND_DENSE_DEG = 24.0     # 同じく、まわりに小さい国・地域が密集している所（カリブ海の東の縁）での最小の横幅
-ISLAND_MAX_VIEW_DEG = 110.0  # 同じく、大陸や大きな島が入るまで広げるときの、横幅の上限
+ISLAND_MAX_VIEW_DEG = 85.0  # 同じく、大陸や大きな島が入るまで広げるときの、横幅の上限
 ANCHOR_MIN_AREA = 10.0      # これより広い陸地（平方度）を、位置の目印になる「大陸や大きな島」とみなす
 ANCHOR_MIN_RATIO = 0.06     # 視野の面積に対して、目印の陸地がこの割合以上映るまで視野を広げる
-DOT_PX = 5                  # 差し渡しがこれより小さい島は、点を打って見えるようにする
+ISLE_GROUP_PX = 40          # 小さい国の島のかたまりは、差し渡しがここに届くまで大きく描く（形を見せる）
+ISLE_JOIN_PX = 12           # 同じ国の島どうしがこれより近ければ、1つのかたまりとして一緒に大きくする
+ISLE_MAX_SCALE = 8.0        # かたまりを大きくする倍率の上限
+ISLE_SOLO_PX = 10           # 倍率の上限まで大きくしても小さい国（ナウルなど）の、最小の差し渡し
+ISLE_MIN_PX = 4             # 1つ1つの島の、最小の差し渡し
+ISLE_COLORS = ["#f6c8c0", "#f8dcae", "#e9e6a4", "#cfe6b8", "#b9e3d6", "#bcd9f0", "#cfcff3", "#e7cbee"]
 
 
 def _island_setup(code):
@@ -782,29 +787,68 @@ def _island_setup(code):
     return full, plot_gdf, cx, (x0, x1, y0, y1)
 
 
-def _dot_islands(ax, plot_gdf, code, extent):
-    """小さくて見えない島（対象の国のものを除く）に点を打つ。島の並びが、位置の手がかりになる。"""
+def _exaggerate(ax, plot_gdf, extent):
+    """小さくて形が見えない島を、その場で大きく描いた世界を返す。
+
+    - 小さい国・地域の島は、近くの島どうしをかたまりにして、かたまりごと中心から広げる（島の並びが保たれる）。
+    - 大きくした島どうしが重なる所は、重ならなくなるまで少しずつ押し離す（位置が少しずれる。もとの位置へ引き戻す力も掛ける）。
+    - 大きい国の離れ小島は、見える最小の大きさにするだけ。形が見えている陸地のすぐそばの小島は、そのまま。
+    """
     view = box(*[extent[i] for i in (0, 2, 1, 3)])
+    view_area = view.area
     dx, dy = _px_per_deg(ax)
-    tiny, seen = [], []
-    for c, g in zip(plot_gdf[CODE_COL], plot_gdf.geometry):
-        if g is None or not g.intersects(view):
-            continue
-        for q in _parts(g):
-            if not q.intersects(view):
-                continue
-            if _size_px(ax, q) >= DOT_PX:
-                seen.append(q)
-            elif (c or "").lower() != code.lower():
-                tiny.append(q.centroid)
-    # 形が見えている陸地のすぐそばの小島には打たない（海岸がごちゃごちゃする）。重なる点は1つにまとめる
+    geoms = list(plot_gdf.geometry)
+    allparts = {idx: _parts(g) for idx, g in enumerate(geoms) if g is not None and g.intersects(view)}
+    inview = {idx: [q for q in ps if q.intersects(view)] for idx, ps in allparts.items()}
+    seen = [q for ps in inview.values() for q in ps if _size_px(ax, q) >= ISLE_GROUP_PX]
     near = prep(unary_union(seen).buffer(10 / dx)) if seen else None
-    cells = {}
-    for pt in tiny:
-        if near is None or not near.contains(pt):
-            cells.setdefault((round(pt.x * dx / 6), round(pt.y * dy / 6)), pt)
-    ax.scatter([pt.x for pt in cells.values()], [pt.y for pt in cells.values()], s=7,
-               facecolor=LAND, edgecolor="#8f8873", linewidth=0.6, zorder=2.1)
+    items = []  # [行の番号, 島, 中心, 倍率, 半径(px), ずれ(px)]
+    for idx, ps in inview.items():
+        if geoms[idx].area < view_area * 0.004:  # 小さい国・地域
+            for grp in _parts(unary_union([q.buffer(ISLE_JOIN_PX / dx) for q in ps])):
+                isles = [q for q in ps if q.intersects(grp)]
+                whole = MultiPolygon(isles) if len(isles) > 1 else isles[0]
+                size = max(_size_px(ax, whole), 0.05)
+                f = max(1.0, min(ISLE_MAX_SCALE, ISLE_GROUP_PX / size), ISLE_SOLO_PX / size)
+                x0, y0, x1, y1 = whole.bounds
+                radius = ((x1 - x0) * dx + (y1 - y0) * dy) / 4 * f
+                items.append([idx, isles, whole.envelope.centroid, f, max(radius, ISLE_SOLO_PX / 2), [0.0, 0.0]])
+        else:
+            for q in ps:
+                size = max(_size_px(ax, q), 0.05)
+                if size < ISLE_MIN_PX and not (near is not None and near.contains(q.centroid)):
+                    items.append([idx, [q], q.centroid, ISLE_MIN_PX / size, ISLE_MIN_PX / 2, [0.0, 0.0]])
+    moving = [it for it in items if it[3] > 1.0]
+    for _ in range(80):
+        for a in moving:
+            ax_, ay_ = a[2].x * dx + a[5][0], a[2].y * dy + a[5][1]
+            for b in items:
+                if b is a:
+                    continue
+                bx_, by_ = b[2].x * dx + b[5][0], b[2].y * dy + b[5][1]
+                d = math.hypot(ax_ - bx_, ay_ - by_) or 0.01
+                over = a[4] + b[4] + 3 - d
+                if over > 0:
+                    share = 0.5 if b[3] > 1.0 else 1.0
+                    a[5][0] += (ax_ - bx_) / d * over * share * 0.5
+                    a[5][1] += (ay_ - by_) / d * over * share * 0.5
+            a[5][0] *= 0.97
+            a[5][1] *= 0.97
+    changed = {}
+    for idx, isles, origin, f, _r, (mx, my) in items:
+        if f <= 1.0:
+            continue
+        for q in isles:
+            new = translate(scale(q, f, f, origin=origin), xoff=mx / dx, yoff=my / dy)
+            size = _size_px(ax, new)
+            if size < ISLE_MIN_PX:  # かたまりを広げても見えない島（環礁など）
+                k = ISLE_MIN_PX / max(size, 0.05)
+                new = scale(new, k, k, origin=new.centroid)
+            changed.setdefault(idx, {})[id(q)] = new
+    for idx, repl in changed.items():
+        ps = [repl.get(id(q), q) for q in allparts[idx]]
+        geoms[idx] = unary_union(ps)
+    return plot_gdf.assign(geometry=geoms)
 
 
 def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
@@ -824,7 +868,7 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
     _mark_small(ax, full, lab)
     if names_ja is None:
         return  # 問いの面には、ほかの国の輪を描かない（どこに国があるかが手がかりになる）
-    small, clips = [], []
+    small, clips, tints = [], [], {}
     for c, g in zip(plot_gdf[CODE_COL], plot_gdf.geometry):
         c = (c or "").lower()
         if c == code.lower() or g is None or not g.intersects(view):
@@ -853,6 +897,7 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
             name = f"（{names_ja[c]}）" if names_ja and c in names_ja else ""
         if not name:
             continue
+        tints[c + name] = clip
         # 離れた島のかたまりごとに名前を置く（キリバスのように、1つの国が遠く離れた島々に分かれていることがある）
         groups = _parts(unary_union([q.buffer(r * 6) for q in _parts(clip)]))
         groups = sorted(groups, key=lambda q: -q.area)[:3]
@@ -860,6 +905,14 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
             isles = [q for q in _parts(clip) if q.intersects(grp)]
             spot = max(isles, key=lambda q: q.area).centroid
             small.append((k, spot.distance(full.centroid), name, spot))
+    # 答えの面では、小さい国・地域の島を国ごとに色分けする。近くの国どうしが同じ色にならないように選ぶ
+    used = []
+    for c, clip in sorted(tints.items(), key=lambda t: t[1].centroid.distance(full.centroid)):
+        def gap(col):
+            return min((clip.distance(o) for oc, o in used if oc == col), default=1e9)
+        col = max(ISLE_COLORS, key=gap)
+        used.append((col, clip))
+        gpd.GeoSeries([clip]).plot(ax=ax, facecolor=col, edgecolor="#8f8873", linewidth=0.5, aspect=None, zorder=2.2)
     small.sort(key=lambda t: t[:2])  # どの国も1つ目のかたまりを先に。対象の国に近い順
     for _, _, name, spot in small:
         lab.put_beside(spot.x, spot.y, name, 8, "#4a4a4a", gap=4)
@@ -874,8 +927,9 @@ def render_country_wide(code, names_ja, out_path, names=True):
     if island is not None:
         full, plot_gdf, cx, base = island
         fig, ax, extent = _figure(*base)
-        plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
-        _dot_islands(ax, plot_gdf, code, extent)
+        plot_gdf = _exaggerate(ax, plot_gdf, extent)
+        full = plot_gdf[plot_gdf[CODE_COL].str.upper() == code.upper()].geometry.iloc[0]
+        plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor="#9c9685", linewidth=0.4, aspect=None)
         cy = (extent[2] + extent[3]) / 2
         inset = _inset_rect(cx, cy, extent)
         lab = _Labeler(fig, ax, avoid=inset)
