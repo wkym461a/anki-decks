@@ -25,6 +25,7 @@ from matplotlib import font_manager as fm  # noqa: E402
 from shapely.affinity import translate  # noqa: E402
 from shapely.geometry import MultiPolygon, box  # noqa: E402
 from shapely.ops import transform, unary_union  # noqa: E402
+from shapely.prepared import prep  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 NE_DIR = ROOT / "cache" / "ne50"
@@ -729,6 +730,10 @@ def render_country_zoom(code, out_path, capital=None, names_ja=None):
 ISLAND_MAX_DEG = 3.0        # 主な島の差し渡しがこれより小さく、陸続きの国が無い国を「小さな島国」として扱う
 ISLAND_MIN_DEG = 40.0       # 小さな島国の広域図の、最小の横幅
 ISLAND_DENSE_DEG = 24.0     # 同じく、まわりに小さい国・地域が密集している所（カリブ海の東の縁）での最小の横幅
+ISLAND_MAX_VIEW_DEG = 110.0  # 同じく、大陸や大きな島が入るまで広げるときの、横幅の上限
+ANCHOR_MIN_AREA = 10.0      # これより広い陸地（平方度）を、位置の目印になる「大陸や大きな島」とみなす
+ANCHOR_MIN_RATIO = 0.06     # 視野の面積に対して、目印の陸地がこの割合以上映るまで視野を広げる
+DOT_PX = 5                  # 差し渡しがこれより小さい島は、点を打って見えるようにする
 
 
 def _island_setup(code):
@@ -765,7 +770,41 @@ def _island_setup(code):
     min_w = ISLAND_DENSE_DEG if crowd >= 5 else ISLAND_MIN_DEG  # 密集している所は、寄らないと輪が重なる
     w = max((bx1 - bx0) * 1.5, min_w)
     h = max((by1 - by0) * 1.5, min_w * 0.8)
-    return full, plot_gdf, cx, (cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2)
+    # 海しか映らないと、どこの島なのか分からない。大陸や大きな島が入るまで視野を広げる
+    anchors = [q for g in plot_gdf.geometry if g is not None for q in _parts(g) if q.area >= ANCHOR_MIN_AREA]
+    while True:
+        x0, x1, y0, y1, _s = _fit(cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2)
+        view = box(x0, y0, x1, y1)
+        seen = sum(q.intersection(view).area for q in anchors if q.intersects(view))
+        if seen >= view.area * ANCHOR_MIN_RATIO or x1 - x0 >= ISLAND_MAX_VIEW_DEG:
+            break
+        w, h = w * 1.15, h * 1.15
+    return full, plot_gdf, cx, (x0, x1, y0, y1)
+
+
+def _dot_islands(ax, plot_gdf, code, extent):
+    """小さくて見えない島（対象の国のものを除く）に点を打つ。島の並びが、位置の手がかりになる。"""
+    view = box(*[extent[i] for i in (0, 2, 1, 3)])
+    dx, dy = _px_per_deg(ax)
+    tiny, seen = [], []
+    for c, g in zip(plot_gdf[CODE_COL], plot_gdf.geometry):
+        if g is None or not g.intersects(view):
+            continue
+        for q in _parts(g):
+            if not q.intersects(view):
+                continue
+            if _size_px(ax, q) >= DOT_PX:
+                seen.append(q)
+            elif (c or "").lower() != code.lower():
+                tiny.append(q.centroid)
+    # 形が見えている陸地のすぐそばの小島には打たない（海岸がごちゃごちゃする）。重なる点は1つにまとめる
+    near = prep(unary_union(seen).buffer(10 / dx)) if seen else None
+    cells = {}
+    for pt in tiny:
+        if near is None or not near.contains(pt):
+            cells.setdefault((round(pt.x * dx / 6), round(pt.y * dy / 6)), pt)
+    ax.scatter([pt.x for pt in cells.values()], [pt.y for pt in cells.values()], s=7,
+               facecolor=LAND, edgecolor="#8f8873", linewidth=0.6, zorder=2.1)
 
 
 def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
@@ -833,6 +872,7 @@ def render_country_wide(code, names_ja, out_path, names=True):
         full, plot_gdf, cx, base = island
         fig, ax, extent = _figure(*base)
         plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
+        _dot_islands(ax, plot_gdf, code, extent)
         cy = (extent[2] + extent[3]) / 2
         inset = _inset_rect(cx, cy, extent)
         lab = _Labeler(fig, ax, avoid=inset)
