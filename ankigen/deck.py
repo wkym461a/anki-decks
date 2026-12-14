@@ -100,7 +100,8 @@ def build(config, notes, extra=()):
     # サイト（GitHub Pages）のページ。[site] のあるデッキの、全件のビルドのときだけ作る
     if config.get("site") and not config["output"].startswith("sample-"):
         from ankigen import site
-        ways = [t["name"] for c in [config] + [c for c, _ in extra] for t in c["templates"]]
+        ways = [t["name"] for c in [config] + [c for c, _ in extra] for t in c["templates"]
+                if not t.get("retired")]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
         page = site.write_deck(config, notes, {"notes": count[0], "cards": count[1], "ways": ways, "apkg": out})
         print(f"サイトのページ → {page}")
     return out

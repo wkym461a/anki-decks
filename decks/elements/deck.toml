@@ -12,6 +12,7 @@ fields = [
   "GroupPeriod", "AtomicWeight", "Shells", "ElectronConfig",
   "Melting", "Boiling", "Density", "SymbolFrom", "Origin", "Points",
   "TableFront", "TableBack", "Source",
+  "Retired",   # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
 ]
 
 [[templates]]
@@ -21,12 +22,13 @@ deck = "記号"            # カードは「元素::記号」に入る。サブ�
 answer = ["name"]        # 裏面で強調する欄（back.html の a-name）
 deck_id = 1765152011
 
+# 「名前→記号」（サブデッキ「名前」、deck_id = 1765152012）は 2026-12-14 にやめた。この ID は使い回さない。
+# 問い方の順番を変えると「周期表→名前」の学習の記録がずれるので、場所だけ残してカードを作らない
+# （表面がいつも空になる。Anki に残った古いカードは「ツール → 空のカードを削除」で消える）。
 [[templates]]
-name = "名前→記号"
-front = "front_name.html"
-deck = "名前"
-answer = ["symbol"]
-deck_id = 1765152012
+name = "（廃止）名前→記号"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
 name = "周期表→名前"
