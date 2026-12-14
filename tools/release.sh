@@ -48,12 +48,11 @@ notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
 - world-heritage.apkg: 世界遺産（写真→登録名、構成資産→登録名）
-- wh-kentei2.apkg: 世界遺産検定2級（検定の形式の4択。裏面は遺産のスライドで、根拠の箇所に色が付く）
 - wh-gist.apkg: 世界遺産の要点（試作。日本の26件。登録名→都道府県、穴埋め、手がかり→遺産）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、名前→都道府県、難読地名→読み）
-- hazmat.apkg: 危険物取扱者（乙種第4類の範囲。法令・物理化学・各類の概要・第4類の一問一答と、第4類の物質32件）
+- hazmat.apkg: 危険物（消防法の第1類〜第6類の物質108件。物質→類、消火、貯蔵。第4類は品名と指定数量、引火点、水溶性と比重も）
 
 国旗・市町村章と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
@@ -66,7 +65,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/wh-gist.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/hazmat.apkg \
+gh release create "$tag" build/world-heritage.apkg build/wh-gist.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/hazmat.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

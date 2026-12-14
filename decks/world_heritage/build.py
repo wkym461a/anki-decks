@@ -4,7 +4,6 @@
     .venv/bin/python decks/world_heritage/build.py --maps     # 地図をすべて描き直す
 
 生データ: sites.tsv（遺産）、../countries/countries.tsv（国名）、templates/（カードの HTML）。
-検定の形式の問題（questions.txt → build/wh-kentei2.apkg）も一緒に作る。書式は exam.py。
 写真は sites.tsv の photo 列（Wikimedia Commons のファイル名）から取り、credits.tsv に出どころを残す。
 """
 import argparse
@@ -20,7 +19,6 @@ ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(DECK_DIR))
 from ankigen import commons, data, deck, maps  # noqa: E402
-import exam  # noqa: E402
 import sync  # noqa: E402
 
 PHOTO_WIDTH = 960
@@ -116,7 +114,7 @@ def main():
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
     notes, comp_notes = [], []
-    slides = {}  # 検定の形式の問題の裏面に使う、遺産ごとのスライドの欄
+    slides = {}  # 要点のデッキの裏面に使う、遺産ごとのスライドの欄
     components, sources = {}, {}
     for c in data.read_tsv(DECK_DIR / "components.tsv"):
         components.setdefault(c["site_id"], []).append(c)
@@ -214,11 +212,6 @@ def main():
             })
 
     deck.build(config, notes, extra=[(comp_config, comp_notes)])
-
-    # 検定の形式の問題（別の .apkg）。裏面は、問いと答えの下に上と同じスライドをつなぐ
-    exam_config = deck.load_config(DECK_DIR, "exam.toml")
-    exam_config["back_html"] += config["back_html"]
-    deck.build(exam_config, exam.notes(exam.read_questions(DECK_DIR / "questions.txt"), slides))
 
     # 要点の試作（別の .apkg）。問い1つが1ノート（どこ・穴埋め・手がかり）。裏面は答えの枠の下に同じスライド
     gist_config = deck.load_config(DECK_DIR, "gist.toml")

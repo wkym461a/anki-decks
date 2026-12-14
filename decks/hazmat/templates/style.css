@@ -1,21 +1,16 @@
-/* ---- 危険物取扱者デッキだけの見た目 ---- */
-/* 一問一答: 問いは左寄せ。答えは色の付いた枠 */
-.q.hz-q { text-align: left; }
-.hz-q .q-label { margin-bottom: 8px; }
-.hz-stem { font-size: 1.15em; font-weight: 700; line-height: 1.6; padding: 6px 0; }
-.hz-ans {
-  margin-top: 10px; padding: 10px 14px; border-left: 4px solid var(--ans); border-radius: 4px;
-  background: var(--ans-bg); font-weight: 700; line-height: 1.75;
-}
+/* ---- 危険物デッキだけの見た目 ---- */
 /* 物質のスライド: 品名の行は上の線を消す */
 .hz-top { margin-top: 10px; }
 .s-row .rank:first-child { margin-left: 0; }
-/* 答えの強調: 品名・引火点・水溶性と比重の行に、下地と左の線 */
-.ans-hinmei .s-row.a-hinmei, .ans-flash .s-row.a-flash, .ans-water .s-row.a-water {
+/* 答えの強調: 類・品名・引火点・水溶性と比重・貯蔵・消火の行に、下地と左の線 */
+.ans-class .s-row.a-class, .ans-hinmei .s-row.a-hinmei, .ans-flash .s-row.a-flash, .ans-water .s-row.a-water,
+.ans-store .s-row.a-store, .ans-ext .s-row.a-ext {
   background: var(--ans-bg); border-top-color: transparent;
   border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
 }
-.ans-hinmei .s-row.a-hinmei dt, .ans-flash .s-row.a-flash dt, .ans-water .s-row.a-water dt { color: var(--ans); font-weight: 700; }
-.ans-hinmei .s-row.a-hinmei .s-big, .ans-flash .s-row.a-flash .s-big { color: var(--ans); }
+.ans-class .s-row.a-class dt, .ans-hinmei .s-row.a-hinmei dt, .ans-flash .s-row.a-flash dt, .ans-water .s-row.a-water dt,
+.ans-store .s-row.a-store dt, .ans-ext .s-row.a-ext dt { color: var(--ans); font-weight: 700; }
+.ans-class .s-row.a-class .s-big, .ans-hinmei .s-row.a-hinmei .s-big, .ans-flash .s-row.a-flash .s-big { color: var(--ans); }
 .ans-water .s-row.a-water .rank { background: var(--ans); color: #fff; font-weight: 700; }
 .nightMode .ans-water .s-row.a-water .rank, .night_mode .ans-water .s-row.a-water .rank { color: #1d1f23; }
+.ans-store .s-row.a-store dd, .ans-ext .s-row.a-ext dd { font-weight: 700; }

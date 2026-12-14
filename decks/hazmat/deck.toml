@@ -1,48 +1,84 @@
-# 危険物取扱者デッキの設定（第4類の物質。1物質が1ノート）。一問一答のカードは qa.toml。
+# 危険物デッキの設定（第1類〜第6類の物質。1物質が1ノート）。
 # key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
 # fields と templates は末尾にだけ足す（順番を変えない）。
-key = "hazmat-substance"
-deck_id = 1765843201
-model_id = 1765843202
-deck_name = "危険物取扱者"
-model_name = "危険物（第4類の物質）"
+#
+# 2026-12-15 に、乙種第4類の試験の範囲で作った「危険物取扱者」デッキ（一問一答と第4類の物質）をやめ、
+# 全部の類の物質を覚えるこのデッキに作り直した。前のデッキの ID は使い回さない:
+#   key hazmat-substance / hazmat-qa、deck_id 1765843201、model_id 1765843202・1765843203、
+#   サブデッキ 1765843211〜1765843213・1765843221〜1765843224
+#
+# templates の gate に書いた欄が空でないノートだけ、その問い方のカードになる
+# （build.py が、表面を {{#欄}}…{{/欄}} で包む）。
+key = "hazmat"
+deck_id = 1765929601
+model_id = 1765929602
+deck_name = "危険物"
+model_name = "危険物（物質）"
 output = "hazmat.apkg"
 back = "back.html"
 fields = [
-  "ID", "Name", "Alias", "Formula", "Hinmei", "Soluble", "Quantity", "Grade",
+  "ID", "Name", "Alias", "Formula", "Class", "ClassName", "ClassLabel",
+  "Hinmei", "Soluble", "Quantity", "Grade",
   "Flash", "FlashNote", "Ignition", "Boiling", "Range",
-  "Water", "Gravity", "Heavier", "Vapor", "Look", "Extinguish", "Points", "Source",
+  "Water", "Gravity", "Heavier", "Vapor", "Look", "Hazard", "Storage", "Extinguish", "Points", "Source",
+  "Is4", "AskExtinguish", "AskStorage",
 ]
 
 [[templates]]
-name = "物質→品名と指定数量"
+name = "物質→類"
+front = "front_class.html"
+deck = "類"                 # カードは「危険物::類」に入る。サブデッキ名は、答えるもの
+answer = ["class"]          # 裏面で強調する欄（back.html の a-class）
+deck_id = 1765929611
+
+[[templates]]
+name = "第4類の物質→品名と指定数量"
 front = "front_hinmei.html"
-deck = "性消::第4類の物質::品名と指定数量"   # カードは「危険物取扱者::性消::第4類の物質::品名と指定数量」に入る
-answer = ["hinmei"]                          # 裏面で強調する欄（back.html の a-hinmei）
-deck_id = 1765843211
+gate = "Is4"
+deck = "品名と指定数量"
+answer = ["hinmei"]
+deck_id = 1765929612
 
 [[templates]]
-name = "物質→引火点"
+name = "第4類の物質→引火点"
 front = "front_flash.html"
-deck = "性消::第4類の物質::引火点"
+gate = "Is4"
+deck = "引火点"
 answer = ["flash"]
-deck_id = 1765843212
+deck_id = 1765929613
 
 [[templates]]
-name = "物質→水溶性と比重"
+name = "第4類の物質→水溶性と比重"
 front = "front_water.html"
-deck = "性消::第4類の物質::水溶性と比重"
+gate = "Is4"
+deck = "水溶性と比重"
 answer = ["water"]
-deck_id = 1765843213
+deck_id = 1765929614
+
+[[templates]]
+name = "物質→消火の方法"
+front = "front_extinguish.html"
+gate = "AskExtinguish"
+deck = "消火"
+answer = ["ext"]
+deck_id = 1765929615
+
+[[templates]]
+name = "物質→貯蔵のしかた"
+front = "front_storage.html"
+gate = "AskStorage"
+deck = "貯蔵"
+answer = ["store"]
+deck_id = 1765929616
 
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
 [site]
 slug = "hazmat-substances"
-name = "危険物（第4類の物質）"
-order = 6
-lead = "乙種第4類の「性質・火災予防・消火」に出る第4類の危険物32件。品名と指定数量、引火点・発火点・燃焼範囲、水溶性と比重、消火の方法。"
-status = "数値は AI の下書きです。引火点・発火点・燃焼範囲は PubChem の値と見比べましたが、試験のテキストとは照らし合わせていません。"
+name = "危険物"
+order = 5
+lead = "消防法の危険物、第1類〜第6類の物質108件。類と品名、指定数量、見た目、水との関係、危険性、貯蔵、消火の方法。"
+status = "内容は AI の下書きです。第4類の引火点・発火点・燃焼範囲は PubChem の値と見比べましたが、ほかは資料と照らし合わせていません。"
 mode = "slide"
-group = "Hinmei"
+group = "ClassLabel"
 index = '<span class="ix-name">{{Name}}</span>'
-search = ["Name", "Alias", "Hinmei", "Formula"]
+search = ["Name", "Alias", "Hinmei", "Formula", "ClassLabel"]
