@@ -36,6 +36,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/countries/build.py
 .venv/bin/python decks/elements/build.py
 .venv/bin/python decks/municipalities/build.py
+.venv/bin/python decks/hazmat/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -51,6 +52,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - elements.apkg: 元素（記号→名前、名前→記号、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、名前→都道府県、難読地名→読み）
+- hazmat.apkg: 危険物取扱者（乙種第4類の範囲。法令・物理化学・各類の概要・第4類の一問一答と、第4類の物質32件）
 
 国旗・市町村章と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
@@ -59,10 +61,11 @@ Anki で開くと取り込めます（画像も入っています）。
 元素の数値と分類は PubChem の周期表データによります。
 市町村の名前・読み・人口は総務省、面積は国土地理院の表、市町村章と制定の日付はウィキペディア日本語版と Wikidata によります。市町村の地図は「国土数値情報（行政区域データ）」
 （国土交通省）をスマートニュース メディア研究所が加工したものを使って作成しました。
+危険物の品名の定義と指定数量は消防法と危険物の規制に関する政令（e-Gov 法令検索）によります。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg \
+gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/hazmat.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

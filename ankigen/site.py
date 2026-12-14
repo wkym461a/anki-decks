@@ -13,6 +13,7 @@ deck.toml の [site]:
     index  = "{{Name}}"      一覧の1件分の HTML（カードと同じ {{欄}} の書き方）。無ければ group の見出しだけの一覧
     group  = "Region"        この欄の値ごとに見出しを付けてまとめる（無くてよい）
     search = ["Name"]        絞り込みの対象にする欄
+    name   = "..."           ページの名前（無ければデッキの名前）
     layout = "table"         一覧を表の形に置く（ノートの site.style で場所を決める。元素の周期表用）
 
 ノートの "site"（無くてよい）:
@@ -119,6 +120,7 @@ def write_deck(config, notes, stats):
     (out_dir / "media").mkdir(parents=True)
     copy_assets()
 
+    name = site.get("name") or config["deck_name"]  # 1つのデッキを2ページに分けるときは [site] の name で呼び分ける
     quiz = site.get("mode") == "quiz"
     search = site.get("search", [])
     groups = {}  # {見出し: [(ノート, 欄)]}。並びは最初に出てきた順
@@ -144,7 +146,9 @@ def write_deck(config, notes, stats):
         for n, f in members:
             nid = html.escape(str(n["id"]))
             if quiz:
-                t = config["templates"][0]
+                # 問い方が科目ごとに分かれている型（危険物の一問一答）では、そのノートのカードになる問い方を使う
+                t = next((t for t in config["templates"] if deck.render(t["front_html"], f).strip()),
+                         config["templates"][0])
                 f = dict(f, Card=t["name"])
                 cards.append(
                     f'<section class="st-entry sq" id="{nid}" data-k="{_key(f, search)}">'
@@ -163,7 +167,7 @@ def write_deck(config, notes, stats):
                      for label, c in site.get("legend", []))
     body = f"""<main class="st-main">
 <div class="st-head">
-  <h1>{html.escape(config["deck_name"])}</h1>
+  <h1>{html.escape(name)}</h1>
   <p class="st-lead">{html.escape(site.get("lead", ""))}</p>
   {status}
   <p class="st-get"><a class="st-btn" href="{apkg_url(config["output"])}">Anki 用のデッキ（.apkg・{size}）</a>
@@ -182,9 +186,9 @@ def write_deck(config, notes, stats):
         shutil.copyfile(config["dir"] / "media" / name, out_dir / "media" / name)
     body = body.replace('<img src="', '<img loading="lazy" src="media/')
     (out_dir / "index.html").write_text(
-        page(f'{config["deck_name"]} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
+        page(f'{name} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
         encoding="utf-8")
-    meta = dict(site, name=config["deck_name"], notes=stats["notes"], cards=stats["cards"],
+    meta = dict(site, name=name, notes=stats["notes"], cards=stats["cards"],
                 ways=stats["ways"], output=config["output"], size=size)
     meta.pop("legend", None)
     (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -232,6 +236,7 @@ def write_index():
     <li>国の基本情報: ウィキペディア日本語版、世界銀行、Wikidata</li>
     <li>元素の数値と分類: PubChem の周期表データ</li>
     <li>市町村の名前・読み・人口: 総務省。面積: 国土地理院。市町村章と制定の日付: ウィキペディア日本語版、Wikidata。地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成</li>
+    <li>危険物の品名の定義と指定数量: 消防法、危険物の規制に関する政令（e-Gov 法令検索）。物質の数値は AI の下書きで、PubChem の値と見比べたもの</li>
     <li>台湾・パレスチナ・コソボなどは、国境データが独立した形と国コードを持つので含めています。政治的な見解を示す意図はありません。</li>
   </ul>
 </section>
