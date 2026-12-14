@@ -215,12 +215,16 @@ mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
 .nightMode .x-explain, .night_mode .x-explain { background: #33363d; }
 .nightMode .s-sub .tag mark.hl, .night_mode .s-sub .tag mark.hl { color: #1d1f23; }
 
-/* ---- 世界遺産の要点（試作）: 登録名→どこ・何・なぜ／手がかり→遺産 ---- */
-.g-q .q-title { padding: 14px 0 10px; }
-.g-ask, .g-clues { list-style: none; margin: 8px auto 0; padding: 0; max-width: 560px; text-align: left; }
-.g-ask li { margin: 6px 0; padding: 8px 12px; border: 1px dashed #cfcabd; border-radius: 8px; color: #7b7f86; }
-.g-ask li b { display: inline-block; min-width: 3.2em; color: #22252a; }
-.g-clues { counter-reset: clue; }
+/* ---- 世界遺産の要点（試作）: 登録名→どこ／穴埋め／手がかり→遺産 ---- */
+.g-q .q-title { padding: 18px 0; }
+.g-of { font-weight: 700; margin: 4px 0 10px; }
+.g-cloze { max-width: 600px; margin: 0 auto; padding: 12px 14px; text-align: left; line-height: 1.9;
+           border: 1px solid #dcd8ce; border-radius: 8px; }
+.g-blank { display: inline-block; min-width: 4.5em; margin: 0 3px; text-align: center; color: #7b7f86;
+           border-bottom: 2px solid #22252a; }
+.g-cloze .g-fill { color: var(--ans); background: var(--ans-bg); padding: 1px 4px; border-radius: 3px; }
+.g-cloze.g-done { margin: 10px 0 0; max-width: none; }
+.g-clues { list-style: none; margin: 8px auto 0; padding: 0; max-width: 560px; text-align: left; counter-reset: clue; }
 .g-clues li { counter-increment: clue; margin: 8px 0; padding: 10px 12px 10px 40px; position: relative;
               border: 1px solid #dcd8ce; border-radius: 8px; line-height: 1.6; font-weight: 700; }
 .g-clues li::before { content: counter(clue); position: absolute; left: 12px; top: 10px; color: #7b7f86; }
@@ -238,14 +242,11 @@ mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
 .g-ans > div { display: flex; gap: 12px; padding: 7px 0; border-top: 1px solid #ebe7de; }
 .g-ans dt { flex: 0 0 3.2em; color: #7b7f86; }
 .g-ans dd { margin: 0; flex: 1 1 0; line-height: 1.6; }
-.g-ans.g-hit { border-left: 4px solid var(--ans); background: var(--ans-bg); border-radius: 4px; padding: 2px 10px; }
-.g-ans.g-hit > div:first-child { border-top: 0; }
-.g-ans.g-hit dt { color: var(--ans); font-weight: 700; }
+.g-ans > div.g-hit { border-top-color: transparent; border-left: 4px solid var(--ans); background: var(--ans-bg);
+                     border-radius: 4px; padding: 7px 10px; font-weight: 700; }
+.g-ans > div.g-hit dt { color: var(--ans); }
 .g-keys { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
-.g-keys span { padding: 2px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--ans);
-               color: var(--ans); font-size: 0.85em; font-weight: 700; }
-.nightMode .g-keys span, .night_mode .g-keys span { background: #2a2d33; }
-.nightMode .g-ask li b, .night_mode .g-ask li b { color: #e6e3dc; }
+.g-keys span { padding: 2px 10px; border-radius: 999px; border: 1px solid #cfcabd; font-size: 0.85em; }
 .nightMode .g-ans > div, .night_mode .g-ans > div, .nightMode .g-clues li, .night_mode .g-clues li,
-.nightMode .g-ask li, .night_mode .g-ask li { border-color: #3d4149; }
-.nightMode .g-next, .night_mode .g-next { border-color: #e6e3dc; }
+.nightMode .g-cloze, .night_mode .g-cloze, .nightMode .g-keys span, .night_mode .g-keys span { border-color: #3d4149; }
+.nightMode .g-blank, .night_mode .g-blank, .nightMode .g-next, .night_mode .g-next { border-color: #e6e3dc; }
