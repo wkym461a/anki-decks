@@ -1,6 +1,6 @@
 """周期表の図を描く（元素デッキ用）。1マスを赤く塗って「この元素はどこか」を示す。
 
-図に日本語は入れない（族と周期の番号と元素記号だけ）ので、日本語フォントは要らない。
+図に日本語は入れない（族と周期の番号、元素記号、原子番号だけ）ので、日本語フォントは要らない。
 背景は透明で、昼の見た目でも夜間モードでも読める色にしてある。
 ランタノイドとアクチノイドは下の2段に分け、本体の第3族のところには行き先の印のマスを置く。
 """
@@ -52,14 +52,22 @@ class Table:
         ax.set_ylim(10.7, -0.4)
         ax.axis("off")
         self.fig.patch.set_alpha(0)
-        self.cells, self.texts = {}, {}
+        self.cells, self.texts, self.numbers = {}, {}, {}
         for z in symbols:
             p = position(z)
             self.cells[z] = self._cell(p.col, p.row)
             self.texts[z] = ax.text(p.col + 0.5, p.row + 0.52, symbols[z], ha="center", va="center",
                                     fontsize=13, color=TEXT)
+            self.numbers[z] = ax.text(p.col + 0.5, p.row + 0.52, str(z), ha="center", va="center",
+                                      fontsize=12, color=TEXT)
         # 第3族の、下の段へ続くマス（6周期と7周期）
         self.marks = {6: self._cell(3, 6, fill=False), 7: self._cell(3, 7, fill=False)}
+        # 問いの図では、そのマスに下の段のどの番号が入るかを書く
+        first = {period: min(z for z in symbols if position(z).fblock and position(z).period == period)
+                 for period in self.marks}
+        self.mark_texts = {period: ax.text(3.5, period + 0.52, f"{first[period]}–{first[period] + 14}",
+                                           ha="center", va="center", fontsize=8.5, color=LABEL)
+                           for period in self.marks}
         for g in range(1, 19):
             top = 1 if g in (1, 18) else 2 if g in (2, 13, 14, 15, 16, 17) else 4
             ax.text(g + 0.5, top - 0.3, str(g), ha="center", va="center", fontsize=10, color=LABEL)
@@ -73,19 +81,23 @@ class Table:
         return r
 
     def save(self, z, path, show_symbols):
-        """z のマスを赤く塗って保存する。show_symbols が偽なら記号を出さない（問いの図）。"""
+        """z のマスを赤く塗って保存する。show_symbols が偽なら、記号の代わりに原子番号を出す（問いの図）。"""
         target = position(z)
         for n, cell in self.cells.items():
             same = show_symbols and n != z and self.categories.get(n) == self.categories.get(z, "-")
             cell.set_facecolor(TARGET if n == z else SAME if same else CELL)
             t = self.texts[n]
             t.set_visible(show_symbols)
-            t.set_color("#ffffff" if n == z else TEXT)
-            t.set_fontweight("bold" if n == z else "normal")
+            self.numbers[n].set_visible(not show_symbols)
+            for label in (t, self.numbers[n]):
+                label.set_color("#ffffff" if n == z else TEXT)
+                label.set_fontweight("bold" if n == z else "normal")
         for period, mark in self.marks.items():
             hit = target.fblock and target.period == period
             mark.set_edgecolor(TARGET if hit else LABEL)
             mark.set_linewidth(2.4 if hit else 1.2)
+            self.mark_texts[period].set_visible(not show_symbols)
+            self.mark_texts[period].set_color(TARGET if hit else LABEL)
         self.fig.savefig(path, transparent=True)
 
     def close(self):
