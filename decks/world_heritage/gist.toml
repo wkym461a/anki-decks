@@ -1,0 +1,41 @@
+# 「世界遺産（要点・試作）」デッキの設定。名前を丸ごと覚えるのではなく、遺産の中身を答える問い方の試作。
+# 1件の遺産から、問い方ごとに1ノートずつ作る（gist.tsv の1行 → 「要点」と「手がかり」の2ノート）。
+# 裏面は、答えの枠の下に、遺産のカードと同じスライド（templates/back.html）を build.py がつなぐ。
+# key・deck_id・model_id は変えない（変えると学習の記録が切れる）。fields と templates は末尾にだけ足す。
+key = "whg"
+deck_id = 1765708801
+model_id = 1765708802
+deck_name = "世界遺産（要点・試作）"
+model_name = "世界遺産の要点（試作）"
+output = "wh-gist.apkg"
+preview = "preview-wh-gist.html"
+back = "back_gist.html"
+fields = [
+  "GID", "Way", "GistOn", "ClueOn", "NameMark", "Short", "Place", "What", "Why", "Keys",
+  "Clue1", "Clue2", "Clue3",
+  "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
+  "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
+  "Points", "Components", "Photos",
+]
+
+[[templates]]
+name = "要点"             # 登録名 → どこ・何・なぜ
+front = "front_gist.html"
+deck = "要点"
+deck_id = 1765708811
+
+[[templates]]
+name = "手がかり"         # 登録の理由などの説明 → 遺産（通称でよい）
+front = "front_clue.html"
+deck = "手がかり"
+deck_id = 1765708812
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "wh-gist"
+order = 2.5
+lead = "世界遺産の名前を丸ごと覚える代わりに、中身を答える問い方の試作（日本の26件）。「要点」は登録名を見て「どこ・何・なぜ」を答え、「手がかり」は登録の理由などの説明から遺産を当てます。"
+status = "試作です。要点と手がかりは、世界遺産デッキのデータをもとにした AI の下書きで、公式テキストと照らし合わせていません。"
+mode = "quiz"
+group = "Way"
+search = ["Name", "Short", "Place"]

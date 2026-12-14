@@ -49,6 +49,7 @@ Anki で開くと取り込めます（画像も入っています）。
 
 - world-heritage.apkg: 世界遺産（写真→登録名、構成資産→登録名）
 - wh-kentei2.apkg: 世界遺産検定2級（検定の形式の4択。裏面は遺産のスライドで、根拠の箇所に色が付く）
+- wh-gist.apkg: 世界遺産の要点（試作。日本の26件。登録名→どこ・何・なぜ、手がかり→遺産）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - elements.apkg: 元素（記号→名前、名前→記号、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、名前→都道府県、難読地名→読み）
@@ -65,7 +66,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/hazmat.apkg \
+gh release create "$tag" build/world-heritage.apkg build/wh-kentei2.apkg build/wh-gist.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/hazmat.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

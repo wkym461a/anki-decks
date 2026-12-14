@@ -219,6 +219,36 @@ def main():
     exam_config["back_html"] += config["back_html"]
     deck.build(exam_config, exam.notes(exam.read_questions(DECK_DIR / "questions.txt"), slides))
 
+    # 要点の試作（別の .apkg）。遺産1件から「要点」と「手がかり」の2ノートを作る。裏面は答えの枠の下に同じスライド
+    gist_config = deck.load_config(DECK_DIR, "gist.toml")
+    gist_config["back_html"] += config["back_html"]
+    deck.build(gist_config, gist_notes(data.read_tsv(DECK_DIR / "gist.tsv"), slides))
+
+
+def gist_notes(rows, slides):
+    """gist.tsv の1行から、問い方ごとのノートを作る（「要点」をまとめて先に、「手がかり」を後に並べる）。"""
+    notes = []
+    for way, flag in (("要点", "GistOn"), ("手がかり", "ClueOn")):
+        for r in rows:
+            sid = r["site_id"]
+            if sid not in slides:
+                raise ValueError(f"gist.tsv: sites.tsv に無い遺産 {sid}")
+            slide = slides[sid]
+            name, short = slide["fields"]["Name"], r["short"]
+            for k in ("clue1", "clue2", "clue3"):
+                if short in r[k]:
+                    raise ValueError(f"gist.tsv {sid}: 手がかりに答えの語（{short}）が入っている: {r[k]}")
+            # 登録名の中の通称に印を付ける（通称が登録名の一部でないときは、名前はそのまま）
+            mark = name.replace(short, f'<b class="g-core">{short}</b>', 1)
+            keys = "".join(f"<span>{html.escape(k.strip())}</span>" for k in r["keys"].split(";") if k.strip())
+            fields = dict(slide["fields"], GID=f"{sid}-{flag}", Way=way, NameMark=mark, Short=short,
+                          Place=r["place"], What=r["what"], Why=r["why"], Keys=keys,
+                          Clue1=r["clue1"], Clue2=r["clue2"], Clue3=r["clue3"])
+            fields[flag] = "1"
+            notes.append({"id": f"{sid}:{flag}", "fields": fields, "tags": slide["tags"] + [way],
+                          "media": slide["media"], "site": slide["site"], "warn": "要点と手がかりが未確認"})
+    return notes
+
 
 if __name__ == "__main__":
     main()
