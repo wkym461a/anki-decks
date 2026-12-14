@@ -2,7 +2,8 @@
 
 - 遺産用: 国を薄く塗り、位置に点を打つ。隅に世界全体の小さい図を入れる。
 - 国用: 広域図（隅に世界全体の小さい図）と、拡大図（首都の位置の印付き）。広域図は、国名ありと国名なし（問いの面用）の2枚。
-  小さな島国は、広域図で島々を赤い輪でまとめて囲み、まわりの小さい国・地域を点線の輪で示す。
+  小さくて形が分からない国は、広域図に拡大した窓を付ける。塗っただけでは見えない島や極小国は赤い輪で囲む。
+  小さな島国は、答えの面でまわりの小さい国・地域を点線の輪と名前で示す。
   どちらにも、隣接国（色を少し濃くする）、海・湖・川・山の名前を、重ならない範囲で描き入れる。島国は拡大図だけだと周りに何もなく位置が分からないため、
   広域図は目印が2つ以上入るまで視野を広げる。
 
@@ -23,7 +24,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager as fm  # noqa: E402
 from shapely.affinity import translate  # noqa: E402
 from shapely.geometry import MultiPolygon, box  # noqa: E402
-from shapely.ops import transform  # noqa: E402
+from shapely.ops import transform, unary_union  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 NE_DIR = ROOT / "cache" / "ne50"
@@ -264,7 +265,7 @@ def _inset_world(fig, rect, lon, lat, highlight=None):
         _wrapped(row.geometry).plot(ax=ax, facecolor=TARGET, edgecolor="none", aspect=None, zorder=3)
         main = max(_parts(row.geometry.iloc[0]), key=lambda g: g.area)
         bx0, by0, bx1, by1 = main.bounds
-        small = (bx1 - bx0) < 14 and (by1 - by0) < 14
+        small = (bx1 - bx0) < 8 and (by1 - by0) < 8  # 世界図は1度が約1ピクセル
     wlon = ((lon + 180) % 360) - 180
     ax.set_xlim(wlon - 180, wlon + 180)
     ax.set_ylim(-90, 90)
@@ -446,8 +447,9 @@ def _in_view(gdf, view, ref_x=None):
     """視野にかかる行だけを取り出し、視野で切り取った形（clip 列）を付ける。"""
     if ref_x is not None:
         gdf = gdf.assign(geometry=gdf.geometry.apply(lambda g: shift_lon(g, ref_x)))
-        # 経度をそろえるときに裂けた川は除く（頂点ごとに動かすので、切れ目をまたぐ川は視野を横切る直線になる）
-        gdf = _keep(gdf, [not ("Line" in g.geom_type and g.bounds[2] - g.bounds[0] > 180) for g in gdf.geometry])
+        # 経度をそろえるときに裂けた形は除く（頂点ごとに動かすので、切れ目をまたぐ川は視野を横切る直線になり、
+        # 切れ目をまたぐ海は視野の全体を覆って、関係のない海の名前が対象の国の上に出る）
+        gdf = _keep(gdf, [g.bounds[2] - g.bounds[0] <= (180 if "Line" in g.geom_type else 300) for g in gdf.geometry])
     hit = gdf[gdf.geometry.intersects(view)].copy()
     clips = []
     for g in hit.geometry:
@@ -653,15 +655,98 @@ def _prepare_country(code):
     return zoom, full, main, plot_gdf, (zoom.centroid.x if shifted else None)
 
 
-def _draw_country(ax, plot_gdf, full, main, extent, marker_ratio, marker_size):
+SMALL_PX = 12               # 島や国土の差し渡しがこれより小さいと、塗っただけでは見えないので赤い輪で囲む
+MAGNIFY_PX = 36             # 主な部分の差し渡しがこれより小さいと、形が分からないので拡大した窓を付ける
+MAGNIFY_SIZE = 0.30         # 拡大した窓の横幅（図の横幅に対する割合）。窓は正方形
+
+
+def _px_per_deg(ax):
+    ax.apply_aspect()
+    (ax0, ay0), (ax1, ay1) = ax.transData.transform([(0, 0), (1, 1)])
+    return ax1 - ax0, ay1 - ay0
+
+
+def _size_px(ax, geom):
+    dx, dy = _px_per_deg(ax)
+    x0, y0, x1, y1 = geom.bounds
+    return max((x1 - x0) * dx, (y1 - y0) * dy)
+
+
+def _draw_country(ax, plot_gdf, full):
     plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
     gpd.GeoSeries([full]).plot(ax=ax, facecolor=TARGET, edgecolor=TARGET_EDGE, linewidth=0.8, zorder=3, aspect=None)
-    # 塗っただけでは見えない小さい国にだけ丸印を重ねる（大きい国に打つと国土の邪魔になる）
-    x0, x1, y0, y1 = extent
+
+
+def _mark_small(ax, full, lab=None, skip=None):
+    """塗っただけでは見えない小さい部分（島や極小国）だけを、赤い輪で囲む。形が見えている部分と、そのすぐそばの小島には付けない。
+
+    skip は拡大した窓が示す範囲。その中の部分は、範囲を示す四角が目印になるので輪で囲まない。
+    """
+    parts = _parts(full)
+    seen = [q for q in parts if _size_px(ax, q) >= SMALL_PX]
+    reach = 30 / _px_per_deg(ax)[0]  # 形が見えている部分のすぐそばの小島は、どの国のものか分かるので囲まない
+    small = [q for q in parts if _size_px(ax, q) < SMALL_PX
+             and not (skip is not None and q.within(skip))
+             and not any(q.distance(v) < reach for v in seen)]
+    if not small:
+        return
+    halo = unary_union(small).buffer(9 / _px_per_deg(ax)[0])
+    gpd.GeoSeries([halo]).plot(ax=ax, facecolor=TARGET, alpha=0.22, edgecolor="none", aspect=None, zorder=2.5)
+    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color=TARGET, linewidth=1.3, aspect=None, zorder=2.6)
+    if lab is not None:  # 赤い輪の上には文字を置かない
+        for hp in _parts(halo):
+            lab.boxes.append(tuple(ax.transData.transform(hp.bounds[:2])) + tuple(ax.transData.transform(hp.bounds[2:])))
+
+
+def _magnifier(fig, ax, plot_gdf, code, full, main, world_rect, lab):
+    """主な部分が小さくて形が分からない国に、拡大した窓を付ける（まわりの形が見える視野のまま、国の形も見せる）。
+
+    窓は、隅の世界図と対角の隅に置く。拡大する範囲は、主な部分とその近くの島。
+    拡大した範囲を示す四角が目印になる大きさなら、その範囲を返す（_mark_small の skip に渡す）。
+    """
+    if _size_px(ax, main) >= MAGNIFY_PX:
+        return None
+    dx = _px_per_deg(ax)[0]
+    side = MAGNIFY_SIZE * FIG_W * DPI
     mx0, my0, mx1, my1 = main.bounds
-    if (mx1 - mx0) < (x1 - x0) * marker_ratio and (my1 - my0) < (y1 - y0) * marker_ratio:
-        ax.plot(main.centroid.x, main.centroid.y, marker="o", markersize=marker_size,
-                markerfacecolor=TARGET, markeredgecolor="#fff", markeredgewidth=1.2, zorder=5)
+    d = max(mx1 - mx0, my1 - my0)
+    near = [q for q in _parts(full) if q.distance(main) < d * 2]
+    for group in (near, [main]):
+        bx0, by0, bx1, by1 = unary_union(group).bounds
+        pad = max(bx1 - bx0, by1 - by0) * 0.6
+        x0, x1, y0, y1, stretch = _fit(bx0 - pad, bx1 + pad, by0 - pad, by1 + pad, want=1.0)
+        if side / (x1 - x0) >= dx * 2.5:
+            break
+    if side / (x1 - x0) < dx * 1.8:
+        return None  # ほとんど拡大にならない
+    wl, wb, _ww, _wh = world_rect
+    mw, mh = MAGNIFY_SIZE, MAGNIFY_SIZE * FIG_W / FIG_H
+    rect = (0.015 if wl > 0.5 else 1 - mw - 0.015, 0.02 if wb > 0.5 else 1 - mh - 0.02, mw, mh)
+    axm = fig.add_axes(list(rect))
+    axm.set_xlim(x0, x1)
+    axm.set_ylim(y0, y1)
+    axm.set_aspect(stretch, adjustable="box")
+    axm.set_autoscale_on(False)
+    axm.set_facecolor(SEA)
+    view = box(x0, y0, x1, y1)
+    others = plot_gdf[(plot_gdf[CODE_COL].str.upper() != code.upper()) & plot_gdf.geometry.intersects(view)]
+    if not others.empty:
+        others.plot(ax=axm, facecolor=LAND, edgecolor=BORDER, linewidth=0.6, aspect=None)
+        touch = others[others.geometry.intersects(full.buffer(0.15))]
+        if not touch.empty:
+            touch.plot(ax=axm, facecolor=LAND_NEAR, edgecolor=BORDER, linewidth=0.6, aspect=None)
+    gpd.GeoSeries([full]).plot(ax=axm, facecolor=TARGET, edgecolor=TARGET_EDGE, linewidth=0.8, aspect=None, zorder=3)
+    axm.set_xticks([])
+    axm.set_yticks([])
+    axm.set_xlabel("")
+    axm.set_ylabel("")
+    for sp in axm.spines.values():
+        sp.set_edgecolor(TARGET)
+        sp.set_linewidth(1.2)
+    ax.indicate_inset([x0, y0, x1 - x0, y1 - y0], inset_ax=axm, edgecolor=TARGET, alpha=0.9, linewidth=1.0)
+    w, h = fig.get_size_inches() * fig.dpi
+    lab.boxes.append((rect[0] * w - 4, rect[1] * h - 4, (rect[0] + mw) * w + 4, (rect[1] + mh) * h + 4))
+    return box(x0, y0, x1, y1) if (x1 - x0) * dx >= 14 else None
 
 
 def render_country_zoom(code, out_path, capital=None, names_ja=None):
@@ -682,8 +767,9 @@ def render_country_zoom(code, out_path, capital=None, names_ja=None):
         x0, x1 = min(x0, clon - 1.5), max(x1, clon + 1.5)
         y0, y1 = min(y0, clat - 1.5), max(y1, clat + 1.5)
     fig, ax, extent = _figure(x0, x1, y0, y1)
-    _draw_country(ax, plot_gdf, full, main, extent, 0.05, 10)
+    _draw_country(ax, plot_gdf, full)
     lab = _Labeler(fig, ax)
+    _mark_small(ax, full, lab)
     if capital:
         ax.plot(clon, clat, marker="o", markersize=9, markerfacecolor="#fff",
                 markeredgecolor="#222", markeredgewidth=1.4, zorder=10)
@@ -739,10 +825,10 @@ def _island_setup(code):
     return full, plot_gdf, cx, (cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2)
 
 
-def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
-    """小さな島国: 持っている島々を赤い輪でまとめて囲み、まわりの小さい国・地域を点線の輪で示す。
+def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja, skip=None):
+    """小さな島国: 小さくて見えない島を赤い輪で囲み、答えの面ではまわりの小さい国・地域を点線の輪と名前で示す。
 
-    names_ja を渡すと、点線の輪に名前を付ける（答えの面）。None なら輪だけ（問いの面）。
+    names_ja が None なら問いの面。対象の国だけを描く。
     ほかの国の離れた島（マルティニークなど）は、国名をかっこに入れて「（フランス）」と書く。
     """
     x0, x1, y0, y1 = extent
@@ -750,12 +836,10 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
     view_area = (x1 - x0) * (y1 - y0)
     inner = box(x0 + (x1 - x0) * 0.01, y0 + (y1 - y0) * 0.01, x1 - (x1 - x0) * 0.01, y1 - (y1 - y0) * 0.01)
     r = (x1 - x0) * 0.013
-    halo = full.buffer(r)
-    gpd.GeoSeries([halo]).plot(ax=ax, facecolor=TARGET, alpha=0.22, edgecolor="none", aspect=None, zorder=2.5)
-    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color=TARGET, linewidth=1.3, aspect=None, zorder=2.6)
     gpd.GeoSeries([full]).plot(ax=ax, facecolor=TARGET, edgecolor=TARGET_EDGE, linewidth=0.6, zorder=3, aspect=None)
-    for hp in _parts(halo):  # 赤い輪の上には文字を置かない
-        lab.boxes.append(tuple(ax.transData.transform(hp.bounds[:2])) + tuple(ax.transData.transform(hp.bounds[2:])))
+    _mark_small(ax, full, lab, skip)
+    if names_ja is None:
+        return  # 問いの面には、ほかの国の輪を描かない（どこに国があるかが手がかりになる）
     small, clips = [], []
     for c, g in zip(plot_gdf[CODE_COL], plot_gdf.geometry):
         c = (c or "").lower()
@@ -809,8 +893,13 @@ def render_country_wide(code, names_ja, out_path, names=True):
         cy = (extent[2] + extent[3]) / 2
         inset = _inset_rect(cx, cy, extent)
         lab = _Labeler(fig, ax, avoid=inset)
-        _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja if names else None)
-        _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, cx, detail=False, labeler=lab, names=names)
+        main = max(_parts(full), key=lambda q: q.area)
+        zoomed = _magnifier(fig, ax, plot_gdf, code, full, main, inset, lab)
+        _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja if names else None, skip=zoomed)
+        lab.block(main.centroid.x, main.centroid.y, 8)
+        # 海や川の経度をそろえるのは、視野が経度180度をまたぐときだけ（そろえると、大きな海の形が裂けることがある）
+        ref_x = cx if extent[0] < -180 or extent[1] > 180 else None
+        _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, ref_x, detail=False, labeler=lab, names=names)
         _inset_world(fig, inset, cx, cy, highlight=code)
         _save(fig, out_path)
         return True
@@ -827,9 +916,10 @@ def render_country_wide(code, names_ja, out_path, names=True):
             break
         width *= 1.8
     fig, ax, extent = _figure(x0, x1, y0, y1)
-    _draw_country(ax, plot_gdf, full, main, extent, 0.08, 7)
+    _draw_country(ax, plot_gdf, full)
     inset = _inset_rect(main.centroid.x, main.centroid.y, extent)
     lab = _Labeler(fig, ax, avoid=inset)
+    _mark_small(ax, full, lab, skip=_magnifier(fig, ax, plot_gdf, code, full, main, inset, lab))
     lab.block(main.centroid.x, main.centroid.y, 6)
     _annotate(fig, ax, plot_gdf, code, names_ja, extent, full, shift_x, detail=False, labeler=lab, names=names)
     _inset_world(fig, inset, main.centroid.x, main.centroid.y, highlight=code)
