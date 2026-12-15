@@ -1,2 +1,4 @@
 /* 消防法危険物デッキだけの見た目 */
 .hz-photo img { max-height: 260px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 6px; }
+/* 構造式の図。幅は図ごとにタグで決める。枠に収まらない大きい図は、縦横比を保ったまま縮める */
+.hz-photo img.hz-figure { height: auto; object-fit: contain; border-radius: 0; }

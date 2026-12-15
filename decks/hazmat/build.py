@@ -53,19 +53,22 @@ def gravity(text):
 
 
 def picture(media, r):
-    """裏面の画像を用意し、(ファイル名, 作者などの1行) を返す。無ければ (None, "")。"""
+    """裏面の画像を用意し、(ファイル名, 作者などの1行, 表示する幅) を返す。無ければ (None, "", None)。
+
+    表示する幅は構造式の図だけ（px）。写真は None で、枠に合わせて表示する。
+    """
     if r.get("figure"):  # 自分で描く構造式（作者の表示は要らない）。写真より先に使う
         name = f'hz_{r["id"]}_figure.png'
-        structures.draw(r["figure"], media.dir / name)
-        return name, ""
+        width = structures.draw(r["figure"], media.dir / name)
+        return name, "", width
     spec = r.get("photo", "")
     if not spec:
-        return None, ""
+        return None, "", None
     crop = r.get("crop", "")
     # 切り抜くときは、切ったあとも細かく見えるように大きい版を取る
     photo = media.ensure(f'hz_{r["id"]}', spec, 1280 if crop else PHOTO_WIDTH)
     if not photo:
-        return None, ""
+        return None, "", None
     credit = media.credit_line(photo) + "（Wikimedia Commons）"
     if crop:
         left, top, right, bottom = (float(v) for v in crop.split(","))
@@ -75,8 +78,8 @@ def picture(media, r):
             part = im.convert("RGB").crop((round(left * w), round(top * h), round(right * w), round(bottom * h)))
             part.thumbnail((PHOTO_WIDTH * 2, PHOTO_WIDTH * 2))
             part.save(media.dir / out, quality=88)
-        return out, credit + "。一部を切り抜き"
-    return photo, credit
+        return out, credit + "。一部を切り抜き", None
+    return photo, credit, None
 
 
 def formula(text):
@@ -99,9 +102,13 @@ def main():
         define, quantities = C4[r["hinmei"]]
         if r["soluble"] and r["soluble"] not in quantities:
             raise ValueError(f'substances.tsv {r["id"]}: {r["hinmei"]} に区分 {r["soluble"]} は無い')
-        photo, credit = picture(media, r)
+        photo, credit, width = picture(media, r)
+        if width:  # 構造式の図は、決めた幅で出す（どの物質でも結合の長さが同じに見えるように）
+            tag = f'<img class="hz-figure" src="{photo}" style="width:{width}px">'
+        else:
+            tag = deck.img(photo) if photo else ""
         fields = {
-            "Photo": deck.img(photo) if photo else "", "PhotoCredit": credit,
+            "Photo": tag, "PhotoCredit": credit,
             "ID": r["id"], "Class": r["class"], "ClassName": CLASS_NAMES[r["class"]],
             "Name": r["name"], "Alias": r["alias"], "Formula": formula(r["formula"]),
             "Hinmei": r["hinmei"], "Soluble": r["soluble"],

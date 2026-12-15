@@ -14,7 +14,8 @@ FONT_SIZE = 19
 HALF_CHAR = 0.19        # 文字1つの幅の半分（結合の長さを 1 として）
 LABEL_RADIUS = 0.33     # 文字のある原子では、結合の線をこれだけ手前で止める
 GAP = 0.17              # 二重結合の2本の線の間隔
-MIN_SIZE = (6.4, 4.2)   # 小さい分子でも、図の大きさはこれより小さくしない（線の太さをそろえるため）
+MARGIN = 0.42           # 図のまわりの余白（文字の高さの半分より少し大きく）
+DPI = 200
 
 
 class Mol:
@@ -311,7 +312,11 @@ def _touch(mol, atom, other, side, exclude):
 
 
 def draw(name, out_path):
-    """STRUCTURES の name の構造式を out_path に描く。"""
+    """STRUCTURES の name の構造式を out_path に描き、カードで表示する幅（px）を返す。
+
+    図は分子の大きさぴったりに切る。表示する幅は画像の半分（細かい画面でもぼやけないよう、倍の細かさで描く）。
+    こうすると、どの物質でも結合1本の長さが同じに見える。
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -321,11 +326,10 @@ def draw(name, out_path):
     # 文字が右や左にはみ出すぶんを見込んで、図の範囲を決める
     left = min(a["x"] - (HALF_CHAR * 2 * (len(_plain(a["label"])) - 1) if a["anchor"] == "r" else 0) for a in mol.atoms)
     right = max(a["x"] + (HALF_CHAR * 2 * (len(_plain(a["label"])) - 1) if a["anchor"] == "l" else 0) for a in mol.atoms)
-    margin = 0.75
-    width = max(right - left + margin * 2, MIN_SIZE[0])
-    height = max(max(ys) - min(ys) + margin * 2, MIN_SIZE[1])
+    width = right - left + MARGIN * 2
+    height = max(ys) - min(ys) + MARGIN * 2
     cx, cy = (left + right) / 2, (min(ys) + max(ys)) / 2
-    fig = plt.figure(figsize=(width * UNIT_INCH, height * UNIT_INCH), dpi=200)
+    fig = plt.figure(figsize=(width * UNIT_INCH, height * UNIT_INCH), dpi=DPI)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(cx - width / 2, cx + width / 2)
     ax.set_ylim(cy - height / 2, cy + height / 2)
@@ -381,6 +385,7 @@ def draw(name, out_path):
             ax.text(a["x"], a["y"], text, ha="center", va="center_baseline", fontsize=FONT_SIZE, color=color)
     fig.savefig(out_path, facecolor="#ffffff")
     plt.close(fig)
+    return round(width * UNIT_INCH * DPI / 2)
 
 
 def _plain(label):
