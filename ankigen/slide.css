@@ -32,7 +32,8 @@
 .s-sub   { margin-top: 6px; color: #4a4f57; }
 .s-sub .tag {
   display: inline-block; padding: 0 8px; margin-right: 6px;
-  border-radius: 999px; background: #ece7db; font-size: 0.85em;
+  border-radius: 0.9em; background: #ece7db; font-size: 0.85em;  /* 999px にしない（国が多くて折り返すと字が角に切れる） */
+  margin-bottom: 4px;
 }
 .s-sub .tag.danger { background: #b3261e; color: #fff; }
 
@@ -112,7 +113,7 @@
 .ans-component .s-comp li.hit { background: var(--ans-bg); border-left: 4px solid var(--ans);
                                 border-radius: 4px; padding: 2px 8px; list-style: none; margin-left: -1.2em; }
 .ans-component .s-comp li.hit .c-name { color: var(--ans); }
-.ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
+.ans-country .s-sub .tag.a-country, .ans-location .s-sub .tag.a-location { background: var(--ans); color: #fff; font-weight: 700; }
 /* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
 .ans-summary .s-row.a-summary {
   background: var(--ans-bg); border-top-color: transparent;
@@ -161,7 +162,8 @@
   --ans: #ffa94d; --ans-bg: #4a3520;
   background: #1d1f23; color: #e6e3dc;
 }
-.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
+.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country,
+.nightMode .ans-location .s-sub .tag.a-location, .night_mode .ans-location .s-sub .tag.a-location { color: #1d1f23; }
 .nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
 .nightMode .s-comp-g, .night_mode .s-comp-g,
 .nightMode .s-comp-fold > summary, .night_mode .s-comp-fold > summary { background: #3d4149; }

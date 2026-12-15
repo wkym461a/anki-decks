@@ -12,6 +12,7 @@ deck.toml の [site]:
     mode   = "slide"         slide: 裏面のスライドを並べる / quiz: 表面（問い）を出し、押すと裏面に替わる
     index  = "{{Name}}"      一覧の1件分の HTML（カードと同じ {{欄}} の書き方）。無ければ group の見出しだけの一覧
     group  = "Region"        この欄の値ごとに見出しを付けてまとめる（無くてよい）
+    group_sort = true        見出しの順に並べる（登録年など。無ければ最初に出てきた順）
     search = ["Name"]        絞り込みの対象にする欄
     name   = "..."           ページの名前（無ければデッキの名前）
     layout = "table"         一覧を表の形に置く（ノートの site.style で場所を決める。元素の周期表用）
@@ -129,6 +130,8 @@ def write_deck(config, notes, stats):
         # 見出しは文字だけで比べる（検定の問題では、欄に根拠の強調のタグが入ることがある）
         group = _text(fields.get(site["group"], "")).strip() if site.get("group") else ""
         groups.setdefault(group, []).append((n, fields))
+    if site.get("group_sort"):  # 見出しの順に並べる（登録年など）。既定は最初に出てきた順
+        groups = dict(sorted(groups.items()))
 
     index, entries = [], []
     for g, (group, members) in enumerate(groups.items()):

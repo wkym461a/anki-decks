@@ -11,24 +11,38 @@ fields = [
   "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
   "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
   "Points", "Components", "Photos",
+  "Prefecture",  # 日本だけにある遺産の都道府県（ほかは空）。「所在地」の答え
+  "Places",      # 答えが2つ以上のときの数（「2か国」「3都道府県」）。1つのときは空
+  "Retired",     # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
 ]
 
+# 2026-12-15 に問いを一新した。それまでの「写真」（写真→登録名）はやめた。型の中の順番を変えないために
+# 場所だけ残す（表面が空になるので、カードは作られない）。写真の表面は git の履歴の front_photo.html。
 [[templates]]
 name = "写真"
-front = "front_photo.html"
-deck = "写真"            # カードは「世界遺産::写真」に入る
-answer = ["name"]        # 裏面で強調する欄（back.html の a-name）。問いの答えにあたるもの
+front = "front_retired.html"
+retired = true
 deck_id = 1764381211
 
+[[templates]]
+name = "所在地"          # 登録名 → 所在国（日本の遺産は都道府県）
+front = "front_location.html"
+deck = "所在地"          # カードは「世界遺産::所在地」に入る
+answer = ["location"]    # 裏面で強調する欄（back.html の a-location）。問いの答えにあたるもの
+deck_id = 1765960011
+
 # 「名前→国・経緯」（deck_id = 1764381212）は 2026-11-30 にやめた。この ID は使い回さない。
-# 「構成資産→登録名」は、構成資産1件が1ノートなので別の型（components.toml）。
+# 「構成資産→登録名」（別の型。key = whc、model_id = 1764381203、deck_id = 1764381213）は 2026-12-15 にやめた。
+# この ID も使い回さない。設定は git の履歴の components.toml。構成資産の一覧（components.tsv）は裏面に出る。
 
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
 [site]
 slug = "world-heritage"
 order = 1
-lead = "世界遺産327件（日本の27件と、世界遺産検定2級の範囲の世界の300件）。写真・地図・登録基準・経緯・要点を、1件1枚のスライドにまとめたもの。"
+lead = "世界遺産327件（日本の27件と、世界遺産検定2級の範囲の世界の300件）。カードは、登録名から所在国（日本の遺産は都道府県）を答える「所在地」。下は登録年ごとの一覧と、写真・地図・登録基準・経緯・要点を1件1枚にまとめたスライド。"
 status = "経緯・要点・構成資産は AI が書いた下書きで、公式テキストと照らし合わせていません。世界の300件は出どころを調べずに書いています。"
 mode = "slide"
 index = '{{Photo}}<span class="ix-name">{{Name}}</span>'
-search = ["Name", "NameEn", "Country", "Category"]
+search = ["Name", "NameEn", "Country", "Prefecture", "Category"]
+group = "YearHead"     # 登録年ごとに見出しを付ける（サイト用の欄。build.py が作る）
+group_sort = true      # 見出しの順に並べる（古い年から）

@@ -19,6 +19,7 @@ fields = [
   "ID", "Name", "NameEn", "Country", "Category", "Year", "Criteria", "Danger",
   "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
   "Points", "Components", "Photos",
+  "Prefecture", "Places",  # 世界遺産デッキの欄（裏面のスライドの back.html が使う）
 ]
 
 [[templates]]

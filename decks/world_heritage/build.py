@@ -106,14 +106,13 @@ def main():
     args = ap.parse_args()
 
     config = deck.load_config(DECK_DIR)
-    comp_config = deck.load_config(DECK_DIR, "components.toml")
     gallery = {}
     for p in data.read_tsv(DECK_DIR / "photos.tsv"):
         gallery.setdefault(p["site_id"], []).append(p)
     names_ja = {r["code"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
-    notes, comp_notes = [], []
+    notes = []
     slides = {}  # 要点のデッキの裏面に使う、遺産ごとのスライドの欄
     components, sources = {}, {}
     for c in data.read_tsv(DECK_DIR / "components.tsv"):
@@ -167,6 +166,14 @@ def main():
         else:
             map_name = ""
 
+        prefs = r.get("prefectures", "")
+        if prefs and codes != ["jp"]:
+            raise ValueError(f"sites.tsv {sid}: prefectures は日本だけにある遺産に書く")
+        if codes == ["jp"] and not prefs:
+            raise ValueError(f"sites.tsv {sid}: 日本の遺産なのに prefectures が空")
+        count = len(prefs.split("・")) if prefs else len(codes)
+        places = f'{count}{"都道府県" if prefs else "か国"}' if count > 1 else ""
+
         warn = []
         if not r["checked"]:
             warn.append("名前・経緯・要点・構成資産が未確認")
@@ -190,28 +197,19 @@ def main():
             "Points": bullets(r.get("points", "")),
             "Components": components_html(r.get("components_note", ""), components.get(sid, [])),
             "Photos": "".join(figures) if len(figures) > 1 else "",
+            # 「所在地」の答え。日本だけにある遺産は都道府県、ほかは国（Country）
+            "Prefecture": prefs,
+            "Places": places,
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
-        on_site = {"fields": {"Photos": "".join(public) if len(public) > 1 else ""}}
+        on_site = {"fields": {"Photos": "".join(public) if len(public) > 1 else "",
+                              "YearHead": f'{r["year"]}年登録'}}
         notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn),
                       "site": on_site})
         slides[sid] = {"fields": fields, "tags": tags, "media": files, "site": on_site,
                        "warn": "" if r["checked"] else "根拠のデータが未確認"}
 
-        # 構成資産1件が1ノートの「構成資産→登録名」。裏面は同じスライドで、一覧を開いてその1件に印を付ける
-        for c in components.get(sid, []):
-            if c.get("quiz") == "0":
-                continue
-            comp_notes.append({
-                "id": f'{sid}:{c["name"]}',
-                "fields": dict(fields, **{
-                    "Component": c["name"], "ComponentPlace": c["place"],
-                    "Components": components_html(r.get("components_note", ""), components[sid], hit=c["name"]),
-                }),
-                "tags": tags + ["構成資産"], "media": files, "warn": "",
-            })
-
-    deck.build(config, notes, extra=[(comp_config, comp_notes)])
+    deck.build(config, notes)
 
     # 要点の試作（別の .apkg）。問い1つが1ノート（どこ・穴埋め・手がかり）。裏面は答えの枠の下に同じスライド
     gist_config = deck.load_config(DECK_DIR, "gist.toml")
