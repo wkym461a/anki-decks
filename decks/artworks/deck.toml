@@ -31,7 +31,7 @@ deck_id = 1765930012
 [site]
 slug = "artworks"
 order = 5
-lead = "有名な美術作品300件（絵画・彫刻・版画など）。ウィキペディアの記事がある言語版の数が多い順に、Wikidata から選んだもの。"
+lead = "有名な絵300件（絵画・壁画・版画・素描）。ウィキペディアの記事がある言語版の数が多い順に、Wikidata から選んだもの。"
 status = "作品名・作者・年・所蔵先は Wikidata の値そのままで、確かめていません。訳語の揺れや、作品ではないものが混ざっていることがあります。"
 mode = "slide"
 index = '{{Image}}<span class="ix-name">{{Name}}</span>'
