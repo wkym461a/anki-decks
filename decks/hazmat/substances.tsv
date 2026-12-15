@@ -15,7 +15,7 @@ c4-diethyl-ether	第4類	ジエチルエーテル	エーテル、エチルエー
 c4-carbon-disulfide	第4類	二硫化炭素		CS₂	特殊引火物			−30℃以下	90℃	46℃	1.3〜50 vol%	1.3	pubchem				
 c4-acetaldehyde	第4類	アセトアルデヒド		CH₃CHO	特殊引火物			−39℃	175℃	21℃	4.0〜60 vol%	0.8	pubchem	Acetaldehyde.jpg			
 c4-propylene-oxide	第4類	酸化プロピレン	プロピレンオキサイド	C₃H₆O	特殊引火物			−37℃	449℃	35℃	2.3〜36 vol%	0.8	pubchem				
-c4-gasoline	第4類	ガソリン	自動車ガソリン		第1石油類	非水溶性液体		−40℃以下	約300℃	40〜220℃	1.4〜7.6 vol%	0.65〜0.75	pubchem	PetrolStation 20220423 065742.jpg	0.345,0,1,1		
+c4-gasoline	第4類	ガソリン	自動車ガソリン		第1石油類	非水溶性液体		−40℃以下	約300℃	40〜220℃	1.4〜7.6 vol%	0.65〜0.75	pubchem	Fuel Dispenser at Lawson by Dia Shoseki (2023).jpg	0.10,0.04,0.60,0.74		
 c4-benzene	第4類	ベンゼン	ベンゾール	C₆H₆	第1石油類	非水溶性液体		−11℃	498℃	80℃	1.2〜7.8 vol%	0.9	pubchem	draw:benzene			
 c4-toluene	第4類	トルエン	トルオール	C₆H₅CH₃	第1石油類	非水溶性液体		4℃	480℃	111℃	1.1〜7.1 vol%	0.9	pubchem	Bottle of Toluene.jpg			
 c4-n-hexane	第4類	n-ヘキサン	ノルマルヘキサン	C₆H₁₄	第1石油類	非水溶性液体		−20℃以下	225℃	69℃	1.1〜7.5 vol%	0.7	pubchem	N-Hexane by Danny S. - 001.JPG			
@@ -31,8 +31,8 @@ c4-methanol	第4類	メタノール	メチルアルコール、木精	CH₃OH	�
 c4-ethanol	第4類	エタノール	エチルアルコール、酒精	C₂H₅OH	アルコール類			13℃	363℃	78℃	3.3〜19 vol%	0.8	pubchem	Sample of Absolute Ethanol.jpg			
 c4-n-propanol	第4類	1-プロパノール	n-プロピルアルコール	C₃H₇OH	アルコール類			23℃	412℃	97℃	2.1〜13.7 vol%	0.8	pubchem	Propanol bottle.jpg			
 c4-isopropanol	第4類	2-プロパノール	イソプロピルアルコール、IPA	(CH₃)₂CHOH	アルコール類			12℃	399℃	82℃	2.0〜12.7 vol%	0.8	pubchem	2-Propanol (Isopropylalkohol) Flasche aus Apotheke heller.jpg			
-c4-kerosene	第4類	灯油	ケロシン		第2石油類	非水溶性液体		40℃以上	約220℃	145〜270℃	1.1〜6.0 vol%	0.8	pubchem	街並 (豊島区池袋本町).jpg			
-c4-diesel	第4類	軽油	ディーゼル油		第2石油類	非水溶性液体		45℃以上	約220℃	170〜370℃	1.0〜6.0 vol%	0.85	pubchem	PetrolStation 20220423 065742.jpg	0,0,0.345,1		
+c4-kerosene	第4類	灯油	ケロシン		第2石油類	非水溶性液体		40℃以上	約220℃	145〜270℃	1.1〜6.0 vol%	0.8	pubchem	Polyethylene tank.jpg			
+c4-diesel	第4類	軽油	ディーゼル油		第2石油類	非水溶性液体		45℃以上	約220℃	170〜370℃	1.0〜6.0 vol%	0.85	pubchem	Fuel Dispenser at Lawson by Dia Shoseki (2023).jpg	0.64,0.04,0.87,0.74		
 c4-xylene	第4類	キシレン	キシロール	C₆H₄(CH₃)₂	第2石油類	非水溶性液体		27〜33℃	463〜528℃	138〜144℃	1.0〜7.0 vol%	0.9	pubchem				
 c4-chlorobenzene	第4類	クロロベンゼン		C₆H₅Cl	第2石油類	非水溶性液体		28℃	593℃	132℃	1.3〜9.6 vol%	1.1	pubchem				
 c4-n-butanol	第4類	1-ブタノール	n-ブチルアルコール	C₄H₉OH	第2石油類	非水溶性液体		37℃（29℃とする資料もある）	343℃	117℃	1.4〜11.2 vol%	0.8	pubchem				
