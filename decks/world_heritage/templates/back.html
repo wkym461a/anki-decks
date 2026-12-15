@@ -1,11 +1,8 @@
 <div class="slide">
   <div class="s-title a-name">{{Name}}</div>
   <div class="s-en">{{NameEn}}</div>
-  <dl class="s-facts s-where">
-    <div class="s-row"><dt>所在地</dt><dd class="s-big">{{#Prefecture}}{{Country}}　<span class="a-location">{{Prefecture}}</span>{{/Prefecture}}{{^Prefecture}}<span class="a-location">{{Country}}</span>{{/Prefecture}}</dd></div>
-  </dl>
   <div class="s-sub">
-    <span class="tag">{{Category}}</span><span class="tag">{{Year}}年登録</span>{{#Danger}}<span class="tag danger">危機遺産</span>{{/Danger}}{{Traits}}
+    <span class="tag">{{Category}}</span>{{#Danger}}<span class="tag danger">危機遺産</span>{{/Danger}}{{Traits}}
   </div>
   <div class="s-figs">
     {{#Photo}}<div class="s-fig photo"><div class="g-main">{{Photo}}</div><div class="g-maincap"></div>{{#Photos}}<div class="s-gal">{{Photos}}</div>{{/Photos}}</div>{{/Photo}}
@@ -36,6 +33,9 @@
   })();
   </script>{{/Photos}}
   <dl class="s-facts">
+    <div class="s-row"><dt>所在地</dt><dd class="s-big">{{#Prefecture}}{{Country}}　<span class="a-location">{{Prefecture}}</span>{{/Prefecture}}{{^Prefecture}}<span class="a-location">{{Country}}</span>{{/Prefecture}}</dd></div>
+    <div class="s-row"><dt>登録年</dt><dd class="s-big">{{Year}}年</dd></div>
+    {{#Extended}}<div class="s-row"><dt>拡大登録</dt><dd class="s-big">{{Extended}}</dd></div>{{/Extended}}
     <div class="s-row"><dt>登録基準</dt><dd class="s-big">{{Criteria}}</dd></div>
     {{#Summary}}<div class="s-row a-summary"><dt>経緯</dt><dd>{{Summary}}</dd></div>{{/Summary}}
     {{#Note}}<div class="s-row"><dt>補足</dt><dd>{{Note}}</dd></div>{{/Note}}

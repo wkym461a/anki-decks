@@ -101,7 +101,11 @@ def source_line(sid, urls):
 
 
 def traits(r, codes, u):
-    """分類の印。[(Anki のタグ, スライドの札の文字)] を返す。ユネスコの公開データと sites.tsv から機械的に決める。"""
+    """分類の印。[(Anki のタグ, スライドに出す文字)] を返す。ユネスコの公開データと sites.tsv から機械的に決める。
+
+    スライドでは、種類を表すもの（トランスバウンダリー・サイトなど）は種別と並ぶ札に、
+    拡大登録は年があるので「拡大登録」の項目になる。
+    """
     out = []
     if len(codes) > 1:
         if not u.get("transboundary"):
@@ -111,7 +115,7 @@ def traits(r, codes, u):
         out.append(("シリアル・ノミネーション", "シリアル・ノミネーション"))
     later = sorted(y for y in set(u.get("dates", [])) if y > r["year"])
     if later:
-        out.append(("拡大登録", f'拡大登録 {"・".join(later)}年'))
+        out.append(("拡大登録", "・".join(f"{y}年" for y in later)))
     # 「最初の12件」「基準(vi)のみ」のような印は付けない（登録年と登録基準を見れば分かる）
     return out
 
@@ -217,7 +221,8 @@ def main():
             # 「所在地」の答え。日本だけにある遺産は都道府県、ほかは国（Country）
             "Prefecture": prefs,
             "Places": places,
-            "Traits": "".join(f'<span class="tag trait">{html.escape(label)}</span>' for _, label in marks),
+            "Traits": "".join(f'<span class="tag">{html.escape(label)}</span>' for t, label in marks if t != "拡大登録"),
+            "Extended": "".join(label for t, label in marks if t == "拡大登録"),
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
         tags += [t for t, _ in marks] + ["危機遺産"] * bool(r["danger"]) + [f'{r["year"]}年登録']

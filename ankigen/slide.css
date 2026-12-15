@@ -36,7 +36,6 @@
   margin-bottom: 4px;
 }
 .s-sub .tag.danger { background: #b3261e; color: #fff; }
-.s-sub .tag.trait { background: transparent; box-shadow: inset 0 0 0 1px #8a8e95; }  /* 分類の印（世界遺産） */
 
 /* 縦長の画面（スマホ）: 写真、地図、文字の順に縦に並べる */
 .s-figs { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
@@ -65,9 +64,6 @@
 .s-fig.flag img { max-width: calc(100% - 2px); max-height: 180px; }
 
 .s-facts { margin: 0; }
-.s-where { margin-top: 8px; }                     /* 題名のすぐ下に置く「所在地」の行（世界遺産） */
-.s-where .s-row { border-top: 0; padding: 0; }
-.s-where .s-big { font-size: 1.1em; line-height: 1.5; }
 .s-row   { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid #ebe7de; }
 .s-row dt { flex: 0 0 5.5em; color: #7b7f86; font-size: 0.85em; padding-top: 0.15em; }
 .s-row dd { flex: 1 1 0; margin: 0; }
