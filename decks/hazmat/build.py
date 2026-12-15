@@ -111,7 +111,7 @@ def main():
             raise ValueError(f'substances.tsv {r["id"]}: {r["hinmei"]} に区分 {r["soluble"]} は無い')
         photo, credit, width = picture(media, r)
         if width:  # 構造式の図は、決めた幅で出す（どの物質でも結合の長さが同じに見えるように）
-            tag = f'<img class="hz-figure" src="{photo}" style="width:{width}px">'
+            tag = f'<img src="{photo}" class="hz-figure" style="width:{width}px">'
         else:
             tag = deck.img(photo) if photo else ""
         fields = {
