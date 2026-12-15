@@ -103,7 +103,9 @@ def copy_assets():
 
 
 def _text(value):
-    return html.unescape(re.sub(r"<[^>]*>", " ", str(value)))
+    # 下付き・上付きのタグは、間を空けずに外す（化学式の「CH<sub>3</sub>OH」を「ch3oh」で探せるように）
+    value = re.sub(r"</?su[bp]>", "", str(value))
+    return html.unescape(re.sub(r"<[^>]*>", " ", value))
 
 
 def _key(fields, names):
