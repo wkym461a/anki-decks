@@ -5,6 +5,7 @@
 原子の位置は、結合の長さを 1 として、30°刻みの向きで手で決めている（外部のライブラリは使わない）。
 """
 import math
+from pathlib import Path
 
 INK = "#22252a"
 COLORS = {"O": "#c0392b", "N": "#2456a6", "S": "#a67c00", "Cl": "#1e8449"}
@@ -16,6 +17,9 @@ LABEL_RADIUS = 0.33     # 文字のある原子では、結合の線をこれだ
 GAP = 0.17              # 二重結合の2本の線の間隔
 MARGIN = 0.42           # 図のまわりの余白（文字の高さの半分より少し大きく）
 DPI = 200
+CAPTION_SIZE = 14       # 図の下に書く名前の字の大きさ
+CAPTION_HALF = 0.2      # その字の高さの半分（結合の長さを 1 として）
+JP_FONT = Path(__file__).resolve().parent.parent.parent / "assets" / "fonts" / "NotoSansCJK-Regular.ttc"
 
 
 class Mol:
@@ -24,6 +28,7 @@ class Mol:
     def __init__(self):
         self.atoms = []   # {"x", "y", "label", "anchor"}
         self.bonds = []   # {"a", "b", "order", "center"}  center は環の中心（環の中の結合だけ）
+        self.captions = []  # (x, y, 文字)。いくつか並べた図で、それぞれの下に書く名前
 
     def atom(self, x, y, label=None, anchor="c"):
         self.atoms.append({"x": x, "y": y, "label": label, "anchor": anchor})
@@ -188,10 +193,12 @@ def isopropanol():
 def xylene():
     """キシレンは、メチル基の付く位置が違う3つ（オルト・メタ・パラ）の総称なので、3つ並べる。"""
     m = Mol()
+    names = ["オルト体（o-）", "メタ体（m-）", "パラ体（p-）"]
     for n, second in enumerate([30, -30, 270]):   # 2つ目のメチル基が付く頂点の向き
         r = m.ring(cx=n * 3.5)
         m.grow(r[0], 90)
         m.grow(r[{30: 5, -30: 4, 270: 3}[second]], second)
+        m.captions.append((n * 3.5, -2.75, names[n]))
     return m
 
 
@@ -326,9 +333,10 @@ def draw(name, out_path):
     # 文字が右や左にはみ出すぶんを見込んで、図の範囲を決める
     left = min(a["x"] - (HALF_CHAR * 2 * (len(_plain(a["label"])) - 1) if a["anchor"] == "r" else 0) for a in mol.atoms)
     right = max(a["x"] + (HALF_CHAR * 2 * (len(_plain(a["label"])) - 1) if a["anchor"] == "l" else 0) for a in mol.atoms)
+    bottom = min(ys + [y - CAPTION_HALF for _, y, _ in mol.captions])
     width = right - left + MARGIN * 2
-    height = max(ys) - min(ys) + MARGIN * 2
-    cx, cy = (left + right) / 2, (min(ys) + max(ys)) / 2
+    height = max(ys) - bottom + MARGIN * 2
+    cx, cy = (left + right) / 2, (bottom + max(ys)) / 2
     fig = plt.figure(figsize=(width * UNIT_INCH, height * UNIT_INCH), dpi=DPI)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(cx - width / 2, cx + width / 2)
@@ -383,6 +391,11 @@ def draw(name, out_path):
             ax.text(a["x"] + HALF_CHAR, a["y"], text, ha="right", va="center_baseline", fontsize=FONT_SIZE, color=color)
         else:
             ax.text(a["x"], a["y"], text, ha="center", va="center_baseline", fontsize=FONT_SIZE, color=color)
+    if mol.captions:
+        from matplotlib.font_manager import FontProperties
+        font = FontProperties(fname=str(JP_FONT), size=CAPTION_SIZE)
+        for x, y, words in mol.captions:
+            ax.text(x, y, words, ha="center", va="center", fontproperties=font, color=INK)
     fig.savefig(out_path, facecolor="#ffffff")
     plt.close(fig)
     return round(width * UNIT_INCH * DPI / 2)
