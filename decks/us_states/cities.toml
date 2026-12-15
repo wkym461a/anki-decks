@@ -1,0 +1,21 @@
+# アメリカの州の「主要都市→州名」のカードの設定。都市1つが1ノート（cities.tsv の1行）。
+# 州のカード（deck.toml）と同じ .apkg に入り、サブデッキ「アメリカの州::主要都市」になる。
+# 裏面は、都市の枠（back_city.html）の下に、州のカードと同じスライドを build.py がつなぐ。
+# key・model_id・deck_id は変えない。fields と templates は末尾にだけ足す。
+key = "uscity"
+model_id = 1765980003
+model_name = "アメリカの主要都市（スライド）"
+back = "back_city.html"
+fields = [
+  "CityID", "City", "CityEn", "CityRank", "CityPop",
+  "CityMap",   # 使っていない（都市の位置の図は MapWide に入れる）
+  "Code", "Name", "NameEn", "Capital", "Region", "MapWide", "MapZoom", "Points", "Source",
+  "Flag", "FlagCredit",
+]
+
+[[templates]]
+name = "主要都市→州名"
+front = "front_city.html"
+deck = "主要都市"        # カードは「アメリカの州::主要都市」に入る
+answer = ["name"]
+deck_id = 1765980012

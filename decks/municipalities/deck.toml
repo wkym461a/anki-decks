@@ -38,6 +38,14 @@ front = "front_retired.html"
 retired = true
 deck_id = 1765440013
 
+# 2026-12-15 に、やめた「名前→都道府県」と同じ問いを、サブデッキ「都道府県」として作り直した。
+[[templates]]
+name = "市町村名→都道府県"
+front = "front_pref.html"
+deck = "都道府県"
+answer = ["pref"]
+deck_id = 1765440014
+
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
 [site]
 slug = "municipalities"
