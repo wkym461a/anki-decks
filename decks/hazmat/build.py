@@ -4,7 +4,6 @@
 
 1物質が1ノート（substances.tsv の1行）。サブデッキは「消防法危険物::第4類::分類」のように、類の下に問い方を置く。
 """
-import math
 import re
 import sys
 from pathlib import Path
@@ -16,6 +15,7 @@ DECK_DIR = Path(__file__).resolve().parent
 from PIL import Image  # noqa: E402
 
 from ankigen import commons, data, deck  # noqa: E402
+import structures  # noqa: E402  （このフォルダの structures.py）
 
 PHOTO_WIDTH = 500
 SOURCE = "品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三"
@@ -54,13 +54,13 @@ def gravity(text):
 
 def picture(media, r):
     """裏面の画像を用意し、(ファイル名, 作者などの1行) を返す。無ければ (None, "")。"""
+    if r.get("figure"):  # 自分で描く構造式（作者の表示は要らない）。写真より先に使う
+        name = f'hz_{r["id"]}_figure.png'
+        structures.draw(r["figure"], media.dir / name)
+        return name, ""
     spec = r.get("photo", "")
     if not spec:
         return None, ""
-    if spec.startswith("draw:"):  # 自分で描く図（作者の表示は要らない）
-        name = f'hz_{r["id"]}_draw.png'
-        DRAWINGS[spec[5:]](media.dir / name)
-        return name, ""
     crop = r.get("crop", "")
     # 切り抜くときは、切ったあとも細かく見えるように大きい版を取る
     photo = media.ensure(f'hz_{r["id"]}', spec, 1280 if crop else PHOTO_WIDTH)
@@ -77,102 +77,6 @@ def picture(media, r):
             part.save(media.dir / out, quality=88)
         return out, credit + "。一部を切り抜き"
     return photo, credit
-
-
-def draw_benzene(out_path):
-    """ベンゼン環（ケクレ構造）。二重結合の内側の線は、両端をとなりの辺にくっつける。"""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    fig = plt.figure(figsize=(3, 3), dpi=200)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-1.3, 1.3)
-    ax.set_ylim(-1.3, 1.3)
-    ax.set_axis_off()
-    pts = [(math.cos(math.radians(90 + 60 * k)), math.sin(math.radians(90 + 60 * k))) for k in range(6)]
-    style = dict(color="#22252a", linewidth=5, solid_capstyle="round")
-    for k in range(6):
-        (x0, y0), (x1, y1) = pts[k], pts[(k + 1) % 6]
-        ax.plot([x0, x1], [y0, y1], **style)
-        if k % 2 == 0:  # 1つおきの辺が二重結合。内側の線は辺に平行で、両端をとなりの辺にくっつける
-            (xp, yp), (xn, yn) = pts[k - 1], pts[(k + 2) % 6]
-            t = 0.2  # となりの辺の上を、頂点からどれだけ進んだ所につけるか
-            ax.plot([x0 + (xp - x0) * t, x1 + (xn - x1) * t],
-                    [y0 + (yp - y0) * t, y1 + (yn - y1) * t], **style)
-    fig.savefig(out_path, facecolor="#ffffff")
-    plt.close(fig)
-
-
-INK, OXYGEN = "#22252a", "#c0392b"
-# 原子団の文字と、結合が出る原子（C や O）の中心から見た左右の幅。CH3 などは C を結合の位置に置く
-GROUPS = {
-    "CH3": (r"$\mathrm{CH_3}$", 0.14, 0.50), "CH2": (r"$\mathrm{CH_2}$", 0.14, 0.50), "CH": (r"$\mathrm{CH}$", 0.14, 0.36),
-    "H3C": (r"$\mathrm{H_3C}$", 0.50, 0.14), "C": (r"$\mathrm{C}$", 0.14, 0.14), "H": (r"$\mathrm{H}$", 0.14, 0.14),
-    "O": (r"$\mathrm{O}$", 0.16, 0.16),
-}
-
-
-def draw_structure(out_path, atoms, bonds, xlim, ylim):
-    """構造式を描く。atoms は (原子団, x, y)、bonds は (原子の番号, 原子の番号, 結合の本数)。"""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    scale = 1.15  # 1目盛りを何インチにするか
-    fig = plt.figure(figsize=((xlim[1] - xlim[0]) * scale, (ylim[1] - ylim[0]) * scale), dpi=200)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(*xlim)
-    ax.set_ylim(*ylim)
-    ax.set_axis_off()
-    half_h, pad = 0.2, 0.07
-
-    def edge(i, dx, dy):
-        """原子 i の中心から (dx, dy) の向きに、文字の枠を出るまでの距離。"""
-        _, left, right = GROUPS[atoms[i][0]]
-        reach = []
-        if dx:
-            reach.append((right if dx > 0 else left) / abs(dx))
-        if dy:
-            reach.append(half_h / abs(dy))
-        return min(reach) + pad
-
-    for i, j, order in bonds:
-        (_, x0, y0), (_, x1, y1) = atoms[i], atoms[j]
-        length = math.hypot(x1 - x0, y1 - y0)
-        dx, dy = (x1 - x0) / length, (y1 - y0) / length
-        s0, s1 = edge(i, dx, dy), length - edge(j, -dx, -dy)
-        for off in ([0] if order == 1 else [-0.065, 0.065]):  # 二重結合は2本を平行に引く
-            ox, oy = -dy * off, dx * off
-            ax.plot([x0 + dx * s0 + ox, x0 + dx * s1 + ox], [y0 + dy * s0 + oy, y0 + dy * s1 + oy],
-                    color=INK, linewidth=4, solid_capstyle="round")
-    for name, x, y in atoms:
-        text, left, _ = GROUPS[name]
-        ax.text(x - left, y - 0.01, text, ha="left", va="center", fontsize=26, color=OXYGEN if name == "O" else INK)
-    fig.savefig(out_path, facecolor="#ffffff")
-    plt.close(fig)
-
-
-def draw_diethyl_ether(out_path):
-    """ジエチルエーテル: CH3－CH2－O－CH2－CH3。左のエチル基は H3C と書いて、C を酸素の側に向ける。"""
-    atoms = [("H3C", 0, 0), ("CH2", 0.75, 0), ("O", 1.95, 0), ("CH2", 2.75, 0), ("CH3", 3.95, 0)]
-    draw_structure(out_path, atoms, [(0, 1, 1), (1, 2, 1), (2, 3, 1), (3, 4, 1)], (-0.75, 4.7), (-0.6, 0.6))
-
-
-def draw_acetaldehyde(out_path):
-    """アセトアルデヒド: CH3－CHO。アルデヒド基の C=O を二重結合で上に出す。"""
-    atoms = [("H3C", 0, 0), ("C", 0.8, 0), ("H", 1.6, 0), ("O", 0.8, 0.85)]
-    draw_structure(out_path, atoms, [(0, 1, 1), (1, 2, 1), (1, 3, 2)], (-0.75, 2.0), (-0.5, 1.3))
-
-
-def draw_propylene_oxide(out_path):
-    """酸化プロピレン: CH と CH2 と O の三角形の環（エポキシド）に、メチル基が付く。"""
-    atoms = [("H3C", 0, 0), ("CH", 0.8, 0), ("CH2", 1.9, 0), ("O", 1.35, 0.9)]
-    draw_structure(out_path, atoms, [(0, 1, 1), (1, 2, 1), (1, 3, 1), (2, 3, 1)], (-0.75, 2.65), (-0.5, 1.35))
-
-
-DRAWINGS = {"benzene": draw_benzene, "diethyl-ether": draw_diethyl_ether, "acetaldehyde": draw_acetaldehyde,
-            "propylene-oxide": draw_propylene_oxide}
 
 
 def formula(text):
