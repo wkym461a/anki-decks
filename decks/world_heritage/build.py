@@ -193,6 +193,8 @@ def main():
         count = len(prefs.split("・")) if prefs else len(codes)
         places = f'{count}{"都道府県" if prefs else "か国"}' if count > 1 else ""
 
+        if not codes and not r.get("location"):
+            raise ValueError(f"sites.tsv {sid}: countries が空なら location に所在地の書き方を入れる")
         marks = traits(r, codes, unesco.get(sid, {}))
 
         warn = []
@@ -204,7 +206,7 @@ def main():
             "ID": sid,
             "Name": r["name_ja"],
             "NameEn": r["name_en"],
-            "Country": "・".join(names_ja.get(c, c.upper()) for c in codes),
+            "Country": "・".join(names_ja.get(c, c.upper()) for c in codes) or r.get("location", ""),
             "Category": r["category"],
             "Year": r["year"],
             "Criteria": r["criteria"],
