@@ -104,29 +104,75 @@ def draw_benzene(out_path):
     plt.close(fig)
 
 
-def draw_diethyl_ether(out_path):
-    """ジエチルエーテルの構造式。原子団を横1列に並べ、結合の線でつなぐ（CH3－CH2－O－CH2－CH3）。"""
+INK, OXYGEN = "#22252a", "#c0392b"
+# 原子団の文字と、結合が出る原子（C や O）の中心から見た左右の幅。CH3 などは C を結合の位置に置く
+GROUPS = {
+    "CH3": (r"$\mathrm{CH_3}$", 0.14, 0.50), "CH2": (r"$\mathrm{CH_2}$", 0.14, 0.50), "CH": (r"$\mathrm{CH}$", 0.14, 0.36),
+    "H3C": (r"$\mathrm{H_3C}$", 0.50, 0.14), "C": (r"$\mathrm{C}$", 0.14, 0.14), "H": (r"$\mathrm{H}$", 0.14, 0.14),
+    "O": (r"$\mathrm{O}$", 0.16, 0.16),
+}
+
+
+def draw_structure(out_path, atoms, bonds, xlim, ylim):
+    """構造式を描く。atoms は (原子団, x, y)、bonds は (原子の番号, 原子の番号, 結合の本数)。"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig = plt.figure(figsize=(6, 1.6), dpi=200)
+    scale = 1.15  # 1目盛りを何インチにするか
+    fig = plt.figure(figsize=((xlim[1] - xlim[0]) * scale, (ylim[1] - ylim[0]) * scale), dpi=200)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(-0.6, 4.6)
-    ax.set_ylim(-0.7, 0.7)
+    ax.set_xlim(*xlim)
+    ax.set_ylim(*ylim)
     ax.set_axis_off()
-    groups = [(r"$\mathrm{CH_3}$", 0.31), (r"$\mathrm{CH_2}$", 0.31), (r"$\mathrm{O}$", 0.17),
-              (r"$\mathrm{CH_2}$", 0.31), (r"$\mathrm{CH_3}$", 0.31)]  # 文字と、その幅の半分
-    for k, (t, half) in enumerate(groups):
-        ax.text(k, 0, t, ha="center", va="center", fontsize=26, color="#c0392b" if k == 2 else "#22252a")
-        if k < len(groups) - 1:  # 文字の端どうしを結合の線でつなぐ
-            ax.plot([k + half + 0.06, k + 1 - groups[k + 1][1] - 0.06], [0.02, 0.02],
-                    color="#22252a", linewidth=4, solid_capstyle="round")
+    half_h, pad = 0.2, 0.07
+
+    def edge(i, dx, dy):
+        """原子 i の中心から (dx, dy) の向きに、文字の枠を出るまでの距離。"""
+        _, left, right = GROUPS[atoms[i][0]]
+        reach = []
+        if dx:
+            reach.append((right if dx > 0 else left) / abs(dx))
+        if dy:
+            reach.append(half_h / abs(dy))
+        return min(reach) + pad
+
+    for i, j, order in bonds:
+        (_, x0, y0), (_, x1, y1) = atoms[i], atoms[j]
+        length = math.hypot(x1 - x0, y1 - y0)
+        dx, dy = (x1 - x0) / length, (y1 - y0) / length
+        s0, s1 = edge(i, dx, dy), length - edge(j, -dx, -dy)
+        for off in ([0] if order == 1 else [-0.065, 0.065]):  # 二重結合は2本を平行に引く
+            ox, oy = -dy * off, dx * off
+            ax.plot([x0 + dx * s0 + ox, x0 + dx * s1 + ox], [y0 + dy * s0 + oy, y0 + dy * s1 + oy],
+                    color=INK, linewidth=4, solid_capstyle="round")
+    for name, x, y in atoms:
+        text, left, _ = GROUPS[name]
+        ax.text(x - left, y - 0.01, text, ha="left", va="center", fontsize=26, color=OXYGEN if name == "O" else INK)
     fig.savefig(out_path, facecolor="#ffffff")
     plt.close(fig)
 
 
-DRAWINGS = {"benzene": draw_benzene, "diethyl-ether": draw_diethyl_ether}
+def draw_diethyl_ether(out_path):
+    """ジエチルエーテル: CH3－CH2－O－CH2－CH3。左のエチル基は H3C と書いて、C を酸素の側に向ける。"""
+    atoms = [("H3C", 0, 0), ("CH2", 0.75, 0), ("O", 1.95, 0), ("CH2", 2.75, 0), ("CH3", 3.95, 0)]
+    draw_structure(out_path, atoms, [(0, 1, 1), (1, 2, 1), (2, 3, 1), (3, 4, 1)], (-0.75, 4.7), (-0.6, 0.6))
+
+
+def draw_acetaldehyde(out_path):
+    """アセトアルデヒド: CH3－CHO。アルデヒド基の C=O を二重結合で上に出す。"""
+    atoms = [("H3C", 0, 0), ("C", 0.8, 0), ("H", 1.6, 0), ("O", 0.8, 0.85)]
+    draw_structure(out_path, atoms, [(0, 1, 1), (1, 2, 1), (1, 3, 2)], (-0.75, 2.0), (-0.5, 1.3))
+
+
+def draw_propylene_oxide(out_path):
+    """酸化プロピレン: CH と CH2 と O の三角形の環（エポキシド）に、メチル基が付く。"""
+    atoms = [("H3C", 0, 0), ("CH", 0.8, 0), ("CH2", 1.9, 0), ("O", 1.35, 0.9)]
+    draw_structure(out_path, atoms, [(0, 1, 1), (1, 2, 1), (1, 3, 1), (2, 3, 1)], (-0.75, 2.65), (-0.5, 1.35))
+
+
+DRAWINGS = {"benzene": draw_benzene, "diethyl-ether": draw_diethyl_ether, "acetaldehyde": draw_acetaldehyde,
+            "propylene-oxide": draw_propylene_oxide}
 
 
 def formula(text):
