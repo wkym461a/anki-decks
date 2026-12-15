@@ -1,0 +1,63 @@
+"""消防法の危険物デッキを作る。
+
+    .venv/bin/python decks/hazmat/build.py
+
+1物質が1ノート（substances.tsv の1行）。サブデッキは「消防法危険物::第4類::分類」のように、類の下に問い方を置く。
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+DECK_DIR = Path(__file__).resolve().parent
+
+from ankigen import data, deck  # noqa: E402
+
+SOURCE = "品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三"
+CLASS_NAMES = {"第4類": "引火性液体"}
+# 第4類の品名: (定義, {区分: 指定数量})。区分の無い品名は "" が鍵
+C4 = {
+    "特殊引火物": ("発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下", {"": "50 L"}),
+    "第1石油類": ("引火点が21℃未満", {"非水溶性液体": "200 L", "水溶性液体": "400 L"}),
+    "アルコール類": ("炭素数が1〜3の飽和1価アルコール", {"": "400 L"}),
+    "第2石油類": ("引火点が21℃以上70℃未満", {"非水溶性液体": "1,000 L", "水溶性液体": "2,000 L"}),
+    "第3石油類": ("引火点が70℃以上200℃未満", {"非水溶性液体": "2,000 L", "水溶性液体": "4,000 L"}),
+    "第4石油類": ("引火点が200℃以上250℃未満", {"": "6,000 L"}),
+    "動植物油類": ("動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満", {"": "10,000 L"}),
+}
+
+
+def formula(text):
+    """下付きの数字（₂ など）を <sub> にする。下付きの字が無いフォントの端末で、□ になるのを防ぐ。"""
+    return re.sub(r"[₀-₉]+", lambda m: "<sub>" + "".join(str(ord(c) - 0x2080) for c in m.group()) + "</sub>", text)
+
+
+def bullets(text):
+    items = [t.strip() for t in text.split("<br>") if t.strip()]
+    return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
+
+
+def main():
+    config = deck.load_config(DECK_DIR)
+    notes = []
+    for r in data.read_tsv(DECK_DIR / "substances.tsv"):
+        if r["class"] != "第4類":
+            raise ValueError(f'substances.tsv {r["id"]}: まだ第4類だけ（{r["class"]}）')
+        define, quantities = C4[r["hinmei"]]
+        if r["soluble"] and r["soluble"] not in quantities:
+            raise ValueError(f'substances.tsv {r["id"]}: {r["hinmei"]} に区分 {r["soluble"]} は無い')
+        fields = {
+            "ID": r["id"], "Class": r["class"], "ClassName": CLASS_NAMES[r["class"]],
+            "Name": r["name"], "Alias": r["alias"], "Formula": formula(r["formula"]),
+            "Hinmei": r["hinmei"], "Soluble": r["soluble"],
+            "Quantity": quantities.get(r["soluble"], ""),  # 区分のある品名で区分が空（未確認）なら、出さない
+            "Define": define, "Points": bullets(r.get("points", "")), "Source": SOURCE, "C4": "1",
+        }
+        notes.append({"id": r["id"], "fields": fields, "tags": [r["class"], f'品名::{r["hinmei"]}'],
+                      "media": [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
+    deck.build(config, notes)
+
+
+if __name__ == "__main__":
+    main()

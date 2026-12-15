@@ -103,7 +103,7 @@
 /* ---- 答えの強調 ----
    裏面はどの問い方でも同じスライドなので、問いの答えにあたる欄だけ色を付ける。
    問い方ごとの枠（ans-◯◯。deck.toml の answer）の中で、対応する欄（a-◯◯）に効く。 */
-.ans-name .a-name, .ans-capital .a-capital, .ans-location .a-location {
+.ans-name .a-name, .ans-capital .a-capital, .ans-location .a-location, .ans-hinmei .a-hinmei {
   color: var(--ans);
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%);  /* 下半分に蛍光ペン風の下地 */
   display: inline; padding: 0 2px;

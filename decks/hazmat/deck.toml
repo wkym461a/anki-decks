@@ -1,0 +1,36 @@
+# 消防法の危険物デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+# 2026-12-15 に削除した「危険物取扱者」デッキ（key = hazmat-substance・hazmat-qa、ID は 17658432xx）とは別のデッキ。
+# その ID は使い回さない。
+key = "fsa-hazmat"
+deck_id = 1766010001
+model_id = 1766010002
+deck_name = "消防法危険物"
+model_name = "消防法危険物の物質（スライド）"
+output = "hazmat.apkg"
+back = "back.html"
+fields = [
+  "ID", "Class", "ClassName", "Name", "Alias", "Formula", "Hinmei", "Soluble", "Quantity", "Define",
+  "Points", "Source",
+  "C4",   # 第4類の物質なら 1（第4類の問い方のカードだけを作るために使う）
+]
+
+# サブデッキは「消防法危険物::第4類::分類」のように、類の下に問い方を置く。
+# ほかの類を足すときは、C1 などの欄と、その類の問い方（deck = "第1類::…"）を末尾に足す。
+[[templates]]
+name = "第4類 物質名→品名"
+front = "front_c4_hinmei.html"
+deck = "第4類::分類"
+answer = ["hinmei"]      # 裏面で強調する欄（back.html の a-hinmei）
+deck_id = 1766010011
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "hazmat"
+order = 6
+lead = "消防法の危険物の物質。今は第4類（引火性液体）の52物質で、物質名から品名（特殊引火物、第1石油類など）を答えます。"
+status = "物質の選び方と品名は AI の下書きで、試験のテキストとは照らし合わせていません。第4類は性質で決まる区分なので、当てはまる物質をすべて載せているわけではありません。"
+mode = "slide"
+group = "Hinmei"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "Alias", "Formula", "Hinmei"]

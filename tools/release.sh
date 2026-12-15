@@ -38,6 +38,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/elements/build.py
 .venv/bin/python decks/municipalities/build.py
 .venv/bin/python decks/artworks/build.py
+.venv/bin/python decks/hazmat/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -53,6 +54,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - us-states.apkg: アメリカの州（50州。地図→州名、主要都市→州名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、市町村名→都道府県）
+- hazmat.apkg: 消防法危険物（第4類の52物質。物質名→品名）
 - artworks.apkg: 美術作品（有名な300件。画像→作品名、画像→作者）
 
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
@@ -66,7 +68,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

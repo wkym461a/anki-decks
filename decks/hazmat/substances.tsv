@@ -1,0 +1,60 @@
+# 消防法の危険物の物質（正本）。直すのはこのファイル。1行が1ノート。
+# id がカードの ID。変えない（変えると学習の記録が切れる）。先頭の c4- は第4類。
+# class: 類（今は第4類だけ。ほかの類を足すときは行を足し、deck.toml にその類のサブデッキを足す）
+# hinmei: 品名（「分類」の答え）。soluble: 指定数量の区分（非水溶性液体／水溶性液体。区分の無い品名と、確かめていない物質は空）
+# 指定数量と品名の定義は build.py が品名と区分から決める。
+# points: 覚えておきたいこと（<br> 区切りの箇条書き。まだ空）
+# 物質の選び方と品名は AI の下書きで、試験のテキストとは照らし合わせていない。確かめた行は checked に日付を入れる。
+id	class	name	alias	formula	hinmei	soluble	points	checked
+c4-diethyl-ether	第4類	ジエチルエーテル	エーテル、エチルエーテル	C₂H₅OC₂H₅	特殊引火物			
+c4-carbon-disulfide	第4類	二硫化炭素		CS₂	特殊引火物			
+c4-acetaldehyde	第4類	アセトアルデヒド		CH₃CHO	特殊引火物			
+c4-propylene-oxide	第4類	酸化プロピレン	プロピレンオキサイド	C₃H₆O	特殊引火物			
+c4-gasoline	第4類	ガソリン	自動車ガソリン		第1石油類	非水溶性液体		
+c4-benzene	第4類	ベンゼン	ベンゾール	C₆H₆	第1石油類	非水溶性液体		
+c4-toluene	第4類	トルエン	トルオール	C₆H₅CH₃	第1石油類	非水溶性液体		
+c4-n-hexane	第4類	n-ヘキサン	ノルマルヘキサン	C₆H₁₄	第1石油類	非水溶性液体		
+c4-ethyl-acetate	第4類	酢酸エチル		CH₃COOC₂H₅	第1石油類	非水溶性液体		
+c4-mek	第4類	メチルエチルケトン	エチルメチルケトン、MEK、2-ブタノン	CH₃COC₂H₅	第1石油類	非水溶性液体		
+c4-acetone	第4類	アセトン	ジメチルケトン	CH₃COCH₃	第1石油類	水溶性液体		
+c4-pyridine	第4類	ピリジン		C₅H₅N	第1石油類	水溶性液体		
+c4-diethylamine	第4類	ジエチルアミン		(C₂H₅)₂NH	第1石油類	水溶性液体		
+c4-methyl-acetate	第4類	酢酸メチル		CH₃COOCH₃	第1石油類			
+c4-ethyl-formate	第4類	ギ酸エチル		HCOOC₂H₅	第1石油類			
+c4-acrylonitrile	第4類	アクリロニトリル		CH₂=CHCN	第1石油類			
+c4-methanol	第4類	メタノール	メチルアルコール、木精	CH₃OH	アルコール類			
+c4-ethanol	第4類	エタノール	エチルアルコール、酒精	C₂H₅OH	アルコール類			
+c4-n-propanol	第4類	1-プロパノール	n-プロピルアルコール	C₃H₇OH	アルコール類			
+c4-isopropanol	第4類	2-プロパノール	イソプロピルアルコール、IPA	(CH₃)₂CHOH	アルコール類			
+c4-kerosene	第4類	灯油	ケロシン		第2石油類	非水溶性液体		
+c4-diesel	第4類	軽油	ディーゼル油		第2石油類	非水溶性液体		
+c4-xylene	第4類	キシレン	キシロール	C₆H₄(CH₃)₂	第2石油類	非水溶性液体		
+c4-chlorobenzene	第4類	クロロベンゼン		C₆H₅Cl	第2石油類	非水溶性液体		
+c4-n-butanol	第4類	1-ブタノール	n-ブチルアルコール	C₄H₉OH	第2石油類	非水溶性液体		
+c4-styrene	第4類	スチレン	スチレンモノマー	C₆H₅CH=CH₂	第2石油類	非水溶性液体		
+c4-turpentine	第4類	テレピン油			第2石油類	非水溶性液体		
+c4-acetic-acid	第4類	酢酸	氷酢酸	CH₃COOH	第2石油類	水溶性液体		
+c4-acrylic-acid	第4類	アクリル酸		CH₂=CHCOOH	第2石油類	水溶性液体		
+c4-propionic-acid	第4類	プロピオン酸		C₂H₅COOH	第2石油類	水溶性液体		
+c4-heavy-oil	第4類	重油			第3石油類	非水溶性液体		
+c4-creosote	第4類	クレオソート油			第3石油類	非水溶性液体		
+c4-aniline	第4類	アニリン		C₆H₅NH₂	第3石油類	非水溶性液体		
+c4-nitrobenzene	第4類	ニトロベンゼン	ニトロベンゾール	C₆H₅NO₂	第3石油類	非水溶性液体		
+c4-ethylene-glycol	第4類	エチレングリコール		C₂H₄(OH)₂	第3石油類	水溶性液体		
+c4-glycerin	第4類	グリセリン	グリセロール	C₃H₅(OH)₃	第3石油類	水溶性液体		
+c4-gear-oil	第4類	ギヤー油			第4石油類			
+c4-cylinder-oil	第4類	シリンダー油			第4石油類			
+c4-turbine-oil	第4類	タービン油			第4石油類			
+c4-machine-oil	第4類	マシン油			第4石油類			
+c4-motor-oil	第4類	モーター油			第4石油類			
+c4-dop	第4類	フタル酸ジオクチル	DOP（可塑剤）		第4石油類			
+c4-linseed-oil	第4類	アマニ油			動植物油類			
+c4-tung-oil	第4類	キリ油			動植物油類			
+c4-rapeseed-oil	第4類	ナタネ油			動植物油類			
+c4-sesame-oil	第4類	ゴマ油			動植物油類			
+c4-cottonseed-oil	第4類	綿実油			動植物油類			
+c4-coconut-oil	第4類	ヤシ油			動植物油類			
+c4-olive-oil	第4類	オリーブ油			動植物油類			
+c4-castor-oil	第4類	ヒマシ油			動植物油類			
+c4-peanut-oil	第4類	落花生油			動植物油類			
+c4-camellia-oil	第4類	ツバキ油			動植物油類			

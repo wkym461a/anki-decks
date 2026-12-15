@@ -1,0 +1,11 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en">{{Formula}}{{#Alias}}{{#Formula}}　{{/Formula}}別名: {{Alias}}{{/Alias}}</div>
+  <div class="s-sub"><span class="tag">{{Class}}（{{ClassName}}）</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">{{Hinmei}}</span>{{#Soluble}}（{{Soluble}}）{{/Soluble}}<div class="s-small">{{Define}}</div></dd></div>
+    {{#Quantity}}<div class="s-row"><dt>指定数量</dt><dd class="s-big">{{Quantity}}</dd></div>{{/Quantity}}
+  </dl>
+  {{#Points}}<div class="s-notes"><div class="s-notes-h">覚えておきたいこと</div>{{Points}}</div>{{/Points}}
+  <div class="s-foot">{{Source}}</div>
+</div>
