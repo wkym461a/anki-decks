@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
 
-from ankigen import data, deck  # noqa: E402
+from ankigen import commons, data, deck  # noqa: E402
 
+PHOTO_WIDTH = 500
 SOURCE = "品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三"
 CLASS_NAMES = {"第4類": "引火性液体"}
 # 第4類の品名: (定義, {区分: 指定数量})。区分の無い品名は "" が鍵
@@ -60,6 +61,7 @@ def bullets(text):
 
 def main():
     config = deck.load_config(DECK_DIR)
+    media = commons.Media(DECK_DIR)
     notes = []
     for r in data.read_tsv(DECK_DIR / "substances.tsv"):
         if r["class"] != "第4類":
@@ -67,7 +69,9 @@ def main():
         define, quantities = C4[r["hinmei"]]
         if r["soluble"] and r["soluble"] not in quantities:
             raise ValueError(f'substances.tsv {r["id"]}: {r["hinmei"]} に区分 {r["soluble"]} は無い')
+        photo = media.ensure(f'hz_{r["id"]}', r["photo"], PHOTO_WIDTH) if r.get("photo") else None
         fields = {
+            "Photo": deck.img(photo) if photo else "", "PhotoCredit": media.credit_line(photo) if photo else "",
             "ID": r["id"], "Class": r["class"], "ClassName": CLASS_NAMES[r["class"]],
             "Name": r["name"], "Alias": r["alias"], "Formula": formula(r["formula"]),
             "Hinmei": r["hinmei"], "Soluble": r["soluble"],
@@ -77,7 +81,8 @@ def main():
             "Range": r["range"], "Kind": KINDS.get(r["kind"], ""), "ValuesNote": VALUES_NOTE.get(r["values_from"], ""),
         }
         notes.append({"id": r["id"], "fields": fields, "tags": [r["class"], f'品名::{r["hinmei"]}'],
-                      "media": [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
+                      "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
+    media.save()
     deck.build(config, notes)
 
 
