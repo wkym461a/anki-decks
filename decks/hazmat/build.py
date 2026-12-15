@@ -104,7 +104,29 @@ def draw_benzene(out_path):
     plt.close(fig)
 
 
-DRAWINGS = {"benzene": draw_benzene}
+def draw_diethyl_ether(out_path):
+    """ジエチルエーテルの構造式。原子団を横1列に並べ、結合の線でつなぐ（CH3－CH2－O－CH2－CH3）。"""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig = plt.figure(figsize=(6, 1.6), dpi=200)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-0.6, 4.6)
+    ax.set_ylim(-0.7, 0.7)
+    ax.set_axis_off()
+    groups = [(r"$\mathrm{CH_3}$", 0.31), (r"$\mathrm{CH_2}$", 0.31), (r"$\mathrm{O}$", 0.17),
+              (r"$\mathrm{CH_2}$", 0.31), (r"$\mathrm{CH_3}$", 0.31)]  # 文字と、その幅の半分
+    for k, (t, half) in enumerate(groups):
+        ax.text(k, 0, t, ha="center", va="center", fontsize=26, color="#c0392b" if k == 2 else "#22252a")
+        if k < len(groups) - 1:  # 文字の端どうしを結合の線でつなぐ
+            ax.plot([k + half + 0.06, k + 1 - groups[k + 1][1] - 0.06], [0.02, 0.02],
+                    color="#22252a", linewidth=4, solid_capstyle="round")
+    fig.savefig(out_path, facecolor="#ffffff")
+    plt.close(fig)
+
+
+DRAWINGS = {"benzene": draw_benzene, "diethyl-ether": draw_diethyl_ether}
 
 
 def formula(text):
