@@ -28,6 +28,26 @@ C4 = {
 }
 
 
+KINDS = {
+    "乾性油": "乾性油（ヨウ素価が130以上。空気中で固まりやすく、布などにしみ込むと自然発火しやすい）",
+    "半乾性油": "半乾性油（ヨウ素価が100〜130）",
+    "不乾性油": "不乾性油（ヨウ素価が100以下。固まりにくい）",
+}
+VALUES_NOTE = {
+    "pubchem": "数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）",
+    "memory": "数値: AI が書いた未確認の値",
+}
+
+
+def gravity(text):
+    """比重に「水より軽い／重い」を添える。"""
+    nums = [float(n) for n in re.findall(r"\d+\.\d+|\d+", text)]
+    if not nums:
+        return ""
+    side = "水より軽い" if max(nums) < 1 else "水より重い" if min(nums) > 1 else "水とほぼ同じ"
+    return f'{text}<span class="rank">{side}</span>'
+
+
 def formula(text):
     """下付きの数字（₂ など）を <sub> にする。下付きの字が無いフォントの端末で、□ になるのを防ぐ。"""
     return re.sub(r"[₀-₉]+", lambda m: "<sub>" + "".join(str(ord(c) - 0x2080) for c in m.group()) + "</sub>", text)
@@ -53,6 +73,8 @@ def main():
             "Hinmei": r["hinmei"], "Soluble": r["soluble"],
             "Quantity": quantities.get(r["soluble"], ""),  # 区分のある品名で区分が空（未確認）なら、出さない
             "Define": define, "Points": bullets(r.get("points", "")), "Source": SOURCE, "C4": "1",
+            "Flash": r["flash"], "Ignition": r["ignition"], "Boiling": r["boiling"], "Gravity": gravity(r["gravity"]),
+            "Range": r["range"], "Kind": KINDS.get(r["kind"], ""), "ValuesNote": VALUES_NOTE.get(r["values_from"], ""),
         }
         notes.append({"id": r["id"], "fields": fields, "tags": [r["class"], f'品名::{r["hinmei"]}'],
                       "media": [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})

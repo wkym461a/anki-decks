@@ -5,7 +5,19 @@
   <dl class="s-facts">
     <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">{{Hinmei}}</span>{{#Soluble}}（{{Soluble}}）{{/Soluble}}<div class="s-small">{{Define}}</div></dd></div>
     {{#Quantity}}<div class="s-row"><dt>指定数量</dt><dd class="s-big">{{Quantity}}</dd></div>{{/Quantity}}
+    {{#Kind}}<div class="s-row"><dt>油の種類</dt><dd>{{Kind}}</dd></div>{{/Kind}}
   </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      {{#Flash}}<div class="s-row"><dt>引火点</dt><dd class="s-big">{{Flash}}</dd></div>{{/Flash}}
+      {{#Ignition}}<div class="s-row"><dt>発火点</dt><dd>{{Ignition}}</dd></div>{{/Ignition}}
+      {{#Boiling}}<div class="s-row"><dt>沸点</dt><dd>{{Boiling}}</dd></div>{{/Boiling}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#Gravity}}<div class="s-row"><dt>比重</dt><dd>{{Gravity}}</dd></div>{{/Gravity}}
+      {{#Range}}<div class="s-row"><dt>燃焼範囲</dt><dd>{{Range}}</dd></div>{{/Range}}
+    </dl>
+  </div>
   {{#Points}}<div class="s-notes"><div class="s-notes-h">覚えておきたいこと</div>{{Points}}</div>{{/Points}}
-  <div class="s-foot">{{Source}}</div>
+  <div class="s-foot">{{#ValuesNote}}{{ValuesNote}}　{{/ValuesNote}}{{Source}}</div>
 </div>

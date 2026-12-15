@@ -13,6 +13,7 @@ fields = [
   "ID", "Class", "ClassName", "Name", "Alias", "Formula", "Hinmei", "Soluble", "Quantity", "Define",
   "Points", "Source",
   "C4",   # 第4類の物質なら 1（第4類の問い方のカードだけを作るために使う）
+  "Flash", "Ignition", "Boiling", "Gravity", "Range", "Kind", "ValuesNote",
 ]
 
 # サブデッキは「消防法危険物::第4類::分類」のように、類の下に問い方を置く。
@@ -29,7 +30,7 @@ deck_id = 1766010011
 slug = "hazmat"
 order = 6
 lead = "消防法の危険物の物質。今は第4類（引火性液体）の52物質で、物質名から品名（特殊引火物、第1石油類など）を答えます。"
-status = "物質の選び方と品名は AI の下書きで、試験のテキストとは照らし合わせていません。第4類は性質で決まる区分なので、当てはまる物質をすべて載せているわけではありません。"
+status = "物質の選び方・品名・数値（引火点など）は AI の下書きで、試験のテキストとは照らし合わせていません。数値は資料によって少し違います。第4類は性質で決まる区分なので、当てはまる物質をすべて載せているわけではありません。"
 mode = "slide"
 group = "Hinmei"
 index = '<span class="ix-name">{{Name}}</span>'
