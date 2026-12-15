@@ -11,6 +11,7 @@
 - 日本語名が空なら Wikidata の日本語名を仮に入れる。**検定の公式テキストの表記とは
   限らない**ので、確かめたら checked 列に日付を入れる。
 """
+import re
 import argparse
 import json
 import sys
@@ -86,6 +87,10 @@ def load_unesco(refresh=False):
             "lat": f'{point["lat"]:.4f}' if point else "",
             "lon": f'{point["lon"]:.4f}' if point else "",
             "components": components,
+            # 分類の印に使う（build.py の traits）
+            "transboundary": str(x.get("transboundary")).lower() == "true",
+            "count": x.get("components_count") or 0,   # 構成資産の数（0 は不明）
+            "dates": re.findall(r"\d{4}", str(x.get("secondary_dates") or "")),  # 登録と拡大の年
         }
     return out
 

@@ -100,6 +100,25 @@ def source_line(sid, urls):
     return line + ("、" + "、".join(hosts) if hosts else "")
 
 
+def traits(r, codes, u):
+    """分類の印。[(Anki のタグ, スライドの札の文字)] を返す。ユネスコの公開データと sites.tsv から機械的に決める。"""
+    out = []
+    if len(codes) > 1:
+        if not u.get("transboundary"):
+            raise ValueError(f"sites.tsv {r['id']}: 国が複数なのに、ユネスコのデータではトランスバウンダリーでない")
+        out.append(("トランスバウンダリー・サイト", "トランスバウンダリー・サイト"))
+    if u.get("count", 0) > 1:
+        out.append(("シリアル・ノミネーション", "シリアル・ノミネーション"))
+    later = sorted(y for y in set(u.get("dates", [])) if y > r["year"])
+    if later:
+        out.append(("拡大登録", f'拡大登録 {"・".join(later)}年'))
+    if r["year"] == "1978":
+        out.append(("最初の12件", "最初の12件"))
+    if r["criteria"] in ("(vi)", "(vii)"):  # 人類の出来事の証拠（負の遺産に多い）、自然美だけ、で登録された遺産
+        out.append((f'基準{r["criteria"]}のみ', f'基準{r["criteria"]}のみ'))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
@@ -173,6 +192,8 @@ def main():
         count = len(prefs.split("・")) if prefs else len(codes)
         places = f'{count}{"都道府県" if prefs else "か国"}' if count > 1 else ""
 
+        marks = traits(r, codes, unesco.get(sid, {}))
+
         warn = []
         if not r["checked"]:
             warn.append("名前・経緯・要点・構成資産が未確認")
@@ -199,8 +220,11 @@ def main():
             # 「所在地」の答え。日本だけにある遺産は都道府県、ほかは国（Country）
             "Prefecture": prefs,
             "Places": places,
+            "Traits": "".join(f'<span class="tag trait">{html.escape(label)}</span>' for _, label in marks),
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
+        tags += [t for t, _ in marks] + ["危機遺産"] * bool(r["danger"]) + [f'{r["year"]}年登録']
+        tags += [f"基準{c}" for c in re.findall(r"\([ivx]+\)", r["criteria"])]
         on_site = {"fields": {"Photos": "".join(public) if len(public) > 1 else "",
                               "YearHead": f'{r["year"]}年登録'}}
         notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn),

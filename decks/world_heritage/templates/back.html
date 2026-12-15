@@ -2,7 +2,7 @@
   <div class="s-title a-name">{{Name}}</div>
   <div class="s-en">{{NameEn}}</div>
   <div class="s-sub">
-    <span class="tag a-country{{^Prefecture}} a-location{{/Prefecture}}">{{Country}}</span>{{#Prefecture}}<span class="tag a-location">{{Prefecture}}</span>{{/Prefecture}}<span class="tag">{{Category}}</span><span class="tag">{{Year}}年登録</span>{{#Danger}}<span class="tag danger">危機遺産</span>{{/Danger}}
+    <span class="tag a-country{{^Prefecture}} a-location{{/Prefecture}}">{{Country}}</span>{{#Prefecture}}<span class="tag a-location">{{Prefecture}}</span>{{/Prefecture}}<span class="tag">{{Category}}</span><span class="tag">{{Year}}年登録</span>{{#Danger}}<span class="tag danger">危機遺産</span>{{/Danger}}{{Traits}}
   </div>
   <div class="s-figs">
     {{#Photo}}<div class="s-fig photo"><div class="g-main">{{Photo}}</div><div class="g-maincap"></div>{{#Photos}}<div class="s-gal">{{Photos}}</div>{{/Photos}}</div>{{/Photo}}

@@ -14,6 +14,7 @@ fields = [
   "Prefecture",  # 日本だけにある遺産の都道府県（ほかは空）。「所在地」の答え
   "Places",      # 答えが2つ以上のときの数（「2か国」「3都道府県」）。1つのときは空
   "Retired",     # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
+  "Traits",      # 分類の印の札（トランスバウンダリー・サイトなど。build.py の traits が作る）
 ]
 
 # 2026-12-15 に問いを一新した。それまでの「写真」（写真→登録名）はやめた。型の中の順番を変えないために
@@ -43,7 +44,7 @@ lead = "世界遺産327件（日本の27件と、世界遺産検定2級の範囲
 status = "経緯・要点・構成資産は AI が書いた下書きで、公式テキストと照らし合わせていません。世界の300件は出どころを調べずに書いています。"
 mode = "slide"
 index = '{{Photo}}<span class="ix-name">{{Name}}</span>'
-search = ["Name", "NameEn", "Country", "Prefecture", "Category"]
+search = ["Name", "NameEn", "Country", "Prefecture", "Category", "Traits"]
 group = "YearHead"     # 登録年ごとに見出しを付ける（サイト用の欄。build.py が作る）
 group_sort = true      # 見出しの順に並べる（古い年から）
 
