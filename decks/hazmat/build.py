@@ -80,7 +80,7 @@ def picture(media, r):
 
 
 def draw_benzene(out_path):
-    """ベンゼン環（ケクレ構造）。二重結合の内側の線は、辺のすぐ内側に沿わせる。"""
+    """ベンゼン環（ケクレ構造）。二重結合の内側の線は、両端をとなりの辺にくっつける。"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -95,12 +95,11 @@ def draw_benzene(out_path):
     for k in range(6):
         (x0, y0), (x1, y1) = pts[k], pts[(k + 1) % 6]
         ax.plot([x0, x1], [y0, y1], **style)
-        if k % 2 == 0:  # 1つおきの辺が二重結合。内側の線は、中心へ少し寄せ、両端を少し短くする
-            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-            dx, dy = -mx * 0.17, -my * 0.17
-            a, b = 0.13, 0.87
-            ax.plot([x0 + (x1 - x0) * a + dx, x0 + (x1 - x0) * b + dx],
-                    [y0 + (y1 - y0) * a + dy, y0 + (y1 - y0) * b + dy], **style)
+        if k % 2 == 0:  # 1つおきの辺が二重結合。内側の線は辺に平行で、両端をとなりの辺にくっつける
+            (xp, yp), (xn, yn) = pts[k - 1], pts[(k + 2) % 6]
+            t = 0.2  # となりの辺の上を、頂点からどれだけ進んだ所につけるか
+            ax.plot([x0 + (xp - x0) * t, x1 + (xn - x1) * t],
+                    [y0 + (yp - y0) * t, y1 + (yn - y1) * t], **style)
     fig.savefig(out_path, facecolor="#ffffff")
     plt.close(fig)
 
