@@ -112,10 +112,7 @@ def traits(r, codes, u):
     later = sorted(y for y in set(u.get("dates", [])) if y > r["year"])
     if later:
         out.append(("拡大登録", f'拡大登録 {"・".join(later)}年'))
-    if r["year"] == "1978":
-        out.append(("最初の12件", "最初の12件"))
-    if r["criteria"] in ("(vi)", "(vii)"):  # 人類の出来事の証拠（負の遺産に多い）、自然美だけ、で登録された遺産
-        out.append((f'基準{r["criteria"]}のみ', f'基準{r["criteria"]}のみ'))
+    # 「最初の12件」「基準(vi)のみ」のような印は付けない（登録年と登録基準を見れば分かる）
     return out
 
 
