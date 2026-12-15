@@ -143,35 +143,6 @@ def main():
                       "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
     media.save()
     deck.build(config, notes)
-    build_local(config, notes, media)
-
-
-def build_local(config, notes, media):
-    """local/ に <id>.<拡張子> の画像があれば、それに差し替えた手元用の .apkg も作る。
-
-    local/ は git に入れない。権利の都合で公開できない画像を、自分の Anki でだけ使うためのもの。
-    ノートの ID は公開用と同じなので、公開用を入れたあとに読み込むと画像だけ入れ替わる。
-    """
-    local = {p.stem: p for p in sorted((DECK_DIR / "local").glob("*.*"))} if (DECK_DIR / "local").is_dir() else {}
-    if not local:
-        return
-    unknown = set(local) - {n["id"] for n in notes}
-    if unknown:
-        raise ValueError(f"local/ に substances.tsv に無い ID の画像がある: {sorted(unknown)}")
-    swapped = []
-    for n in notes:
-        if n["id"] in local:
-            name = f'hz_{n["id"]}_local.jpg'
-            with Image.open(local[n["id"]]) as im:
-                im = im.convert("RGB")
-                im.thumbnail((PHOTO_WIDTH * 2, PHOTO_WIDTH * 2))
-                im.save(media.dir / name, quality=90)
-            n = {**n, "fields": {**n["fields"], "Photo": deck.img(name), "PhotoCredit": ""}, "media": [media.dir / name]}
-        swapped.append(n)
-    config = {k: v for k, v in config.items() if k != "site"}
-    config.update(output="hazmat-local.apkg", preview="preview-hazmat-local.html")
-    print(f"手元用（画像 {len(local)} 枚を差し替え。公開しない）:")
-    deck.build(config, swapped)
 
 
 if __name__ == "__main__":
