@@ -14,6 +14,7 @@
 | 日本の市町村 | `decks/municipalities/municipalities.tsv` | 地図（都道府県の中で赤く塗った所）→名前 | 1,741市町村（東京23区を含む）。名前・読み・人口・面積は総務省と国土地理院の表。市章と制定の日付は日本語版ウィキペディアの基礎情報の表から機械的に取ったもので未確認。難読の印（`hard` 列）473件の選び方は AI の下書きで未確認。「覚えておきたいこと」はまだ空 |
 | 美術作品 | `decks/artworks/artworks.tsv` | 画像→作品名、画像→作者 | 有名な美術作品300件（絵画・彫刻・版画など）。Wikidata から、記事がある言語版の数が多い順に取ったもの。作品名・作者・年・所蔵先は Wikidata の値そのままで未確認 |
 | 世界の国 | `decks/countries/countries.tsv` | 国旗→国名、国名→首都、地図→国名 | 199か国・地域。国名の表記の基準は未決定（今は CLDR の表記）。特徴の箇条書きは AI の下書きで未確認 |
+| アメリカの州 | `decks/us_states/states.tsv` | 地図（白地図の中で赤く塗った州）→州名 | 50州。州名と州都の日本語の表記は AI が書いたもので、基準は未決定。境界は Natural Earth（1:5000万）。地図は `ankigen/usmaps.py`（アラスカとハワイは左下の枠の中。小さい州は輪で囲む。答えの面には、まわりの州の名前が入った拡大図） |
 
 デッキの中身は、サイトでそのまま見られる: <https://wkym461a.github.io/anki-decks/>
 （下の「デッキの中身を見るサイト」）。
@@ -43,6 +44,8 @@
 元素
   記号                記号→名前
   周期表              周期表（赤く塗ったマス）→名前
+アメリカの州
+  地図                白地図（赤く塗った州）→州名
 日本の市町村
   地図                地図（都道府県の中で赤く塗った所）→名前
 美術作品
@@ -77,6 +80,7 @@ docker run --rm --entrypoint sh -v "$PWD/assets/fonts:/out" scan-ocr:latest \
 # デッキを作る（足りない画像だけ取ってくる。--maps で地図を描き直す）
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
+.venv/bin/python decks/us_states/build.py
 .venv/bin/python decks/elements/build.py
 .venv/bin/python decks/municipalities/build.py
 .venv/bin/python decks/artworks/build.py

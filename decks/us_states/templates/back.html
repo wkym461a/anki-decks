@@ -1,0 +1,14 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en">{{NameEn}}（{{Code}}）</div>
+  <div class="s-sub"><span class="tag">{{Region}}</span></div>
+  <div class="s-figs">
+    {{#MapWide}}<div class="s-fig map">{{MapWide}}</div>{{/MapWide}}
+    {{#MapZoom}}<div class="s-fig map">{{MapZoom}}</div>{{/MapZoom}}
+  </div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>州都</dt><dd class="s-big">{{Capital}}</dd></div>
+  </dl>
+  {{#Points}}<div class="s-notes"><div class="s-notes-h">覚えておきたいこと</div>{{Points}}</div>{{/Points}}
+  <div class="s-foot">{{Source}}</div>
+</div>
