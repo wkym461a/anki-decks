@@ -4,6 +4,7 @@
 
 1物質が1ノート（substances.tsv の1行）。サブデッキは「消防法危険物::第4類::分類」のように、類の下に問い方を置く。
 """
+import math
 import re
 import sys
 from pathlib import Path
@@ -11,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
+
+from PIL import Image  # noqa: E402
 
 from ankigen import commons, data, deck  # noqa: E402
 
@@ -49,6 +52,62 @@ def gravity(text):
     return f'{text}<span class="rank">{side}</span>'
 
 
+def picture(media, r):
+    """裏面の画像を用意し、(ファイル名, 作者などの1行) を返す。無ければ (None, "")。"""
+    spec = r.get("photo", "")
+    if not spec:
+        return None, ""
+    if spec.startswith("draw:"):  # 自分で描く図（作者の表示は要らない）
+        name = f'hz_{r["id"]}_draw.png'
+        DRAWINGS[spec[5:]](media.dir / name)
+        return name, ""
+    crop = r.get("crop", "")
+    # 切り抜くときは、切ったあとも細かく見えるように大きい版を取る
+    photo = media.ensure(f'hz_{r["id"]}', spec, 1280 if crop else PHOTO_WIDTH)
+    if not photo:
+        return None, ""
+    credit = media.credit_line(photo) + "（Wikimedia Commons）"
+    if crop:
+        left, top, right, bottom = (float(v) for v in crop.split(","))
+        out = f'hz_{r["id"]}_crop.jpg'
+        with Image.open(media.dir / photo) as im:
+            w, h = im.size
+            part = im.convert("RGB").crop((round(left * w), round(top * h), round(right * w), round(bottom * h)))
+            part.thumbnail((PHOTO_WIDTH * 2, PHOTO_WIDTH * 2))
+            part.save(media.dir / out, quality=88)
+        return out, credit + "。一部を切り抜き"
+    return photo, credit
+
+
+def draw_benzene(out_path):
+    """ベンゼン環（ケクレ構造）。二重結合の内側の線は、辺のすぐ内側に沿わせる。"""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig = plt.figure(figsize=(3, 3), dpi=200)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(-1.3, 1.3)
+    ax.set_ylim(-1.3, 1.3)
+    ax.set_axis_off()
+    pts = [(math.cos(math.radians(90 + 60 * k)), math.sin(math.radians(90 + 60 * k))) for k in range(6)]
+    style = dict(color="#22252a", linewidth=5, solid_capstyle="round")
+    for k in range(6):
+        (x0, y0), (x1, y1) = pts[k], pts[(k + 1) % 6]
+        ax.plot([x0, x1], [y0, y1], **style)
+        if k % 2 == 0:  # 1つおきの辺が二重結合。内側の線は、中心へ少し寄せ、両端を少し短くする
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            dx, dy = -mx * 0.17, -my * 0.17
+            a, b = 0.13, 0.87
+            ax.plot([x0 + (x1 - x0) * a + dx, x0 + (x1 - x0) * b + dx],
+                    [y0 + (y1 - y0) * a + dy, y0 + (y1 - y0) * b + dy], **style)
+    fig.savefig(out_path, facecolor="#ffffff")
+    plt.close(fig)
+
+
+DRAWINGS = {"benzene": draw_benzene}
+
+
 def formula(text):
     """下付きの数字（₂ など）を <sub> にする。下付きの字が無いフォントの端末で、□ になるのを防ぐ。"""
     return re.sub(r"[₀-₉]+", lambda m: "<sub>" + "".join(str(ord(c) - 0x2080) for c in m.group()) + "</sub>", text)
@@ -69,9 +128,9 @@ def main():
         define, quantities = C4[r["hinmei"]]
         if r["soluble"] and r["soluble"] not in quantities:
             raise ValueError(f'substances.tsv {r["id"]}: {r["hinmei"]} に区分 {r["soluble"]} は無い')
-        photo = media.ensure(f'hz_{r["id"]}', r["photo"], PHOTO_WIDTH) if r.get("photo") else None
+        photo, credit = picture(media, r)
         fields = {
-            "Photo": deck.img(photo) if photo else "", "PhotoCredit": media.credit_line(photo) if photo else "",
+            "Photo": deck.img(photo) if photo else "", "PhotoCredit": credit,
             "ID": r["id"], "Class": r["class"], "ClassName": CLASS_NAMES[r["class"]],
             "Name": r["name"], "Alias": r["alias"], "Formula": formula(r["formula"]),
             "Hinmei": r["hinmei"], "Soluble": r["soluble"],
