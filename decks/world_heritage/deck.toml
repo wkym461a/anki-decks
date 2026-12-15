@@ -46,3 +46,6 @@ index = '{{Photo}}<span class="ix-name">{{Name}}</span>'
 search = ["Name", "NameEn", "Country", "Prefecture", "Category"]
 group = "YearHead"     # 登録年ごとに見出しを付ける（サイト用の欄。build.py が作る）
 group_sort = true      # 見出しの順に並べる（古い年から）
+
+# 「世界遺産（要点・試作）」（別の .apkg。key = whg・whg2、deck_id = 1765708801、model_id = 1765708802・1765708803、
+# サブデッキ 1765708811・1765708812・1765708821〜1765708823）は 2026-12-15 に削除した。これらの ID は使い回さない。

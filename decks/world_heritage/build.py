@@ -113,7 +113,6 @@ def main():
     unesco = sync.load_unesco()
     media = commons.Media(DECK_DIR)
     notes = []
-    slides = {}  # 要点のデッキの裏面に使う、遺産ごとのスライドの欄
     components, sources = {}, {}
     for c in data.read_tsv(DECK_DIR / "components.tsv"):
         components.setdefault(c["site_id"], []).append(c)
@@ -206,55 +205,8 @@ def main():
                               "YearHead": f'{r["year"]}年登録'}}
         notes.append({"id": sid, "fields": fields, "tags": tags, "media": files, "warn": "、".join(warn),
                       "site": on_site})
-        slides[sid] = {"fields": fields, "tags": tags, "media": files, "site": on_site,
-                       "warn": "" if r["checked"] else "根拠のデータが未確認"}
 
     deck.build(config, notes)
-
-    # 要点の試作（別の .apkg）。問い1つが1ノート（どこ・穴埋め・手がかり）。裏面は答えの枠の下に同じスライド
-    gist_config = deck.load_config(DECK_DIR, "gist.toml")
-    gist_config["back_html"] += config["back_html"]
-    deck.build(gist_config, gist_notes(data.read_tsv(DECK_DIR / "gist.tsv"), slides))
-
-
-def gist_notes(rows, slides):
-    """gist.tsv の1行から、問い1つにつき1ノートを作る（問い方ごとにまとめて並べる）。"""
-    by_way = {"どこ": [], "穴埋め": [], "手がかり": []}
-    for r in rows:
-        sid = r["site_id"]
-        if sid not in slides:
-            raise ValueError(f"gist.tsv: sites.tsv に無い遺産 {sid}")
-        slide = slides[sid]
-        name, short = slide["fields"]["Name"], r["short"]
-        for k in ("clue1", "clue2", "clue3"):
-            if short in r[k]:
-                raise ValueError(f"gist.tsv {sid}: 手がかりに答えの語（{short}）が入っている: {r[k]}")
-        # 登録名の中の通称に印を付ける（通称が登録名の一部でないときは、名前はそのまま）
-        mark = name.replace(short, f'<b class="g-core">{short}</b>', 1)
-        keys = "".join(f"<span>{html.escape(k.strip())}</span>" for k in r["keys"].split(";") if k.strip())
-        base = dict(slide["fields"], NameMark=mark, Short=short, Place=r["place"], What=r["what"],
-                    Why=r["why"], Keys=keys, Clue1=r["clue1"], Clue2=r["clue2"], Clue3=r["clue3"])
-
-        def note(way, flag, nid, **more):
-            fields = dict(base, GID=nid, Way=way, **more)
-            fields[flag] = "1"
-            by_way[way].append({"id": nid, "fields": fields, "tags": slide["tags"] + [way],
-                                "media": slide["media"], "site": slide["site"], "warn": "問いの文が未確認"})
-
-        note("どこ", "WhereOn", f"{sid}:where")
-        note("手がかり", "ClueOn", f"{sid}:clue")
-        # 穴埋め: { } の語句1つにつき1ノート。その語句だけを空欄にし、ほかはそのまま見せる
-        parts = re.split(r"\{([^{}]+)\}", r.get("cloze", ""))
-        for n in range(1, len(parts), 2):
-            if parts[n] in name:
-                raise ValueError(f"gist.tsv {sid}: 穴埋めの答え（{parts[n]}）が登録名に入っている")
-            ask = "".join('<span class="g-blank">？</span>' if i == n else html.escape(p)
-                          for i, p in enumerate(parts))
-            done = "".join(f'<b class="g-fill">{html.escape(p)}</b>' if i == n else html.escape(p)
-                           for i, p in enumerate(parts))
-            # ID は答えの語句から作る（文の中の位置を変えても同じカードのままにする）
-            note("穴埋め", "ClozeOn", f"{sid}:cloze:{parts[n]}", ClozeQ=ask, ClozeA=done)
-    return [n for way in by_way.values() for n in way]
 
 
 if __name__ == "__main__":

@@ -48,7 +48,6 @@ notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
 - world-heritage.apkg: 世界遺産（所在地: 登録名→所在国。日本の遺産は都道府県）
-- wh-gist.apkg: 世界遺産の要点（試作。日本の26件。登録名→都道府県、穴埋め、手がかり→遺産）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、名前→都道府県、難読地名→読み）
@@ -65,7 +64,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/wh-gist.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build
