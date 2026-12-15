@@ -5,3 +5,6 @@ build/
 decks/*/media/
 assets/fonts/
 __pycache__/
+
+# 公開できない画像（手元だけで使う）
+decks/*/local/
