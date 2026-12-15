@@ -64,6 +64,13 @@ def picture(media, r):
     spec = r.get("photo", "")
     if not spec:
         return None, "", None
+    if spec.startswith("images/"):  # このフォルダに置いた画像（AI で生成したもの）。Commons からは取らない
+        name = f'hz_{r["id"]}_own.jpg'
+        with Image.open(DECK_DIR / spec) as im:
+            im = im.convert("RGB")
+            im.thumbnail((PHOTO_WIDTH * 2, PHOTO_WIDTH * 2))
+            im.save(media.dir / name, quality=88)
+        return name, "AI で生成した画像", None
     crop = r.get("crop", "")
     # 切り抜くときは、切ったあとも細かく見えるように大きい版を取る
     photo = media.ensure(f'hz_{r["id"]}', spec, 1280 if crop else PHOTO_WIDTH)
