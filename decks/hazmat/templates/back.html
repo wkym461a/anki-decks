@@ -1,7 +1,7 @@
 <div class="slide">
   <div class="s-title a-name">{{Name}}</div>
   <div class="s-en">{{Formula}}{{#Alias}}{{#Formula}}　{{/Formula}}別名: {{Alias}}{{/Alias}}</div>
-  <div class="s-sub"><span class="tag">{{Class}}（{{ClassName}}）</span></div>
+  <div class="s-sub"><span class="tag">{{Class}}：{{ClassName}}</span></div>
   {{#Photo}}<div class="s-figs"><div class="s-fig photo hz-photo">{{Photo}}</div></div>{{/Photo}}
   <dl class="s-facts">
     <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">{{Hinmei}}</span>{{#Soluble}}（{{Soluble}}）{{/Soluble}}<div class="s-small">{{Define}}</div></dd></div>
@@ -15,7 +15,8 @@
       {{#Boiling}}<div class="s-row"><dt>沸点</dt><dd>{{Boiling}}</dd></div>{{/Boiling}}
     </dl>
     <dl class="s-facts s-col">
-      {{#Gravity}}<div class="s-row"><dt>比重</dt><dd>{{Gravity}}</dd></div>{{/Gravity}}
+      {{#Gravity}}<div class="s-row"><dt>比重</dt><dd>{{Gravity}}{{#GravitySide}}<span class="rank a-gravity">{{GravitySide}}</span>{{/GravitySide}}</dd></div>{{/Gravity}}
+      {{#Vapor}}<div class="s-row"><dt>蒸気比重</dt><dd>{{Vapor}}{{#VaporSide}}<span class="rank">{{VaporSide}}</span>{{/VaporSide}}</dd></div>{{/Vapor}}
       {{#Range}}<div class="s-row"><dt>燃焼範囲</dt><dd>{{Range}}</dd></div>{{/Range}}
     </dl>
   </div>

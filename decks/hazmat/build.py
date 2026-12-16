@@ -43,13 +43,22 @@ VALUES_NOTE = {
 }
 
 
-def gravity(text):
-    """比重に「水より軽い／重い」を添える。"""
+def water_side(text, fixed=""):
+    """比重から「水より軽い／水より重い」を決める。fixed（表の water 列）があればそれを使う。どちらとも言えなければ ""。"""
+    if fixed:
+        return f"水より{fixed}"
     nums = [float(n) for n in re.findall(r"\d+\.\d+|\d+", text)]
     if not nums:
         return ""
-    side = "水より軽い" if max(nums) < 1 else "水より重い" if min(nums) > 1 else "水とほぼ同じ"
-    return f'{text}<span class="rank">{side}</span>'
+    return "水より軽い" if max(nums) < 1 else "水より重い" if min(nums) > 1 else ""
+
+
+def air_side(text):
+    """蒸気比重から「空気より重い／軽い」を決める。"""
+    nums = [float(n) for n in re.findall(r"\d+\.\d+|\d+", text)]
+    if not nums:
+        return ""
+    return "空気より重い" if min(nums) > 1 else "空気より軽い" if max(nums) < 1 else ""
 
 
 def picture(media, r):
@@ -121,10 +130,12 @@ def main():
             "Hinmei": r["hinmei"], "Soluble": r["soluble"],
             "Quantity": quantities.get(r["soluble"], ""),  # 区分のある品名で区分が空（未確認）なら、出さない
             "Define": define, "Points": bullets(r.get("points", "")), "Source": SOURCE, "C4": "1",
-            "Flash": r["flash"], "Ignition": r["ignition"], "Boiling": r["boiling"], "Gravity": gravity(r["gravity"]),
+            "Flash": r["flash"], "Ignition": r["ignition"], "Boiling": r["boiling"], "Gravity": r["gravity"],
+            "GravitySide": water_side(r["gravity"], r.get("water", "")),
+            "Vapor": r.get("vapor", ""), "VaporSide": air_side(r.get("vapor", "")),
             "Range": r["range"], "Kind": KINDS.get(r["kind"], ""), "ValuesNote": VALUES_NOTE.get(r["values_from"], ""),
         }
-        notes.append({"id": r["id"], "fields": fields, "tags": [r["class"], f'品名::{r["hinmei"]}'],
+        notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["class"]}：{CLASS_NAMES[r["class"]]}', f'品名::{r["hinmei"]}'],
                       "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
     media.save()
     deck.build(config, notes)
