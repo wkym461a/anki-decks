@@ -111,10 +111,13 @@ a { color: #c2410c; }
 /* ---- .apkg の中のサブデッキの構成（木の図） ---- */
 .st-treebox { margin: 14px 16px 0; font-size: 0.9em; }
 .st-treebox summary { cursor: pointer; color: #4a4f57; }
-.st-tree { margin: 6px 0 0; padding: 10px 14px; border: 1px solid #dcd8ce; border-radius: 8px; background: #fff;
-           font-family: "Noto Sans Mono CJK JP", "MS Gothic", "Osaka-Mono", monospace; font-size: 0.85rem; line-height: 1.5;
-           overflow-x: auto; color: #7b7f86; }
-.st-tree b { color: #22252a; font-weight: 600; }
-.st-tree .tr-n { margin-left: 6px; padding: 0 8px; border-radius: 999px; background: #fdecd8; color: #c2410c; font-weight: 700; }
-.st-tree .tr-sum { margin-left: 6px; font-size: 0.9em; }
-.tp-deck .st-tree { font-size: 0.78rem; padding: 8px 10px; }
+.st-tree { margin: 6px 0 0; border-collapse: collapse; background: #fff; font-size: 0.85rem; line-height: 1.45; }
+.st-tree th, .st-tree td { border: 1px solid #b9b3a4; padding: 3px 10px; text-align: left; font-weight: 400; }
+.st-tree thead th { background: #dfe7f1; font-weight: 700; white-space: nowrap; }
+.st-tree tbody th { color: #22252a; }
+.st-tree .tr-d0 { font-weight: 700; }
+.st-tree .tr-pad { width: 14px; padding: 0 7px; }
+.st-tree .tr-n { text-align: right; font-weight: 700; color: #c2410c; white-space: nowrap; }
+.st-tree .tr-sum { text-align: right; color: #7b7f86; white-space: nowrap; }
+.tp-deck .st-tree { font-size: 0.78rem; width: 100%; }
+.tp-deck .st-tree th, .tp-deck .st-tree td { padding: 2px 7px; }

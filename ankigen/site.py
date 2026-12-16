@@ -113,9 +113,10 @@ def _key(fields, names):
 
 
 def deck_tree(name, decks):
-    """サブデッキの構成を、木の図（文字の罫線）の HTML にする。decks は [[デッキの名前（親::サブ）, カードの数], …]。
+    """サブデッキの構成を、段ごとに列をずらした表（カスケード形式）の HTML にする。
 
-    末端のサブデッキには、カードの数を書く。途中のデッキには、その下の合計を書く。
+    decks は [[デッキの名前（親::サブ）, カードの数], …]。1つのデッキが1行で、名前はその深さの列から右へつなげて書く。
+    下の階層の行では、左の列を縦につないだ空のマスにする。末端のサブデッキにはカードの数、途中のデッキにはその下の合計を書く。
     """
     tree = {}  # {名前: [自分に入っているカードの数, 子の木]}
     for full, n in decks:
@@ -130,23 +131,32 @@ def deck_tree(name, decks):
     def total(node):
         return node[0] + sum(total(c) for c in node[1].values())
 
-    lines = []
+    def size(node):  # その下の行の数（自分を含む）
+        return 1 + sum(size(c) for c in node[1].values())
 
-    def walk(label, node, prefix, branch, child_prefix):
+    def depth(node):
+        return 1 + max((depth(c) for c in node[1].values()), default=0)
+
+    levels = max((depth(n) for n in tree.values()), default=1)
+    rows = []
+
+    def walk(label, node, d, lead):
         if node[1]:
-            own = f"（このデッキに直接 {node[0]} 枚）" if node[0] else ""
-            count = f'<span class="tr-sum">計 {total(node)} 枚{own}</span>'
+            own = f"（直接 {node[0]}）" if node[0] else ""
+            count = f'<td class="tr-sum">計 {total(node)}{own}</td>'
         else:
-            count = f'<span class="tr-n">{node[0]} 枚</span>'
-        lines.append(f'{prefix}{branch}<b>{html.escape(label)}</b> {count}')
-        kids = list(node[1].items())
-        for k, (kid, sub) in enumerate(kids):
-            last = k == len(kids) - 1
-            walk(kid, sub, prefix + child_prefix, "└─ " if last else "├─ ", "   " if last else "│  ")
+            count = f'<td class="tr-n">{node[0]}</td>'
+        span = f' colspan="{levels - d}"' if levels - d > 1 else ""
+        rows.append(f'<tr>{lead}<th scope="row"{span} class="tr-d{min(d, 3)}">{html.escape(label)}</th>{count}</tr>')
+        for k, (kid, sub) in enumerate(node[1].items()):
+            # 子の行の左は、縦につないだ空のマス（最初の子の行にだけ書く）
+            walk(kid, sub, d + 1, f'<td class="tr-pad" rowspan="{size(node) - 1}"></td>' if k == 0 else "")
 
     for label, node in tree.items():
-        walk(label, node, "", "", "")
-    return '<pre class="st-tree">' + "\n".join(lines) + "</pre>"
+        walk(label, node, 0, "")
+    sub = f'<th{" colspan=" + chr(34) + str(levels - 1) + chr(34) if levels > 2 else ""}>サブデッキ</th>' if levels > 1 else ""
+    return (f'<table class="st-tree"><thead><tr><th>デッキ</th>{sub}<th>カードの数</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
 
 
 def write_deck(config, notes, stats):
