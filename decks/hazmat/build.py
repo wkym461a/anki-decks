@@ -130,6 +130,12 @@ def law_notes(media):
         notes.append({"id": r["id"], "tags": ["法令::保安距離"], "fields": {
             "ID": r["id"], "Group": "保安距離", "Name": r["target"], "Meters": r["meters"], "Detail": r["detail"],
             "Basis": r["basis"], "IsDistance": "1"}})
+    rows = data.read_tsv(DECK_DIR / "law_extinguishers.tsv")
+    for r in rows:
+        same = "、".join(o["name"] for o in rows if o["kind"] == r["kind"] and o is not r)
+        notes.append({"id": r["id"], "tags": ["法令::消火設備", f'消火設備::{r["kind"]}'], "fields": {
+            "ID": r["id"], "Group": "消火設備", "Name": r["name"], "Kind": r["kind"], "Same": same or "（これだけ）",
+            "Note": r["note"], "Basis": "政令 別表第五", "IsExtinguisher": "1"}})
     return notes
 
 

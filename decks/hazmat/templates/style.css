@@ -17,7 +17,7 @@
 /* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
 .hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
 .q-photo.hz-law img { max-height: none; }
-.ans-safety .a-safety, .ans-meters .a-meters {
+.ans-safety .a-safety, .ans-meters .a-meters, .ans-kind .a-kind {
   color: var(--ans); font-weight: 700;
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
   display: inline; padding: 0 2px;

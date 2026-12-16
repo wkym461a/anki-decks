@@ -1,0 +1,19 @@
+# 消火設備（第1種〜第5種）。1行が1ノート。id は変えない（カードの ID）。
+# name=消火設備の名称（問いに出す）。kind=第何種か（答え）。note=裏面に出すひとこと（AI が書いた）
+# 区分は、e-Gov の条文（危険物の規制に関する政令 別表第五）と照らして確かめた（2026-12-16）。
+# 別表第五は消火器を「第四種又は第五種」とまとめている。大型が第4種、小型が第5種
+id	name	kind	note
+law-ext-okunai-sen	屋内消火栓設備	第1種	
+law-ext-okugai-sen	屋外消火栓設備	第1種	
+law-ext-sprinkler	スプリンクラー設備	第2種	
+law-ext-steam	水蒸気消火設備	第3種	
+law-ext-spray	水噴霧消火設備	第3種	
+law-ext-foam	泡消火設備	第3種	
+law-ext-inert	不活性ガス消火設備	第3種	二酸化炭素や窒素などを放射する
+law-ext-halon	ハロゲン化物消火設備	第3種	
+law-ext-powder	粉末消火設備	第3種	
+law-ext-large	大型消火器	第4種	
+law-ext-small	小型消火器	第5種	
+law-ext-bucket	水バケツ・水槽	第5種	
+law-ext-sand	乾燥砂	第5種	
+law-ext-vermiculite	膨張ひる石・膨張真珠岩	第5種	
