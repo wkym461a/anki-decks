@@ -143,9 +143,9 @@ def deck_tree(name, decks):
     def walk(label, node, d, lead):
         if node[1]:
             own = f"（直接 {node[0]}）" if node[0] else ""
-            count = f'<td class="tr-sum">計 {total(node)}{own}</td>'
+            count = f'<td class="tr-c tr-sum">計 {total(node)}{own}</td>'
         else:
-            count = f'<td class="tr-n">{node[0]}</td>'
+            count = f'<td class="tr-c tr-n">{node[0]}</td>'
         span = f' colspan="{levels - d}"' if levels - d > 1 else ""
         rows.append(f'<tr>{lead}<th scope="row"{span} class="tr-d{min(d, 3)}">{html.escape(label)}</th>{count}</tr>')
         for k, (kid, sub) in enumerate(node[1].items()):
@@ -154,9 +154,15 @@ def deck_tree(name, decks):
 
     for label, node in tree.items():
         walk(label, node, 0, "")
-    sub = f'<th{" colspan=" + chr(34) + str(levels - 1) + chr(34) if levels > 2 else ""}>サブデッキ</th>' if levels > 1 else ""
-    return (f'<table class="st-tree"><thead><tr><th>デッキ</th>{sub}<th>カードの数</th></tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table>')
+    # 見出しは、階層ごとに1列（デッキ、サブデッキ 1、サブデッキ 2、…）。幅の狭い所では短い言い方に替える（site.css）
+    def head(full, short, cls=""):
+        return f'<th{cls}><span class="tr-full">{full}</span><span class="tr-short">{short}</span></th>'
+
+    heads = "".join(head("デッキ", "デッキ") if d == 0 else
+                    head("サブデッキ" + (f" {d}" if levels > 2 else ""), "サブ" + (str(d) if levels > 2 else ""))
+                    for d in range(levels))
+    return (f'<div class="st-treewrap"><table class="st-tree"><thead><tr>{heads}{head("カードの数", "枚数", " class=\"tr-c\"")}'
+            f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def write_deck(config, notes, stats):
