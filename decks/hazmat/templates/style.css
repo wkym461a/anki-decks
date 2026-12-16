@@ -6,6 +6,8 @@
 /* 「比重」の問い: 答え（水より軽い／重い）の札を強調する */
 .ans-gravity .s-row .rank.a-gravity { background: var(--ans); color: #fff; font-weight: 700; }
 .nightMode .ans-gravity .s-row .rank.a-gravity, .night_mode .ans-gravity .s-row .rank.a-gravity { color: #1d1f23; }
+.ans-vapor .s-row .rank.a-vapor { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-vapor .s-row .rank.a-vapor, .night_mode .ans-vapor .s-row .rank.a-vapor { color: #1d1f23; }
 
 /* 指定数量・引火点・発火点の問い: 答えの欄を、品名の答えと同じ見た目で強調する */
 .ans-quantity .a-quantity, .ans-flash .a-flash, .ans-ignition .a-ignition {
