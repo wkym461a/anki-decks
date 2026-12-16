@@ -414,8 +414,11 @@ class _Labeler:
         px, py = self.ax.transData.transform((x, y))
         self.boxes.append((px - r, py - r, px + r, py + r))
 
-    def put(self, x, y, text, size, color, ha="center", va="center", dx=0, dy=0, fill=None):
-        """fill を渡すと、文字をその色の札に載せる（島の色と同じ色の札にして、どの島の名前かを示す）。"""
+    def put(self, x, y, text, size, color, ha="center", va="center", dx=0, dy=0, fill=None, keep_off=None):
+        """fill を渡すと、文字をその色の札に載せる（島の色と同じ色の札にして、どの島の名前かを示す）。
+
+        keep_off（地図の座標の形）を渡すと、それに重なる場所には置かない。
+        """
         if self.font is None:
             return False
         # 赤く塗った国の上では色文字が読みにくいので、白い文字を色でふち取る
@@ -433,11 +436,36 @@ class _Labeler:
         inside = r[0] >= self.limit[0] and r[1] >= self.limit[1] \
             and r[2] <= self.limit[2] and r[3] <= self.limit[3]
         clash = any(r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3] for o in self.boxes)
+        if inside and not clash and keep_off is not None:
+            (ax0, ay0), (ax1, ay1) = self.ax.transData.inverted().transform([(r[0], r[1]), (r[2], r[3])])
+            clash = keep_off.intersects(box(ax0, ay0, ax1, ay1))
         if not inside or clash:
             t.remove()
             return False
         self.boxes.append(r)
+        self.last = r
         return True
+
+    def put_clear(self, x, y, text, size, color, fill, keep_off):
+        """札を、keep_off（島）を隠さない場所のうち、点にいちばん近い所に置く。離れたら、点から細い線を引く。
+
+        どこにも置けなければ、島に重なってもよいことにして点のそばに置く。
+        """
+        d = 0.71
+        for gap in (6, 11, 17, 24, 32, 42):
+            for ha, va, dx, dy in (("left", "center", gap, 0), ("right", "center", -gap, 0),
+                                   ("center", "bottom", 0, gap), ("center", "top", 0, -gap),
+                                   ("left", "bottom", gap * d, gap * d), ("left", "top", gap * d, -gap * d),
+                                   ("right", "bottom", -gap * d, gap * d), ("right", "top", -gap * d, -gap * d)):
+                if self.put(x, y, text, size, color, ha, va, dx, dy, fill=fill, keep_off=keep_off):
+                    if gap > 11:  # 離れた札は、どの島のものか分かるように線でつなぐ
+                        inv = self.ax.transData.inverted()
+                        r = self.last
+                        px, py = self.ax.transData.transform((x, y))
+                        ex, ey = inv.transform((min(max(px, r[0]), r[2]), min(max(py, r[1]), r[3])))
+                        self.ax.plot([x, ex], [y, ey], color="#6f6a5c", linewidth=0.7, zorder=8.5, solid_capstyle="round")
+                    return True
+        return self.put_beside(x, y, text, size, color, gap=6, fill=fill)
 
     def put_beside(self, x, y, text, size, color, gap=6, fill=None):
         """点のまわり（右、左、上、下の順）で、空いている所に置く。"""
@@ -918,9 +946,10 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
         used.append((col, clip))
         colors[c] = col
         gpd.GeoSeries([clip]).plot(ax=ax, facecolor=col, edgecolor="#8f8873", linewidth=0.5, aspect=None, zorder=2.2)
+    keep_off = unary_union([full] + list(tints.values()))  # 札で隠さないもの: 対象の国と、色を付けた島
     small.sort(key=lambda t: t[:2])  # どの国も1つ目のかたまりを先に。対象の国に近い順
     for _, _, name, spot, key in small:  # 名前は、島と同じ色の札に載せる（どの島の名前かが分かるように）
-        lab.put_beside(spot.x, spot.y, name, 8, "#333", gap=6, fill=colors[key])
+        lab.put_clear(spot.x, spot.y, name, 8, "#333", colors[key], keep_off)
 
 
 def render_country_wide(code, names_ja, out_path, names=True):
