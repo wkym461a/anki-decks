@@ -15,6 +15,7 @@ DECK_DIR = Path(__file__).resolve().parent
 from PIL import Image  # noqa: E402
 
 from ankigen import commons, data, deck  # noqa: E402
+import facilities  # noqa: E402  （このフォルダの facilities.py）
 import structures  # noqa: E402  （このフォルダの structures.py）
 
 PHOTO_WIDTH = 500
@@ -108,6 +109,30 @@ def bullets(text):
     return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
 
 
+def law_notes(media):
+    """法令のノート（類別・製造所等・保安距離）。型は law.toml。"""
+    notes = []
+    for r in data.read_tsv(DECK_DIR / "law_classes.tsv"):
+        notes.append({"id": r["id"], "tags": ["法令::類別"], "fields": {
+            "ID": r["id"], "Group": "類別", "Name": r["name"], "Sub": r["number"], "Number": r["number"],
+            "State": r["state"], "Burn": r["burn"], "Examples": r["examples"],
+            "Basis": "消防法 別表第一", "IsClass": "1"}})
+    for r in data.read_tsv(DECK_DIR / "law_facilities.tsv"):
+        if r["safety"] not in ("要る", "要らない"):
+            raise ValueError(f'law_facilities.tsv {r["id"]}: safety は 要る／要らない')
+        name = f'hzlaw_{r["id"]}.png'
+        facilities.draw(r["figure"], media.dir / name)
+        notes.append({"id": r["id"], "tags": ["法令::製造所等", f'製造所等::{r["kind"]}'], "media": [media.dir / name], "fields": {
+            "ID": r["id"], "Group": "製造所等", "Name": r["name"], "Sub": r["kind"], "Figure": deck.img(name),
+            "Define": r["define"], "Safety": r["safety"], "Clearance": r["clearance"], "Numbers": bullets(r["numbers"]),
+            "Basis": r["basis"], "IsFacility": "1"}})
+    for r in data.read_tsv(DECK_DIR / "law_distances.tsv"):
+        notes.append({"id": r["id"], "tags": ["法令::保安距離"], "fields": {
+            "ID": r["id"], "Group": "保安距離", "Name": r["target"], "Meters": r["meters"], "Detail": r["detail"],
+            "Basis": r["basis"], "IsDistance": "1"}})
+    return notes
+
+
 def main():
     config = deck.load_config(DECK_DIR)
     media = commons.Media(DECK_DIR)
@@ -137,8 +162,9 @@ def main():
         }
         notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["class"]}：{CLASS_NAMES[r["class"]]}', f'品名::{r["hinmei"]}'],
                       "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
+    law = law_notes(media)
     media.save()
-    deck.build(config, notes)
+    deck.build(config, notes, extra=[(deck.load_config(DECK_DIR, "law.toml"), law)])
 
 
 if __name__ == "__main__":

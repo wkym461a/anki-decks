@@ -90,22 +90,34 @@ def build(config, notes, extra=()):
     deck = genanki.Deck(config["deck_id"], config["deck_name"])
     subdecks, media, count = [], [], [0, 0]
     per_deck = {}  # {デッキの名前（親::サブ）: カードの数}。サイトに、サブデッキの構成の図を出すために数える
+    each = []  # 型ごとの [設定, ノート, ノートの数, カードの数]
     for c, ns in [(config, notes)] + list(extra):
+        before = list(count)
         _add_notes(c, ns, deck, config["deck_name"], subdecks, media, count, per_deck)
+        each.append((c, ns, count[0] - before[0], count[1] - before[1]))
     BUILD_DIR.mkdir(exist_ok=True)
     out = BUILD_DIR / config["output"]
     genanki.Package([deck] + subdecks, media_files=sorted(set(media))).write_to_file(out)
     print(f"{count[0]} ノート / {count[1]} カード → {out}")
     preview = write_preview(config, notes, extra)
     print(f"確認用ページ → {preview}")
-    # サイト（GitHub Pages）のページ。[site] のあるデッキの、全件のビルドのときだけ作る
-    if config.get("site") and not config["output"].startswith("sample-"):
+    # サイト（GitHub Pages）のページ。[site] のあるデッキの、全件のビルドのときだけ作る。
+    # extra の型にも [site] があれば、その型のページを別に作る（ノートとカードの数は、その型のぶん。
+    # [site] の無い extra のぶんは、親のページの数に足す）
+    if not config["output"].startswith("sample-"):
         from ankigen import site
-        ways = [t["name"] for c in [config] + [c for c, _ in extra] for t in c["templates"]
-                if not t.get("retired")]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
-        page = site.write_deck(config, notes, {"notes": count[0], "cards": count[1], "ways": ways, "apkg": out,
-                                                   "decks": [[k, v] for k, v in per_deck.items() if v]})
-        print(f"サイトのページ → {page}")
+        decks = [[k, v] for k, v in per_deck.items() if v]
+        for i, (c, ns, n_notes, n_cards) in enumerate(each):
+            if not c.get("site"):
+                continue
+            group = [(c, n_notes, n_cards)]
+            if i == 0:
+                group += [(e, a, b) for e, _, a, b in each[1:] if not e.get("site")]
+            ways = [t["name"] for g, _, _ in group for t in g["templates"]
+                    if not t.get("retired")]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
+            page = site.write_deck(c, ns, {"notes": sum(g[1] for g in group), "cards": sum(g[2] for g in group),
+                                           "ways": ways, "apkg": out, "decks": decks})
+            print(f"サイトのページ → {page}")
     return out
 
 
