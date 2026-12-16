@@ -27,9 +27,9 @@ c4-mek	第4類	メチルエチルケトン	エチルメチルケトン、MEK、2
 c4-acetone	第4類	アセトン	ジメチルケトン	CH₃COCH₃	第1石油類	水溶性液体		−20℃	465℃	56℃	2.5〜12.8 vol%	0.8		2.0	pubchem	acetone	Sample of Acetone.jpg			
 c4-pyridine	第4類	ピリジン		C₅H₅N	第1石油類	水溶性液体		20℃	482℃	115.5℃	1.8〜12.4 vol%	0.98		2.7	pubchem	pyridine	Pyridine sample.jpg			
 c4-diethylamine	第4類	ジエチルアミン		(C₂H₅)₂NH	第1石油類	水溶性液体		−23℃	312℃	56℃	1.8〜10.1 vol%	0.7		2.5	memory	diethylamine				
-c4-methyl-acetate	第4類	酢酸メチル		CH₃COOCH₃	第1石油類			−10℃	454℃	57℃	3.1〜16 vol%	0.9		2.6	memory	methyl-acetate				
-c4-ethyl-formate	第4類	ギ酸エチル		HCOOC₂H₅	第1石油類			−20℃	440℃	54℃	2.7〜16.5 vol%	0.9		2.6	memory	ethyl-formate	Ethyl formate.jpg			
-c4-acrylonitrile	第4類	アクリロニトリル		CH₂=CHCN	第1石油類			0℃	481℃	77℃	3.0〜17 vol%	0.8		1.8	memory	acrylonitrile				
+c4-methyl-acetate	第4類	酢酸メチル		CH₃COOCH₃	第1石油類	非水溶性液体		−10℃	454℃	57℃	3.1〜16 vol%	0.9		2.6	memory	methyl-acetate				
+c4-ethyl-formate	第4類	ギ酸エチル		HCOOC₂H₅	第1石油類	非水溶性液体		−20℃	440℃	54℃	2.7〜16.5 vol%	0.9		2.6	memory	ethyl-formate	Ethyl formate.jpg			
+c4-acrylonitrile	第4類	アクリロニトリル		CH₂=CHCN	第1石油類	非水溶性液体		0℃	481℃	77℃	3.0〜17 vol%	0.8		1.8	memory	acrylonitrile				
 c4-methanol	第4類	メタノール	メチルアルコール、木精	CH₃OH	アルコール類			11℃	464℃	64℃	6.0〜36 vol%	0.8		1.1	pubchem	methanol	Methanol by Danny S. - 001.JPG			
 c4-ethanol	第4類	エタノール	エチルアルコール、酒精	C₂H₅OH	アルコール類			13℃	363℃	78℃	3.3〜19 vol%	0.8		1.6	pubchem	ethanol	Sample of Absolute Ethanol.jpg			
 c4-n-propanol	第4類	1-プロパノール	n-プロピルアルコール	C₃H₇OH	アルコール類			23℃	412℃	97℃	2.1〜13.7 vol%	0.8		2.1	pubchem	n-propanol	Propanol bottle.jpg			
