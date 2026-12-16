@@ -20,6 +20,7 @@ deck.toml の [site]:
 ノートの "site"（無くてよい）:
     {"fields": {欄: 値}}     サイトでだけ差し替える欄（サイトに載せない写真を外す、など）
     {"style": "..."}         一覧の1件に付ける style
+    {"skip": True}           サイトに載せない（何枚ものカードが同じスライドを裏面に持つとき、1枚だけ載せる）
 
 画像は、ページに実際に出るものだけを <slug>/media/ に写す。
 """
@@ -181,6 +182,8 @@ def write_deck(config, notes, stats):
     search = site.get("search", [])
     groups = {}  # {見出し: [(ノート, 欄)]}。並びは最初に出てきた順
     for n in notes:
+        if n.get("site", {}).get("skip"):
+            continue
         fields = dict(n["fields"], **n.get("site", {}).get("fields", {}))
         # 見出しは文字だけで比べる（検定の問題では、欄に根拠の強調のタグが入ることがある）
         group = _text(fields.get(site["group"], "")).strip() if site.get("group") else ""

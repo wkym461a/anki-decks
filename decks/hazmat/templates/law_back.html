@@ -1,5 +1,5 @@
 <div class="slide">
-  <div class="s-title a-name">{{Name}}</div>
+  {{#Title}}<div class="s-title"><span class="a-kind">{{Title}}</span></div>{{/Title}}{{^Title}}<div class="s-title a-name">{{Name}}</div>{{/Title}}
   {{#Sub}}<div class="s-en">{{Sub}}</div>{{/Sub}}
   <div class="s-sub"><span class="tag">{{Group}}</span></div>
   {{#Figure}}<div class="s-figs"><div class="s-fig photo hz-law">{{Figure}}</div></div>{{/Figure}}
@@ -14,9 +14,7 @@
     {{#Clearance}}<div class="s-row"><dt>保有空地</dt><dd>{{Clearance}}</dd></div>{{/Clearance}}
     {{#Numbers}}<div class="s-row"><dt>覚える数字</dt><dd>{{Numbers}}</dd></div>{{/Numbers}}
     {{#Meters}}<div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">{{Meters}}</span></dd></div>{{/Meters}}
-    {{#Kind}}<div class="s-row"><dt>区分</dt><dd><span class="s-big a-kind">{{Kind}}</span>の消火設備</dd></div>{{/Kind}}
-    {{#Same}}<div class="s-row"><dt>同じ種の設備</dt><dd>{{Same}}</dd></div>{{/Same}}
-    {{#Note}}<div class="s-row"><dt>メモ</dt><dd>{{Note}}</dd></div>{{/Note}}
+    {{#Members}}<div class="s-row"><dt>分類される消火設備</dt><dd>{{Members}}</dd></div>{{/Members}}
     {{#Detail}}<div class="s-row"><dt>対象</dt><dd>{{Detail}}</dd></div>{{/Detail}}
   </dl>
   <div class="s-foot">根拠: {{Basis}}（条文と照らして確認）{{#Figure}}　図: 自作の模式図{{/Figure}}</div>

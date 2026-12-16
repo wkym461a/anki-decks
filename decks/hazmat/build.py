@@ -148,11 +148,23 @@ def law_notes(media):
             "ID": f"c4-item-{slug}", "Group": "第4類の品名", "Name": name, "Define": define, "Examples": examples,
             "Quantity": quantity, "Basis": "消防法 別表第一 備考、政令 別表第三", "IsHinmei": "1"}})
     rows = data.read_tsv(DECK_DIR / "law_extinguishers.tsv")
+    # カードは設備ごと（名称→第何種）。裏面は「第1種消火設備」のスライドで、その種の設備を並べる（問われた設備は太字）。
+    # サイトには、種ごとに1枚だけ載せる（同じスライドが設備の数だけ並ばないように）
+    def members(kind, asked=None):
+        items = "".join(
+            f'<li{" class=\"hz-asked\"" if o is asked else ""}>{o["name"]}'
+            f'{"<small>（" + o["note"] + "）</small>" if o["note"] else ""}</li>'
+            for o in rows if o["kind"] == kind)
+        return f'<ul class="hz-members">{items}</ul>'
+
+    shown = set()
     for r in rows:
-        same = "、".join(o["name"] for o in rows if o["kind"] == r["kind"] and o is not r)
-        notes.append({"id": r["id"], "tags": ["法令::消火設備", f'消火設備::{r["kind"]}'], "fields": {
-            "ID": r["id"], "Group": "消火設備", "Name": r["name"], "Kind": r["kind"], "Same": same or "（これだけ）",
-            "Note": r["note"], "Basis": "政令 別表第五", "IsExtinguisher": "1"}})
+        title = f'{r["kind"]}消火設備'
+        site = {"skip": True} if r["kind"] in shown else {"fields": {"Name": title, "Members": members(r["kind"])}}
+        shown.add(r["kind"])
+        notes.append({"id": r["id"], "tags": ["法令::消火設備", f'消火設備::{r["kind"]}'], "site": site, "fields": {
+            "ID": r["id"], "Group": "消火設備", "Name": r["name"], "Kind": r["kind"], "Title": title,
+            "Members": members(r["kind"], r), "Basis": "政令 別表第五", "IsExtinguisher": "1"}})
     return notes
 
 

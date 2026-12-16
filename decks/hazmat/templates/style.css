@@ -27,3 +27,8 @@
 .s-fig.hz-law img { height: auto; max-height: none; object-fit: contain; }
 /* 問いが文のとき（分類基準→名称）は、字を少し小さくする */
 .q-title.hz-q-long { font-size: 1.25em; }
+/* 消火設備の裏面（第1種消火設備 など）: その種に分類される設備の一覧。問われた設備は太字 */
+.hz-members { margin: 0; padding-left: 1.2em; }
+.hz-members li { margin: 2px 0; }
+.hz-members li.hz-asked { font-weight: 700; }
+.hz-members small { color: #777; font-weight: 400; }
