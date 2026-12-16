@@ -121,6 +121,8 @@ tools/release.sh --prerelease v0.1.0 "..."   # 未確認の内容を含むとき
   `…/elements/#26` や `…/countries/#jp` のように、ID を付けるとその1件に飛ぶ。
 - デッキをビルドすると `build/site/` にページができる（`deck.toml` の `[site]` があるデッキ。
   書き方は `ankigen/site.py` の先頭）。枠の見た目は `ankigen/site.css`、動きは `ankigen/site.js`。
+- トップページと各デッキのページに、.apkg の中のサブデッキの構成を木の図で出す（末端のサブデッキにカードの数。
+  数は `deck.build` がカードを作るときに数え、図は `ankigen/site.py` の `deck_tree` が作る）。
 - **ユネスコのギャラリーの写真は、サイトには載せない**（自由に使えるライセンスではないため。
   `.apkg` には入る）。サイトに出る写真は Wikimedia Commons のものと、消防法危険物の AI で生成した5枚。
 

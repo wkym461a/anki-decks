@@ -107,3 +107,14 @@ a { color: #c2410c; }
 .tp-sec ul { margin: 0; padding-left: 1.2em; }
 .tp-sec li { margin: 3px 0; }
 .tp-sec code { font-size: 0.9em; background: #f3f1ec; padding: 0 4px; border-radius: 3px; }
+
+/* ---- .apkg の中のサブデッキの構成（木の図） ---- */
+.st-treebox { margin: 14px 16px 0; font-size: 0.9em; }
+.st-treebox summary { cursor: pointer; color: #4a4f57; }
+.st-tree { margin: 6px 0 0; padding: 10px 14px; border: 1px solid #dcd8ce; border-radius: 8px; background: #fff;
+           font-family: "Noto Sans Mono CJK JP", "MS Gothic", "Osaka-Mono", monospace; font-size: 0.85rem; line-height: 1.5;
+           overflow-x: auto; color: #7b7f86; }
+.st-tree b { color: #22252a; font-weight: 600; }
+.st-tree .tr-n { margin-left: 6px; padding: 0 8px; border-radius: 999px; background: #fdecd8; color: #c2410c; font-weight: 700; }
+.st-tree .tr-sum { margin-left: 6px; font-size: 0.9em; }
+.tp-deck .st-tree { font-size: 0.78rem; padding: 8px 10px; }

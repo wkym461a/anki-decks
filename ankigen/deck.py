@@ -89,8 +89,9 @@ def build(config, notes, extra=()):
     """
     deck = genanki.Deck(config["deck_id"], config["deck_name"])
     subdecks, media, count = [], [], [0, 0]
+    per_deck = {}  # {デッキの名前（親::サブ）: カードの数}。サイトに、サブデッキの構成の図を出すために数える
     for c, ns in [(config, notes)] + list(extra):
-        _add_notes(c, ns, deck, config["deck_name"], subdecks, media, count)
+        _add_notes(c, ns, deck, config["deck_name"], subdecks, media, count, per_deck)
     BUILD_DIR.mkdir(exist_ok=True)
     out = BUILD_DIR / config["output"]
     genanki.Package([deck] + subdecks, media_files=sorted(set(media))).write_to_file(out)
@@ -102,12 +103,13 @@ def build(config, notes, extra=()):
         from ankigen import site
         ways = [t["name"] for c in [config] + [c for c, _ in extra] for t in c["templates"]
                 if not t.get("retired")]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
-        page = site.write_deck(config, notes, {"notes": count[0], "cards": count[1], "ways": ways, "apkg": out})
+        page = site.write_deck(config, notes, {"notes": count[0], "cards": count[1], "ways": ways, "apkg": out,
+                                                   "decks": [[k, v] for k, v in per_deck.items() if v]})
         print(f"サイトのページ → {page}")
     return out
 
 
-def _add_notes(config, notes, deck, deck_name, subdecks, media, count):
+def _add_notes(config, notes, deck, deck_name, subdecks, media, count, per_deck):
     model = genanki.Model(
         config["model_id"], config["model_name"],
         fields=[{"name": n} for n in config["fields"]],
@@ -117,11 +119,14 @@ def _add_notes(config, notes, deck, deck_name, subdecks, media, count):
     )
     # 問い方に deck（サブデッキ名）と deck_id があれば、そのカードは「親::サブ」に入れる。
     # 親デッキを選べば全部まとめて、サブデッキを選べばその問い方だけ学習できる。
-    card_decks = {}
+    card_decks, names = {}, {}
     for i, t in enumerate(config["templates"]):
+        names[i] = deck_name
         if t.get("deck"):
-            subdecks.append(genanki.Deck(t["deck_id"], f'{deck_name}::{t["deck"]}'))
+            names[i] = f'{deck_name}::{t["deck"]}'
+            subdecks.append(genanki.Deck(t["deck_id"], names[i]))
             card_decks[i] = t["deck_id"]
+        per_deck.setdefault(names[i], 0)
     for n in notes:
         unknown = set(n["fields"]) - set(config["fields"])
         if unknown:
@@ -137,6 +142,8 @@ def _add_notes(config, notes, deck, deck_name, subdecks, media, count):
         media += [str(p) for p in n.get("media", [])]
         count[0] += 1
         count[1] += len(note.cards)
+        for card in note.cards:
+            per_deck[names[card.ord]] += 1
 
 
 # ---- 確認用ページ（Anki に入れる前に、表と裏の見た目と中身を一覧で確かめる） ----

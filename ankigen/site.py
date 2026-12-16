@@ -112,6 +112,43 @@ def _key(fields, names):
     return html.escape(" ".join(_text(fields.get(f, "")) for f in names).lower(), quote=True)
 
 
+def deck_tree(name, decks):
+    """サブデッキの構成を、木の図（文字の罫線）の HTML にする。decks は [[デッキの名前（親::サブ）, カードの数], …]。
+
+    末端のサブデッキには、カードの数を書く。途中のデッキには、その下の合計を書く。
+    """
+    tree = {}  # {名前: [自分に入っているカードの数, 子の木]}
+    for full, n in decks:
+        parts = full.split("::")
+        at = tree
+        for i, part in enumerate(parts):
+            node = at.setdefault(part, [0, {}])
+            if i == len(parts) - 1:
+                node[0] += n
+            at = node[1]
+
+    def total(node):
+        return node[0] + sum(total(c) for c in node[1].values())
+
+    lines = []
+
+    def walk(label, node, prefix, branch, child_prefix):
+        if node[1]:
+            own = f"（このデッキに直接 {node[0]} 枚）" if node[0] else ""
+            count = f'<span class="tr-sum">計 {total(node)} 枚{own}</span>'
+        else:
+            count = f'<span class="tr-n">{node[0]} 枚</span>'
+        lines.append(f'{prefix}{branch}<b>{html.escape(label)}</b> {count}')
+        kids = list(node[1].items())
+        for k, (kid, sub) in enumerate(kids):
+            last = k == len(kids) - 1
+            walk(kid, sub, prefix + child_prefix, "└─ " if last else "├─ ", "   " if last else "│  ")
+
+    for label, node in tree.items():
+        walk(label, node, "", "", "")
+    return '<pre class="st-tree">' + "\n".join(lines) + "</pre>"
+
+
 def write_deck(config, notes, stats):
     """デッキのページを作る。stats は {"notes": 数, "cards": 数, "ways": [問い方の名前], "apkg": .apkg のパス}。"""
     site = config.get("site")
@@ -178,6 +215,7 @@ def write_deck(config, notes, stats):
   <p class="st-get"><a class="st-btn" href="{apkg_url(config["output"])}">Anki 用のデッキ（.apkg・{size}）</a>
   <span>{stats["notes"]} ノート・{stats["cards"]} カード（{html.escape("、".join(stats["ways"]))}）</span></p>
 </div>
+<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary>{deck_tree(config["deck_name"], stats.get("decks", []))}</details>
 <div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
 <nav class="st-index ix-{site["slug"]}{" ix-table" if site.get("layout") == "table" else ""}">{"".join(index)}</nav>
 {f'<div class="st-legend">{legend}</div>' if legend else ""}
@@ -194,7 +232,8 @@ def write_deck(config, notes, stats):
         page(f'{name} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
         encoding="utf-8")
     meta = dict(site, name=name, notes=stats["notes"], cards=stats["cards"],
-                ways=stats["ways"], output=config["output"], size=size)
+                ways=stats["ways"], output=config["output"], size=size,
+                tree=deck_tree(config["deck_name"], stats.get("decks", [])))
     meta.pop("legend", None)
     (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     return out_dir / "index.html"
@@ -211,6 +250,7 @@ def write_index():
   <p>{html.escape(m.get("lead", ""))}</p>
   <p class="tp-ways">{"".join(f"<span>{html.escape(w)}</span>" for w in m["ways"])}</p>
   <p class="tp-n">{m["notes"]} ノート・{m["cards"]} カード</p>
+  {m.get("tree", "")}
   {f'<p class="st-status">{html.escape(m["status"])}</p>' if m.get("status") else ""}
   <p class="tp-act"><a class="st-btn" href="{m["slug"]}/">中身を見る</a>
   <a class="st-btn sub" href="{apkg_url(m["output"])}">.apkg（{m["size"]}）</a></p>
