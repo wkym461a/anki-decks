@@ -17,9 +17,11 @@
 /* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
 .hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
 .q-photo.hz-law img { max-height: none; }
-.ans-safety .a-safety, .ans-meters .a-meters, .ans-kind .a-kind {
+.ans-safety .a-safety, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define {
   color: var(--ans); font-weight: 700;
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
   display: inline; padding: 0 2px;
 }
 .s-fig.hz-law img { height: auto; max-height: none; object-fit: contain; }
+/* 問いが文のとき（分類基準→名称）は、字を少し小さくする */
+.q-title.hz-q-long { font-size: 1.25em; }

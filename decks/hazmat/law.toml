@@ -16,6 +16,7 @@ fields = [
   "Basis",
   "IsClass", "IsFacility", "IsDistance",          # どの種類のノートか（1）。問い方ごとにカードを作り分ける
   "Kind", "Same", "Note", "IsExtinguisher",       # 消火設備（第何種か、同じ種の設備）
+  "Quantity", "IsHinmei",                         # 第4類の品目（品名）。分類基準は Define、代表の物質は Examples に入れる
 ]
 
 [[templates]]
@@ -53,11 +54,26 @@ deck = "法令::消火設備::分類"
 answer = ["kind"]
 deck_id = 1766010025
 
+# 第4類の品目（特殊引火物、第1石油類など7つ）。サブデッキは「第4類」の下に置く
+[[templates]]
+name = "第4類の品目 分類基準→名称"
+front = "law_front_hinmei_name.html"
+deck = "第4類::品目::名称"
+answer = ["name"]
+deck_id = 1766010026
+
+[[templates]]
+name = "第4類の品目 名称→分類基準"
+front = "law_front_hinmei_define.html"
+deck = "第4類::品目::分類基準"
+answer = ["define"]
+deck_id = 1766010027
+
 [site]
 slug = "hazmat-law"
 order = 7
-name = "消防法危険物（法令）"
-lead = "危険物の法令。類別（第1〜6類の名称）、製造所等の12の区分（図から名称、保安距離が要るか）、保安距離（対象から距離）、消火設備（名称から第何種か）。"
+name = "消防法危険物（法令・品目）"
+lead = "危険物の法令。類別（第1〜6類の名称）、製造所等の12の区分（図から名称、保安距離が要るか）、保安距離（対象から距離）、消火設備（名称から第何種か）。第4類の品目（分類基準と名称）もここに載せています。"
 status = "名称・定義・数字は、消防法と危険物の規制に関する政令・規則の条文（e-Gov）と照らして確かめました。図は説明用に自作した模式図で、実物の形や寸法のとおりではありません。類別の「状態」「燃え方」は AI の下書きです。"
 mode = "slide"
 group = "Group"

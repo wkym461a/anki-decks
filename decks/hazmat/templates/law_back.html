@@ -7,8 +7,9 @@
     {{#Number}}<div class="s-row"><dt>類</dt><dd class="s-big">{{Number}}</dd></div>{{/Number}}
     {{#State}}<div class="s-row"><dt>状態</dt><dd>{{State}}</dd></div>{{/State}}
     {{#Burn}}<div class="s-row"><dt>燃え方</dt><dd>{{Burn}}</dd></div>{{/Burn}}
-    {{#Examples}}<div class="s-row"><dt>品名の例</dt><dd>{{Examples}}</dd></div>{{/Examples}}
-    {{#Define}}<div class="s-row"><dt>定義</dt><dd>{{Define}}</dd></div>{{/Define}}
+    {{#Examples}}<div class="s-row"><dt>{{#IsHinmei}}代表の物質{{/IsHinmei}}{{^IsHinmei}}品名の例{{/IsHinmei}}</dt><dd>{{Examples}}</dd></div>{{/Examples}}
+    {{#Define}}<div class="s-row"><dt>{{#IsHinmei}}分類基準{{/IsHinmei}}{{^IsHinmei}}定義{{/IsHinmei}}</dt><dd><span class="a-define">{{Define}}</span></dd></div>{{/Define}}
+    {{#Quantity}}<div class="s-row"><dt>指定数量</dt><dd>{{Quantity}}</dd></div>{{/Quantity}}
     {{#Safety}}<div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">{{Safety}}</span></dd></div>{{/Safety}}
     {{#Clearance}}<div class="s-row"><dt>保有空地</dt><dd>{{Clearance}}</dd></div>{{/Clearance}}
     {{#Numbers}}<div class="s-row"><dt>覚える数字</dt><dd>{{Numbers}}</dd></div>{{/Numbers}}

@@ -33,6 +33,17 @@ C4 = {
 }
 
 
+# 第4類の品目ごとの、ID に使う名前と代表の物質（消防法 別表第一の備考が名前を挙げている物質）
+C4_ITEMS = {
+    "特殊引火物": ("tokushu", "ジエチルエーテル、二硫化炭素"),
+    "第1石油類": ("sekiyu1", "アセトン、ガソリン"),
+    "アルコール類": ("alcohol", "メタノール、エタノール（別表第一には物質の名前が無い。AI が書いた）"),
+    "第2石油類": ("sekiyu2", "灯油、軽油"),
+    "第3石油類": ("sekiyu3", "重油、クレオソート油"),
+    "第4石油類": ("sekiyu4", "ギヤー油、シリンダー油"),
+    "動植物油類": ("doshokubutsu", ""),
+}
+
 KINDS = {
     "乾性油": "乾性油（ヨウ素価が130以上。空気中で固まりやすく、布などにしみ込むと自然発火しやすい）",
     "半乾性油": "半乾性油（ヨウ素価が100〜130）",
@@ -130,6 +141,12 @@ def law_notes(media):
         notes.append({"id": r["id"], "tags": ["法令::保安距離"], "fields": {
             "ID": r["id"], "Group": "保安距離", "Name": r["target"], "Meters": r["meters"], "Detail": r["detail"],
             "Basis": r["basis"], "IsDistance": "1"}})
+    for name, (define, quantities) in C4.items():   # 第4類の品目（定義と指定数量は、物質のカードと同じもの）
+        slug, examples = C4_ITEMS[name]
+        quantity = "、".join(f"{k}は {v}" if k else v for k, v in quantities.items())
+        notes.append({"id": f"c4-item-{slug}", "tags": ["第4類：引火性液体", "第4類::品目"], "fields": {
+            "ID": f"c4-item-{slug}", "Group": "第4類の品目", "Name": name, "Define": define, "Examples": examples,
+            "Quantity": quantity, "Basis": "消防法 別表第一 備考、政令 別表第三", "IsHinmei": "1"}})
     rows = data.read_tsv(DECK_DIR / "law_extinguishers.tsv")
     for r in rows:
         same = "、".join(o["name"] for o in rows if o["kind"] == r["kind"] and o is not r)

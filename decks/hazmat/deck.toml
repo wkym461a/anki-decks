@@ -19,19 +19,19 @@ fields = [
   "Vapor", "VaporSide",     # 蒸気比重と、空気より重い／軽い
 ]
 
-# サブデッキは「消防法危険物::第4類::分類」のように、類の下に問い方を置く。
+# サブデッキは「消防法危険物::第4類::物質::分類」のように、類の下に「物質」などのまとまり、その下に問い方を置く。
 # ほかの類を足すときは、C1 などの欄と、その類の問い方（deck = "第1類::…"）を末尾に足す。
 [[templates]]
 name = "第4類 物質名→品名"
 front = "front_c4_hinmei.html"
-deck = "第4類::分類"
+deck = "第4類::物質::分類"
 answer = ["hinmei"]      # 裏面で強調する欄（back.html の a-hinmei）
 deck_id = 1766010011
 
 [[templates]]
 name = "第4類 物質名→水より重いか軽いか"
 front = "front_c4_gravity.html"
-deck = "第4類::比重"
+deck = "第4類::物質::比重"
 answer = ["gravity"]     # back.html の a-gravity
 deck_id = 1766010012
 
@@ -39,7 +39,7 @@ deck_id = 1766010012
 [[templates]]
 name = "第4類 物質名→指定数量"
 front = "front_c4_quantity.html"
-deck = "第4類::指定数量"
+deck = "第4類::物質::指定数量"
 answer = ["quantity"]
 deck_id = 1766010013
 
@@ -47,14 +47,14 @@ deck_id = 1766010013
 [[templates]]
 name = "第4類 物質名→引火点"
 front = "front_c4_flash.html"
-deck = "第4類::引火点"
+deck = "第4類::物質::引火点"
 answer = ["flash"]
 deck_id = 1766010014
 
 [[templates]]
 name = "第4類 物質名→発火点"
 front = "front_c4_ignition.html"
-deck = "第4類::発火点"
+deck = "第4類::物質::発火点"
 answer = ["ignition"]
 deck_id = 1766010015
 
