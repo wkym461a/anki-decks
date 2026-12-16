@@ -414,7 +414,8 @@ class _Labeler:
         px, py = self.ax.transData.transform((x, y))
         self.boxes.append((px - r, py - r, px + r, py + r))
 
-    def put(self, x, y, text, size, color, ha="center", va="center", dx=0, dy=0):
+    def put(self, x, y, text, size, color, ha="center", va="center", dx=0, dy=0, fill=None):
+        """fill を渡すと、文字をその色の札に載せる（島の色と同じ色の札にして、どの島の名前かを示す）。"""
         if self.font is None:
             return False
         # 赤く塗った国の上では色文字が読みにくいので、白い文字を色でふち取る
@@ -423,7 +424,10 @@ class _Labeler:
         t = self.ax.annotate(
             text, (x, y), xytext=(dx, dy), textcoords="offset points", annotation_clip=False,
             fontproperties=self.font, fontsize=size, color=fg, ha=ha, va=va, zorder=9,
-            path_effects=[pe.withStroke(linewidth=2.6 if on_dark else 2.4, foreground=edge)])
+            path_effects=[] if fill else [pe.withStroke(linewidth=2.6 if on_dark else 2.4, foreground=edge)])
+        if fill:
+            t.set_color(color)
+            t.set_bbox({"boxstyle": "round,pad=0.18", "facecolor": fill, "edgecolor": "#8f8873", "linewidth": 0.5})
         bb = t.get_window_extent(self.renderer)
         r = (bb.x0 - 3, bb.y0 - 2, bb.x1 + 3, bb.y1 + 2)
         inside = r[0] >= self.limit[0] and r[1] >= self.limit[1] \
@@ -435,11 +439,11 @@ class _Labeler:
         self.boxes.append(r)
         return True
 
-    def put_beside(self, x, y, text, size, color, gap=6):
+    def put_beside(self, x, y, text, size, color, gap=6, fill=None):
         """点のまわり（右、左、上、下の順）で、空いている所に置く。"""
         for ha, va, dx, dy in (("left", "center", gap, 0), ("right", "center", -gap, 0),
                                ("center", "bottom", 0, gap), ("center", "top", 0, -gap)):
-            if self.put(x, y, text, size, color, ha, va, dx, dy):
+            if self.put(x, y, text, size, color, ha, va, dx, dy, fill=fill):
                 return True
         return False
 
@@ -904,18 +908,19 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
         for k, grp in enumerate(groups):
             isles = [q for q in _parts(clip) if q.intersects(grp)]
             spot = max(isles, key=lambda q: q.area).centroid
-            small.append((k, spot.distance(full.centroid), name, spot))
+            small.append((k, spot.distance(full.centroid), name, spot, c + name))
     # 答えの面では、小さい国・地域の島を国ごとに色分けする。近くの国どうしが同じ色にならないように選ぶ
-    used = []
+    used, colors = [], {}
     for c, clip in sorted(tints.items(), key=lambda t: t[1].centroid.distance(full.centroid)):
         def gap(col):
             return min((clip.distance(o) for oc, o in used if oc == col), default=1e9)
         col = max(ISLE_COLORS, key=gap)
         used.append((col, clip))
+        colors[c] = col
         gpd.GeoSeries([clip]).plot(ax=ax, facecolor=col, edgecolor="#8f8873", linewidth=0.5, aspect=None, zorder=2.2)
     small.sort(key=lambda t: t[:2])  # どの国も1つ目のかたまりを先に。対象の国に近い順
-    for _, _, name, spot in small:
-        lab.put_beside(spot.x, spot.y, name, 8, "#4a4a4a", gap=4)
+    for _, _, name, spot, key in small:  # 名前は、島と同じ色の札に載せる（どの島の名前かが分かるように）
+        lab.put_beside(spot.x, spot.y, name, 8, "#333", gap=6, fill=colors[key])
 
 
 def render_country_wide(code, names_ja, out_path, names=True):
