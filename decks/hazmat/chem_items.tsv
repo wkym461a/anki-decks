@@ -2,8 +2,9 @@
 # kind=chem.tsv の id（燃焼の種類）。item=問いに出す物質や器具。
 # 内容は AI の下書きで、試験のテキストとは照らし合わせていない
 id	kind	item
-chem-item-lighter	chem-burn-diffuse	ライター
-chem-item-engine	chem-burn-premix	ガソリンエンジン
+chem-item-lighter	chem-burn-steady	ライター
+chem-item-stove	chem-burn-steady	ガスコンロ
+chem-item-engine	chem-burn-unsteady	ガソリンエンジン
 chem-item-gasoline	chem-burn-evap	ガソリン
 chem-item-alcohol	chem-burn-evap	アルコール
 chem-item-kerosene	chem-burn-evap	灯油
