@@ -1,0 +1,11 @@
+# 注意事項を表示する掲示板（禁水・火気注意・火気厳禁）。1行が、該当する危険物の条件の1つ。id は変えない（カードの ID）。
+# kind=掲示板の種類。item=該当する危険物の条件。色は build.py の SIGN_COLORS。
+# e-Gov の条文（危険物の規制に関する規則 第18条第1項第4号・第5号）と照らして確かめた（2026-12-17）
+id	kind	item
+law-sign-kinsui-1	禁水	第1類のうち、アルカリ金属の過酸化物
+law-sign-kinsui-3	禁水	第3類のうち、禁水性物品
+law-sign-chui-2	火気注意	第2類（引火性固体を除く）
+law-sign-genkin-2	火気厳禁	第2類のうち、引火性固体
+law-sign-genkin-3	火気厳禁	第3類のうち、自然発火性物品
+law-sign-genkin-4	火気厳禁	第4類
+law-sign-genkin-5	火気厳禁	第5類

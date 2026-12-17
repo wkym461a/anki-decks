@@ -120,6 +120,12 @@ def bullets(text):
     return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
 
 
+# 製造所等の裏面の「警報設備」に、どの区分にも付ける注記
+ALARM_NOTE = '<div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div>'
+# 注意事項の掲示板の色（規則 第18条第1項第5号）。(地の色, 文字の色, 見本の地の色)
+SIGN_COLORS = {"禁水": ("青", "白", "#1f5fae"), "火気注意": ("赤", "白", "#c62828"), "火気厳禁": ("赤", "白", "#c62828")}
+
+
 def supervisor_table(code):
     """危険物保安監督者の選任が要るかの表。code は law_facilities.tsv の supervisor（4文字）。"""
     if len(code) != 4 or set(code) - set("YNn"):
@@ -154,8 +160,10 @@ def law_notes(media):
             "ID": r["id"], "Group": "製造所等", "Name": r["name"], "Sub": r["kind"], "Figure": deck.img(name),
             "Define": r["define"], "Safety": r["safety"], "Numbers": bullets(r["numbers"]),
             "Supervisor": supervisor_table(r["supervisor"]), "Guard": note(r["guard"]),
-            "Rules": note(r["rules"]), "Inspect": note(r["inspect"]), "Clearance": note(r["clearance"]),
-            "Basis": r["basis"] + "、第7条の3・第8条の5・第31条の2・第36条・第37条" + ("、規則 第60条" if "不要）" in r["guard"] else ""),
+            "Rules": note(r["rules"]), "Inspect": note(r["inspect"]),
+            "Together": note(r["together"]), "Alarm": note(r["alarm"]) + ALARM_NOTE, "AutoAlarm": note(r["auto"]),
+            "Clearance": note(r["clearance"]),
+            "Basis": r["basis"] + "、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条" + ("、規則 第60条" if "不要）" in r["guard"] else ""),
             "IsFacility": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_distances.tsv"):
         notes.append({"id": r["id"], "tags": ["法令::保安距離"], "fields": {
@@ -185,6 +193,28 @@ def law_notes(media):
         notes.append({"id": r["id"], "tags": ["法令::消火設備", f'消火設備::{r["kind"]}'], "site": site, "fields": {
             "ID": r["id"], "Group": "消火設備", "Name": r["name"], "Kind": r["kind"], "Title": title,
             "Members": members(r["kind"], r), "Basis": "政令 別表第五", "IsExtinguisher": "1"}})
+    for r in data.read_tsv(DECK_DIR / "law_storage.tsv"):
+        notes.append({"id": r["id"], "tags": ["法令::同時貯蔵"], "fields": {
+            "ID": r["id"], "Group": "同時貯蔵", "Name": r["name"], "PairA": r["ask"], "PairB": r["answer"],
+            "Reason": r["reason"], "Detail": "屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合",
+            "Basis": "政令 第26条第1項第1号の2、規則 第39条", "IsPair": "1"}})
+    # 掲示板: カードは「条件1つ→種類」（条件ごと）と「種類→該当危険物」（種類ごと）。裏面はどちらも種類のスライド。
+    # サイトには、種類のノートだけを載せる
+    rows = data.read_tsv(DECK_DIR / "law_signs.tsv")
+
+    def sign_fields(kind, asked=None):
+        ground, letter, color = SIGN_COLORS[kind]
+        items = "".join(f'<li{" class=\"hz-asked\"" if o is asked else ""}>{o["item"]}</li>' for o in rows if o["kind"] == kind)
+        return {"Group": "掲示板", "Title": kind, "Kind": kind, "Members": f'<ul class="hz-members">{items}</ul>',
+                "Colors": f'<span class="hz-sign" style="background:{color}">{kind}</span>地は{ground}色、文字は{letter}色',
+                "Basis": "規則 第18条第1項第4号・第5号"}
+
+    for r in rows:
+        notes.append({"id": r["id"], "tags": ["法令::掲示板", f'掲示板::{r["kind"]}'], "site": {"skip": True},
+                      "fields": dict(sign_fields(r["kind"], r), ID=r["id"], Name=r["item"], IsSignItem="1")})
+    for i, kind in enumerate(SIGN_COLORS, 1):
+        notes.append({"id": f"law-sign-{i}", "tags": ["法令::掲示板", f"掲示板::{kind}"],
+                      "fields": dict(sign_fields(kind), ID=f"law-sign-{i}", Name=kind, IsSign="1")})
     return notes
 
 
