@@ -10,9 +10,9 @@
   </dl>
   <div class="s-cols">
     <dl class="s-facts s-col">
-      {{#Flash}}<div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">{{Flash}}</span></dd></div>{{/Flash}}
-      {{#Ignition}}<div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">{{Ignition}}</span></dd></div>{{/Ignition}}
-      {{#Boiling}}<div class="s-row"><dt>沸点</dt><dd>{{Boiling}}</dd></div>{{/Boiling}}
+      {{#Flash}}<div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">{{Flash}}</span>{{#FlashNote}}<div class="hz-need-note">{{FlashNote}}</div>{{/FlashNote}}</dd></div>{{/Flash}}
+      {{#Ignition}}<div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">{{Ignition}}</span>{{#IgnitionNote}}<div class="hz-need-note">{{IgnitionNote}}</div>{{/IgnitionNote}}</dd></div>{{/Ignition}}
+      {{#Boiling}}<div class="s-row"><dt>沸点</dt><dd>{{Boiling}}{{#BoilingNote}}<div class="hz-need-note">{{BoilingNote}}</div>{{/BoilingNote}}</dd></div>{{/Boiling}}
     </dl>
     <dl class="s-facts s-col">
       {{#Gravity}}<div class="s-row"><dt>比重</dt><dd>{{Gravity}}{{#GravitySide}}<span class="rank a-gravity">{{GravitySide}}</span>{{/GravitySide}}</dd></div>{{/Gravity}}

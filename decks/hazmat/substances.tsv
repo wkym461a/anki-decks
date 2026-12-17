@@ -13,56 +13,57 @@
 # 指定数量と品名の定義は build.py が品名と区分から決める。
 # points: 覚えておきたいこと（<br> 区切りの箇条書き。まだ空）
 # 物質の選び方・品名・数値は AI の下書きで、試験のテキストとは照らし合わせていない。確かめた行は checked に日付を入れる。
-id	class	name	alias	formula	hinmei	soluble	kind	flash	ignition	boiling	range	gravity	water	vapor	values_from	figure	photo	crop	points	checked
-c4-diethyl-ether	第4類	ジエチルエーテル	エーテル、エチルエーテル	C₂H₅OC₂H₅	特殊引火物			−45℃	160℃	35℃	1.9〜36 vol%	0.7		2.6	pubchem	diethyl-ether	Dietil eter.png			
-c4-carbon-disulfide	第4類	二硫化炭素		CS₂	特殊引火物			−30℃以下	90℃	46℃	1.3〜50 vol%	1.3		2.6	pubchem	carbon-disulfide				
-c4-acetaldehyde	第4類	アセトアルデヒド		CH₃CHO	特殊引火物			−39℃	175℃	21℃	4.0〜60 vol%	0.8		1.5	pubchem	acetaldehyde	Acetaldehyde.jpg			
-c4-propylene-oxide	第4類	酸化プロピレン	プロピレンオキサイド	C₃H₆O	特殊引火物			−37℃	449℃	35℃	2.3〜36 vol%	0.8		2.0	pubchem	propylene-oxide				
-c4-gasoline	第4類	ガソリン	自動車ガソリン		第1石油類	非水溶性液体		−40℃以下	約300℃	40〜220℃	1.4〜7.6 vol%	0.65〜0.75		3〜4	pubchem		Fuel Dispenser at Lawson by Dia Shoseki (2023).jpg	0.10,0.04,0.60,0.74		
-c4-benzene	第4類	ベンゼン	ベンゾール	C₆H₆	第1石油類	非水溶性液体		−11℃	498℃	80℃	1.2〜7.8 vol%	0.9		2.7	pubchem	benzene				
-c4-toluene	第4類	トルエン	トルオール	C₆H₅CH₃	第1石油類	非水溶性液体		4℃	480℃	111℃	1.1〜7.1 vol%	0.9		3.2	pubchem	toluene	Bottle of Toluene.jpg			
-c4-n-hexane	第4類	n-ヘキサン	ノルマルヘキサン	C₆H₁₄	第1石油類	非水溶性液体		−20℃以下	225℃	69℃	1.1〜7.5 vol%	0.7		3.0	pubchem	n-hexane	N-Hexane by Danny S. - 001.JPG			
-c4-ethyl-acetate	第4類	酢酸エチル		CH₃COOC₂H₅	第1石油類	非水溶性液体		−4℃	426℃	77℃	2.0〜11.5 vol%	0.9		3.0	pubchem	ethyl-acetate	Essigsäureethylester by Danny S. - 001.JPG			
-c4-mek	第4類	メチルエチルケトン	エチルメチルケトン、MEK、2-ブタノン	CH₃COC₂H₅	第1石油類	非水溶性液体		−9℃	404℃（505℃とする資料もある）	80℃	1.7〜11.4 vol%	0.8		2.5	pubchem	methyl-ethyl-ketone	Methyl ethyl ketone 45ml.jpg			
-c4-acetone	第4類	アセトン	ジメチルケトン	CH₃COCH₃	第1石油類	水溶性液体		−20℃	465℃	56℃	2.5〜12.8 vol%	0.8		2.0	pubchem	acetone	Sample of Acetone.jpg			
-c4-pyridine	第4類	ピリジン		C₅H₅N	第1石油類	水溶性液体		20℃	482℃	115.5℃	1.8〜12.4 vol%	0.98		2.7	pubchem	pyridine	Pyridine sample.jpg			
-c4-diethylamine	第4類	ジエチルアミン		(C₂H₅)₂NH	第1石油類	水溶性液体		−23℃	312℃	56℃	1.8〜10.1 vol%	0.7		2.5	memory	diethylamine				
-c4-methyl-acetate	第4類	酢酸メチル		CH₃COOCH₃	第1石油類	非水溶性液体		−10℃	454℃	57℃	3.1〜16 vol%	0.9		2.6	memory	methyl-acetate				
-c4-ethyl-formate	第4類	ギ酸エチル		HCOOC₂H₅	第1石油類	非水溶性液体		−20℃	440℃	54℃	2.7〜16.5 vol%	0.9		2.6	memory	ethyl-formate	Ethyl formate.jpg			
-c4-acrylonitrile	第4類	アクリロニトリル		CH₂=CHCN	第1石油類	非水溶性液体		0℃	481℃	77℃	3.0〜17 vol%	0.8		1.8	memory	acrylonitrile				
-c4-methanol	第4類	メタノール	メチルアルコール、木精	CH₃OH	アルコール類			11℃	464℃	64℃	6.0〜36 vol%	0.8		1.1	pubchem	methanol	Methanol by Danny S. - 001.JPG			
-c4-ethanol	第4類	エタノール	エチルアルコール、酒精	C₂H₅OH	アルコール類			13℃	363℃	78℃	3.3〜19 vol%	0.8		1.6	pubchem	ethanol	Sample of Absolute Ethanol.jpg			
-c4-n-propanol	第4類	1-プロパノール	n-プロピルアルコール	C₃H₇OH	アルコール類			23℃	412℃	97℃	2.1〜13.7 vol%	0.8		2.1	pubchem	n-propanol	Propanol bottle.jpg			
-c4-isopropanol	第4類	2-プロパノール	イソプロピルアルコール、IPA	(CH₃)₂CHOH	アルコール類			12℃	399℃	82℃	2.0〜12.7 vol%	0.8		2.1	pubchem	isopropanol	2-Propanol (Isopropylalkohol) Flasche aus Apotheke heller.jpg			
-c4-kerosene	第4類	灯油	ケロシン		第2石油類	非水溶性液体		40℃以上	約220℃	145〜270℃	1.1〜6.0 vol%	0.8		約4.5	pubchem		Polyethylene tank.jpg			
-c4-diesel	第4類	軽油	ディーゼル油		第2石油類	非水溶性液体		45℃以上	約220℃	170〜370℃	1.0〜6.0 vol%	0.85		約4.5	pubchem		Fuel Dispenser at Lawson by Dia Shoseki (2023).jpg	0.64,0.04,0.87,0.74		
-c4-xylene	第4類	キシレン	キシロール	C₆H₄(CH₃)₂	第2石油類	非水溶性液体		27〜33℃	463〜528℃	138〜144℃	1.0〜7.0 vol%	0.9		3.7	pubchem	xylene				
-c4-chlorobenzene	第4類	クロロベンゼン		C₆H₅Cl	第2石油類	非水溶性液体		28℃	593℃	132℃	1.3〜9.6 vol%	1.1		3.9	pubchem	chlorobenzene				
-c4-n-butanol	第4類	1-ブタノール	n-ブチルアルコール	C₄H₉OH	第2石油類	非水溶性液体		37℃（29℃とする資料もある）	343℃	117℃	1.4〜11.2 vol%	0.8		2.6	pubchem	n-butanol				
-c4-styrene	第4類	スチレン	スチレンモノマー	C₆H₅CH=CH₂	第2石油類	非水溶性液体		32℃	490℃	145℃	1.1〜6.1 vol%	0.9		3.6	memory	styrene	Sample of styrene (99.0%).jpg			
-c4-turpentine	第4類	テレピン油			第2石油類	非水溶性液体		約35℃	約240℃	150〜170℃		0.86		約4.7	memory		images/turpentine.jpg			
-c4-acetic-acid	第4類	酢酸	氷酢酸	CH₃COOH	第2石油類	水溶性液体		39℃	463℃	118℃	4.0〜19.9 vol%	1.05		2.1	pubchem	acetic-acid	Acetic acid.jpg			
-c4-acrylic-acid	第4類	アクリル酸		CH₂=CHCOOH	第2石油類	水溶性液体		51℃	438℃	141℃		1.05		2.5	pubchem	acrylic-acid				
-c4-propionic-acid	第4類	プロピオン酸		C₂H₅COOH	第2石油類	水溶性液体		52℃	465℃	141℃		0.99		2.6	pubchem	propionic-acid	Propionic acid.jpg			
-c4-heavy-oil	第4類	重油			第3石油類	非水溶性液体		60〜150℃	250〜380℃	300℃以上		0.9〜1.0	軽い		pubchem		Residual fuel oil.JPG			
-c4-creosote	第4類	クレオソート油			第3石油類	非水溶性液体		約74℃	336℃	200℃以上		1.0以上	重い		pubchem		images/creosote.jpg			
-c4-aniline	第4類	アニリン		C₆H₅NH₂	第3石油類	非水溶性液体		70℃	615℃	184℃		1.01		3.2	pubchem	aniline				
-c4-nitrobenzene	第4類	ニトロベンゼン	ニトロベンゾール	C₆H₅NO₂	第3石油類	非水溶性液体		88℃	482℃	211℃		1.2		4.2	pubchem	nitrobenzene	Sample of Nitrobenzene.jpg			
-c4-ethylene-glycol	第4類	エチレングリコール		C₂H₄(OH)₂	第3石油類	水溶性液体		111℃	398℃	198℃		1.1		2.1	pubchem	ethylene-glycol	Samlpe of Ethylene glycol.jpg			
-c4-glycerin	第4類	グリセリン	グリセロール	C₃H₅(OH)₃	第3石油類	水溶性液体		160〜199℃（資料で幅がある）	370℃	291℃		1.3		3.2	pubchem	glycerin	Sample of Glycerine.jpg			
-c4-gear-oil	第4類	ギヤー油			第4石油類			約220℃				0.90			memory		images/gear-oil.jpg			
-c4-cylinder-oil	第4類	シリンダー油			第4石油類			約250℃				0.95			memory		International Harvester 10-20 Steventon oiler.jpg	0.15,0.33,0.95,0.85		
-c4-turbine-oil	第4類	タービン油			第4石油類			約230℃				0.88			memory		images/turbine-oil.jpg			
-c4-machine-oil	第4類	マシン油			第4石油類							約0.9			memory					
-c4-motor-oil	第4類	モーター油			第4石油類			約230℃				0.82			memory		Pouring engine oil to motor.jpg			
-c4-dop	第4類	フタル酸ジオクチル	DOP（可塑剤）		第4石油類			約206℃		385℃		0.98		13.5	memory	dioctyl-phthalate	DEHPphthalate.jpg			
-c4-linseed-oil	第4類	アマニ油			動植物油類		乾性油	約222℃	約343℃			0.93			memory		From flax to linseed oil..JPG			
-c4-tung-oil	第4類	キリ油			動植物油類		乾性油					約0.9			memory		Piece10-TungOil.jpg			
-c4-rapeseed-oil	第4類	ナタネ油			動植物油類		半乾性油					約0.9			memory		Apetit-öljy.jpg			
-c4-sesame-oil	第4類	ゴマ油			動植物油類		半乾性油					約0.9			memory		Sesame oil photo.jpg			
-c4-cottonseed-oil	第4類	綿実油			動植物油類		半乾性油					約0.9			memory		CottonseedOilHissor.jpg			
-c4-coconut-oil	第4類	ヤシ油			動植物油類		不乾性油	約234℃				0.91			memory		Coconut and oil.jpg			
-c4-olive-oil	第4類	オリーブ油			動植物油類		不乾性油					約0.9			memory		Olives in olive oil.jpg			
-c4-castor-oil	第4類	ヒマシ油			動植物油類		不乾性油					約0.9			memory		Castor oil.jpg			
-c4-peanut-oil	第4類	落花生油			動植物油類		不乾性油					約0.9			memory		Dune Aura Peanuts Oil Bottle.jpg			
-c4-camellia-oil	第4類	ツバキ油			動植物油類		不乾性油					約0.9			memory		images/camellia-oil.jpg			
+# flash_note・ignition_note・boiling_note=引火点・発火点・沸点の値の下に小さく出す注記（利用者の指定。無ければ空）
+id	class	name	alias	formula	hinmei	soluble	kind	flash	ignition	boiling	range	gravity	water	vapor	values_from	figure	photo	crop	points	checked	flash_note	ignition_note	boiling_note
+c4-diethyl-ether	第4類	ジエチルエーテル	エーテル、エチルエーテル	C₂H₅OC₂H₅	特殊引火物			−45℃	160℃	35℃	1.9〜36 vol%	0.7		2.6	pubchem	diethyl-ether	Dietil eter.png				「第4類：引火性液体」の中で最も引火点が低い		
+c4-carbon-disulfide	第4類	二硫化炭素		CS₂	特殊引火物			−30℃以下	90℃	46℃	1.3〜50 vol%	1.3		2.6	pubchem	carbon-disulfide						「第4類：引火性液体」の中で最も発火点が低い	
+c4-acetaldehyde	第4類	アセトアルデヒド		CH₃CHO	特殊引火物			−39℃	175℃	21℃	4.0〜60 vol%	0.8		1.5	pubchem	acetaldehyde	Acetaldehyde.jpg						「第4類：引火性液体」の中で最も沸点が低い
+c4-propylene-oxide	第4類	酸化プロピレン	プロピレンオキサイド	C₃H₆O	特殊引火物			−37℃	449℃	35℃	2.3〜36 vol%	0.8		2.0	pubchem	propylene-oxide							
+c4-gasoline	第4類	ガソリン	自動車ガソリン		第1石油類	非水溶性液体		−40℃以下	約300℃	40〜220℃	1.4〜7.6 vol%	0.65〜0.75		3〜4	pubchem		Fuel Dispenser at Lawson by Dia Shoseki (2023).jpg	0.10,0.04,0.60,0.74					
+c4-benzene	第4類	ベンゼン	ベンゾール	C₆H₆	第1石油類	非水溶性液体		−11℃	498℃	80℃	1.2〜7.8 vol%	0.9		2.7	pubchem	benzene							
+c4-toluene	第4類	トルエン	トルオール	C₆H₅CH₃	第1石油類	非水溶性液体		4℃	480℃	111℃	1.1〜7.1 vol%	0.9		3.2	pubchem	toluene	Bottle of Toluene.jpg						
+c4-n-hexane	第4類	n-ヘキサン	ノルマルヘキサン	C₆H₁₄	第1石油類	非水溶性液体		−20℃以下	225℃	69℃	1.1〜7.5 vol%	0.7		3.0	pubchem	n-hexane	N-Hexane by Danny S. - 001.JPG						
+c4-ethyl-acetate	第4類	酢酸エチル		CH₃COOC₂H₅	第1石油類	非水溶性液体		−4℃	426℃	77℃	2.0〜11.5 vol%	0.9		3.0	pubchem	ethyl-acetate	Essigsäureethylester by Danny S. - 001.JPG						
+c4-mek	第4類	メチルエチルケトン	エチルメチルケトン、MEK、2-ブタノン	CH₃COC₂H₅	第1石油類	非水溶性液体		−9℃	404℃（505℃とする資料もある）	80℃	1.7〜11.4 vol%	0.8		2.5	pubchem	methyl-ethyl-ketone	Methyl ethyl ketone 45ml.jpg						
+c4-acetone	第4類	アセトン	ジメチルケトン	CH₃COCH₃	第1石油類	水溶性液体		−20℃	465℃	56℃	2.5〜12.8 vol%	0.8		2.0	pubchem	acetone	Sample of Acetone.jpg						
+c4-pyridine	第4類	ピリジン		C₅H₅N	第1石油類	水溶性液体		20℃	482℃	115.5℃	1.8〜12.4 vol%	0.98		2.7	pubchem	pyridine	Pyridine sample.jpg						
+c4-diethylamine	第4類	ジエチルアミン		(C₂H₅)₂NH	第1石油類	水溶性液体		−23℃	312℃	56℃	1.8〜10.1 vol%	0.7		2.5	memory	diethylamine							
+c4-methyl-acetate	第4類	酢酸メチル		CH₃COOCH₃	第1石油類	非水溶性液体		−10℃	454℃	57℃	3.1〜16 vol%	0.9		2.6	memory	methyl-acetate							
+c4-ethyl-formate	第4類	ギ酸エチル		HCOOC₂H₅	第1石油類	非水溶性液体		−20℃	440℃	54℃	2.7〜16.5 vol%	0.9		2.6	memory	ethyl-formate	Ethyl formate.jpg						
+c4-acrylonitrile	第4類	アクリロニトリル		CH₂=CHCN	第1石油類	非水溶性液体		0℃	481℃	77℃	3.0〜17 vol%	0.8		1.8	memory	acrylonitrile							
+c4-methanol	第4類	メタノール	メチルアルコール、木精	CH₃OH	アルコール類			11℃	464℃	64℃	6.0〜36 vol%	0.8		1.1	pubchem	methanol	Methanol by Danny S. - 001.JPG						
+c4-ethanol	第4類	エタノール	エチルアルコール、酒精	C₂H₅OH	アルコール類			13℃	363℃	78℃	3.3〜19 vol%	0.8		1.6	pubchem	ethanol	Sample of Absolute Ethanol.jpg						
+c4-n-propanol	第4類	1-プロパノール	n-プロピルアルコール	C₃H₇OH	アルコール類			23℃	412℃	97℃	2.1〜13.7 vol%	0.8		2.1	pubchem	n-propanol	Propanol bottle.jpg						
+c4-isopropanol	第4類	2-プロパノール	イソプロピルアルコール、IPA	(CH₃)₂CHOH	アルコール類			12℃	399℃	82℃	2.0〜12.7 vol%	0.8		2.1	pubchem	isopropanol	2-Propanol (Isopropylalkohol) Flasche aus Apotheke heller.jpg						
+c4-kerosene	第4類	灯油	ケロシン		第2石油類	非水溶性液体		40℃以上	約220℃	145〜270℃	1.1〜6.0 vol%	0.8		約4.5	pubchem		Polyethylene tank.jpg						
+c4-diesel	第4類	軽油	ディーゼル油		第2石油類	非水溶性液体		45℃以上	約220℃	170〜370℃	1.0〜6.0 vol%	0.85		約4.5	pubchem		Fuel Dispenser at Lawson by Dia Shoseki (2023).jpg	0.64,0.04,0.87,0.74					
+c4-xylene	第4類	キシレン	キシロール	C₆H₄(CH₃)₂	第2石油類	非水溶性液体		27〜33℃	463〜528℃	138〜144℃	1.0〜7.0 vol%	0.9		3.7	pubchem	xylene							
+c4-chlorobenzene	第4類	クロロベンゼン		C₆H₅Cl	第2石油類	非水溶性液体		28℃	593℃	132℃	1.3〜9.6 vol%	1.1		3.9	pubchem	chlorobenzene							
+c4-n-butanol	第4類	1-ブタノール	n-ブチルアルコール	C₄H₉OH	第2石油類	非水溶性液体		37℃（29℃とする資料もある）	343℃	117℃	1.4〜11.2 vol%	0.8		2.6	pubchem	n-butanol							
+c4-styrene	第4類	スチレン	スチレンモノマー	C₆H₅CH=CH₂	第2石油類	非水溶性液体		32℃	490℃	145℃	1.1〜6.1 vol%	0.9		3.6	memory	styrene	Sample of styrene (99.0%).jpg						
+c4-turpentine	第4類	テレピン油			第2石油類	非水溶性液体		約35℃	約240℃	150〜170℃		0.86		約4.7	memory		images/turpentine.jpg						
+c4-acetic-acid	第4類	酢酸	氷酢酸	CH₃COOH	第2石油類	水溶性液体		39℃	463℃	118℃	4.0〜19.9 vol%	1.05		2.1	pubchem	acetic-acid	Acetic acid.jpg						
+c4-acrylic-acid	第4類	アクリル酸		CH₂=CHCOOH	第2石油類	水溶性液体		51℃	438℃	141℃		1.05		2.5	pubchem	acrylic-acid							
+c4-propionic-acid	第4類	プロピオン酸		C₂H₅COOH	第2石油類	水溶性液体		52℃	465℃	141℃		0.99		2.6	pubchem	propionic-acid	Propionic acid.jpg						
+c4-heavy-oil	第4類	重油			第3石油類	非水溶性液体		60〜150℃	250〜380℃	300℃以上		0.9〜1.0	軽い		pubchem		Residual fuel oil.JPG						
+c4-creosote	第4類	クレオソート油			第3石油類	非水溶性液体		約74℃	336℃	200℃以上		1.0以上	重い		pubchem		images/creosote.jpg						
+c4-aniline	第4類	アニリン		C₆H₅NH₂	第3石油類	非水溶性液体		70℃	615℃	184℃		1.01		3.2	pubchem	aniline							
+c4-nitrobenzene	第4類	ニトロベンゼン	ニトロベンゾール	C₆H₅NO₂	第3石油類	非水溶性液体		88℃	482℃	211℃		1.2		4.2	pubchem	nitrobenzene	Sample of Nitrobenzene.jpg						
+c4-ethylene-glycol	第4類	エチレングリコール		C₂H₄(OH)₂	第3石油類	水溶性液体		111℃	398℃	198℃		1.1		2.1	pubchem	ethylene-glycol	Samlpe of Ethylene glycol.jpg						
+c4-glycerin	第4類	グリセリン	グリセロール	C₃H₅(OH)₃	第3石油類	水溶性液体		160〜199℃（資料で幅がある）	370℃	291℃		1.3		3.2	pubchem	glycerin	Sample of Glycerine.jpg						
+c4-gear-oil	第4類	ギヤー油			第4石油類			約220℃				0.90			memory		images/gear-oil.jpg						
+c4-cylinder-oil	第4類	シリンダー油			第4石油類			約250℃				0.95			memory		International Harvester 10-20 Steventon oiler.jpg	0.15,0.33,0.95,0.85					
+c4-turbine-oil	第4類	タービン油			第4石油類			約230℃				0.88			memory		images/turbine-oil.jpg						
+c4-machine-oil	第4類	マシン油			第4石油類							約0.9			memory								
+c4-motor-oil	第4類	モーター油			第4石油類			約230℃				0.82			memory		Pouring engine oil to motor.jpg						
+c4-dop	第4類	フタル酸ジオクチル	DOP（可塑剤）		第4石油類			約206℃		385℃		0.98		13.5	memory	dioctyl-phthalate	DEHPphthalate.jpg						
+c4-linseed-oil	第4類	アマニ油			動植物油類		乾性油	約222℃	約343℃			0.93			memory		From flax to linseed oil..JPG						
+c4-tung-oil	第4類	キリ油			動植物油類		乾性油					約0.9			memory		Piece10-TungOil.jpg						
+c4-rapeseed-oil	第4類	ナタネ油			動植物油類		半乾性油					約0.9			memory		Apetit-öljy.jpg						
+c4-sesame-oil	第4類	ゴマ油			動植物油類		半乾性油					約0.9			memory		Sesame oil photo.jpg						
+c4-cottonseed-oil	第4類	綿実油			動植物油類		半乾性油					約0.9			memory		CottonseedOilHissor.jpg						
+c4-coconut-oil	第4類	ヤシ油			動植物油類		不乾性油	約234℃				0.91			memory		Coconut and oil.jpg						
+c4-olive-oil	第4類	オリーブ油			動植物油類		不乾性油					約0.9			memory		Olives in olive oil.jpg						
+c4-castor-oil	第4類	ヒマシ油			動植物油類		不乾性油					約0.9			memory		Castor oil.jpg						
+c4-peanut-oil	第4類	落花生油			動植物油類		不乾性油					約0.9			memory		Dune Aura Peanuts Oil Bottle.jpg						
+c4-camellia-oil	第4類	ツバキ油			動植物油類		不乾性油					約0.9			memory		images/camellia-oil.jpg						

@@ -267,6 +267,8 @@ def main():
             "Flash": r["flash"], "Ignition": r["ignition"], "Boiling": r["boiling"], "Gravity": r["gravity"],
             "GravitySide": water_side(r["gravity"], r.get("water", "")),
             "Vapor": r.get("vapor", ""), "VaporSide": air_side(r.get("vapor", "")),
+            "FlashNote": r.get("flash_note", ""), "IgnitionNote": r.get("ignition_note", ""),
+            "BoilingNote": r.get("boiling_note", ""),
             "Range": r["range"], "Kind": KINDS.get(r["kind"], ""), "ValuesNote": VALUES_NOTE.get(r["values_from"], ""),
         }
         notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["class"]}：{CLASS_NAMES[r["class"]]}', f'品名::{r["hinmei"]}'],
