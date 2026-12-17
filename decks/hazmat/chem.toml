@@ -1,0 +1,110 @@
+# 消防法危険物デッキの「物理化学」のカードの設定（燃焼・消火）。物質・法令とはノートの型を分けてある。
+# 同じ hazmat.apkg に入る（build.py が deck.build の extra で渡す）。key・model_id・deck_id は変えない。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "fsa-hazmat-chem"
+deck_id = 1766010001          # 親デッキ（deck.toml と同じ）
+model_id = 1766010004
+deck_name = "消防法危険物"
+model_name = "消防法危険物の物理化学（スライド）"
+output = "hazmat.apkg"
+back = "chem_back.html"
+fields = [
+  "ID", "Group", "Name", "State", "Define", "Examples", "Target", "Fires", "Effects", "Note",
+  "Item",                                          # 燃焼の種類の物質例（問いに出す物質。裏面はその種類のスライド）
+  "IsElement", "IsBurn", "IsBurnItem", "IsExt", "HasTarget", "IsFire", "IsFx",   # どの種類のノートか（1）
+]
+
+[[templates]]
+name = "三要素 説明→名称"
+front = "chem_front_element_name.html"
+deck = "物理化学::燃焼::三要素::名称"
+answer = ["name"]
+deck_id = 1766010041
+
+[[templates]]
+name = "三要素 名称→説明"
+front = "chem_front_element_define.html"
+deck = "物理化学::燃焼::三要素::説明"
+answer = ["define"]
+deck_id = 1766010042
+
+[[templates]]
+name = "燃焼の種類 説明→名称"
+front = "chem_front_burn_name.html"
+deck = "物理化学::燃焼::種類::名称"
+answer = ["name"]
+deck_id = 1766010043
+
+[[templates]]
+name = "燃焼の種類 名称→説明"
+front = "chem_front_burn_define.html"
+deck = "物理化学::燃焼::種類::説明"
+answer = ["define"]
+deck_id = 1766010044
+
+[[templates]]
+name = "燃焼の種類 物質例→名称"
+front = "chem_front_burn_item.html"
+deck = "物理化学::燃焼::種類::物質"
+answer = ["name"]
+deck_id = 1766010045
+
+[[templates]]
+name = "消火の要素 説明→名称"
+front = "chem_front_ext_name.html"
+deck = "物理化学::消火::要素::名称"
+answer = ["name"]
+deck_id = 1766010046
+
+[[templates]]
+name = "消火の要素 名称→説明"
+front = "chem_front_ext_define.html"
+deck = "物理化学::消火::要素::説明"
+answer = ["define"]
+deck_id = 1766010047
+
+[[templates]]
+name = "消火の要素 名称→取り除く要素"
+front = "chem_front_ext_target.html"
+deck = "物理化学::消火::要素::除去対象"
+answer = ["target"]
+deck_id = 1766010048
+
+[[templates]]
+name = "火災区分 説明→名称"
+front = "chem_front_fire_name.html"
+deck = "物理化学::消火::火災区分::名称"
+answer = ["name"]
+deck_id = 1766010049
+
+[[templates]]
+name = "火災区分 名称→説明"
+front = "chem_front_fire_define.html"
+deck = "物理化学::消火::火災区分::説明"
+answer = ["define"]
+deck_id = 1766010050
+
+[[templates]]
+name = "消火器区分 区分→適応する火災"
+front = "chem_front_fx_fires.html"
+deck = "物理化学::消火::消火器区分::適応する火災"
+answer = ["fires"]
+deck_id = 1766010051
+
+[[templates]]
+name = "消火器区分 区分→消火効果"
+front = "chem_front_fx_effects.html"
+deck = "物理化学::消火::消火器区分::消火効果"
+answer = ["effects"]
+deck_id = 1766010052
+
+[site]
+slug = "hazmat-chem"
+order = 8
+name = "消防法危険物（物理化学）"
+lead = "危険物の物理化学のうち、燃焼と消火。燃焼の三要素、燃焼の種類（予混合燃焼・蒸発燃焼・表面燃焼など）、消火の要素（除去・窒息・冷却・抑制）、火災区分（A・B・C）、消火器の区分ごとの適応する火災と消火効果。"
+status = "内容は AI の下書きで、試験のテキストとは照らし合わせていません。消火器の適応する火災と消火効果は、資料によって書き方が少し違います。"
+mode = "slide"
+group = "Group"
+index = '<span class="ix-name">{{Name}}{{#State}}（{{State}}）{{/State}}</span>'
+search = ["Name", "Define", "Examples"]

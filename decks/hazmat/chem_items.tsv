@@ -1,0 +1,18 @@
+# 燃焼の種類の物質例。1行が1ノート（カードは「物質例→燃焼の種類」）。id は変えない。
+# kind=chem.tsv の id（燃焼の種類）。item=問いに出す物質や器具。
+# 内容は AI の下書きで、試験のテキストとは照らし合わせていない
+id	kind	item
+chem-item-lighter	chem-burn-diffuse	ライター
+chem-item-engine	chem-burn-premix	ガソリンエンジン
+chem-item-gasoline	chem-burn-evap	ガソリン
+chem-item-alcohol	chem-burn-evap	アルコール
+chem-item-kerosene	chem-burn-evap	灯油
+chem-item-charcoal	chem-burn-surface	木炭
+chem-item-coke	chem-burn-surface	コークス
+chem-item-wood	chem-burn-decomp	木材
+chem-item-coal	chem-burn-decomp	石炭
+chem-item-plastic	chem-burn-decomp	プラスチック
+chem-item-nitrocellulose	chem-burn-self	ニトロセルロース
+chem-item-celluloid	chem-burn-self	セルロイド
+chem-item-sulfur	chem-burn-evap-solid	硫黄
+chem-item-naphthalene	chem-burn-evap-solid	ナフタレン

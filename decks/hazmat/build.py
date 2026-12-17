@@ -218,6 +218,30 @@ def law_notes(media):
     return notes
 
 
+def chem_notes():
+    """物理化学（燃焼・消火）のノート。型は chem.toml。"""
+    flags = {"燃焼の三要素": "IsElement", "燃焼の種類": "IsBurn", "消火の要素": "IsExt", "火災区分": "IsFire", "消火器区分": "IsFx"}
+    rows = data.read_tsv(DECK_DIR / "chem.tsv")
+    items = data.read_tsv(DECK_DIR / "chem_items.tsv")
+
+    def fields(r, asked=None):
+        mine = [i for i in items if i["kind"] == r["id"]]  # 燃焼の種類は、例を物質例の一覧から作る（問われた物質は太字）
+        examples = "、".join(f'<b>{i["item"]}</b>' if i is asked else i["item"] for i in mine) or r["examples"]
+        return {"Group": r["group"], "Name": r["name"], "State": r["state"], "Define": r["define"], "Examples": examples,
+                "Target": r["target"], "Fires": r["fires"], "Effects": r["effects"], "Note": r["note"]}
+
+    notes = []
+    for r in rows:
+        tags = [f'物理化学::{r["group"]}']
+        notes.append({"id": r["id"], "tags": tags, "fields": dict(
+            fields(r), ID=r["id"], HasTarget="1" if r["target"] else "", **{flags[r["group"]]: "1"})})
+    by_id = {r["id"]: r for r in rows}
+    for i in items:   # サイトには載せない（その種類のスライドがもう載っている）
+        notes.append({"id": i["id"], "tags": ["物理化学::燃焼の種類"], "site": {"skip": True}, "fields": dict(
+            fields(by_id[i["kind"]], i), ID=i["id"], Item=i["item"], IsBurnItem="1")})
+    return notes
+
+
 def main():
     config = deck.load_config(DECK_DIR)
     media = commons.Media(DECK_DIR)
@@ -249,7 +273,8 @@ def main():
                       "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
     law = law_notes(media)
     media.save()
-    deck.build(config, notes, extra=[(deck.load_config(DECK_DIR, "law.toml"), law)])
+    deck.build(config, notes, extra=[(deck.load_config(DECK_DIR, "law.toml"), law),
+                                     (deck.load_config(DECK_DIR, "chem.toml"), chem_notes())])
 
 
 if __name__ == "__main__":
