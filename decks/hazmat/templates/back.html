@@ -6,7 +6,8 @@
   <dl class="s-facts">
     <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">{{Hinmei}}</span>{{#Soluble}}（{{Soluble}}）{{/Soluble}}<div class="s-small">{{Define}}</div></dd></div>
     {{#Quantity}}<div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">{{Quantity}}</span></dd></div>{{/Quantity}}
-    {{#Kind}}<div class="s-row"><dt>油の種類</dt><dd>{{Kind}}</dd></div>{{/Kind}}
+    {{#Kind}}<div class="s-row"><dt>油の種類</dt><dd><span class="s-big">{{Kind}}</span>{{#KindRule}}<div class="hz-need-note">{{KindRule}}</div>{{/KindRule}}</dd></div>{{/Kind}}
+    {{#Iodine}}<div class="s-row"><dt>ヨウ素価</dt><dd>{{Iodine}}</dd></div>{{/Iodine}}
   </dl>
   <div class="s-cols">
     <dl class="s-facts s-col">
@@ -15,8 +16,8 @@
       {{#Boiling}}<div class="s-row"><dt>沸点</dt><dd>{{Boiling}}{{#BoilingNote}}<div class="hz-need-note">{{BoilingNote}}</div>{{/BoilingNote}}</dd></div>{{/Boiling}}
     </dl>
     <dl class="s-facts s-col">
-      {{#Gravity}}<div class="s-row"><dt>比重</dt><dd>{{Gravity}}{{#GravitySide}}<span class="rank a-gravity">{{GravitySide}}</span>{{/GravitySide}}</dd></div>{{/Gravity}}
-      {{#Vapor}}<div class="s-row"><dt>蒸気比重</dt><dd>{{Vapor}}{{#VaporSide}}<span class="rank a-vapor">{{VaporSide}}</span>{{/VaporSide}}</dd></div>{{/Vapor}}
+      {{#Gravity}}<div class="s-row"><dt>比重</dt><dd>{{Gravity}}{{#GravitySide}}<span class="rank a-gravity">{{GravitySide}}</span>{{/GravitySide}}{{#GravityNote}}<div class="hz-need-note">{{GravityNote}}</div>{{/GravityNote}}</dd></div>{{/Gravity}}
+      {{#Vapor}}<div class="s-row"><dt>蒸気比重</dt><dd>{{Vapor}}{{#VaporSide}}<span class="rank a-vapor">{{VaporSide}}</span>{{/VaporSide}}{{#VaporNote}}<div class="hz-need-note">{{VaporNote}}</div>{{/VaporNote}}</dd></div>{{/Vapor}}
       {{#Range}}<div class="s-row"><dt>燃焼範囲</dt><dd>{{Range}}</dd></div>{{/Range}}
     </dl>
   </div>

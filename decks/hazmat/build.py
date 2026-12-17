@@ -44,10 +44,11 @@ C4_ITEMS = {
     "動植物油類": ("doshokubutsu", ""),
 }
 
-KINDS = {
-    "乾性油": "乾性油（ヨウ素価が130以上。空気中で固まりやすく、布などにしみ込むと自然発火しやすい）",
-    "半乾性油": "半乾性油（ヨウ素価が100〜130）",
-    "不乾性油": "不乾性油（ヨウ素価が100以下。固まりにくい）",
+# 動植物油類の区分の基準（ヨウ素価）と性質。裏面の「油の種類」の下に小さく出す
+OIL_RULES = {
+    "乾性油": "ヨウ素価が 130 以上。空気中で固まりやすく、布などにしみ込むと自然発火しやすい",
+    "半乾性油": "ヨウ素価が 100〜130",
+    "不乾性油": "ヨウ素価が 100 以下。固まりにくい",
 }
 VALUES_NOTE = {
     "pubchem": "数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）",
@@ -124,6 +125,11 @@ def bullets(text):
 ALARM_NOTE = '<div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div>'
 # 注意事項の掲示板の色（規則 第18条第1項第5号）。(地の色, 文字の色, 見本の地の色)
 SIGN_COLORS = {"禁水": ("青", "白", "#1f5fae"), "火気注意": ("赤", "白", "#c62828"), "火気厳禁": ("赤", "白", "#c62828")}
+
+
+# 第4類のふつう（水より軽い・蒸気は空気より重い）と反対の物質の裏面に出す注記
+GRAVITY_ODD = "第4類はふつう水より軽いので、第4類の中では特異"
+VAPOR_ODD = "第4類の蒸気はふつう空気より重いので、第4類の中では特異"
 
 
 def supervisor_table(code):
@@ -269,7 +275,10 @@ def main():
             "Vapor": r.get("vapor", ""), "VaporSide": air_side(r.get("vapor", "")),
             "FlashNote": r.get("flash_note", ""), "IgnitionNote": r.get("ignition_note", ""),
             "BoilingNote": r.get("boiling_note", ""),
-            "Range": r["range"], "Kind": KINDS.get(r["kind"], ""), "ValuesNote": VALUES_NOTE.get(r["values_from"], ""),
+            "GravityNote": GRAVITY_ODD if water_side(r["gravity"], r.get("water", "")) == "水より重い" else "",
+            "VaporNote": VAPOR_ODD if air_side(r.get("vapor", "")) == "空気より軽い" else "",
+            "Iodine": r.get("iodine", ""), "KindRule": OIL_RULES.get(r["kind"], ""),
+            "Range": r["range"], "Kind": r["kind"], "ValuesNote": VALUES_NOTE.get(r["values_from"], ""),
         }
         notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["class"]}：{CLASS_NAMES[r["class"]]}', f'品名::{r["hinmei"]}'],
                       "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
