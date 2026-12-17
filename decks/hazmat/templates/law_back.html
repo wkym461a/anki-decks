@@ -23,9 +23,8 @@
     {{#Meters}}<div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">{{Meters}}</span></dd></div>{{/Meters}}
     {{#Members}}<div class="s-row"><dt>{{#IsExtinguisher}}分類される消火設備{{/IsExtinguisher}}{{^IsExtinguisher}}該当危険物{{/IsExtinguisher}}</dt><dd class="a-members">{{Members}}</dd></div>{{/Members}}
     {{#Colors}}<div class="s-row"><dt>色</dt><dd>{{Colors}}</dd></div>{{/Colors}}
-    {{#PairA}}<div class="s-row"><dt>片方</dt><dd>{{PairA}}</dd></div>{{/PairA}}
-    {{#PairB}}<div class="s-row"><dt>もう一方</dt><dd><span class="a-pairb">{{PairB}}</span></dd></div>{{/PairB}}
-    {{#Reason}}<div class="s-row"><dt>理由</dt><dd><span class="a-reason">{{Reason}}</span><div class="hz-need-note">AI の下書き（条文に理由は書かれていない）</div></dd></div>{{/Reason}}
+    {{#PairA}}<div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">{{PairA}}</span></li><li><span class="a-pairb">{{PairB}}</span></li></ul></dd></div>{{/PairA}}
+    {{#Reason}}<div class="s-row"><dt>理由</dt><dd><span class="a-reason">{{Reason}}</span><div class="hz-need-note">テキストの説明を参考にしたもの（条文に理由は書かれていない）</div></dd></div>{{/Reason}}
     {{#Detail}}<div class="s-row"><dt>{{#IsPair}}条件{{/IsPair}}{{^IsPair}}対象{{/IsPair}}</dt><dd>{{Detail}}</dd></div>{{/Detail}}
   </dl>
   <div class="s-foot">根拠: {{Basis}}（条文と照らして確認）{{#Figure}}　図: 自作の模式図{{/Figure}}</div>

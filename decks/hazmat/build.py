@@ -195,7 +195,7 @@ def law_notes(media):
             "Members": members(r["kind"], r), "Basis": "政令 別表第五", "IsExtinguisher": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_storage.tsv"):
         notes.append({"id": r["id"], "tags": ["法令::同時貯蔵"], "fields": {
-            "ID": r["id"], "Group": "同時貯蔵", "Name": r["name"], "PairA": r["ask"], "PairB": r["answer"],
+            "ID": r["id"], "Group": "同時貯蔵", "Name": r["name"], "PairA": r["a"], "PairB": r["b"],
             "Reason": r["reason"], "Detail": "屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合",
             "Basis": "政令 第26条第1項第1号の2、規則 第39条", "IsPair": "1"}})
     # 掲示板: カードは「条件1つ→種類」（条件ごと）と「種類→該当危険物」（種類ごと）。裏面はどちらも種類のスライド。
