@@ -103,20 +103,21 @@ def build(config, notes, extra=()):
     print(f"確認用ページ → {preview}")
     # サイト（GitHub Pages）のページ。[site] のあるデッキの、全件のビルドのときだけ作る。
     # extra の型にも [site] があれば、その型のページを別に作る（ノートとカードの数は、その型のぶん。
-    # [site] の無い extra のぶんは、親のページの数に足す）
+    # [site] の無い extra のぶんは、親のページの数に足す）。[site] に merge = true があれば、親のページに載せる
     if not config["output"].startswith("sample-"):
         from ankigen import site
         decks = [[k, v] for k, v in per_deck.items() if v]
         for i, (c, ns, n_notes, n_cards) in enumerate(each):
-            if not c.get("site"):
+            if not c.get("site") or c["site"].get("merge"):
                 continue
-            group = [(c, n_notes, n_cards)]
-            if i == 0:
-                group += [(e, a, b) for e, _, a, b in each[1:] if not e.get("site")]
+            group, parts = [(c, n_notes, n_cards)], []
+            if i == 0:  # [site] に merge = true のある型は、親のページに続けて載せる
+                group += [(e, a, b) for e, _, a, b in each[1:] if not e.get("site") or e["site"].get("merge")]
+                parts = [(e, ns_) for e, ns_, _, _ in each[1:] if e.get("site", {}).get("merge")]
             ways = [t["name"] for g, _, _ in group for t in g["templates"]
                     if not t.get("retired")]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
             page = site.write_deck(c, ns, {"notes": sum(g[1] for g in group), "cards": sum(g[2] for g in group),
-                                           "ways": ways, "apkg": out, "decks": decks})
+                                           "ways": ways, "apkg": out, "decks": decks}, parts)
             print(f"サイトのページ → {page}")
     return out
 

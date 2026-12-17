@@ -114,6 +114,8 @@ answer = ["paira"]
 deck_id = 1766010028
 
 [site]
+merge = true            # 自分のページを作らず、消防法危険物のページ（deck.toml）に載せる
+section = "法令"
 slug = "hazmat-law"
 order = 7
 name = "消防法危険物（法令・品名）"

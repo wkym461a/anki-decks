@@ -99,6 +99,8 @@ answer = ["effects"]
 deck_id = 1766010052
 
 [site]
+merge = true            # 自分のページを作らず、消防法危険物のページ（deck.toml）に載せる
+section = "物理化学"
 slug = "hazmat-chem"
 order = 8
 name = "消防法危険物（物理化学）"

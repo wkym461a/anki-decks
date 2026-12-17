@@ -16,6 +16,9 @@ deck.toml の [site]:
     search = ["Name"]        絞り込みの対象にする欄
     name   = "..."           ページの名前（無ければデッキの名前）
     layout = "table"         一覧を表の形に置く（ノートの site.style で場所を決める。元素の周期表用）
+    section = "物質"         1ページに複数のノートの型を載せるときの、その型のまとまりの見出し
+    merge  = true            （同じ .apkg に入る別の型の設定で）自分のページを作らず、親のデッキのページに載せる。
+                             group・index・search・section・status はその型のものを使う
 
 ノートの "site"（無くてよい）:
     {"fields": {欄: 値}}     サイトでだけ差し替える欄（サイトに載せない写真を外す、など）
@@ -71,7 +74,7 @@ def all_sites():
     sites = []
     for path in sorted((ROOT / "decks").glob("*/*.toml")):
         config = tomllib.loads(path.read_text(encoding="utf-8"))
-        if "site" in config:
+        if "site" in config and not config["site"].get("merge"):
             sites.append(dict(config["site"], name=config.get("site", {}).get("name") or config["deck_name"]))
     return sorted(sites, key=lambda s: s.get("order", 99))
 
@@ -162,18 +165,66 @@ def deck_tree(name, decks):
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
-def write_deck(config, notes, stats):
-    """デッキのページを作る。stats は {"notes": 数, "cards": 数, "ways": [問い方の名前], "apkg": .apkg のパス}。"""
+def write_deck(config, notes, stats, parts=()):
+    """デッキのページを作る。stats は {"notes": 数, "cards": 数, "ways": [問い方の名前], "apkg": .apkg のパス}。
+
+    parts は [(設定, ノート)]。同じページに続けて載せる、別のノートの型（[site] に merge = true のあるもの）。
+    """
     site = config.get("site")
     if not site:
         return None
     out_dir = SITE_DIR / site["slug"]
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
+    for d in [out_dir] + [SITE_DIR / c["site"]["slug"] for c, _ in parts]:  # まとめた型の、前のページも消す
+        if d.exists():
+            shutil.rmtree(d)
     (out_dir / "media").mkdir(parents=True)
     copy_assets()
 
     name = site.get("name") or config["deck_name"]  # 1つのデッキを2ページに分けるときは [site] の name で呼び分ける
+    index, entries, g = [], [], 0
+    for config_, notes_ in [(config, notes)] + list(parts):
+        g = _section(config_, notes_, index, entries, g, titled=bool(parts))
+    statuses = [c["site"]["status"] for c, _ in [(config, notes)] + list(parts) if c["site"].get("status")]
+
+    size = f'{stats["apkg"].stat().st_size / 1e6:.0f} MB'
+    status = "".join(f'<p class="st-status">{html.escape(s)}</p>' for s in statuses)
+    legend = "".join(f'<span><i style="background:{c}"></i>{html.escape(label)}</span>'
+                     for label, c in site.get("legend", []))
+    body = f"""<main class="st-main">
+<div class="st-head">
+  <h1>{html.escape(name)}</h1>
+  <p class="st-lead">{html.escape(site.get("lead", ""))}</p>
+  {status}
+  <p class="st-get"><a class="st-btn" href="{apkg_url(config["output"])}">Anki 用のデッキ（.apkg・{size}）</a>
+  <span>{stats["notes"]} ノート・{stats["cards"]} カード（{html.escape("、".join(stats["ways"]))}）</span></p>
+</div>
+<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary>{deck_tree(config["deck_name"], stats.get("decks", []))}</details>
+<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
+<nav class="st-index ix-{site["slug"]}{" ix-table" if site.get("layout") == "table" else ""}">{"".join(index)}</nav>
+{f'<div class="st-legend">{legend}</div>' if legend else ""}
+<div class="st-entries">{"".join(entries)}</div>
+</main>
+<a class="st-top" href="#" aria-label="上へ">↑</a>"""
+
+    # 画像は、ページに出るものだけを写す。<img> は画面に入るときに読み込む
+    # （変数の名前を name にしない。ページの名前を上書きして、<title> が画像のファイル名になる）
+    for image in set(re.findall(r'<img src="([^"]+)"', body)):
+        shutil.copyfile(config["dir"] / "media" / image, out_dir / "media" / image)
+    body = body.replace('<img src="', '<img loading="lazy" src="media/')
+    (out_dir / "index.html").write_text(
+        page(f'{name} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
+        encoding="utf-8")
+    meta = dict(site, name=name, notes=stats["notes"], cards=stats["cards"],
+                ways=stats["ways"], output=config["output"], size=size, status=" ".join(statuses),
+                tree=deck_tree(config["deck_name"], stats.get("decks", [])))
+    meta.pop("legend", None)
+    (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out_dir / "index.html"
+
+
+def _section(config, notes, index, entries, g, titled=False):
+    """1つのノートの型のぶんの、一覧（index）とスライド（entries）を足す。g は見出しの通し番号で、次の番号を返す。"""
+    site = config["site"]
     quiz = site.get("mode") == "quiz"
     search = site.get("search", [])
     groups = {}  # {見出し: [(ノート, 欄)]}。並びは最初に出てきた順
@@ -187,8 +238,11 @@ def write_deck(config, notes, stats):
     if site.get("group_sort"):  # 見出しの順に並べる（登録年など）。既定は最初に出てきた順
         groups = dict(sorted(groups.items()))
 
-    index, entries = [], []
-    for g, (group, members) in enumerate(groups.items()):
+    if titled and site.get("section"):  # 1ページに複数の型を載せるときの、まとまりの見出し
+        title = f'<h2 class="st-sec">{html.escape(site["section"])}</h2>'
+        index.append(title)
+        entries.append(title)
+    for g, (group, members) in enumerate(groups.items(), g):
         head = f'<h2 class="st-gh" id="g-{g}">{html.escape(group)}<span>{len(members)}</span></h2>' if group else ""
         if site.get("index"):
             items = "".join(
@@ -217,41 +271,7 @@ def write_deck(config, notes, stats):
                 cards.append(f'<section class="st-entry" id="{nid}" data-k="{_key(f, search)}">'
                              f'<div class="card">{deck.render(config["back_html"], f)}</div></section>')
         entries.append(f'<div class="st-grp">{head}{"".join(cards)}</div>')
-
-    size = f'{stats["apkg"].stat().st_size / 1e6:.0f} MB'
-    status = f'<p class="st-status">{html.escape(site["status"])}</p>' if site.get("status") else ""
-    legend = "".join(f'<span><i style="background:{c}"></i>{html.escape(label)}</span>'
-                     for label, c in site.get("legend", []))
-    body = f"""<main class="st-main">
-<div class="st-head">
-  <h1>{html.escape(name)}</h1>
-  <p class="st-lead">{html.escape(site.get("lead", ""))}</p>
-  {status}
-  <p class="st-get"><a class="st-btn" href="{apkg_url(config["output"])}">Anki 用のデッキ（.apkg・{size}）</a>
-  <span>{stats["notes"]} ノート・{stats["cards"]} カード（{html.escape("、".join(stats["ways"]))}）</span></p>
-</div>
-<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary>{deck_tree(config["deck_name"], stats.get("decks", []))}</details>
-<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
-<nav class="st-index ix-{site["slug"]}{" ix-table" if site.get("layout") == "table" else ""}">{"".join(index)}</nav>
-{f'<div class="st-legend">{legend}</div>' if legend else ""}
-<div class="st-entries">{"".join(entries)}</div>
-</main>
-<a class="st-top" href="#" aria-label="上へ">↑</a>"""
-
-    # 画像は、ページに出るものだけを写す。<img> は画面に入るときに読み込む
-    # （変数の名前を name にしない。ページの名前を上書きして、<title> が画像のファイル名になる）
-    for image in set(re.findall(r'<img src="([^"]+)"', body)):
-        shutil.copyfile(config["dir"] / "media" / image, out_dir / "media" / image)
-    body = body.replace('<img src="', '<img loading="lazy" src="media/')
-    (out_dir / "index.html").write_text(
-        page(f'{name} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
-        encoding="utf-8")
-    meta = dict(site, name=name, notes=stats["notes"], cards=stats["cards"],
-                ways=stats["ways"], output=config["output"], size=size,
-                tree=deck_tree(config["deck_name"], stats.get("decks", [])))
-    meta.pop("legend", None)
-    (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    return out_dir / "index.html"
+    return g + 1 if groups else g
 
 
 def write_index():
