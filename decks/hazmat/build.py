@@ -145,15 +145,17 @@ def law_notes(media):
             "State": r["state"], "Burn": r["burn"], "Examples": r["examples"],
             "Basis": "消防法 別表第一", "IsClass": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_facilities.tsv"):
-        if r["safety"] not in ("要る", "要らない"):
-            raise ValueError(f'law_facilities.tsv {r["id"]}: safety は 要る／要らない')
+        if r["safety"] not in ("必要", "不要"):
+            raise ValueError(f'law_facilities.tsv {r["id"]}: safety は 必要／不要')
+        note = lambda text: re.sub(r"（(.+)）$", r'<div class="hz-need-note">\1</div>', text)  # 後ろの（ ）は小さく出す
         name = f'hzlaw_{r["id"]}.png'
         facilities.draw(r["figure"], media.dir / name)
         notes.append({"id": r["id"], "tags": ["法令::製造所等", f'製造所等::{r["kind"]}'], "media": [media.dir / name], "fields": {
             "ID": r["id"], "Group": "製造所等", "Name": r["name"], "Sub": r["kind"], "Figure": deck.img(name),
-            "Define": r["define"], "Safety": r["safety"], "Clearance": r["clearance"], "Numbers": bullets(r["numbers"]),
-            "Supervisor": supervisor_table(r["supervisor"]), "Guard": re.sub(r"（(.+)）$", r'<div class="hz-need-note">\1</div>', r["guard"]),
-            "Basis": r["basis"] + "、第31条の2・第36条" + ("、規則 第60条" if "不要）" in r["guard"] else ""),
+            "Define": r["define"], "Safety": r["safety"], "Numbers": bullets(r["numbers"]),
+            "Supervisor": supervisor_table(r["supervisor"]), "Guard": note(r["guard"]),
+            "Rules": note(r["rules"]), "Inspect": note(r["inspect"]), "Clearance": note(r["clearance"]),
+            "Basis": r["basis"] + "、第7条の3・第8条の5・第31条の2・第36条・第37条" + ("、規則 第60条" if "不要）" in r["guard"] else ""),
             "IsFacility": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_distances.tsv"):
         notes.append({"id": r["id"], "tags": ["法令::保安距離"], "fields": {
