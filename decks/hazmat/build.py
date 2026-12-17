@@ -120,6 +120,22 @@ def bullets(text):
     return "<ul>" + "".join(f"<li>{t}</li>" for t in items) + "</ul>" if items else ""
 
 
+def supervisor_table(code):
+    """危険物保安監督者の選任が要るかの表。code は law_facilities.tsv の supervisor（4文字）。"""
+    if len(code) != 4 or set(code) - set("YNn"):
+        raise ValueError(f"law_facilities.tsv: supervisor は Y・N・n の4文字（{code}）")
+    cell = {"Y": '<td class="yes">必要</td>', "N": '<td class="no">不要</td>', "n": '<td class="no">不要※</td>'}
+    notes = ["第4類の危険物だけを扱う場合"]
+    if code[0] != code[1] or code[2] != code[3]:   # 引火点で分かれる所は、第4類だけを扱うことが条件
+        notes[0] += "。ほかの類の危険物も扱うなら必要"
+    if "n" in code:
+        notes.append("※ ボイラー・バーナーなどで危険物を消費するものと、容器に詰め替えるものだけ。ほかの一般取扱所は必要")
+    return ('<table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr>'
+            f'<tr><th>30倍以下</th>{cell[code[0]]}{cell[code[1]]}</tr>'
+            f'<tr><th>30倍を超える</th>{cell[code[2]]}{cell[code[3]]}</tr></table>'
+            + "".join(f'<div class="hz-need-note">{n}</div>' for n in notes))
+
+
 def law_notes(media):
     """法令のノート（類別・製造所等・保安距離）。型は law.toml。"""
     notes = []
@@ -136,7 +152,9 @@ def law_notes(media):
         notes.append({"id": r["id"], "tags": ["法令::製造所等", f'製造所等::{r["kind"]}'], "media": [media.dir / name], "fields": {
             "ID": r["id"], "Group": "製造所等", "Name": r["name"], "Sub": r["kind"], "Figure": deck.img(name),
             "Define": r["define"], "Safety": r["safety"], "Clearance": r["clearance"], "Numbers": bullets(r["numbers"]),
-            "Basis": r["basis"], "IsFacility": "1"}})
+            "Supervisor": supervisor_table(r["supervisor"]), "Guard": re.sub(r"（(.+)）$", r'<div class="hz-need-note">\1</div>', r["guard"]),
+            "Basis": r["basis"] + "、第31条の2・第36条" + ("、規則 第60条" if "不要）" in r["guard"] else ""),
+            "IsFacility": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_distances.tsv"):
         notes.append({"id": r["id"], "tags": ["法令::保安距離"], "fields": {
             "ID": r["id"], "Group": "保安距離", "Name": r["target"], "Meters": r["meters"], "Detail": r["detail"],

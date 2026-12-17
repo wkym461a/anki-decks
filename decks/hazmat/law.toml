@@ -18,6 +18,7 @@ fields = [
   "Kind", "Same", "Note", "IsExtinguisher",       # 消火設備（第何種か。Same と Note は今は使わない）
   "Quantity", "IsHinmei",                         # 第4類の品名。分類基準は Define、代表の物質は Examples に入れる
   "Title", "Members",                             # 消火設備の裏面は「第1種消火設備」のスライド（見出しと、その種の設備の一覧）
+  "Supervisor", "Guard",                          # 製造所等: 危険物保安監督者（表）と危険物施設保安員の選任が要るか
 ]
 
 [[templates]]

@@ -32,3 +32,16 @@
 .hz-members li { margin: 2px 0; }
 .hz-members li.hz-asked { font-weight: 700; }
 .hz-members small { color: #777; font-weight: 400; }
+/* 製造所等の裏面: 危険物保安監督者の選任が要るかの表（指定数量の倍数 × 引火点） */
+.hz-need { border-collapse: collapse; font-size: 0.9em; margin: 2px 0 4px; }
+.hz-need th, .hz-need td { border: 1px solid #cfc9bb; padding: 2px 10px; text-align: center; white-space: nowrap; }
+.hz-need th { font-weight: 400; color: #7b7f86; background: #f6f3ec; }
+.hz-need td.yes { font-weight: 700; }
+.hz-need td.no { color: #7b7f86; }
+.hz-need-note { font-size: 0.8em; color: #7b7f86; }
+.nightMode .hz-need th, .night_mode .hz-need th { background: #2c2f36; color: #a9adb5; }
+.nightMode .hz-need th, .night_mode .hz-need th, .nightMode .hz-need td, .night_mode .hz-need td { border-color: #4a4e57; }
+@media (max-width: 600px) {
+  .hz-need { font-size: 0.76em; }
+  .hz-need th, .hz-need td { padding: 2px 3px; }
+}
