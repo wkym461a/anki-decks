@@ -1,0 +1,391 @@
+"""世界の自然地理の一覧（features.tsv）を作る。
+
+    .venv/bin/python decks/geography/sync.py            # features.tsv を作り直す（手で直した列は残す）
+    .venv/bin/python decks/geography/sync.py --numbers  # 長さ・面積も Wikidata から取り直す
+
+元は Natural Earth 1:50m の自然地理のデータ（パブリックドメイン。日本語名つき）。重要さの順位だけで選ぶと南極の海岸や
+無名に近い山脈が多く混ざるので、載せるものはこのファイルの表（PICK）で名前を挙げて選ぶ。データに無いものは EXTRA に
+緯度・経度で足す（海峡・運河・山）。
+
+features.tsv の列:
+    id         変えない（カードの学習の記録がこれに付く）
+    kind       分類（サブデッキではなく、サイトの見出しとタグに使う）
+    name       日本語名（Natural Earth の名前を直したものは PICK の「=」の右）
+    shape      poly / line / point
+    layer・ne  元のデータの層と日本語名（「|」区切りは合わせて1つにする）
+    lon・lat   point の位置
+    countries  所在国（国境データと重ねて機械的に出したもの）。countries_fix に書くとそちらを使う
+    size       標高・長さ・面積（山は Natural Earth、ほかは Wikidata）
+    skip       1 ならデッキに入れない
+"""
+import argparse
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+DECK_DIR = Path(__file__).resolve().parent
+
+from shapely.geometry import Point  # noqa: E402
+from shapely.ops import unary_union  # noqa: E402
+
+from ankigen import data, maps  # noqa: E402
+
+REGIONS, MARINE = "ne_50m_geography_regions_polys", "ne_50m_geography_marine_polys"
+POINTS, LAKES, RIVERS = "ne_50m_geography_regions_elevation_points", "ne_50m_lakes", "ne_50m_rivers_lake_centerlines"
+COLUMNS = ["id", "kind", "name", "name_en", "shape", "layer", "ne", "lon", "lat", "countries", "countries_fix",
+           "size", "wikidata", "skip", "memo"]
+
+# 分類 → (層, 名前の並び)。「元の名前=デッキでの名前」。「a|b」は合わせて1つの形にする（デッキでの名前は必ず付ける）
+PICK = [
+    ("大陸", REGIONS, "アジア ヨーロッパ アフリカ=アフリカ大陸 北アメリカ=北アメリカ大陸 南アメリカ=南アメリカ大陸 "
+                      "オーストラリア大陸 南極大陸"),
+    ("大洋", MARINE, "太平洋 大西洋 インド洋 北極海 南極海"),
+    ("半島・地峡", REGIONS,
+     "インド亜大陸=インド半島 スカンディナヴィア=スカンディナヴィア半島 東南アジア本土=インドシナ半島 アラビア半島 南極半島 "
+     "タイミル半島 ヤマル半島 カムチャツカ半島 マレー半島 アフリカの角 バルカン半島 イベリア半島 アナトリア半島 ユトランド半島 "
+     "ヨーク岬半島 アーネム・ランド=アーネムランド半島 クリミア半島 コラ半島 バハ・カリフォルニア半島=カリフォルニア半島 "
+     "ユカタン半島 アラスカ半島 フロリダ州=フロリダ半島 山東半島 朝鮮半島 遼東半島 チュクチ半島 ラブラドール地方=ラブラドル半島 "
+     "パナマ地峡 テワンテペク地峡 クラ地峡"),
+    ("島", REGIONS,
+     "グリーンランド アイスランド=アイスランド島 マダガスカル島 セイロン島 タスマニア島 ニューギニア島 ボルネオ島 スマトラ島 "
+     "本州 アイルランド島 グレートブリテン島 南島=ニュージーランド南島 北島=ニュージーランド北島 ティエラ・デル・フエゴ=フエゴ島 "
+     "バンクーバー島 ビクトリア島 エルズミーア島 バフィン島 ニューファンドランド島 スラウェシ島 ジャワ島 ミンダナオ=ミンダナオ島 "
+     "ルソン=ルソン島 台湾=台湾島 九州 四国 北海道 樺太=サハリン（樺太） サルデーニャ州=サルデーニャ島 コルシカ島 シチリア島 "
+     "海南島 キプロス島 キューバ島 イスパニョーラ島 ジャマイカ=ジャマイカ島 ティモール島 ハワイ島 沖縄本島 タヒチ島 グアム=グアム島"),
+    ("諸島", REGIONS,
+     "メラネシア ミクロネシア ポリネシア マレー諸島 西インド諸島 ハワイ諸島 カロリン諸島 大スンダ列島 フィリピン=フィリピン諸島 "
+     "日本=日本列島 北極諸島=カナダ北極諸島 ブリテン諸島 アンダマン諸島 ニコバル諸島 モルッカ諸島 アリューシャン列島 "
+     "ソロモン諸島 マーシャル諸島 琉球諸島 ビスマルク諸島 マスカリン諸島 コモロ諸島 セーシェル=セーシェル諸島 フォークランド諸島 "
+     "スヴァールバル諸島 ノヴァヤゼムリャ バレアレス諸島 小スンダ列島 南沙諸島 大アンティル諸島 小アンティル諸島 バハマ諸島 "
+     "アゾレス諸島 千島列島 フィジー=フィジー諸島 カナリア諸島 カーボベルデ=カーボベルデ諸島 トゥアモトゥ諸島"),
+    ("砂漠", REGIONS,
+     "サハラ砂漠 ゴビ砂漠 ルブアルハリ砂漠 カラハリ砂漠 ナミブ砂漠 リビア砂漠 ヌビア砂漠 グレートサンディ砂漠=グレートサンディー砂漠 "
+     "グレートビクトリア砂漠 ギブソン砂漠 タール砂漠 シリア砂漠 カラクム砂漠 キジルクム砂漠 アタカマ砂漠 タクラマカン砂漠 "
+     "ソノラ砂漠 チワワ砂漠 ルート砂漠"),
+    ("平野・低地", REGIONS,
+     "華北平原 カザフステップ 北ヨーロッパ平野 グレートプレーンズ 東北平原 トゥラン低地 サヘル川=サヘル 大西洋海岸平野 "
+     "中央低地=中央平原 グランチャコ リャノ パンパ ヒンドスタン平野 ナラボー平原 西シベリア平原=西シベリア低地 カスピ海沿岸低地 "
+     "北シベリア低地 パンタナル ナイル川デルタ メコンデルタ ガンジスデルタ ミシシッピ川三角地帯=ミシシッピデルタ "
+     "ニジェール・デルタ=ニジェールデルタ メソポタミア"),
+    ("盆地・谷", REGIONS,
+     "コンゴ盆地 アマゾン盆地 グレートベースン グレートアーテジアン盆地=大鑽井盆地 マレー・ダーリング盆地 四川盆地 タリム盆地 "
+     "ジュンガル盆地 ツァイダム盆地 フェルガナ盆地 大地溝帯 グランド・キャニオン カリフォルニアセントラルヴァレー=セントラルヴァレー"),
+    ("高原・台地", REGIONS,
+     "チベット高原 ブラジル高原 中央シベリア高原 モンゴル高原 デカン高原 プラナウト・ド・マト・グロッソ=マトグロッソ高原 "
+     "西部高原=オーストラリア西部台地 中央ロシア高地 雲貴高原 コーラート台地 シャン丘陵=シャン高原 コロラド高原 "
+     "コロンビア川台地=コロンビア高原 アルティプラニシエ・メヒカーナ高原=メキシコ高原 アルティプラーノ ギアナ高地 カタンガ高原 "
+     "プトラナ台地 黄土高原 カザフ高地 オザーク高原 アダマワ高地 キンバリー台地 エチオピア高原 パミール高原 "
+     "シベリア パタゴニア"),
+    ("山脈", REGIONS,
+     "グレートディヴァイディング山脈 アルプス山脈 天山山脈 ウラル山脈 コーカサス山脈 ヒマラヤ山脈 アンデス山脈 ロッキー山脈 "
+     "南極横断山脈 ザグロス山脈 アルタイ山脈 大興安嶺山脈 スタノヴォイ山脈 アンナン山脈 ヒンドゥークシュ山脈 カラコルム山脈 "
+     "崑崙山脈 アトラス山脈 アパラチア山脈 ブルックス山脈 コースト山脈=海岸山脈（カナダ） カスケード山脈 アラスカ山脈 "
+     "ドラケンスバーグ山脈 ティベスティ山地 ホガール山地=アハガル山地 シホテアリニ山脈 ベルホヤンスク山脈 祁連山脈 西ガーツ山脈 "
+     "東ガーツ山脈 ヴィンディヤ山脈 スカンディナヴィア山脈 カルパティア山脈 アペニン山脈 ピレネー山脈 シエラネバダ山脈 "
+     "シエラ・マドレ・オクシデンタル=西シエラマドレ山脈 東シエラマドレ山脈 マッケンジー山脈 南アルプス山脈=サザンアルプス山脈 "
+     "小興安嶺山脈 東方サヤン山脈=東サヤン山脈 ヤブロノヴイ山脈 南嶺山脈 アルチン山脈=アルティン山脈 ヒジャーズ山地 "
+     "エルブルス山=エルブールズ山脈 秦嶺山脈 太行山脈 アラカン山脈 ポントス山脈 バルカン山脈 ディナル・アルプス山脈 "
+     "カンタブリア山脈 チェルスキー山脈 コリマ・レンジ=コリマ山脈 ニューギニア高地 小コーカサス山脈 陰山山脈 ハンガイ山脈 "
+     "西サヤン山脈"),
+    ("山・低地点", POINTS,
+     "エベレスト キリマンジャロ ヴィンソン・マシフ K2 エルブルス山 デナリ ホイットニー山 コジオスコ=コジアスコ山 アコンカグア "
+     "モンブラン ケニア山 スタンリー山 クリュチェフスカヤ山 イスモイル・ソモニ峰 キナバル山 プンチャック・ジャヤ チンボラソ "
+     "ミニヤコンカ ダウラギリ カイラス山 ベルーハ山 シャスタ山 ツブカル山 ラス・ダシャン山 ナンダ・デヴィ山 エルバート山 "
+     "ミッチェル山 カイバル峠 デスヴァレー トルファン盆地 カッターラ低地"),
+    ("海", MARINE,
+     "地中海 黒海 紅海 カリブ海 アラビア海 南シナ海 東シナ海 日本海 オホーツク海 ベーリング海 フィリピン海 タスマン海 珊瑚海 "
+     "ボーフォート海 ラブラドル海 ウェッデル海 ロス海 セレベス海 スールー海 ノルウェー海 グリーンランド海 バンダ海 バルト海 "
+     "バレンツ海 北海 アイリッシュ海 ジャワ海 アンダマン海 黄海 チュクチ海 アラフラ海 ティモール海 カラ海 ラプテフ海 "
+     "サルガッソ海 ティレニア海 白海 アドリア海 イオニア海 瀬戸内海 エーゲ海 渤海 グレート・バリア・リーフ=グレートバリアリーフ"),
+    ("湾", MARINE,
+     "ベンガル湾 ハドソン湾 バフィン湾 ビスケー湾 カンペチェ湾 メキシコ湾 アラスカ湾 ペルシア湾 ギニア湾 タイランド湾 "
+     "グレートオーストラリア湾 アデン湾 オマーン湾 カーペンタリア湾 カリフォルニア湾 ボスニア湾 フィンランド湾 セントローレンス湾 "
+     "トンキン湾 ジェームズ湾"),
+    ("海峡・運河", MARINE,
+     "モザンビーク海峡 イギリス海峡 デービス海峡 ハドソン海峡 フロリダ海峡 マラッカ海峡 マカッサル海峡 "
+     "台湾海峡 ジブラルタル海峡 対馬海峡"),
+    ("湖", LAKES,
+     "スペリオル湖 ヒューロン湖 ミシガン湖 エリー湖 オンタリオ湖 グレートベア湖 グレートスレーブ湖 ウィニペグ湖 アサバスカ湖 "
+     "ヴィクトリア湖 タンガニーカ湖 マラウイ湖 トゥルカナ湖 アルバート湖 チャド湖 ヴォルタ湖 カリバ湖 バイカル湖 バルハシ湖 "
+     "イシク・クル=イシク湖 ラドガ湖 オネガ湖 ヴェーネルン湖 チチカカ湖 ニカラグア湖 グレートソルト湖 "
+     "エア湖北=エーア湖 青海湖 ハンカ湖 オルーミーイェ湖=ウルミア湖 トンレサップ 死海 ヴァン湖 ナセル湖 レマン湖 "
+     "鄱陽湖 トレンズ湖 タウポ湖 バラトン湖 ボーデン湖 琵琶湖 キブ湖=キヴ湖 タナ湖 エドワード湖"),
+    ("川", RIVERS,
+     "ナイル川|白ナイル川=ナイル川 青ナイル川 アマゾン川 長江|金沙江|通天河|沱沱河=長江 ミシシッピ川 ミズーリ川 レナ川 "
+     "エーヤワディー川 ブラマプトラ川|ヤルン川=ブラマプトラ川 コンゴ川|ルアラバ川=コンゴ川 ドナウ川 エルティシ川=イルティシ川 "
+     "メコン川|ザ川=メコン川 マッケンジー川 パラナ川 アンガラ川 ユーフラテス川 "
+     "アムール川 コロンビア川 ダーリング川 マレー川 ガンジス川 黄河 インダス川|センゲ川=インダス川 マデイラ川 ネグロ川 "
+     "ニジェール川 オハイオ川 オリノコ川 ヴォルガ川 ユーコン川 ザンベジ川 チグリス川 ドニエプル川 コリマ川 オビ川 エニセイ川 "
+     "オレンジ川 ライン川 リオ・グランデ川=リオグランデ川 サルウィン川 セーヌ川 サン・フランシスコ川=サンフランシスコ川 "
+     "セネガル川 ウラル川 トカンチンス川 アーカンザス川 スネーク川 ウバンギ川 カサイ川 マグダレナ川 北ドヴィナ川 ペチョラ川 "
+     "オーデル川 エルベ川 ロワール川 ローヌ川 ポー川 テムズ川 ドン川 ヴィスワ川 タホ川 コロラド川@-112,36=コロラド川 アムダリヤ川 シルダリヤ川 "
+     "紅河 西江 リンポポ川 ヨルダン川 ハドソン川 タリム川 松花江 遼河 シャリ川 ウルグアイ川 "
+     "ガロンヌ川 ドニエストル川 エブロ川"),
+]
+
+# データに無いもの（分類, 名前, 英語名, 経度, 緯度, 大きさ）。位置は1点で示す
+EXTRA = [(k, n, en, lon, lat, f"標高 {e:,} m") for k, (n, en, e, lon, lat) in [
+    ("山・低地点", ("富士山", "Mount Fuji", 3776, 138.7274, 35.3606)),
+    ("山・低地点", ("カンチェンジュンガ", "Kangchenjunga", 8586, 88.1470, 27.7030)),
+    ("山・低地点", ("アララト山", "Mount Ararat", 5137, 44.2983, 39.7019)),
+    ("山・低地点", ("ダマーヴァンド山", "Mount Damavand", 5609, 52.1090, 35.9550)),
+    ("山・低地点", ("ポベーダ山", "Jengish Chokusu", 7439, 80.1300, 42.0300)),
+    ("山・低地点", ("アオラキ／クック山", "Aoraki / Mount Cook", 3724, 170.1420, -43.5950)),
+    ("山・低地点", ("白頭山", "Paektu Mountain", 2744, 128.0550, 41.9930)),
+    ("山・低地点", ("玉山", "Yu Shan", 3952, 120.9570, 23.4700)),
+    ("山・低地点", ("ローガン山", "Mount Logan", 5959, -140.4050, 60.5670)),
+    ("山・低地点", ("オリサバ山", "Pico de Orizaba", 5636, -97.2680, 19.0300)),
+    ("山・低地点", ("ワスカラン", "Huascarán", 6768, -77.6040, -9.1220)),
+    ("山・低地点", ("マウナ・ケア", "Mauna Kea", 4207, -155.4680, 19.8210)),
+    ("山・低地点", ("オリンポス山", "Mount Olympus", 2917, 22.3500, 40.0900)),
+    ("山・低地点", ("カメルーン山", "Mount Cameroon", 4095, 9.1700, 4.2030)),
+    ("山・低地点", ("マッターホルン", "Matterhorn", 4478, 7.6585, 45.9763)),
+    ("山・低地点", ("エトナ山", "Mount Etna", 3357, 14.9934, 37.7510)),
+    ("山・低地点", ("ヴェズヴィオ山", "Mount Vesuvius", 1281, 14.4260, 40.8210)),
+    ("山・低地点", ("コトパクシ山", "Cotopaxi", 5897, -78.4360, -0.6800)),
+    ("山・低地点", ("ポポカテペトル山", "Popocatépetl", 5426, -98.6220, 19.0230)),
+    ("山・低地点", ("レーニア山", "Mount Rainier", 4392, -121.7603, 46.8523)),
+    ("山・低地点", ("ウルル（エアーズロック）", "Uluru", 863, 131.0369, -25.3444)),
+]] + [(k, n, en, lon, lat, "") for k, n, en, lon, lat in [
+    ("海峡・運河", "ホルムズ海峡", "Strait of Hormuz", 56.45, 26.57),
+    ("海峡・運河", "ボスポラス海峡", "Bosporus", 29.07, 41.12),
+    ("海峡・運河", "ダーダネルス海峡", "Dardanelles", 26.40, 40.20),
+    ("海峡・運河", "ベーリング海峡", "Bering Strait", -168.97, 65.75),
+    ("海峡・運河", "ドーバー海峡", "Strait of Dover", 1.50, 51.00),
+    ("海峡・運河", "バブ・エル・マンデブ海峡", "Bab-el-Mandeb", 43.33, 12.58),
+    ("海峡・運河", "マゼラン海峡", "Strait of Magellan", -70.80, -53.50),
+    ("海峡・運河", "トレス海峡", "Torres Strait", 142.20, -10.00),
+    ("海峡・運河", "バス海峡", "Bass Strait", 146.00, -39.80),
+    ("海峡・運河", "クック海峡", "Cook Strait", 174.50, -41.25),
+    ("海峡・運河", "ロンボク海峡", "Lombok Strait", 115.75, -8.60),
+    ("海峡・運河", "スンダ海峡", "Sunda Strait", 105.70, -6.00),
+    ("海峡・運河", "宗谷海峡", "La Pérouse Strait", 142.00, 45.75),
+    ("海峡・運河", "津軽海峡", "Tsugaru Strait", 140.60, 41.50),
+    ("海峡・運河", "間宮海峡", "Strait of Tartary", 141.50, 52.00),
+    ("海峡・運河", "デンマーク海峡", "Denmark Strait", -27.00, 67.00),
+    ("海峡・運河", "ドレーク海峡", "Drake Passage", -64.00, -59.00),
+    ("海峡・運河", "ルソン海峡", "Luzon Strait", 121.50, 20.50),
+    ("海峡・運河", "スエズ運河", "Suez Canal", 32.35, 30.60),
+    ("海峡・運河", "パナマ運河", "Panama Canal", -79.75, 9.10),
+    ("海峡・運河", "キール運河", "Kiel Canal", 9.50, 54.20),
+]]
+
+# 所在国を問わない分類（海は「所在国」が無い。大陸は国が多すぎる）
+NO_COUNTRY = {"大陸", "大洋", "海", "湾"}
+STRAIT_POINTS_NO_COUNTRY = True   # 1点で示す海峡も所在国を問わない（運河は問う）
+
+
+def geometry(layer, names):
+    g = maps.layer(layer)
+    hit = g[g["name_ja"].isin([n.partition("@")[0] for n in names])]
+    if layer == REGIONS or layer == POINTS:
+        # 同じ日本語名の別物（シエラネバダ山脈はアメリカとスペイン、西ガーツ山脈は2つ）は、順位の高いほうだけ
+        hit = hit.sort_values("scalerank")
+        hit = hit[hit["scalerank"] == hit["scalerank"].iloc[0]].iloc[:1] if len(hit) else hit
+    if hit.empty:
+        return None, None
+    if layer in (RIVERS, LAKES):
+        # 同じ名前の別の川（ネグロ川、コロラド川など）は、名前ごとに、いちばん長い（広い）1本だけを使う
+        keep, first = [], None
+        for n in names:
+            n, _, at = n.partition("@")   # 「コロラド川@-112,36」は、その経度・緯度に近いものを選ぶ
+            same = hit[hit["name_ja"] == n]
+            if same.empty:
+                continue
+            # いちばん長い（広い）部分から始めて、近く（2度以内）にある部分だけを足していく
+            ex = same.explode(index_parts=False)
+            geoms = [g for _, _, g in sorted(
+                ((r, -(g.length if layer == RIVERS else g.area), g) for r, g in zip(ex["scalerank"], ex.geometry)),
+                key=lambda t: t[:2])]   # 順位の高いもの、同じなら長いものから
+            if at:
+                near = Point(*map(float, at.split(",")))
+                geoms.sort(key=lambda g: g.distance(near))
+            got, rest = geoms[0], geoms[1:]
+            grew = True
+            while grew and rest:
+                grew = False
+                for g in list(rest):
+                    if g.distance(got) < 2.0:
+                        got, grew = got.union(g), True
+                        rest.remove(g)
+            keep.append(got)
+            first = first if first is not None else same.iloc[0]
+        return unary_union(keep), first
+    return unary_union(list(hit.geometry)), hit.iloc[0]
+
+
+def countries_of(geom, shape, names_ja):
+    """形と重なる国を、重なりの大きい順に返す。"""
+    world = maps.world()
+    out = []
+    probe = geom.buffer(0.05) if shape != "poly" else geom
+    total = geom.length if shape == "line" else geom.area
+    for code, cg in zip(world[maps.CODE_COL], world.geometry):
+        code = (code or "").lower()
+        if cg is None or not cg.intersects(probe):
+            continue
+        if shape == "point":
+            share = 1.0
+        elif shape == "line":
+            share = geom.intersection(cg.buffer(0.05)).length / total
+        else:
+            inter = geom.intersection(cg).area
+            share = inter / total
+            if share < 0.02 and inter / cg.area >= 0.5:
+                share = 0.02   # 形の中にほぼ収まる小さな国（アルプス山脈のリヒテンシュタインなど）
+        if code == "-99" or (code not in names_ja and code != "aq"):
+            continue   # 国境データで国コードの無い地域（ソマリランド、北キプロス、係争地など）
+        if share >= (0.02 if shape != "point" else 0):
+            out.append((-share, names_ja.get(code, "南極" if code == "aq" else code.upper())))
+    return "、".join(dict.fromkeys(n for _, n in sorted(out)))
+
+
+UNITS = {"Q11573": 1, "Q828224": 1000, "Q253276": 1609.344, "Q3710": 0.3048,
+         "Q712226": 1e6, "Q25343": 1, "Q35852": 1e4, "Q232291": 2.589988e6}
+
+
+def numbers(qids):
+    """Wikidata から長さ（P2043）と面積（P2046）を取る。{qid: (m, m²)}"""
+    out = {}
+    qids = sorted(set(q for q in qids if q))
+    for i in range(0, len(qids), 50):
+        url = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({
+            "action": "wbgetentities", "ids": "|".join(qids[i:i + 50]), "props": "claims", "format": "json"})
+        req = urllib.request.Request(url, headers={"User-Agent": "anki-deck-builder/0.1 (study deck generator)"})
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as res:
+                    ents = json.load(res).get("entities", {})
+                break
+            except Exception as e:  # noqa: BLE001
+                print("[wikidata]", e)
+                time.sleep(10 * (attempt + 1))
+        else:
+            continue
+        for q, ent in ents.items():
+            vals = []
+            for prop in ("P2043", "P2046"):
+                best = None
+                for c in ent.get("claims", {}).get(prop, []):
+                    v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+                    if not v or c.get("rank") == "deprecated":
+                        continue
+                    unit = UNITS.get(v["unit"].rsplit("/", 1)[-1])
+                    if unit:
+                        x = float(v["amount"]) * unit
+                        best = x if best is None or c.get("rank") == "preferred" else best
+                vals.append(best)
+            out[q] = tuple(vals)
+        time.sleep(1)
+    return out
+
+
+# 所在国を問わないもの（国や地域が多すぎる）
+NO_COUNTRY_NAMES = {"メラネシア", "ミクロネシア", "ポリネシア", "西インド諸島", "小アンティル諸島"}
+# 機械的に出した所在国を直すもの（属領は本国の名前で答える。係争地は広く通っている扱いにする）
+COUNTRY_FIX = {
+    "クリミア半島": "ウクライナ",
+    "ヒンドゥークシュ山脈": "アフガニスタン、パキスタン、タジキスタン",
+    "ギアナ高地": "ブラジル、ベネズエラ、ガイアナ、スリナム、フランス（仏領ギアナ）",
+    "北ヨーロッパ平野": "ロシア、フランス、ポーランド、ドイツ、ベラルーシ、ラトビア、リトアニア、エストニア、オランダ、ベルギー",
+    "グリーンランド": "デンマーク（グリーンランド）",
+    "タヒチ島": "フランス（仏領ポリネシア）",
+    "グアム島": "アメリカ合衆国（グアム）",
+    "フォークランド諸島": "イギリス（フォークランド諸島）",
+    "マスカリン諸島": "モーリシャス、フランス（レユニオン）",
+    "大アンティル諸島": "キューバ、ハイチ、ドミニカ共和国、ジャマイカ、アメリカ合衆国（プエルトリコ）",
+    "バハマ諸島": "バハマ、イギリス（タークス・カイコス諸島）",
+    "ブリテン諸島": "イギリス、アイルランド",
+}
+SIZE_FIX = {"ナイル川": "長さ 約6,650 km", "黄河": "長さ 約5,460 km"}
+SIZE_KINDS = {"島", "湖", "川"}   # Wikidata の値を載せる分類（ほかは、元データの項目が指すものがずれていて値が合わないことがある）
+
+
+def size_text(kind, length, area):
+    if kind not in SIZE_KINDS:
+        return ""
+    if kind == "川" and length:
+        return f"長さ 約{round(length / 1000, -1):,.0f} km"
+    if area and kind not in ("川", "山脈"):
+        km2 = area / 1e6
+        return f"面積 約{km2 / 10000:,.0f}万 km²" if km2 >= 100000 else f"面積 約{round(km2, -2):,.0f} km²"
+    if length and kind == "山脈":
+        return f"長さ 約{round(length / 1000, -2):,.0f} km"
+    return ""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--numbers", action="store_true")
+    args = ap.parse_args()
+    path = DECK_DIR / "features.tsv"
+    old = {r["id"]: r for r in data.read_tsv(path)} if path.exists() else {}
+    names_ja = {r["code"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
+    rows, missing = [], []
+    for kind, layer, text in PICK:
+        for item in text.split():
+            src, _, name = item.partition("=")
+            parts = src.split("|")
+            name = name or parts[0].partition("@")[0]
+            geom, rec = geometry(layer, parts)
+            if geom is None:
+                missing.append(f"{kind}:{src}")
+                continue
+            shape = {POINTS: "point", RIVERS: "line"}.get(layer, "poly")
+            ne_id = rec.get("ne_id")
+            text = lambda v: v if isinstance(v, str) else ""  # noqa: E731（空欄は NaN で来る）
+            row = {"id": f"ne{int(ne_id)}", "kind": kind, "name": name,
+                   "name_en": text(rec.get("name_en")) or text(rec.get("name")), "shape": shape, "layer": layer,
+                   "ne": src, "lon": "", "lat": "", "wikidata": text(rec.get("wikidataid")), "_geom": geom}
+            if shape == "point":
+                row["lon"], row["lat"] = f"{geom.x:.4f}", f"{geom.y:.4f}"
+                e = float(rec["elevation"])
+                row["size"] = f"標高 {e:,.0f} m" if e > 0 else f"海面下 {-e:,.0f} m"
+            rows.append(row)
+    for kind, name, en, lon, lat, size in EXTRA:
+        rows.append({"id": "x-" + en.lower().replace(" ", "-").replace("/", "").replace("é", "e").replace("á", "a"),
+                     "kind": kind, "name": name, "name_en": en, "shape": "point", "layer": "", "ne": "",
+                     "lon": f"{lon:.4f}", "lat": f"{lat:.4f}", "size": size, "wikidata": "",
+                     "_geom": Point(lon, lat)})
+    if missing:
+        print("データに無い:", " ".join(missing))
+    ids = [r["id"] for r in rows]
+    assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
+
+    nums = {}
+    cache = ROOT / "cache" / "geography_numbers.json"
+    if cache.exists() and not args.numbers:
+        nums = {k: tuple(v) for k, v in json.loads(cache.read_text()).items()}
+    else:
+        nums = numbers(r["wikidata"] for r in rows)
+        cache.write_text(json.dumps(nums))
+    for r in rows:
+        o = old.get(r["id"], {})
+        strait_point = r["kind"] == "海峡・運河" and not r["name"].endswith("運河")
+        r["countries"] = "" if r["kind"] in NO_COUNTRY or strait_point else countries_of(r.pop("_geom"), r["shape"], names_ja)
+        r.pop("_geom", None)
+        if r["name"] in NO_COUNTRY_NAMES:
+            r["countries"] = ""
+        r["countries"] = COUNTRY_FIX.get(r["name"], r["countries"])
+        if r["name"] in SIZE_FIX:
+            r["size"] = SIZE_FIX[r["name"]]
+        if "size" not in r:
+            r["size"] = size_text(r["kind"], *nums.get(r["wikidata"], (None, None)))
+        for col in ("countries_fix", "skip", "memo"):
+            r[col] = o.get(col, "")
+    head = ["# 世界の自然地理の一覧。sync.py が作る。手で直すのは countries_fix・skip・memo だけ（ほかは sync.py の表を直す）。"]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(head) + "\n" + "\t".join(COLUMNS) + "\n")
+        for r in rows:
+            f.write("\t".join(str(r.get(c, "") or "") for c in COLUMNS) + "\n")
+    from collections import Counter
+    print(len(rows), "件", dict(Counter(r["kind"] for r in rows)))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,44 @@
+# 世界の自然地理デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "geography"
+deck_id = 1766200001
+model_id = 1766200002
+deck_name = "世界の自然地理"
+model_name = "自然地理（スライド）"
+output = "geography.apkg"
+back = "back.html"
+fields = [
+  "ID", "Name", "NameEn",
+  "Kind",        # 分類（山脈、川、湖 など）
+  "MapQuiz",     # 問いの面の地図（文字なし）
+  "MapAnswer",   # 答えの面の地図（国名あり）
+  "Countries",   # 所在国（「、」区切り）
+  "Size",        # 標高・長さ・面積
+  "Source",
+  "AskCountry",  # 所在国を問うカードを作るか（1 なら作る）
+]
+
+[[templates]]
+name = "地図→名称"
+front = "front_map.html"
+deck = "地図"
+answer = ["name"]
+deck_id = 1766200011
+
+[[templates]]
+name = "名称→所在国"
+front = "front_country.html"
+deck = "所在地"
+answer = ["countries"]
+deck_id = 1766200012
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "geography"
+order = 3.5
+lead = "世界の大陸・大洋・半島・島・砂漠・平野・盆地・高原・山脈・山・海・湾・海峡・運河・湖・川。赤で示した地図から名称を答える。名称から所在国を答えるカードもある。"
+status = "載せるものと日本語の名称は AI が選んだもので、教科書の表記と照らしていません。所在国は国境データと重ねて機械的に出したもので、確かめていません（重なりの小さい国は入りません）。森林・植生はまだありません。"
+mode = "slide"
+group = "Kind"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "NameEn", "Kind", "Countries"]

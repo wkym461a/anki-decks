@@ -40,6 +40,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/artworks/build.py
 .venv/bin/python decks/hazmat/build.py
 .venv/bin/python decks/anatomy/build.py
+.venv/bin/python decks/geography/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -58,6 +59,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - hazmat.apkg: 消防法危険物（第4類の52物質。物質名→品名）
 - artworks.apkg: 美術作品（絵画と彫刻の約1,040件。国宝の絵画・彫刻の全件を含む。画像→作品名、画像→作者）
 - anatomy.apkg: 人体（骨・筋肉・臓器・血管・脳と神経の274件。図→名称）
+- geography.apkg: 世界の自然地理（山脈・川・湖・島・海など534件。地図→名称、名称→所在国）
 
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
@@ -71,7 +73,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg build/anatomy.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg build/anatomy.apkg build/geography.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

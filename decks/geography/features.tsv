@@ -1,0 +1,536 @@
+# 世界の自然地理の一覧。sync.py が作る。手で直すのは countries_fix・skip・memo だけ（ほかは sync.py の表を直す）。
+id	kind	name	name_en	shape	layer	ne	lon	lat	countries	countries_fix	size	wikidata	skip	memo
+ne1159104597	大陸	アジア	Asia	poly	ne_50m_geography_regions_polys	アジア						Q48		
+ne1159104603	大陸	ヨーロッパ	Europe	poly	ne_50m_geography_regions_polys	ヨーロッパ						Q46		
+ne1159104365	大陸	アフリカ大陸	Africa	poly	ne_50m_geography_regions_polys	アフリカ						Q15		
+ne1159104607	大陸	北アメリカ大陸	North America	poly	ne_50m_geography_regions_polys	北アメリカ						Q49		
+ne1159104361	大陸	南アメリカ大陸	South America	poly	ne_50m_geography_regions_polys	南アメリカ						Q18		
+ne1159104363	大陸	オーストラリア大陸	Australia	poly	ne_50m_geography_regions_polys	オーストラリア大陸						Q3960		
+ne1159104367	大陸	南極大陸	Antarctica	poly	ne_50m_geography_regions_polys	南極大陸						Q51		
+ne1159115079	大洋	太平洋	Pacific Ocean	poly	ne_50m_geography_marine_polys	太平洋						Q98		
+ne1159115057	大洋	大西洋	Atlantic Ocean	poly	ne_50m_geography_marine_polys	大西洋						Q97		
+ne1159115123	大洋	インド洋	Indian Ocean	poly	ne_50m_geography_marine_polys	インド洋						Q1239		
+ne1159115017	大洋	北極海	Arctic Ocean	poly	ne_50m_geography_marine_polys	北極海						Q788		
+ne1159115037	大洋	南極海	Southern Ocean	poly	ne_50m_geography_marine_polys	南極海						Q7354		
+ne1159104327	半島・地峡	インド半島	Indian subcontinent	poly	ne_50m_geography_regions_polys	インド亜大陸			インド、パキスタン、バングラデシュ			Q60140		
+ne1159104329	半島・地峡	スカンディナヴィア半島	Scandinavia	poly	ne_50m_geography_regions_polys	スカンディナヴィア			スウェーデン、ノルウェー、フィンランド			Q21195		
+ne1159104331	半島・地峡	インドシナ半島	Mainland Southeast Asia	poly	ne_50m_geography_regions_polys	東南アジア本土			ミャンマー、タイ、ベトナム、ラオス、カンボジア、中国			Q27617163		
+ne1159104333	半島・地峡	アラビア半島	Arabian Peninsula	poly	ne_50m_geography_regions_polys	アラビア半島			サウジアラビア、イエメン、オマーン、アラブ首長国連邦、イラク、カタール、クウェート			Q31945		
+ne1159104439	半島・地峡	南極半島	Antarctic Peninsula	poly	ne_50m_geography_regions_polys	南極半島			南極			Q185605		
+ne1159104151	半島・地峡	タイミル半島	Taymyr Peninsula	poly	ne_50m_geography_regions_polys	タイミル半島			ロシア			Q37056		
+ne1159104153	半島・地峡	ヤマル半島	Yamal Peninsula	poly	ne_50m_geography_regions_polys	ヤマル半島			ロシア			Q488266		
+ne1159104155	半島・地峡	カムチャツカ半島	Kamchatka Peninsula	poly	ne_50m_geography_regions_polys	カムチャツカ半島			ロシア			Q993		
+ne1159104157	半島・地峡	マレー半島	Malay Peninsula	poly	ne_50m_geography_regions_polys	マレー半島			マレーシア、タイ、シンガポール			Q18758		
+ne1159104239	半島・地峡	アフリカの角	horn of Africa	poly	ne_50m_geography_regions_polys	アフリカの角			ソマリア、エチオピア、ケニア			Q40556		
+ne1159104241	半島・地峡	バルカン半島	Balkans	poly	ne_50m_geography_regions_polys	バルカン半島			ブルガリア、ギリシャ、セルビア、ボスニア・ヘルツェゴビナ、クロアチア、アルバニア、北マケドニア、トルコ、ルーマニア、モンテネグロ、コソボ			Q23522		
+ne1159104343	半島・地峡	イベリア半島	Iberian Peninsula	poly	ne_50m_geography_regions_polys	イベリア半島			スペイン、ポルトガル			Q12837		
+ne1159104259	半島・地峡	アナトリア半島	Anatolia	poly	ne_50m_geography_regions_polys	アナトリア半島			トルコ			Q51614		
+ne1159104641	半島・地峡	ユトランド半島	Jutland	poly	ne_50m_geography_regions_polys	ユトランド半島			デンマーク、ドイツ			Q25389		
+ne1159103993	半島・地峡	ヨーク岬半島	Cape York Peninsula	poly	ne_50m_geography_regions_polys	ヨーク岬半島			オーストラリア			Q233770		
+ne1730073543	半島・地峡	アーネムランド半島	Arnhem Land	poly	ne_50m_geography_regions_polys	アーネム・ランド			オーストラリア					
+ne1159103999	半島・地峡	クリミア半島	Crimean Peninsula	poly	ne_50m_geography_regions_polys	クリミア半島			ウクライナ			Q7835		
+ne1159104001	半島・地峡	コラ半島	Kola	poly	ne_50m_geography_regions_polys	コラ半島			ロシア			Q165608		
+ne1159104005	半島・地峡	カリフォルニア半島	Baja California Peninsula	poly	ne_50m_geography_regions_polys	バハ・カリフォルニア半島			メキシコ			Q178543		
+ne1159104007	半島・地峡	ユカタン半島	Yucatan Peninsula	poly	ne_50m_geography_regions_polys	ユカタン半島			メキシコ、グアテマラ、ベリーズ			Q130978		
+ne1159104009	半島・地峡	アラスカ半島	Alaska Peninsula	poly	ne_50m_geography_regions_polys	アラスカ半島			アメリカ合衆国			Q60064		
+ne1159104011	半島・地峡	フロリダ半島	Florida	poly	ne_50m_geography_regions_polys	フロリダ州			アメリカ合衆国			Q812		
+ne1159104017	半島・地峡	山東半島	Shandong Peninsula	poly	ne_50m_geography_regions_polys	山東半島			中国			Q858306		
+ne1159103669	半島・地峡	朝鮮半島	Korean Peninsula	poly	ne_50m_geography_regions_polys	朝鮮半島			韓国、北朝鮮			Q483134		
+ne1159103677	半島・地峡	遼東半島	Liaodong Peninsula	poly	ne_50m_geography_regions_polys	遼東半島			中国			Q326917		
+ne1159103661	半島・地峡	チュクチ半島	Chukchi Peninsula	poly	ne_50m_geography_regions_polys	チュクチ半島			ロシア			Q1002		
+ne1159103775	半島・地峡	ラブラドル半島	Labrador	poly	ne_50m_geography_regions_polys	ラブラドール地方			カナダ			Q380307		
+ne1159104085	半島・地峡	パナマ地峡	Isthmus of Panama	poly	ne_50m_geography_regions_polys	パナマ地峡			パナマ			Q182139		
+ne1159104083	半島・地峡	テワンテペク地峡	Isthmus of Tehuantepec	poly	ne_50m_geography_regions_polys	テワンテペク地峡			メキシコ			Q392250		
+ne1159104095	半島・地峡	クラ地峡	Kra Isthmus	poly	ne_50m_geography_regions_polys	クラ地峡			タイ、ミャンマー			Q322356		
+ne1159104263	島	グリーンランド	Greenland	poly	ne_50m_geography_regions_polys	グリーンランド			デンマーク（グリーンランド）		面積 約217万 km²	Q223		
+ne1159104135	島	アイスランド島	Iceland	poly	ne_50m_geography_regions_polys	アイスランド			アイスランド		面積 約10万 km²	Q3740828		
+ne1159104265	島	マダガスカル島	Madagascar	poly	ne_50m_geography_regions_polys	マダガスカル島			マダガスカル		面積 約59万 km²	Q7463928		
+ne1159104117	島	セイロン島	Sri Lanka	poly	ne_50m_geography_regions_polys	セイロン島			スリランカ		面積 約67,700 km²	Q4526612		
+ne1159104119	島	タスマニア島	Mainland Tasmania	poly	ne_50m_geography_regions_polys	タスマニア島			オーストラリア		面積 約65,000 km²	Q3593416		
+ne1159104121	島	ニューギニア島	New Guinea	poly	ne_50m_geography_regions_polys	ニューギニア島			パプアニューギニア、インドネシア		面積 約79万 km²	Q40285		
+ne1159104125	島	ボルネオ島	Borneo	poly	ne_50m_geography_regions_polys	ボルネオ島			インドネシア、マレーシア、ブルネイ		面積 約75万 km²	Q36117		
+ne1159104127	島	スマトラ島	Sumatra	poly	ne_50m_geography_regions_polys	スマトラ島			インドネシア		面積 約47万 km²	Q3492		
+ne1159104129	島	本州	Honshu	poly	ne_50m_geography_regions_polys	本州			日本		面積 約23万 km²	Q13989		
+ne1159104131	島	アイルランド島	Ireland	poly	ne_50m_geography_regions_polys	アイルランド島			アイルランド、イギリス		面積 約84,400 km²	Q22890		
+ne1159104133	島	グレートブリテン島	Great Britain	poly	ne_50m_geography_regions_polys	グレートブリテン島			イギリス		面積 約23万 km²	Q23666		
+ne1159104625	島	ニュージーランド南島	South Island	poly	ne_50m_geography_regions_polys	南島			ニュージーランド		面積 約15万 km²	Q120755		
+ne1159104629	島	ニュージーランド北島	North Island	poly	ne_50m_geography_regions_polys	北島			ニュージーランド		面積 約11万 km²	Q118863		
+ne1159103767	島	フエゴ島	Tierra del Fuego	poly	ne_50m_geography_regions_polys	ティエラ・デル・フエゴ			チリ、アルゼンチン		面積 約73,800 km²	Q82601		
+ne1159103771	島	バンクーバー島	Vancouver Island	poly	ne_50m_geography_regions_polys	バンクーバー島			カナダ		面積 約32,100 km²	Q170479		
+ne1159103773	島	ビクトリア島	Victoria Island	poly	ne_50m_geography_regions_polys	ビクトリア島			カナダ		面積 約22万 km²	Q158129		
+ne1159103777	島	エルズミーア島	Ellesmere Island	poly	ne_50m_geography_regions_polys	エルズミーア島			カナダ		面積 約20万 km²	Q146841		
+ne1159103779	島	バフィン島	Baffin Island	poly	ne_50m_geography_regions_polys	バフィン島			カナダ		面積 約51万 km²	Q81178		
+ne1159103783	島	ニューファンドランド島	Newfoundland	poly	ne_50m_geography_regions_polys	ニューファンドランド島			カナダ		面積 約11万 km²	Q48335		
+ne1159103785	島	スラウェシ島	Sulawesi	poly	ne_50m_geography_regions_polys	スラウェシ島			インドネシア		面積 約17万 km²	Q3812		
+ne1159103787	島	ジャワ島	Java	poly	ne_50m_geography_regions_polys	ジャワ島			インドネシア		面積 約13万 km²	Q3757		
+ne1159103789	島	ミンダナオ島	Mindanao	poly	ne_50m_geography_regions_polys	ミンダナオ			フィリピン		面積 約97,500 km²	Q124873		
+ne1159103791	島	ルソン島	Luzon	poly	ne_50m_geography_regions_polys	ルソン			フィリピン		面積 約11万 km²	Q125384		
+ne1159103793	島	台湾島	Taiwan	poly	ne_50m_geography_regions_polys	台湾			台湾		面積 約35,900 km²	Q22502		
+ne1159103795	島	九州	Kyushu	poly	ne_50m_geography_regions_polys	九州			日本		面積 約36,800 km²	Q13987		
+ne1159103797	島	四国	Shikoku	poly	ne_50m_geography_regions_polys	四国			日本		面積 約18,300 km²	Q13991		
+ne1159103801	島	北海道	Hokkaidō	poly	ne_50m_geography_regions_polys	北海道			日本		面積 約78,000 km²	Q35581		
+ne1159103803	島	サハリン（樺太）	Sakhalin	poly	ne_50m_geography_regions_polys	樺太			ロシア		面積 約74,700 km²	Q7792		
+ne1159103805	島	サルデーニャ島	Sardinia	poly	ne_50m_geography_regions_polys	サルデーニャ州			イタリア		面積 約23,900 km²	Q1462		
+ne1159103807	島	コルシカ島	Corsica	poly	ne_50m_geography_regions_polys	コルシカ島			フランス		面積 約8,700 km²	Q14112		
+ne1159103809	島	シチリア島	Sicily	poly	ne_50m_geography_regions_polys	シチリア島			イタリア		面積 約25,700 km²	Q4951156		
+ne1159103373	島	海南島	Hainan Island	poly	ne_50m_geography_regions_polys	海南島			中国		面積 約33,200 km²	Q1081204		
+ne1159103411	島	キプロス島	Cyprus	poly	ne_50m_geography_regions_polys	キプロス島			キプロス		面積 約9,200 km²	Q644636		
+ne1159103429	島	キューバ島	Cuba	poly	ne_50m_geography_regions_polys	キューバ島			キューバ		面積 約11万 km²	Q586657		
+ne1159103427	島	イスパニョーラ島	Hispaniola	poly	ne_50m_geography_regions_polys	イスパニョーラ島			ドミニカ共和国、ハイチ		面積 約76,400 km²	Q25277		
+ne1159103415	島	ジャマイカ島	Jamaica	poly	ne_50m_geography_regions_polys	ジャマイカ			ジャマイカ		面積 約11,200 km²	Q27508031		
+ne1159103393	島	ティモール島	Timor	poly	ne_50m_geography_regions_polys	ティモール島			東ティモール、インドネシア		面積 約30,800 km²	Q83067		
+ne1159104283	島	ハワイ島	Hawaii	poly	ne_50m_geography_regions_polys	ハワイ島			アメリカ合衆国		面積 約10,400 km²	Q68740		
+ne1730072495	島	沖縄本島	Okinawa Island	poly	ne_50m_geography_regions_polys	沖縄本島			日本		面積 約1,200 km²	Q600614		
+ne1159103831	島	タヒチ島	Tahiti	poly	ne_50m_geography_regions_polys	タヒチ島			フランス（仏領ポリネシア）		面積 約1,000 km²	Q42000		
+ne1159103479	島	グアム島	Guam	poly	ne_50m_geography_regions_polys	グアム			アメリカ合衆国（グアム）		面積 約500 km²	Q16635		
+ne1159104353	諸島	メラネシア	Melanesia	poly	ne_50m_geography_regions_polys	メラネシア						Q37394		
+ne1159104355	諸島	ミクロネシア	Micronesia	poly	ne_50m_geography_regions_polys	ミクロネシア						Q3359409		
+ne1159104359	諸島	ポリネシア	Polynesia	poly	ne_50m_geography_regions_polys	ポリネシア						Q35942		
+ne1159104599	諸島	マレー諸島	Malay Archipelago	poly	ne_50m_geography_regions_polys	マレー諸島			インドネシア、フィリピン、マレーシア、ブルネイ、東ティモール			Q208643		
+ne1159104147	諸島	西インド諸島	West Indies	poly	ne_50m_geography_regions_polys	西インド諸島						Q669037		
+ne1159104275	諸島	ハワイ諸島	Hawaiian Islands	poly	ne_50m_geography_regions_polys	ハワイ諸島						Q192626		
+ne1159104279	諸島	カロリン諸島	Caroline Islands	poly	ne_50m_geography_regions_polys	カロリン諸島			パラオ、ミクロネシア連邦			Q118350		
+ne1159104287	諸島	大スンダ列島	Greater Sunda Islands	poly	ne_50m_geography_regions_polys	大スンダ列島			インドネシア、マレーシア、ブルネイ			Q165481		
+ne1159104289	諸島	フィリピン諸島	Philippines	poly	ne_50m_geography_regions_polys	フィリピン			フィリピン			Q928		
+ne1159104291	諸島	日本列島	Japan	poly	ne_50m_geography_regions_polys	日本			日本			Q17		
+ne1159104293	諸島	カナダ北極諸島	Canadian Arctic Archipelago	poly	ne_50m_geography_regions_polys	北極諸島			カナダ			Q85377		
+ne1159104601	諸島	ブリテン諸島	British Isles	poly	ne_50m_geography_regions_polys	ブリテン諸島			イギリス、アイルランド			Q38272		
+ne1159104137	諸島	アンダマン諸島	Andaman Islands	poly	ne_50m_geography_regions_polys	アンダマン諸島			インド			Q186233		
+ne1159104139	諸島	ニコバル諸島	Nicobar Islands	poly	ne_50m_geography_regions_polys	ニコバル諸島			インド			Q157286		
+ne1159104143	諸島	モルッカ諸島	Maluku Islands	poly	ne_50m_geography_regions_polys	モルッカ諸島			インドネシア			Q3827		
+ne1159104145	諸島	アリューシャン列島	Aleutian Islands	poly	ne_50m_geography_regions_polys	アリューシャン列島			アメリカ合衆国			Q119285		
+ne1159103813	諸島	ソロモン諸島	Solomon Islands	poly	ne_50m_geography_regions_polys	ソロモン諸島			ソロモン諸島			Q148966		
+ne1730073191	諸島	マーシャル諸島	Marshall Islands	poly	ne_50m_geography_regions_polys	マーシャル諸島			マーシャル諸島			Q709		
+ne1159103819	諸島	琉球諸島	Ryukyu Islands	poly	ne_50m_geography_regions_polys	琉球諸島						Q10905515		
+ne1159103823	諸島	ビスマルク諸島	Bismarck Archipelago	poly	ne_50m_geography_regions_polys	ビスマルク諸島			パプアニューギニア			Q154628		
+ne1159103839	諸島	マスカリン諸島	Mascarene Islands	poly	ne_50m_geography_regions_polys	マスカリン諸島			モーリシャス、フランス（レユニオン）			Q205695		
+ne1730073243	諸島	コモロ諸島	Comoros	poly	ne_50m_geography_regions_polys	コモロ諸島			コモロ			Q244978		
+ne1159103843	諸島	セーシェル諸島	Seychelles	poly	ne_50m_geography_regions_polys	セーシェル			セーシェル			Q1042		
+ne1159103849	諸島	フォークランド諸島	Falkland Islands	poly	ne_50m_geography_regions_polys	フォークランド諸島			イギリス（フォークランド諸島）			Q1249802		
+ne1159103851	諸島	スヴァールバル諸島	Svalbard	poly	ne_50m_geography_regions_polys	スヴァールバル諸島			ノルウェー			Q25231		
+ne1159103857	諸島	ノヴァヤゼムリャ	Novaya Zemlya	poly	ne_50m_geography_regions_polys	ノヴァヤゼムリャ			ロシア			Q80413		
+ne1730073279	諸島	バレアレス諸島	Balearic Islands	poly	ne_50m_geography_regions_polys	バレアレス諸島			スペイン			Q5765		
+ne1159103861	諸島	小スンダ列島	Lesser Sunda Islands	poly	ne_50m_geography_regions_polys	小スンダ列島			インドネシア、東ティモール			Q3803		
+ne1159103863	諸島	南沙諸島	Spratly Islands	poly	ne_50m_geography_regions_polys	南沙諸島						Q215664		
+ne1159103867	諸島	大アンティル諸島	Greater Antilles	poly	ne_50m_geography_regions_polys	大アンティル諸島			キューバ、ハイチ、ドミニカ共和国、ジャマイカ、アメリカ合衆国（プエルトリコ）			Q128011		
+ne1159103873	諸島	小アンティル諸島	Lesser Antilles	poly	ne_50m_geography_regions_polys	小アンティル諸島						Q93259		
+ne1159103869	諸島	バハマ諸島	Bahama Islands	poly	ne_50m_geography_regions_polys	バハマ諸島			バハマ、イギリス（タークス・カイコス諸島）			Q21713615		
+ne1159104651	諸島	アゾレス諸島	Azores	poly	ne_50m_geography_regions_polys	アゾレス諸島						Q25263		
+ne1159103431	諸島	千島列島	Kuril Islands	poly	ne_50m_geography_regions_polys	千島列島			ロシア			Q80389		
+ne1730072397	諸島	フィジー諸島	Fiji	poly	ne_50m_geography_regions_polys	フィジー			フィジー			Q712		
+ne1159103491	諸島	カナリア諸島	Canary Islands	poly	ne_50m_geography_regions_polys	カナリア諸島			スペイン			Q5813		
+ne1159103489	諸島	カーボベルデ諸島	Cape Verde	poly	ne_50m_geography_regions_polys	カーボベルデ			カーボベルデ			Q1011		
+ne1159103821	諸島	トゥアモトゥ諸島	Tuamotus	poly	ne_50m_geography_regions_polys	トゥアモトゥ諸島						Q183963		
+ne1159104337	砂漠	サハラ砂漠	Sahara	poly	ne_50m_geography_regions_polys	サハラ砂漠			アルジェリア、スーダン、リビア、ニジェール、チャド、モーリタニア、エジプト、マリ、西サハラ			Q6583		
+ne1159104335	砂漠	ゴビ砂漠	Gobi Desert	poly	ne_50m_geography_regions_polys	ゴビ砂漠			中国、モンゴル			Q42070		
+ne1159104247	砂漠	ルブアルハリ砂漠	Rub' al Khali	poly	ne_50m_geography_regions_polys	ルブアルハリ砂漠			サウジアラビア、イエメン、オマーン、アラブ首長国連邦			Q229269		
+ne1159104253	砂漠	カラハリ砂漠	Kalahari Desert	poly	ne_50m_geography_regions_polys	カラハリ砂漠			ナミビア、ボツワナ、南アフリカ、アンゴラ			Q47700		
+ne1159104059	砂漠	ナミブ砂漠	Namib	poly	ne_50m_geography_regions_polys	ナミブ砂漠			ナミビア、アンゴラ			Q131377		
+ne1159104067	砂漠	リビア砂漠	Libyan Desert	poly	ne_50m_geography_regions_polys	リビア砂漠			スーダン、リビア、エジプト、チャド			Q181528		
+ne1159104063	砂漠	ヌビア砂漠	Nubian Desert	poly	ne_50m_geography_regions_polys	ヌビア砂漠			スーダン			Q464909		
+ne1159104065	砂漠	グレートサンディー砂漠	Great Sandy Desert	poly	ne_50m_geography_regions_polys	グレートサンディ砂漠			オーストラリア			Q326896		
+ne1159104071	砂漠	グレートビクトリア砂漠	Great Victoria Desert	poly	ne_50m_geography_regions_polys	グレートビクトリア砂漠			オーストラリア			Q145165		
+ne1159103647	砂漠	ギブソン砂漠	Gibson Desert	poly	ne_50m_geography_regions_polys	ギブソン砂漠			オーストラリア			Q272577		
+ne1159104073	砂漠	タール砂漠	Thar Desert	poly	ne_50m_geography_regions_polys	タール砂漠			インド、パキスタン			Q172691		
+ne1159104075	砂漠	シリア砂漠	Syrian Desert	poly	ne_50m_geography_regions_polys	シリア砂漠			イラク、サウジアラビア、ヨルダン、シリア			Q339162		
+ne1159104077	砂漠	カラクム砂漠	Karakum Desert	poly	ne_50m_geography_regions_polys	カラクム砂漠			トルクメニスタン、ウズベキスタン			Q172702		
+ne1159104079	砂漠	キジルクム砂漠	Kyzyl Kum	poly	ne_50m_geography_regions_polys	キジルクム砂漠			カザフスタン、ウズベキスタン			Q184364		
+ne1159104081	砂漠	アタカマ砂漠	Atacama Desert	poly	ne_50m_geography_regions_polys	アタカマ砂漠			チリ			Q47141		
+ne1159103651	砂漠	タクラマカン砂漠	Taklamakan	poly	ne_50m_geography_regions_polys	タクラマカン砂漠			中国			Q132956		
+ne1159103643	砂漠	ソノラ砂漠	Sonoran Desert	poly	ne_50m_geography_regions_polys	ソノラ砂漠			アメリカ合衆国、メキシコ			Q189429		
+ne1159103641	砂漠	チワワ砂漠	Chihuahuan Desert	poly	ne_50m_geography_regions_polys	チワワ砂漠			メキシコ、アメリカ合衆国			Q855658		
+ne1159103653	砂漠	ルート砂漠	Dasht-e Lut	poly	ne_50m_geography_regions_polys	ルート砂漠			イラン			Q767128		
+ne1159104313	平野・低地	華北平原	North China Plain	poly	ne_50m_geography_regions_polys	華北平原			中国			Q147304		
+ne1159104315	平野・低地	カザフステップ	Kazakh Steppe	poly	ne_50m_geography_regions_polys	カザフステップ			カザフスタン、ロシア			Q602925		
+ne1159104317	平野・低地	北ヨーロッパ平野	North European Plain	poly	ne_50m_geography_regions_polys	北ヨーロッパ平野			ロシア、フランス、ポーランド、ドイツ、ベラルーシ、ラトビア、リトアニア、エストニア、オランダ、ベルギー			Q560549		
+ne1159104319	平野・低地	グレートプレーンズ	Great Plains	poly	ne_50m_geography_regions_polys	グレートプレーンズ			アメリカ合衆国、カナダ			Q12707		
+ne1159104203	平野・低地	東北平原	Manchurian Plain	poly	ne_50m_geography_regions_polys	東北平原			中国			Q28809720		
+ne1159104205	平野・低地	トゥラン低地	Turan Depression	poly	ne_50m_geography_regions_polys	トゥラン低地			トルクメニスタン、ウズベキスタン、カザフスタン			Q575516		
+ne1159104207	平野・低地	サヘル	Sahel	poly	ne_50m_geography_regions_polys	サヘル川			スーダン、ニジェール、チャド、マリ、モーリタニア			Q23945221		
+ne1159104211	平野・低地	大西洋海岸平野	Atlantic coastal plain	poly	ne_50m_geography_regions_polys	大西洋海岸平野			アメリカ合衆国			Q756832		
+ne1730073989	平野・低地	中央平原	Central Lowlands	poly	ne_50m_geography_regions_polys	中央低地			アメリカ合衆国、カナダ					
+ne1159104217	平野・低地	グランチャコ	Gran Chaco	poly	ne_50m_geography_regions_polys	グランチャコ			アルゼンチン、パラグアイ、ボリビア			Q208347		
+ne1159104219	平野・低地	リャノ	Llanos	poly	ne_50m_geography_regions_polys	リャノ			ベネズエラ、コロンビア			Q141501		
+ne1159104221	平野・低地	パンパ	Pampas	poly	ne_50m_geography_regions_polys	パンパ			アルゼンチン			Q184382		
+ne1159104223	平野・低地	ヒンドスタン平野	Indo-Gangetic Plain	poly	ne_50m_geography_regions_polys	ヒンドスタン平野			インド、バングラデシュ			Q192305		
+ne1159104055	平野・低地	ナラボー平原	Nullabor Plain	poly	ne_50m_geography_regions_polys	ナラボー平原			オーストラリア			Q381050		
+ne1159104107	平野・低地	西シベリア低地	West Siberian Plain	poly	ne_50m_geography_regions_polys	西シベリア平原			ロシア			Q191566		
+ne1159104109	平野・低地	カスピ海沿岸低地	Caspian Depression	poly	ne_50m_geography_regions_polys	カスピ海沿岸低地			カザフスタン、ロシア			Q737789		
+ne1159104103	平野・低地	北シベリア低地	North Siberian Lowland	poly	ne_50m_geography_regions_polys	北シベリア低地			ロシア			Q1347148		
+ne1159104101	平野・低地	パンタナル	Pantanal	poly	ne_50m_geography_regions_polys	パンタナル			ブラジル、ボリビア			Q157603		
+ne1159103505	平野・低地	ナイル川デルタ	Nile Delta	poly	ne_50m_geography_regions_polys	ナイル川デルタ			エジプト			Q179528		
+ne1159103987	平野・低地	メコンデルタ	Mekong Delta	poly	ne_50m_geography_regions_polys	メコンデルタ			ベトナム			Q1052867		
+ne1159103515	平野・低地	ガンジスデルタ	Ganges Delta	poly	ne_50m_geography_regions_polys	ガンジスデルタ			バングラデシュ、インド			Q1163759		
+ne1159103975	平野・低地	ミシシッピデルタ	Mississippi River Delta	poly	ne_50m_geography_regions_polys	ミシシッピ川三角地帯			アメリカ合衆国			Q1528035		
+ne1159103977	平野・低地	ニジェールデルタ	Enugu Nigeria	poly	ne_50m_geography_regions_polys	ニジェール・デルタ			ナイジェリア			Q29412		
+ne1159104115	平野・低地	メソポタミア	Mesopotamia	poly	ne_50m_geography_regions_polys	メソポタミア			イラク、シリア			Q11767		
+ne1159104323	盆地・谷	コンゴ盆地	Congo basin	poly	ne_50m_geography_regions_polys	コンゴ盆地			コンゴ民主共和国、中央アフリカ共和国、アンゴラ、コンゴ共和国、カメルーン、南スーダン			Q932289		
+ne1159104325	盆地・谷	アマゾン盆地	Amazon basin	poly	ne_50m_geography_regions_polys	アマゾン盆地			ブラジル、ペルー、ボリビア、コロンビア			Q244451		
+ne1159104161	盆地・谷	グレートベースン	Great Basin	poly	ne_50m_geography_regions_polys	グレートベースン			アメリカ合衆国			Q966943		
+ne1159104163	盆地・谷	大鑽井盆地	Great Artesian Basin	poly	ne_50m_geography_regions_polys	グレートアーテジアン盆地			オーストラリア			Q656985		
+ne1159104089	盆地・谷	マレー・ダーリング盆地	Murray–Darling basin	poly	ne_50m_geography_regions_polys	マレー・ダーリング盆地			オーストラリア			Q534290		
+ne1159104091	盆地・谷	四川盆地	Sichuan Basin	poly	ne_50m_geography_regions_polys	四川盆地			中国			Q271294		
+ne1159104093	盆地・谷	タリム盆地	Tarim Basin	poly	ne_50m_geography_regions_polys	タリム盆地			中国			Q216622		
+ne1730072989	盆地・谷	ジュンガル盆地	Junggar Basin	poly	ne_50m_geography_regions_polys	ジュンガル盆地			中国			Q1156656		
+ne1159103721	盆地・谷	ツァイダム盆地	Qaidam Basin	poly	ne_50m_geography_regions_polys	ツァイダム盆地			中国			Q34709		
+ne1159104237	盆地・谷	フェルガナ盆地	Fergana Valley	poly	ne_50m_geography_regions_polys	フェルガナ盆地			ウズベキスタン、キルギス、タジキスタン			Q486324		
+ne1159103991	盆地・谷	大地溝帯	Great Rift Valley	poly	ne_50m_geography_regions_polys	大地溝帯			エチオピア、ケニア、エリトリア、ジブチ、タンザニア			Q81591		
+ne1159103741	盆地・谷	グランド・キャニオン	Grand Canyon	poly	ne_50m_geography_regions_polys	グランド・キャニオン			アメリカ合衆国			Q118841		
+ne1159103751	盆地・谷	セントラルヴァレー	Central Valley	poly	ne_50m_geography_regions_polys	カリフォルニアセントラルヴァレー			アメリカ合衆国			Q27026		
+ne1159104345	高原・台地	チベット高原	Tibetan Plateau	poly	ne_50m_geography_regions_polys	チベット高原			中国、インド、ネパール、パキスタン、ブータン			Q179842		
+ne1159104225	高原・台地	ブラジル高原	Brazilian Highlands	poly	ne_50m_geography_regions_polys	ブラジル高原			ブラジル、パラグアイ			Q118899		
+ne1159104227	高原・台地	中央シベリア高原	Central Siberian Plateau	poly	ne_50m_geography_regions_polys	中央シベリア高原			ロシア			Q155197		
+ne1159104229	高原・台地	モンゴル高原	Mongolian Plateau	poly	ne_50m_geography_regions_polys	モンゴル高原			モンゴル、中国、ロシア			Q560198		
+ne1159104233	高原・台地	デカン高原	Deccan Plateau	poly	ne_50m_geography_regions_polys	デカン高原			インド			Q169966		
+ne1159104235	高原・台地	マトグロッソ高原	Mato Grosso Plateau	poly	ne_50m_geography_regions_polys	プラナウト・ド・マト・グロッソ			ブラジル、ボリビア			Q1908889		
+ne1159104341	高原・台地	オーストラリア西部台地	Western Plateau	poly	ne_50m_geography_regions_polys	西部高原			オーストラリア			Q604846		
+ne1159104021	高原・台地	中央ロシア高地	Central Russian Upland	poly	ne_50m_geography_regions_polys	中央ロシア高地			ロシア、ウクライナ			Q1126906		
+ne1159104027	高原・台地	雲貴高原	Yunnan-Guizhou Plateau	poly	ne_50m_geography_regions_polys	雲貴高原			中国			Q604329		
+ne1159104029	高原・台地	コーラート台地	Khorat Plateau	poly	ne_50m_geography_regions_polys	コーラート台地			タイ、ラオス			Q874816		
+ne1159104031	高原・台地	シャン高原	Shan Plateau	poly	ne_50m_geography_regions_polys	シャン丘陵			ミャンマー			Q27696359		
+ne1159104035	高原・台地	コロラド高原	Colorado Plateau	poly	ne_50m_geography_regions_polys	コロラド高原			アメリカ合衆国			Q925906		
+ne1159104037	高原・台地	コロンビア高原	Columbia Plateau	poly	ne_50m_geography_regions_polys	コロンビア川台地			アメリカ合衆国			Q401815		
+ne1730073629	高原・台地	メキシコ高原	Mexican Plateau	poly	ne_50m_geography_regions_polys	アルティプラニシエ・メヒカーナ高原			メキシコ			Q1753873		
+ne1159104045	高原・台地	アルティプラーノ	Altiplano	poly	ne_50m_geography_regions_polys	アルティプラーノ			ボリビア、アルゼンチン、ペルー、チリ			Q118574		
+ne1159104047	高原・台地	ギアナ高地	Guiana Highlands	poly	ne_50m_geography_regions_polys	ギアナ高地			ブラジル、ベネズエラ、ガイアナ、スリナム、フランス（仏領ギアナ）			Q208807		
+ne1159104019	高原・台地	カタンガ高原	Katanga Plateau	poly	ne_50m_geography_regions_polys	カタンガ高原			ザンビア、コンゴ民主共和国、アンゴラ			Q1108926		
+ne1159104025	高原・台地	プトラナ台地	Putorana Plateau	poly	ne_50m_geography_regions_polys	プトラナ台地			ロシア			Q277576		
+ne1159103717	高原・台地	黄土高原	Loess Plateau	poly	ne_50m_geography_regions_polys	黄土高原			中国			Q293730		
+ne1730072971	高原・台地	カザフ高地	Kazakh Uplands	poly	ne_50m_geography_regions_polys	カザフ高地			カザフスタン					
+ne1159103699	高原・台地	オザーク高原	Ozarks	poly	ne_50m_geography_regions_polys	オザーク高原			アメリカ合衆国			Q1321468		
+ne1159103689	高原・台地	アダマワ高地	Adamawa Plateau	poly	ne_50m_geography_regions_polys	アダマワ高地			カメルーン、ナイジェリア			Q482274		
+ne1730072967	高原・台地	キンバリー台地	Kimberley Plateau	poly	ne_50m_geography_regions_polys	キンバリー台地			オーストラリア					
+ne1159104165	高原・台地	エチオピア高原	Ethiopian Highlands	poly	ne_50m_geography_regions_polys	エチオピア高原			エチオピア、エリトリア			Q319288		
+ne1159104181	高原・台地	パミール高原	Pamir mountains	poly	ne_50m_geography_regions_polys	パミール高原			タジキスタン、中国、キルギス			Q161750		
+ne1159104351	高原・台地	シベリア	Siberia	poly	ne_50m_geography_regions_polys	シベリア			ロシア			Q5428		
+ne1159104261	高原・台地	パタゴニア	Patagonia	poly	ne_50m_geography_regions_polys	パタゴニア			アルゼンチン、チリ			Q1507		
+ne1159104295	山脈	グレートディヴァイディング山脈	Great Dividing Range	poly	ne_50m_geography_regions_polys	グレートディヴァイディング山脈			オーストラリア			Q192583		
+ne1159104297	山脈	アルプス山脈	Alps	poly	ne_50m_geography_regions_polys	アルプス山脈			オーストリア、イタリア、フランス、スイス、ドイツ、リヒテンシュタイン			Q1286		
+ne1159104299	山脈	天山山脈	Tian Shan	poly	ne_50m_geography_regions_polys	天山山脈			中国、キルギス、カザフスタン			Q5474		
+ne1159104301	山脈	ウラル山脈	Ural Mountains	poly	ne_50m_geography_regions_polys	ウラル山脈			ロシア			Q35600		
+ne1159104305	山脈	コーカサス山脈	Caucasus Mountains	poly	ne_50m_geography_regions_polys	コーカサス山脈			ロシア、ジョージア、アゼルバイジャン			Q5477		
+ne1159104307	山脈	ヒマラヤ山脈	Himalayas	poly	ne_50m_geography_regions_polys	ヒマラヤ山脈			中国、インド、ネパール、ブータン			Q5451		
+ne1159104309	山脈	アンデス山脈	Andes	poly	ne_50m_geography_regions_polys	アンデス山脈			ペルー、アルゼンチン、チリ、ボリビア、コロンビア、エクアドル、ベネズエラ			Q5456		
+ne1159104311	山脈	ロッキー山脈	Rocky Mountains	poly	ne_50m_geography_regions_polys	ロッキー山脈			アメリカ合衆国、カナダ			Q5463		
+ne1159104505	山脈	南極横断山脈	Transantarctic Mountains	poly	ne_50m_geography_regions_polys	南極横断山脈			南極			Q319671		
+ne1159104167	山脈	ザグロス山脈	Zagros Mountains	poly	ne_50m_geography_regions_polys	ザグロス山脈			イラン			Q167021		
+ne1159104169	山脈	アルタイ山脈	Altai Mountains	poly	ne_50m_geography_regions_polys	アルタイ山脈			モンゴル、ロシア、中国、カザフスタン			Q5955		
+ne1159104171	山脈	大興安嶺山脈	Greater Khingan	poly	ne_50m_geography_regions_polys	大興安嶺山脈			中国、モンゴル			Q293713		
+ne1159104173	山脈	スタノヴォイ山脈	Stanovoy Range	poly	ne_50m_geography_regions_polys	スタノヴォイ山脈			ロシア			Q214284		
+ne1730073913	山脈	アンナン山脈	Annamite Range	poly	ne_50m_geography_regions_polys	アンナン山脈			ベトナム、ラオス、カンボジア			Q842139		
+ne1159104183	山脈	ヒンドゥークシュ山脈	Hindu Kush	poly	ne_50m_geography_regions_polys	ヒンドゥークシュ山脈			アフガニスタン、パキスタン、タジキスタン			Q5472		
+ne1159104185	山脈	カラコルム山脈	Karakoram	poly	ne_50m_geography_regions_polys	カラコルム山脈			中国、インド、パキスタン			Q5469		
+ne1159104187	山脈	崑崙山脈	Kunlun Mountains	poly	ne_50m_geography_regions_polys	崑崙山脈			中国			Q187871		
+ne1159104189	山脈	アトラス山脈	Atlas Mountains	poly	ne_50m_geography_regions_polys	アトラス山脈			モロッコ、アルジェリア、チュニジア			Q130135		
+ne1159104191	山脈	アパラチア山脈	Appalachian Mountains	poly	ne_50m_geography_regions_polys	アパラチア山脈			アメリカ合衆国、カナダ			Q93332		
+ne1159104193	山脈	ブルックス山脈	Brooks Range	poly	ne_50m_geography_regions_polys	ブルックス山脈			アメリカ合衆国、カナダ			Q929910		
+ne1159104197	山脈	海岸山脈（カナダ）	Coast Mountains	poly	ne_50m_geography_regions_polys	コースト山脈			カナダ、アメリカ合衆国			Q920070		
+ne1159104199	山脈	カスケード山脈	Cascade Range	poly	ne_50m_geography_regions_polys	カスケード山脈			アメリカ合衆国、カナダ			Q4558		
+ne1159104201	山脈	アラスカ山脈	Alaska Range	poly	ne_50m_geography_regions_polys	アラスカ山脈			アメリカ合衆国			Q156684		
+ne1159103881	山脈	ドラケンスバーグ山脈	Drakensberg	poly	ne_50m_geography_regions_polys	ドラケンスバーグ山脈			南アフリカ、レソト、エスワティニ			Q183295		
+ne1159103885	山脈	ティベスティ山地	Tibesti Mountains	poly	ne_50m_geography_regions_polys	ティベスティ山地			チャド、リビア			Q309104		
+ne1159103887	山脈	アハガル山地	Ahag	poly	ne_50m_geography_regions_polys	ホガール山地			アルジェリア			Q23836082		
+ne1159103897	山脈	シホテアリニ山脈	Sikhote-Alin	poly	ne_50m_geography_regions_polys	シホテアリニ山脈			ロシア			Q155322		
+ne1159103899	山脈	ベルホヤンスク山脈	Verkhoyansk Range	poly	ne_50m_geography_regions_polys	ベルホヤンスク山脈			ロシア			Q215917		
+ne1159103903	山脈	祁連山脈	Qilian Mountains	poly	ne_50m_geography_regions_polys	祁連山脈			中国			Q1072879		
+ne1159103915	山脈	西ガーツ山脈	Western Ghats	poly	ne_50m_geography_regions_polys	西ガーツ山脈			インド			Q4527		
+ne1159103917	山脈	東ガーツ山脈	Eastern Ghats	poly	ne_50m_geography_regions_polys	東ガーツ山脈			インド			Q465055		
+ne1159103919	山脈	ヴィンディヤ山脈	Vindhya Range	poly	ne_50m_geography_regions_polys	ヴィンディヤ山脈			インド			Q271435		
+ne1159103935	山脈	スカンディナヴィア山脈	Scandinavian Mountains	poly	ne_50m_geography_regions_polys	スカンディナヴィア山脈			ノルウェー、スウェーデン			Q186547		
+ne1159103937	山脈	カルパティア山脈	Carpathian Mountains	poly	ne_50m_geography_regions_polys	カルパティア山脈			ルーマニア、スロバキア、ウクライナ、ポーランド、チェコ、ハンガリー			Q1288		
+ne1159103939	山脈	アペニン山脈	Appennino Ligure	poly	ne_50m_geography_regions_polys	アペニン山脈			イタリア、サンマリノ			Q377264		
+ne1159103941	山脈	ピレネー山脈	Pyrenees	poly	ne_50m_geography_regions_polys	ピレネー山脈			フランス、スペイン、アンドラ			Q12431		
+ne1159103951	山脈	シエラネバダ山脈	Sierra Nevada	poly	ne_50m_geography_regions_polys	シエラネバダ山脈			アメリカ合衆国			Q26777		
+ne1159103953	山脈	西シエラマドレ山脈	Sierra Madre Occidental	poly	ne_50m_geography_regions_polys	シエラ・マドレ・オクシデンタル			メキシコ			Q1124584		
+ne1159103949	山脈	東シエラマドレ山脈	Sierra Madre Oriental	poly	ne_50m_geography_regions_polys	東シエラマドレ山脈			メキシコ			Q144040		
+ne1159103957	山脈	マッケンジー山脈	Mackenzie Mountains	poly	ne_50m_geography_regions_polys	マッケンジー山脈			カナダ			Q1817102		
+ne1159104623	山脈	サザンアルプス山脈	Southern Alps/Kā Tiritiri o te Moana	poly	ne_50m_geography_regions_polys	南アルプス山脈			ニュージーランド			Q206650		
+ne1159103895	山脈	小興安嶺山脈	Lesser Khingan	poly	ne_50m_geography_regions_polys	小興安嶺山脈			中国			Q404600		
+ne1730073373	山脈	東サヤン山脈	Eastern Sayan Mountains	poly	ne_50m_geography_regions_polys	東方サヤン山脈			ロシア					
+ne1730073379	山脈	ヤブロノヴイ山脈	Yablonoi Mountains	poly	ne_50m_geography_regions_polys	ヤブロノヴイ山脈			ロシア、モンゴル			Q201678		
+ne1159103913	山脈	南嶺山脈	Nanling Mountains	poly	ne_50m_geography_regions_polys	南嶺山脈			中国			Q1195285		
+ne1159103927	山脈	アルティン山脈	Altyn-Tagh	poly	ne_50m_geography_regions_polys	アルチン山脈			中国			Q682334		
+ne1730073417	山脈	ヒジャーズ山地	Hejaz Mountains	poly	ne_50m_geography_regions_polys	ヒジャーズ山地			サウジアラビア					
+ne1730073425	山脈	エルブールズ山脈	Elburz Mountains	poly	ne_50m_geography_regions_polys	エルブルス山			イラン			Q484725		
+ne1159103573	山脈	秦嶺山脈	Qinling	poly	ne_50m_geography_regions_polys	秦嶺山脈			中国			Q863798		
+ne1159103569	山脈	太行山脈	Taihang Mountains	poly	ne_50m_geography_regions_polys	太行山脈			中国			Q284226		
+ne1159103581	山脈	アラカン山脈	Arakan Mountains	poly	ne_50m_geography_regions_polys	アラカン山脈			ミャンマー			Q625425		
+ne1159103599	山脈	ポントス山脈	Pontic Mountains	poly	ne_50m_geography_regions_polys	ポントス山脈			トルコ			Q519263		
+ne1159103605	山脈	バルカン山脈	Balkan Mountains	poly	ne_50m_geography_regions_polys	バルカン山脈			ブルガリア、セルビア			Q170427		
+ne1730072751	山脈	ディナル・アルプス山脈	Dinaric Alps	poly	ne_50m_geography_regions_polys	ディナル・アルプス山脈			ボスニア・ヘルツェゴビナ、セルビア、クロアチア、モンテネグロ、スロベニア、コソボ、アルバニア			Q189915		
+ne1159103609	山脈	カンタブリア山脈	Cantabrian Mountains	poly	ne_50m_geography_regions_polys	カンタブリア山脈			スペイン			Q208076		
+ne1159103555	山脈	チェルスキー山脈	Chersky Range	poly	ne_50m_geography_regions_polys	チェルスキー山脈			ロシア			Q683923		
+ne1159103553	山脈	コリマ山脈	Kolyma mountains	poly	ne_50m_geography_regions_polys	コリマ・レンジ			ロシア			Q1245603		
+ne1730072617	山脈	ニューギニア高地	New Guinea Highlands	poly	ne_50m_geography_regions_polys	ニューギニア高地			パプアニューギニア、インドネシア			Q2961771		
+ne1159103597	山脈	小コーカサス山脈	Lesser Caucasus	poly	ne_50m_geography_regions_polys	小コーカサス山脈			ジョージア、アルメニア、アゼルバイジャン、トルコ			Q216593		
+ne1730072653	山脈	陰山山脈	Yin Mountains	poly	ne_50m_geography_regions_polys	陰山山脈			中国			Q1152132		
+ne1159103543	山脈	ハンガイ山脈	Khangai Mountains	poly	ne_50m_geography_regions_polys	ハンガイ山脈			モンゴル			Q747843		
+ne1730072659	山脈	西サヤン山脈	Western Sayan	poly	ne_50m_geography_regions_polys	西サヤン山脈			ロシア			Q1974954		
+ne1159105715	山・低地点	エベレスト	Mount Everest	point	ne_50m_geography_regions_elevation_points	エベレスト	86.8806	27.9805	ネパール、中国		標高 8,848 m	Q513		
+ne1159105301	山・低地点	キリマンジャロ	Mount Kilimanjaro	point	ne_50m_geography_regions_elevation_points	キリマンジャロ	37.3533	-3.0757	タンザニア		標高 5,895 m	Q7296		
+ne1159105413	山・低地点	ヴィンソン・マシフ	Vinson Massif	point	ne_50m_geography_regions_elevation_points	ヴィンソン・マシフ	-85.6337	-78.5294	南極		標高 4,892 m	Q163758		
+ne1159105729	山・低地点	K2	K2	point	ne_50m_geography_regions_elevation_points	K2	76.5132	35.8824	パキスタン、中国		標高 8,611 m	Q43512		
+ne1159105953	山・低地点	エルブルス山	Mount Elbrus	point	ne_50m_geography_regions_elevation_points	エルブルス山	42.4392	43.3552	ロシア		標高 5,642 m	Q43105		
+ne1159106297	山・低地点	デナリ	Denali	point	ne_50m_geography_regions_elevation_points	デナリ	-151.0073	63.0694	アメリカ合衆国		標高 6,194 m	Q130018		
+ne1159106313	山・低地点	ホイットニー山	Mount Whitney	point	ne_50m_geography_regions_elevation_points	ホイットニー山	-118.2922	36.5827	アメリカ合衆国		標高 4,421 m	Q235539		
+ne1159106753	山・低地点	コジアスコ山	Mount Kosciuszko	point	ne_50m_geography_regions_elevation_points	コジオスコ	148.2632	-36.4559	オーストラリア		標高 2,228 m	Q178167		
+ne1159108719	山・低地点	アコンカグア	Aconcagua	point	ne_50m_geography_regions_elevation_points	アコンカグア	-70.0158	-32.6557	アルゼンチン		標高 6,959 m	Q39739		
+ne1159105949	山・低地点	モンブラン	Mont Blanc	point	ne_50m_geography_regions_elevation_points	モンブラン	6.8650	45.8337	イタリア、フランス		標高 4,807 m	Q583		
+ne1159105297	山・低地点	ケニア山	Mount Kenya	point	ne_50m_geography_regions_elevation_points	ケニア山	37.2999	-0.1501	ケニア		標高 5,199 m	Q172070		
+ne1159105299	山・低地点	スタンリー山	Mount Stanley	point	ne_50m_geography_regions_elevation_points	スタンリー山	29.8721	0.3801	ウガンダ、コンゴ民主共和国		標高 4,979 m	Q221666		
+ne1159105637	山・低地点	クリュチェフスカヤ山	Klyuchevskaya Sopka	point	ne_50m_geography_regions_elevation_points	クリュチェフスカヤ山	160.6439	56.0560	ロシア		標高 4,750 m	Q210252		
+ne1159105691	山・低地点	イスモイル・ソモニ峰	Ismoil Somoni Peak	point	ne_50m_geography_regions_elevation_points	イスモイル・ソモニ峰	72.0217	38.9324	タジキスタン		標高 7,495 m	Q41413		
+ne1159107181	山・低地点	キナバル山	Mount Kinabalu	point	ne_50m_geography_regions_elevation_points	キナバル山	116.5500	6.0834	マレーシア		標高 4,101 m	Q60967		
+ne1159107539	山・低地点	プンチャック・ジャヤ	Puncak Jaya	point	ne_50m_geography_regions_elevation_points	プンチャック・ジャヤ	137.1663	-4.0777	インドネシア		標高 4,884 m	Q1045888		
+ne1159108689	山・低地点	チンボラソ	Chimborazo volcano	point	ne_50m_geography_regions_elevation_points	チンボラソ	-78.8175	-1.4693	エクアドル		標高 6,267 m	Q14081		
+ne1159105703	山・低地点	ミニヤコンカ	Mount Gongga	point	ne_50m_geography_regions_elevation_points	ミニヤコンカ	101.8791	29.5958	中国		標高 7,556 m	Q1537157		
+ne1159105705	山・低地点	ダウラギリ	Dhaulagiri	point	ne_50m_geography_regions_elevation_points	ダウラギリ	83.4951	28.6965	ネパール		標高 8,172 m	Q165440		
+ne1159105733	山・低地点	カイラス山	Mount Kailash	point	ne_50m_geography_regions_elevation_points	カイラス山	81.3125	31.0666	中国		標高 6,638 m	Q229107		
+ne1159105709	山・低地点	ベルーハ山	Belukha Mountain	point	ne_50m_geography_regions_elevation_points	ベルーハ山	86.6063	49.8071	カザフスタン、ロシア		標高 4,506 m	Q724367		
+ne1159106277	山・低地点	シャスタ山	Mount Shasta	point	ne_50m_geography_regions_elevation_points	シャスタ山	-122.1950	41.4093	アメリカ合衆国		標高 4,322 m	Q748355		
+ne1159105269	山・低地点	ツブカル山	Jbel Toubkal	point	ne_50m_geography_regions_elevation_points	ツブカル山	-7.9161	31.0621	モロッコ		標高 4,165 m	Q503433		
+ne1159105283	山・低地点	ラス・ダシャン山	Ras Dashen	point	ne_50m_geography_regions_elevation_points	ラス・ダシャン山	38.3723	13.2367	エチオピア		標高 4,533 m	Q275435		
+ne1159105673	山・低地点	ナンダ・デヴィ山	Nanda Devi	point	ne_50m_geography_regions_elevation_points	ナンダ・デヴィ山	79.9710	30.5425	インド		標高 7,817 m	Q26794321		
+ne1159106243	山・低地点	エルバート山	Mount Elbert	point	ne_50m_geography_regions_elevation_points	エルバート山	-106.4464	39.1251	アメリカ合衆国		標高 4,402 m	Q657225		
+ne1159106253	山・低地点	ミッチェル山	Mount Mitchell	point	ne_50m_geography_regions_elevation_points	ミッチェル山	-82.2681	35.7647	アメリカ合衆国		標高 2,037 m	Q615337		
+ne1159105727	山・低地点	カイバル峠	Khyber Pass	point	ne_50m_geography_regions_elevation_points	カイバル峠	71.0978	34.0984	アフガニスタン、パキスタン		標高 1,070 m	Q191333		
+ne1159106291	山・低地点	デスヴァレー	Death Valley	point	ne_50m_geography_regions_elevation_points	デスヴァレー	-116.8282	36.2423	アメリカ合衆国		海面下 86 m	Q118388		
+ne1159105721	山・低地点	トルファン盆地	Turpan Depression	point	ne_50m_geography_regions_elevation_points	トルファン盆地	89.3401	42.7687	中国		海面下 154 m	Q284780		
+ne1159105287	山・低地点	カッターラ低地	Qattara Depression	point	ne_50m_geography_regions_elevation_points	カッターラ低地	27.4963	30.0436	エジプト		海面下 133 m			
+ne1159115321	海	地中海	Mediterranean Sea	poly	ne_50m_geography_marine_polys	地中海						Q4918		
+ne1159115171	海	黒海	Black Sea	poly	ne_50m_geography_marine_polys	黒海						Q166		
+ne1159115521	海	紅海	Red Sea	poly	ne_50m_geography_marine_polys	紅海						Q23406		
+ne1159115379	海	カリブ海	Caribbean Sea	poly	ne_50m_geography_marine_polys	カリブ海						Q1247		
+ne1159115343	海	アラビア海	Arabian Sea	poly	ne_50m_geography_marine_polys	アラビア海						Q58705		
+ne1159115273	海	南シナ海	South China Sea	poly	ne_50m_geography_marine_polys	南シナ海						Q37660		
+ne1159116027	海	東シナ海	East China Sea	poly	ne_50m_geography_marine_polys	東シナ海						Q45341		
+ne1159115305	海	日本海	Sea of Japan	poly	ne_50m_geography_marine_polys	日本海						Q27092		
+ne1159115541	海	オホーツク海	Sea of Okhotsk	poly	ne_50m_geography_marine_polys	オホーツク海						Q41602		
+ne1159117319	海	ベーリング海	Bering Sea	poly	ne_50m_geography_marine_polys	ベーリング海						Q44725		
+ne1159115197	海	フィリピン海	Philippine Sea	poly	ne_50m_geography_marine_polys	フィリピン海						Q159183		
+ne1159115233	海	タスマン海	Tasman Sea	poly	ne_50m_geography_marine_polys	タスマン海						Q33254		
+ne1159115219	海	珊瑚海	Coral Sea	poly	ne_50m_geography_marine_polys	珊瑚海						Q82931		
+ne1159115359	海	ボーフォート海	Beaufort Sea	poly	ne_50m_geography_marine_polys	ボーフォート海						Q131274		
+ne1159115419	海	ラブラドル海	Labrador Sea	poly	ne_50m_geography_marine_polys	ラブラドル海						Q184189		
+ne1159115579	海	ウェッデル海	Weddell Sea	poly	ne_50m_geography_marine_polys	ウェッデル海						Q173343		
+ne1159115615	海	ロス海	Ross Sea	poly	ne_50m_geography_marine_polys	ロス海						Q164466		
+ne1159115635	海	セレベス海	Celebes Sea	poly	ne_50m_geography_marine_polys	セレベス海						Q19270		
+ne1159115655	海	スールー海	Sulu Sea	poly	ne_50m_geography_marine_polys	スールー海						Q160194		
+ne1159115675	海	ノルウェー海	Norwegian Sea	poly	ne_50m_geography_marine_polys	ノルウェー海						Q47545		
+ne1159115695	海	グリーンランド海	Greenland Sea	poly	ne_50m_geography_marine_polys	グリーンランド海						Q132868		
+ne1159115717	海	バンダ海	Banda Sea	poly	ne_50m_geography_marine_polys	バンダ海						Q171510		
+ne1159115831	海	バルト海	Baltic Sea	poly	ne_50m_geography_marine_polys	バルト海						Q545		
+ne1159115861	海	バレンツ海	Barents Sea	poly	ne_50m_geography_marine_polys	バレンツ海						Q45823		
+ne1159115879	海	北海	North Sea	poly	ne_50m_geography_marine_polys	北海						Q1693		
+ne1159115935	海	アイリッシュ海	Irish Sea	poly	ne_50m_geography_marine_polys	アイリッシュ海						Q41735		
+ne1159115959	海	ジャワ海	Java Sea	poly	ne_50m_geography_marine_polys	ジャワ海						Q49364		
+ne1159115987	海	アンダマン海	Andaman Sea	poly	ne_50m_geography_marine_polys	アンダマン海						Q47632		
+ne1159115999	海	黄海	Yellow Sea	poly	ne_50m_geography_marine_polys	黄海						Q37960		
+ne1159116037	海	チュクチ海	Chukchi Sea	poly	ne_50m_geography_marine_polys	チュクチ海						Q159252		
+ne1159116081	海	アラフラ海	Arafura Sea	poly	ne_50m_geography_marine_polys	アラフラ海						Q128880		
+ne1159116101	海	ティモール海	Timor Sea	poly	ne_50m_geography_marine_polys	ティモール海						Q131418		
+ne1159116231	海	カラ海	Kara Sea	poly	ne_50m_geography_marine_polys	カラ海						Q33629		
+ne1159116253	海	ラプテフ海	Laptev Sea	poly	ne_50m_geography_marine_polys	ラプテフ海						Q7988		
+ne1159120667	海	サルガッソ海	Sargasso Sea	poly	ne_50m_geography_marine_polys	サルガッソ海						Q169274		
+ne1159116377	海	ティレニア海	Tyrrhenian Sea	poly	ne_50m_geography_marine_polys	ティレニア海						Q38882		
+ne1159116395	海	白海	White Sea	poly	ne_50m_geography_marine_polys	白海						Q44133		
+ne1159116607	海	アドリア海	Adriatic Sea	poly	ne_50m_geography_marine_polys	アドリア海						Q13924		
+ne1159116697	海	イオニア海	Ionian Sea	poly	ne_50m_geography_marine_polys	イオニア海						Q37495		
+ne1159116927	海	瀬戸内海	Seto Inland Sea	poly	ne_50m_geography_marine_polys	瀬戸内海						Q231312		
+ne1159117123	海	エーゲ海	Aegean Sea	poly	ne_50m_geography_marine_polys	エーゲ海						Q34575		
+ne1159117171	海	渤海	Bohai Sea	poly	ne_50m_geography_marine_polys	渤海						Q181969		
+ne1159117285	海	グレートバリアリーフ	Great Barrier Reef	poly	ne_50m_geography_marine_polys	グレート・バリア・リーフ						Q7343		
+ne1159115253	湾	ベンガル湾	Bay of Bengal	poly	ne_50m_geography_marine_polys	ベンガル湾						Q38684		
+ne1159115441	湾	ハドソン湾	Hudson Bay	poly	ne_50m_geography_marine_polys	ハドソン湾						Q3040		
+ne1159115483	湾	バフィン湾	Baffin Bay	poly	ne_50m_geography_marine_polys	バフィン湾						Q37040		
+ne1159115749	湾	ビスケー湾	Bay of Biscay	poly	ne_50m_geography_marine_polys	ビスケー湾						Q41573		
+ne1159116059	湾	カンペチェ湾	Bay of Campeche	poly	ne_50m_geography_marine_polys	カンペチェ湾						Q61304		
+ne1159115399	湾	メキシコ湾	Gulf of Mexico	poly	ne_50m_geography_marine_polys	メキシコ湾						Q12630		
+ne1159115503	湾	アラスカ湾	Gulf of Alaska	poly	ne_50m_geography_marine_polys	アラスカ湾						Q180531		
+ne1159115597	湾	ペルシア湾	Persian Gulf	poly	ne_50m_geography_marine_polys	ペルシア湾						Q34675		
+ne1159115791	湾	ギニア湾	Gulf of Guinea	poly	ne_50m_geography_marine_polys	ギニア湾						Q41430		
+ne1159116123	湾	タイランド湾	Gulf of Thailand	poly	ne_50m_geography_marine_polys	タイランド湾						Q131217		
+ne1159116315	湾	グレートオーストラリア湾	Great Australian Bight	poly	ne_50m_geography_marine_polys	グレートオーストラリア湾						Q186733		
+ne1159116333	湾	アデン湾	Gulf of Aden	poly	ne_50m_geography_marine_polys	アデン湾						Q41837		
+ne1159116359	湾	オマーン湾	Gulf of Oman	poly	ne_50m_geography_marine_polys	オマーン湾						Q79948		
+ne1159116451	湾	カーペンタリア湾	Gulf of Carpentaria	poly	ne_50m_geography_marine_polys	カーペンタリア湾						Q180844		
+ne1159116479	湾	カリフォルニア湾	Gulf of California	poly	ne_50m_geography_marine_polys	カリフォルニア湾						Q132811		
+ne1159116589	湾	ボスニア湾	Gulf of Bothnia	poly	ne_50m_geography_marine_polys	ボスニア湾						Q122574		
+ne1159116517	湾	フィンランド湾	Gulf of Finland	poly	ne_50m_geography_marine_polys	フィンランド湾						Q14686		
+ne1159116715	湾	セントローレンス湾	Gulf of Saint Lawrence	poly	ne_50m_geography_marine_polys	セントローレンス湾						Q169523		
+ne1159116787	湾	トンキン湾	Gulf of Tonkin	poly	ne_50m_geography_marine_polys	トンキン湾						Q212428		
+ne1159116431	湾	ジェームズ湾	James Bay	poly	ne_50m_geography_marine_polys	ジェームズ湾						Q223810		
+ne1159115771	海峡・運河	モザンビーク海峡	Mozambique Channel	poly	ne_50m_geography_marine_polys	モザンビーク海峡						Q165100		
+ne1159116535	海峡・運河	イギリス海峡	English Channel	poly	ne_50m_geography_marine_polys	イギリス海峡						Q34640		
+ne1159116205	海峡・運河	デービス海峡	Davis Strait	poly	ne_50m_geography_marine_polys	デービス海峡						Q189262		
+ne1159116501	海峡・運河	ハドソン海峡	Hudson Strait	poly	ne_50m_geography_marine_polys	ハドソン海峡						Q207702		
+ne1159116625	海峡・運河	フロリダ海峡	Florida Strait	poly	ne_50m_geography_marine_polys	フロリダ海峡						Q232912		
+ne1159116835	海峡・運河	マラッカ海峡	Strait of Malacca	poly	ne_50m_geography_marine_polys	マラッカ海峡						Q48359		
+ne1159116881	海峡・運河	マカッサル海峡	Makassar Strait	poly	ne_50m_geography_marine_polys	マカッサル海峡						Q194477		
+ne1159116947	海峡・運河	台湾海峡	Taiwan Strait	poly	ne_50m_geography_marine_polys	台湾海峡						Q127031		
+ne1159117067	海峡・運河	ジブラルタル海峡	Strait of Gibraltar	poly	ne_50m_geography_marine_polys	ジブラルタル海峡						Q36124		
+ne1159116907	海峡・運河	対馬海峡	Korea Strait	poly	ne_50m_geography_marine_polys	対馬海峡						Q52052		
+ne1159112991	湖	スペリオル湖	Superior	poly	ne_50m_lakes	スペリオル湖			アメリカ合衆国、カナダ		面積 約82,400 km²	Q1066		
+ne1159113021	湖	ヒューロン湖	Huron	poly	ne_50m_lakes	ヒューロン湖			カナダ、アメリカ合衆国		面積 約59,600 km²	Q1383		
+ne1159113005	湖	ミシガン湖	Michigan	poly	ne_50m_lakes	ミシガン湖			アメリカ合衆国		面積 約57,800 km²	Q1169		
+ne1159106757	湖	エリー湖	Erie	poly	ne_50m_lakes	エリー湖			アメリカ合衆国、カナダ		面積 約25,700 km²	Q5492		
+ne1159106765	湖	オンタリオ湖	Ontario	poly	ne_50m_lakes	オンタリオ湖			カナダ、アメリカ合衆国		面積 約18,500 km²	Q1062		
+ne1159106721	湖	グレートベア湖	Great Bear	poly	ne_50m_lakes	グレートベア湖			カナダ		面積 約31,200 km²	Q5525		
+ne1159106729	湖	グレートスレーブ湖	Great Slave	poly	ne_50m_lakes	グレートスレーブ湖			カナダ		面積 約27,200 km²	Q5539		
+ne1159106747	湖	ウィニペグ湖	Winnipeg	poly	ne_50m_lakes	ウィニペグ湖			カナダ		面積 約24,400 km²	Q3272		
+ne1159106863	湖	アサバスカ湖	Athabasca	poly	ne_50m_lakes	アサバスカ湖			カナダ		面積 約7,800 km²	Q272463		
+ne1159113191	湖	ヴィクトリア湖	Nyanza	poly	ne_50m_lakes	ヴィクトリア湖			タンザニア、ウガンダ、ケニア		面積 約68,100 km²	Q5505		
+ne1159113185	湖	タンガニーカ湖	Tanganyika	poly	ne_50m_lakes	タンガニーカ湖			タンザニア、コンゴ民主共和国、ブルンジ、ザンビア		面積 約32,900 km²	Q5511		
+ne1159113163	湖	マラウイ湖	Malawi	poly	ne_50m_lakes	マラウイ湖			マラウイ、モザンビーク		面積 約29,600 km²	Q5532		
+ne1159126669	湖	トゥルカナ湖	Turkana	poly	ne_50m_lakes	トゥルカナ湖			ケニア、エチオピア		面積 約6,400 km²	Q182719		
+ne1159113145	湖	アルバート湖	Albert	poly	ne_50m_lakes	アルバート湖			ウガンダ、コンゴ民主共和国		面積 約5,300 km²	Q125888		
+ne1159113219	湖	チャド湖	Chad	poly	ne_50m_lakes	チャド湖			チャド、カメルーン		面積 約1,500 km²	Q125309		
+ne1159125149	湖	ヴォルタ湖	Volta	poly	ne_50m_lakes	ヴォルタ湖			ガーナ		面積 約8,500 km²	Q201679		
+ne1159125055	湖	カリバ湖	Kariba	poly	ne_50m_lakes	カリバ湖			ジンバブエ、ザンビア		面積 約5,400 km²	Q1047206		
+ne1159113127	湖	バイカル湖	Baikal	poly	ne_50m_lakes	バイカル湖			ロシア		面積 約31,700 km²	Q5513		
+ne1159113111	湖	バルハシ湖	Balkhash	poly	ne_50m_lakes	バルハシ湖			カザフスタン		面積 約18,200 km²	Q134485		
+ne1159126655	湖	イシク湖	Issyk-Kul	poly	ne_50m_lakes	イシク・クル			キルギス		面積 約6,200 km²	Q42191		
+ne1159113095	湖	ラドガ湖	Ladoga	poly	ne_50m_lakes	ラドガ湖			ロシア		面積 約17,700 km²	Q15288		
+ne1159113251	湖	オネガ湖	Onega	poly	ne_50m_lakes	オネガ湖			ロシア		面積 約9,800 km²	Q166162		
+ne1159113235	湖	ヴェーネルン湖	Vänern	poly	ne_50m_lakes	ヴェーネルン湖			スウェーデン		面積 約5,600 km²	Q173596		
+ne1159113279	湖	チチカカ湖	Titicaca	poly	ne_50m_lakes	チチカカ湖			ペルー、ボリビア		面積 約8,400 km²	Q35342		
+ne1159106791	湖	ニカラグア湖	Nicaragua	poly	ne_50m_lakes	ニカラグア湖			ニカラグア		面積 約8,300 km²	Q173862		
+ne1159126421	湖	グレートソルト湖	Great Salt	poly	ne_50m_lakes	グレートソルト湖			アメリカ合衆国		面積 約4,400 km²	Q178741		
+ne1159126091	湖	エーア湖	Eyre North	poly	ne_50m_lakes	エア湖北			オーストラリア			Q21890573		
+ne1159126725	湖	青海湖	Qinghai	poly	ne_50m_lakes	青海湖			中国		面積 約4,400 km²	Q201294		
+ne1159113423	湖	ハンカ湖	Khanka	poly	ne_50m_lakes	ハンカ湖			ロシア、中国		面積 約4,200 km²	Q201843		
+ne1159126761	湖	ウルミア湖	Urmia	poly	ne_50m_lakes	オルーミーイェ湖			イラン		面積 約5,200 km²	Q199551		
+ne1159113439	湖	トンレサップ	Tonlé Sap	poly	ne_50m_lakes	トンレサップ			カンボジア		面積 約2,700 km²	Q199938		
+ne1159126747	湖	死海	Dead Sea	poly	ne_50m_lakes	死海			ヨルダン、パレスチナ、イスラエル		面積 約600 km²	Q23883		
+ne1159126829	湖	ヴァン湖	Van	poly	ne_50m_lakes	ヴァン湖			トルコ		面積 約3,800 km²	Q126307		
+ne1159125095	湖	ナセル湖	Nasser	poly	ne_50m_lakes	ナセル湖			エジプト、スーダン		面積 約5,200 km²	Q182796		
+ne1159114143	湖	レマン湖	Geneva	poly	ne_50m_lakes	レマン湖			スイス、フランス		面積 約600 km²	Q6403		
+ne1159114015	湖	鄱陽湖	Poyang	poly	ne_50m_lakes	鄱陽湖			中国		面積 約5,100 km²	Q207690		
+ne1159126147	湖	トレンズ湖	Torrens	poly	ne_50m_lakes	トレンズ湖			オーストラリア		面積 約5,700 km²	Q163855		
+ne1159127099	湖	タウポ湖	Taupo	poly	ne_50m_lakes	タウポ湖			ニュージーランド		面積 約600 km²	Q199903		
+ne1159114609	湖	バラトン湖	Balaton	poly	ne_50m_lakes	バラトン湖			ハンガリー		面積 約600 km²	Q6383		
+ne1159114259	湖	ボーデン湖	Constance	poly	ne_50m_lakes	ボーデン湖			ドイツ、スイス、オーストリア		面積 約500 km²	Q4127		
+ne1159115641	湖	琵琶湖	Biwa	poly	ne_50m_lakes	琵琶湖			日本		面積 約700 km²	Q200239		
+ne1159113577	湖	キヴ湖	Kivu	poly	ne_50m_lakes	キブ湖			コンゴ民主共和国、ルワンダ			Q125912		
+ne1159113265	湖	タナ湖	Tana	poly	ne_50m_lakes	タナ湖			エチオピア		面積 約2,200 km²	Q116685		
+ne1159113595	湖	エドワード湖	Edward	poly	ne_50m_lakes	エドワード湖			コンゴ民主共和国、ウガンダ		面積 約2,200 km²	Q125211		
+ne1159121573	川	ナイル川	Nile	line	ne_50m_rivers_lake_centerlines	ナイル川|白ナイル川			スーダン、南スーダン、エジプト、ウガンダ		長さ 約6,650 km	Q3392		
+ne1159126685	川	青ナイル川	Blue Nile	line	ne_50m_rivers_lake_centerlines	青ナイル川			エチオピア、スーダン		長さ 約1,780 km	Q882739		
+ne1159116655	川	アマゾン川	Amazon	line	ne_50m_rivers_lake_centerlines	アマゾン川			ブラジル、ペルー、コロンビア		長さ 約6,400 km	Q3783		
+ne1159113509	川	長江	Yangtze	line	ne_50m_rivers_lake_centerlines	長江|金沙江|通天河|沱沱河			中国		長さ 約6,300 km	Q5413		
+ne1159112609	川	ミシシッピ川	Mississippi	line	ne_50m_rivers_lake_centerlines	ミシシッピ川			アメリカ合衆国		長さ 約3,770 km	Q1497		
+ne1159128475	川	ミズーリ川	Missouri	line	ne_50m_rivers_lake_centerlines	ミズーリ川			アメリカ合衆国		長さ 約3,730 km	Q5419		
+ne1159112191	川	レナ川	Lena	line	ne_50m_rivers_lake_centerlines	レナ川			ロシア		長さ 約4,290 km	Q46841		
+ne1159112315	川	エーヤワディー川	Irrawaddy	line	ne_50m_rivers_lake_centerlines	エーヤワディー川			ミャンマー		長さ 約2,170 km	Q26076		
+ne1159121927	川	ブラマプトラ川	Brahmaputra	line	ne_50m_rivers_lake_centerlines	ブラマプトラ川|ヤルン川			中国、インド、バングラデシュ		長さ 約2,900 km	Q45403		
+ne1159120849	川	コンゴ川	Congo	line	ne_50m_rivers_lake_centerlines	コンゴ川|ルアラバ川			コンゴ民主共和国、コンゴ共和国		長さ 約4,700 km	Q3503		
+ne1159115307	川	ドナウ川	Danube	line	ne_50m_rivers_lake_centerlines	ドナウ川			ルーマニア、ドイツ、セルビア、ブルガリア、ハンガリー、オーストリア、スロバキア、クロアチア、ウクライナ		長さ 約2,850 km	Q1653		
+ne1159116591	川	イルティシ川	Irtysh	line	ne_50m_rivers_lake_centerlines	エルティシ川			ロシア、カザフスタン、中国		長さ 約4,250 km	Q128102		
+ne1159119517	川	メコン川	Mekong	line	ne_50m_rivers_lake_centerlines	メコン川|ザ川			中国、ラオス、タイ、カンボジア、ベトナム、ミャンマー		長さ 約4,500 km	Q41179		
+ne1159117649	川	マッケンジー川	Mackenzie	line	ne_50m_rivers_lake_centerlines	マッケンジー川			カナダ		長さ 約1,740 km	Q3411		
+ne1159129191	川	パラナ川	Paraná	line	ne_50m_rivers_lake_centerlines	パラナ川			ブラジル、アルゼンチン、パラグアイ		長さ 約4,880 km	Q127892		
+ne1159117253	川	アンガラ川	Angara	line	ne_50m_rivers_lake_centerlines	アンガラ川			ロシア		長さ 約1,780 km	Q162737		
+ne1159125935	川	ユーフラテス川	Euphrates	line	ne_50m_rivers_lake_centerlines	ユーフラテス川			イラク、トルコ、シリア		長さ 約2,800 km	Q34589		
+ne1159126525	川	アムール川	Amur	line	ne_50m_rivers_lake_centerlines	アムール川			ロシア、中国		長さ 約2,820 km	Q6862		
+ne1159124363	川	コロンビア川	Columbia	line	ne_50m_rivers_lake_centerlines	コロンビア川			アメリカ合衆国、カナダ		長さ 約2,000 km	Q2251		
+ne1159128253	川	ダーリング川	Darling	line	ne_50m_rivers_lake_centerlines	ダーリング川			オーストラリア		長さ 約1,470 km	Q181482		
+ne1159128979	川	マレー川	Murray	line	ne_50m_rivers_lake_centerlines	マレー川			オーストラリア		長さ 約2,510 km	Q183078		
+ne1159122643	川	ガンジス川	Ganges	line	ne_50m_rivers_lake_centerlines	ガンジス川			インド、バングラデシュ		長さ 約2,520 km	Q5089		
+ne1159124945	川	黄河	Huang	line	ne_50m_rivers_lake_centerlines	黄河			中国		長さ 約5,460 km			
+ne1159122813	川	インダス川	Indus	line	ne_50m_rivers_lake_centerlines	インダス川|センゲ川			パキスタン、中国、インド		長さ 約3,180 km	Q7348		
+ne1159128601	川	マデイラ川	Madeira	line	ne_50m_rivers_lake_centerlines	マデイラ川			ブラジル、ボリビア		長さ 約1,450 km	Q118251		
+ne1159127465	川	ネグロ川	Negro	line	ne_50m_rivers_lake_centerlines	ネグロ川			ブラジル、コロンビア、ベネズエラ		長さ 約2,250 km	Q118771		
+ne1159123295	川	ニジェール川	Niger	line	ne_50m_rivers_lake_centerlines	ニジェール川			マリ、ナイジェリア、ニジェール、ギニア、ベナン		長さ 約4,180 km	Q3542		
+ne1159128673	川	オハイオ川	Ohio	line	ne_50m_rivers_lake_centerlines	オハイオ川			アメリカ合衆国		長さ 約1,580 km	Q4915		
+ne1159127013	川	オリノコ川	Orinoco	line	ne_50m_rivers_lake_centerlines	オリノコ川			ベネズエラ、コロンビア		長さ 約2,140 km	Q131792		
+ne1159125617	川	ヴォルガ川	Volga	line	ne_50m_rivers_lake_centerlines	ヴォルガ川			ロシア		長さ 約3,530 km	Q626		
+ne1159122327	川	ユーコン川	Yukon	line	ne_50m_rivers_lake_centerlines	ユーコン川			アメリカ合衆国、カナダ		長さ 約3,190 km	Q104437		
+ne1159126201	川	ザンベジ川	Zambezi	line	ne_50m_rivers_lake_centerlines	ザンベジ川			ザンビア、モザンビーク、ジンバブエ、アンゴラ、ナミビア		長さ 約2,570 km	Q43106		
+ne1159112059	川	チグリス川	Tigris	line	ne_50m_rivers_lake_centerlines	チグリス川			イラク、トルコ、シリア		長さ 約1,850 km	Q35591		
+ne1159111985	川	ドニエプル川	Dnieper	line	ne_50m_rivers_lake_centerlines	ドニエプル川			ウクライナ、ベラルーシ、ロシア		長さ 約2,280 km	Q40855		
+ne1159112111	川	コリマ川	Kolyma	line	ne_50m_rivers_lake_centerlines	コリマ川			ロシア		長さ 約2,130 km	Q78879		
+ne1159111921	川	オビ川	Ob	line	ne_50m_rivers_lake_centerlines	オビ川			ロシア		長さ 約3,650 km	Q973		
+ne1159111765	川	エニセイ川	Yenisey	line	ne_50m_rivers_lake_centerlines	エニセイ川			ロシア		長さ 約3,490 km	Q78707		
+ne1159114127	川	オレンジ川	Orange	line	ne_50m_rivers_lake_centerlines	オレンジ川			南アフリカ、ナミビア、レソト		長さ 約2,200 km	Q181475		
+ne1159110393	川	ライン川	Rhine	line	ne_50m_rivers_lake_centerlines	ライン川			ドイツ、スイス、フランス、オランダ、オーストリア、リヒテンシュタイン		長さ 約1,230 km	Q584		
+ne1159111297	川	リオグランデ川	Grande	line	ne_50m_rivers_lake_centerlines	リオ・グランデ川			アメリカ合衆国、メキシコ		長さ 約3,050 km	Q160636		
+ne1159112449	川	サルウィン川	Salween	line	ne_50m_rivers_lake_centerlines	サルウィン川			中国、ミャンマー、タイ		長さ 約3,200 km	Q26422		
+ne1159112177	川	セーヌ川	Seine	line	ne_50m_rivers_lake_centerlines	セーヌ川			フランス		長さ 約780 km	Q1471		
+ne1159110233	川	サンフランシスコ川	São Francisco	line	ne_50m_rivers_lake_centerlines	サン・フランシスコ川			ブラジル		長さ 約2,810 km	Q142148		
+ne1159112231	川	セネガル川	Senegal	line	ne_50m_rivers_lake_centerlines	セネガル川			モーリタニア、セネガル、マリ		長さ 約1,050 km	Q3569		
+ne1159111455	川	ウラル川	Ural	line	ne_50m_rivers_lake_centerlines	ウラル川			ロシア、カザフスタン		長さ 約2,430 km	Q80240		
+ne1159111951	川	トカンチンス川	Tocantins	line	ne_50m_rivers_lake_centerlines	トカンチンス川			ブラジル		長さ 約2,450 km	Q156054		
+ne1159112219	川	アーカンザス川	Arkansas	line	ne_50m_rivers_lake_centerlines	アーカンザス川			アメリカ合衆国		長さ 約2,360 km	Q8319		
+ne1159110075	川	スネーク川	Snake	line	ne_50m_rivers_lake_centerlines	スネーク川			アメリカ合衆国		長さ 約1,740 km	Q272074		
+ne1159123505	川	ウバンギ川	Ubangi	line	ne_50m_rivers_lake_centerlines	ウバンギ川			コンゴ民主共和国、コンゴ共和国、中央アフリカ共和国		長さ 約1,060 km	Q171649		
+ne1159127863	川	カサイ川	Kasai	line	ne_50m_rivers_lake_centerlines	カサイ川			コンゴ民主共和国、アンゴラ		長さ 約2,270 km	Q186541		
+ne1159112139	川	マグダレナ川	Magdalena	line	ne_50m_rivers_lake_centerlines	マグダレナ川			コロンビア		長さ 約1,530 km	Q191829		
+ne1159112289	川	北ドヴィナ川	Northern Dvina	line	ne_50m_rivers_lake_centerlines	北ドヴィナ川			ロシア		長さ 約740 km	Q8187		
+ne1159112087	川	ペチョラ川	Pechora	line	ne_50m_rivers_lake_centerlines	ペチョラ川			ロシア		長さ 約1,810 km	Q8168		
+ne1159112201	川	オーデル川	Oder	line	ne_50m_rivers_lake_centerlines	オーデル川			ポーランド、ドイツ、チェコ		長さ 約850 km	Q552		
+ne1159112751	川	エルベ川	Elbe	line	ne_50m_rivers_lake_centerlines	エルベ川			ドイツ、チェコ		長さ 約1,090 km	Q1644		
+ne1159129677	川	ロワール川	Loire	line	ne_50m_rivers_lake_centerlines	ロワール川			フランス		長さ 約1,010 km	Q1469		
+ne1159115107	川	ローヌ川	Rhône	line	ne_50m_rivers_lake_centerlines	ローヌ川			フランス、スイス		長さ 約810 km	Q602		
+ne1159129663	川	ポー川	Po	line	ne_50m_rivers_lake_centerlines	ポー川			イタリア		長さ 約650 km	Q643		
+ne1159116709	川	テムズ川	Thames	line	ne_50m_rivers_lake_centerlines	テムズ川			イギリス		長さ 約330 km	Q19686		
+ne1159115979	川	ドン川	Don	line	ne_50m_rivers_lake_centerlines	ドン川			ロシア		長さ 約1,870 km	Q1229		
+ne1159112937	川	ヴィスワ川	Vistula	line	ne_50m_rivers_lake_centerlines	ヴィスワ川			ポーランド		長さ 約1,050 km	Q548		
+ne1159112911	川	タホ川	Tagus	line	ne_50m_rivers_lake_centerlines	タホ川			スペイン、ポルトガル		長さ 約1,010 km	Q14294		
+ne1159112837	川	コロラド川	Colorado	line	ne_50m_rivers_lake_centerlines	コロラド川@-112,36			アメリカ合衆国、メキシコ		長さ 約2,330 km	Q1265		
+ne1159113673	川	アムダリヤ川	Amu Darya	line	ne_50m_rivers_lake_centerlines	アムダリヤ川			ウズベキスタン、トルクメニスタン、アフガニスタン、タジキスタン		長さ 約2,620 km	Q8493		
+ne1159113079	川	シルダリヤ川	Syr Dar	line	ne_50m_rivers_lake_centerlines	シルダリヤ川			カザフスタン、タジキスタン、ウズベキスタン		長さ 約2,210 km	Q483159		
+ne1159116785	川	紅河	Red	line	ne_50m_rivers_lake_centerlines	紅河			中国、ベトナム		長さ 約1,150 km	Q206850		
+ne1159128943	川	西江	Xi	line	ne_50m_rivers_lake_centerlines	西江			中国		長さ 約2,200 km	Q216941		
+ne1159117383	川	リンポポ川	Limpopo	line	ne_50m_rivers_lake_centerlines	リンポポ川			南アフリカ、モザンビーク、ボツワナ、ジンバブエ		長さ 約1,750 km	Q173017		
+ne1159114351	川	ヨルダン川	Jordan	line	ne_50m_rivers_lake_centerlines	ヨルダン川			ヨルダン、イスラエル、パレスチナ、レバノン		長さ 約250 km	Q40059		
+ne1159117183	川	ハドソン川	Hudson	line	ne_50m_rivers_lake_centerlines	ハドソン川			アメリカ合衆国		長さ 約490 km	Q3140		
+ne1159117631	川	タリム川	Tarim	line	ne_50m_rivers_lake_centerlines	タリム川			中国		長さ 約2,030 km	Q237901		
+ne1159118095	川	松花江	Songhwa	line	ne_50m_rivers_lake_centerlines	松花江			中国		長さ 約1,870 km	Q210326		
+ne1159114785	川	遼河	Liao	line	ne_50m_rivers_lake_centerlines	遼河			中国		長さ 約1,340 km	Q559661		
+ne1159114263	川	シャリ川	Chari	line	ne_50m_rivers_lake_centerlines	シャリ川			チャド、カメルーン、中央アフリカ共和国、ナイジェリア		長さ 約1,400 km	Q135477		
+ne1159116455	川	ウルグアイ川	Uruguay	line	ne_50m_rivers_lake_centerlines	ウルグアイ川			ブラジル、アルゼンチン、ウルグアイ		長さ 約1,790 km	Q18278		
+ne1159129239	川	ガロンヌ川	Garonne	line	ne_50m_rivers_lake_centerlines	ガロンヌ川			フランス		長さ 約650 km	Q5077		
+ne1159114439	川	ドニエストル川	Dniester	line	ne_50m_rivers_lake_centerlines	ドニエストル川			ウクライナ、モルドバ		長さ 約1,350 km	Q131210		
+ne1159112595	川	エブロ川	Ebro	line	ne_50m_rivers_lake_centerlines	エブロ川			スペイン		長さ 約910 km	Q10965		
+x-mount-fuji	山・低地点	富士山	Mount Fuji	point			138.7274	35.3606	日本		標高 3,776 m			
+x-kangchenjunga	山・低地点	カンチェンジュンガ	Kangchenjunga	point			88.1470	27.7030	インド、ネパール		標高 8,586 m			
+x-mount-ararat	山・低地点	アララト山	Mount Ararat	point			44.2983	39.7019	トルコ		標高 5,137 m			
+x-mount-damavand	山・低地点	ダマーヴァンド山	Mount Damavand	point			52.1090	35.9550	イラン		標高 5,609 m			
+x-jengish-chokusu	山・低地点	ポベーダ山	Jengish Chokusu	point			80.1300	42.0300	キルギス、中国		標高 7,439 m			
+x-aoraki--mount-cook	山・低地点	アオラキ／クック山	Aoraki / Mount Cook	point			170.1420	-43.5950	ニュージーランド		標高 3,724 m			
+x-paektu-mountain	山・低地点	白頭山	Paektu Mountain	point			128.0550	41.9930	中国、北朝鮮		標高 2,744 m			
+x-yu-shan	山・低地点	玉山	Yu Shan	point			120.9570	23.4700	台湾		標高 3,952 m			
+x-mount-logan	山・低地点	ローガン山	Mount Logan	point			-140.4050	60.5670	カナダ		標高 5,959 m			
+x-pico-de-orizaba	山・低地点	オリサバ山	Pico de Orizaba	point			-97.2680	19.0300	メキシコ		標高 5,636 m			
+x-huascaran	山・低地点	ワスカラン	Huascarán	point			-77.6040	-9.1220	ペルー		標高 6,768 m			
+x-mauna-kea	山・低地点	マウナ・ケア	Mauna Kea	point			-155.4680	19.8210	アメリカ合衆国		標高 4,207 m			
+x-mount-olympus	山・低地点	オリンポス山	Mount Olympus	point			22.3500	40.0900	ギリシャ		標高 2,917 m			
+x-mount-cameroon	山・低地点	カメルーン山	Mount Cameroon	point			9.1700	4.2030	カメルーン		標高 4,095 m			
+x-matterhorn	山・低地点	マッターホルン	Matterhorn	point			7.6585	45.9763	イタリア、スイス		標高 4,478 m			
+x-mount-etna	山・低地点	エトナ山	Mount Etna	point			14.9934	37.7510	イタリア		標高 3,357 m			
+x-mount-vesuvius	山・低地点	ヴェズヴィオ山	Mount Vesuvius	point			14.4260	40.8210	イタリア		標高 1,281 m			
+x-cotopaxi	山・低地点	コトパクシ山	Cotopaxi	point			-78.4360	-0.6800	エクアドル		標高 5,897 m			
+x-popocatepetl	山・低地点	ポポカテペトル山	Popocatépetl	point			-98.6220	19.0230	メキシコ		標高 5,426 m			
+x-mount-rainier	山・低地点	レーニア山	Mount Rainier	point			-121.7603	46.8523	アメリカ合衆国		標高 4,392 m			
+x-uluru	山・低地点	ウルル（エアーズロック）	Uluru	point			131.0369	-25.3444	オーストラリア		標高 863 m			
+x-strait-of-hormuz	海峡・運河	ホルムズ海峡	Strait of Hormuz	point			56.4500	26.5700						
+x-bosporus	海峡・運河	ボスポラス海峡	Bosporus	point			29.0700	41.1200						
+x-dardanelles	海峡・運河	ダーダネルス海峡	Dardanelles	point			26.4000	40.2000						
+x-bering-strait	海峡・運河	ベーリング海峡	Bering Strait	point			-168.9700	65.7500						
+x-strait-of-dover	海峡・運河	ドーバー海峡	Strait of Dover	point			1.5000	51.0000						
+x-bab-el-mandeb	海峡・運河	バブ・エル・マンデブ海峡	Bab-el-Mandeb	point			43.3300	12.5800						
+x-strait-of-magellan	海峡・運河	マゼラン海峡	Strait of Magellan	point			-70.8000	-53.5000						
+x-torres-strait	海峡・運河	トレス海峡	Torres Strait	point			142.2000	-10.0000						
+x-bass-strait	海峡・運河	バス海峡	Bass Strait	point			146.0000	-39.8000						
+x-cook-strait	海峡・運河	クック海峡	Cook Strait	point			174.5000	-41.2500						
+x-lombok-strait	海峡・運河	ロンボク海峡	Lombok Strait	point			115.7500	-8.6000						
+x-sunda-strait	海峡・運河	スンダ海峡	Sunda Strait	point			105.7000	-6.0000						
+x-la-perouse-strait	海峡・運河	宗谷海峡	La Pérouse Strait	point			142.0000	45.7500						
+x-tsugaru-strait	海峡・運河	津軽海峡	Tsugaru Strait	point			140.6000	41.5000						
+x-strait-of-tartary	海峡・運河	間宮海峡	Strait of Tartary	point			141.5000	52.0000						
+x-denmark-strait	海峡・運河	デンマーク海峡	Denmark Strait	point			-27.0000	67.0000						
+x-drake-passage	海峡・運河	ドレーク海峡	Drake Passage	point			-64.0000	-59.0000						
+x-luzon-strait	海峡・運河	ルソン海峡	Luzon Strait	point			121.5000	20.5000						
+x-suez-canal	海峡・運河	スエズ運河	Suez Canal	point			32.3500	30.6000	エジプト					
+x-panama-canal	海峡・運河	パナマ運河	Panama Canal	point			-79.7500	9.1000	パナマ					
+x-kiel-canal	海峡・運河	キール運河	Kiel Canal	point			9.5000	54.2000	ドイツ					

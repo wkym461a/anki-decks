@@ -1,0 +1,5 @@
+/* 世界の自然地理デッキだけの見た目 */
+.ans-countries .a-countries {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px;
+}
