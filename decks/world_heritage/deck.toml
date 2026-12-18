@@ -34,6 +34,13 @@ deck = "所在地"          # カードは「世界遺産::所在地」に入る
 answer = ["location"]    # 裏面で強調する欄（back.html の a-location）。問いの答えにあたるもの
 deck_id = 1765960011
 
+[[templates]]
+name = "登録基準"        # 登録名 → 登録基準のすべて（2026-12-18 に足した）
+front = "front_criteria.html"
+deck = "登録基準"        # カードは「世界遺産::登録基準」に入る
+answer = ["criteria"]
+deck_id = 1765960012
+
 # 「名前→国・経緯」（deck_id = 1764381212）は 2026-11-30 にやめた。この ID は使い回さない。
 # 「構成資産→登録名」（別の型。key = whc、model_id = 1764381203、deck_id = 1764381213）は 2026-12-15 にやめた。
 # この ID も使い回さない。設定は git の履歴の components.toml。構成資産の一覧（components.tsv）は裏面に出る。

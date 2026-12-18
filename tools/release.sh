@@ -51,7 +51,7 @@ fi
 notes="${caution}$(cat <<EOF
 Anki で開くと取り込めます（画像も入っています）。
 
-- world-heritage.apkg: 世界遺産（所在地: 登録名→所在国。日本の遺産は都道府県）
+- world-heritage.apkg: 世界遺産（所在地: 登録名→所在国。日本の遺産は都道府県。登録基準: 登録名→登録基準のすべて）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - us-states.apkg: アメリカの州（50州。地図→州名、主要都市→州名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
