@@ -93,12 +93,15 @@ def build(config, notes, extra=()):
     subdecks, media, count = [], [], [0, 0]
     per_deck = {}  # {デッキの名前（親::サブ）: カードの数}。サイトに、サブデッキの構成の図を出すために数える
     each = []  # 型ごとの [設定, ノート, ノートの数, カードの数]
+    used = {}  # {設定: カードが1枚でもできた問い方の番号}。サイトには、その問い方だけを書く
     for c, ns in [(config, notes)] + list(extra):
         before = list(count)
         _add_notes(c, ns, deck, config["deck_name"], subdecks, media, count, per_deck)
         each.append((c, ns, count[0] - before[0], count[1] - before[1]))
+        used[id(c)] = set(c.pop("_used"))
     BUILD_DIR.mkdir(exist_ok=True)
     out = BUILD_DIR / config["output"]
+    subdecks = [d for d in subdecks if per_deck.get(d.name)]   # カードの無いサブデッキは入れない（取り込むと空のデッキができる）
     genanki.Package([deck] + subdecks, media_files=sorted(set(media))).write_to_file(out)
     print(f"{count[0]} ノート / {count[1]} カード → {out}")
     preview = write_preview(config, notes, extra)
@@ -116,8 +119,8 @@ def build(config, notes, extra=()):
             if i == 0:  # [site] に merge = true のある型は、親のページに続けて載せる
                 group += [(e, a, b) for e, _, a, b in each[1:] if not e.get("site") or e["site"].get("merge")]
                 parts = [(e, ns_) for e, ns_, _, _ in each[1:] if e.get("site", {}).get("merge")]
-            ways = [t["name"] for g, _, _ in group for t in g["templates"]
-                    if not t.get("retired")]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
+            ways = [t["name"] for g, _, _ in group for j, t in enumerate(g["templates"])
+                    if not t.get("retired") and j in used[id(g)]]  # retired = true は、やめた問い方（場所だけ残してカードを作らない）
             page = site.write_deck(c, ns, {"notes": sum(g[1] for g in group), "cards": sum(g[2] for g in group),
                                            "ways": ways, "apkg": out, "decks": decks}, parts)
             print(f"サイトのページ → {page}")
@@ -143,6 +146,7 @@ def _add_notes(config, notes, deck, deck_name, subdecks, media, count, per_deck)
             card_decks[i] = t["deck_id"]
         per_deck.setdefault(names[i], 0)
     deeper = {}  # {サブデッキの下のデッキの名前: ID}
+    config["_used"] = set()
     for n in notes:
         unknown = set(n["fields"]) - set(config["fields"])
         if unknown:
@@ -173,6 +177,7 @@ def _add_notes(config, notes, deck, deck_name, subdecks, media, count, per_deck)
         count[1] += len(note.cards)
         for card in note.cards:
             per_deck[own_names[card.ord]] += 1
+            config.setdefault("_used", set()).add(card.ord)
 
 
 # ---- 確認用ページ（Anki に入れる前に、表と裏の見た目と中身を一覧で確かめる） ----

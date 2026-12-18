@@ -56,7 +56,9 @@ Anki で開くと取り込めます（画像も入っています）。
 - us-states.apkg: アメリカの州（50州。地図→州名、主要都市→州名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、市町村名→都道府県）
-- hazmat.apkg: 消防法危険物（第4類の52物質。物質名→品名）
+- hazmat-c4.apkg: 消防法危険物::第4類（52物質の品名と指定数量、7つの品名）
+- hazmat-law.apkg: 消防法危険物::法令（類別、製造所等、保安距離、消火設備、同時貯蔵、掲示板）
+- hazmat-chem.apkg: 消防法危険物::物理化学（燃焼と消火）
 - artworks.apkg: 美術作品（時代・流派ごとの定番の絵画と彫刻、985件。画像→作品名、画像→作者。画像が無い作品は作品名→作者）
 - anatomy.apkg: 人体（骨・筋肉・臓器・血管・脳と神経の280件。図→名称）
 - geography.apkg: 世界の自然地理（山脈・川・湖・島・海など534件。地図→名称、名称→所在国）
@@ -74,7 +76,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg build/anatomy.apkg build/geography.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

@@ -1,12 +1,13 @@
 # 消防法危険物デッキの「物理化学」のカードの設定（燃焼・消火）。物質・法令とはノートの型を分けてある。
-# 同じ hazmat.apkg に入る（build.py が deck.build の extra で渡す）。key・model_id・deck_id は変えない。
+# .apkg は hazmat-chem.apkg（Anki では、第4類と同じ親デッキ「消防法危険物」の下の「物理化学」に入る）。key・model_id・deck_id は変えない。
 # fields と templates は末尾にだけ足す（順番を変えない）。
 key = "fsa-hazmat-chem"
 deck_id = 1766010001          # 親デッキ（deck.toml と同じ）
 model_id = 1766010004
 deck_name = "消防法危険物"
 model_name = "消防法危険物の物理化学（スライド）"
-output = "hazmat.apkg"
+output = "hazmat-chem.apkg"
+preview = "preview-hazmat-chem.html"
 back = "chem_back.html"
 fields = [
   "ID", "Group", "Name", "State", "Define", "Examples", "Target", "Fires", "Effects", "Note",
@@ -99,12 +100,10 @@ answer = ["effects"]
 deck_id = 1766010052
 
 [site]
-merge = true            # 自分のページを作らず、消防法危険物のページ（deck.toml）に載せる
-section = "物理化学"
 slug = "hazmat-chem"
-order = 8
+order = 7
 name = "消防法危険物（物理化学）"
-lead = "危険物の物理化学のうち、燃焼と消火。燃焼の三要素、燃焼の種類（定常燃焼・非定常燃焼、蒸発燃焼・表面燃焼など）、消火の要素（除去・窒息・冷却・抑制）、火災区分（A・B・C）、消火器の区分ごとの適応する火災と消火効果。"
+lead = "危険物の物理化学のうち、燃焼と消火。燃焼の三要素、燃焼の種類（定常燃焼・非定常燃焼、蒸発燃焼・表面燃焼など）、消火の要素（除去・窒息・冷却・抑制）、火災区分（A・B・C）、消火器の区分ごとの適応する火災と消火効果。Anki では「消防法危険物::物理化学」に入ります。"
 status = "内容は AI の下書きで、試験のテキストとは照らし合わせていません。消火器の適応する火災と消火効果は、資料によって書き方が少し違います。"
 mode = "slide"
 group = "Group"
