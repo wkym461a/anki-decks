@@ -1,0 +1,13 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en">{{#Sci}}<i>{{Sci}}</i>{{/Sci}}{{#En}}　{{En}}{{/En}}</div>
+  <div class="s-sub"><span class="tag">{{Group}}</span>{{#Status}}<span class="tag">{{Status}}</span>{{/Status}}</div>
+  <div class="s-figs"><div class="s-fig photo">{{Image}}</div></div>
+  <dl class="s-facts">
+    {{#Note}}<div class="s-row"><dt>特徴</dt><dd>{{Note}}</dd></div>{{/Note}}
+    {{#Class}}<div class="s-row"><dt>綱</dt><dd>{{Class}}</dd></div>{{/Class}}
+    {{#Order}}<div class="s-row"><dt>目</dt><dd>{{Order}}</dd></div>{{/Order}}
+    {{#Family}}<div class="s-row"><dt>科</dt><dd>{{Family}}</dd></div>{{/Family}}
+  </dl>
+  <div class="s-foot">写真: {{ImageCredit}}（Wikimedia Commons）　{{Source}}</div>
+</div>

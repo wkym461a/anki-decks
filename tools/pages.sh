@@ -22,6 +22,7 @@ if [ "${1:-}" != "--no-build" ]; then
   .venv/bin/python decks/music/build.py
   .venv/bin/python decks/nikkei225/build.py
   .venv/bin/python decks/sp500/build.py
+  .venv/bin/python decks/organisms/build.py
 fi
 .venv/bin/python tools/site.py
 

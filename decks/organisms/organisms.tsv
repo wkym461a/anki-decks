@@ -1,0 +1,602 @@
+# 動植物の表。sync.py が作る。機械的に取れる欄は毎回書き直される。
+# id=name から作った番号（変えない）。article=日本語版ウィキペディアの記事。class/order/family=綱・目・科。
+# sci=学名、en=英名、status=IUCN レッドリストの区分、image=Commons のファイル名、note=特徴（species.tsv から）。
+# 手で直してよい欄: image_fix（代わりに使う Commons のファイル名。- で画像なし）、skip、memo。
+id	kingdom	group	name	article	class	order	family	sci	en	status	image	wikidata	note	image_fix	skip	memo
+OG-d848a29c	動物	哺乳類	ライオン	ライオン		食肉目	ネコ科	Panthera leo	Lion	VU	Lion waiting in Namibia.jpg	Q140	サバンナで群れ（プライド）を作る。雄にたてがみ			
+OG-7ecb1fc4	動物	哺乳類	トラ	トラ		食肉目	ネコ科	Panthera tigris	Tiger	EN	Panthera tigris tigris.jpg	Q19939	最大のネコ科。アジアの森にすみ、単独で狩りをする			
+OG-82be86bf	動物	哺乳類	ヒョウ	ヒョウ		食肉目	ネコ科	Panthera pardus	Leopard	VU	Namibie Etosha Leopard 01edit.jpg	Q34706	斑点は梅の花の形。獲物を木の上に引き上げる			
+OG-debc70ae	動物	哺乳類	チーター	チーター		食肉目	ネコ科	Acinonyx jubatus	Cheetah	VU	Africat Cheetah.jpg	Q23907	陸上で最も速い動物。爪を引っ込められない			
+OG-5bb607a3	動物	哺乳類	ジャガー	ジャガー		食肉目	ネコ科	Panthera onca	Jaguar	NT	Standing jaguar.jpg	Q35694	南北アメリカ最大のネコ科。斑点の輪の中に点がある			
+OG-5528464d	動物	哺乳類	ユキヒョウ	ユキヒョウ		食肉目	ネコ科	Panthera uncia	Snow leopard	VU	Lightmatter snowleopard.jpg	Q30197	中央アジアの高山にすむ。長く太い尾			
+OG-810033ef	動物	哺乳類	ピューマ	ピューマ		食肉目	ネコ科	Puma concolor	Cougar	LC	Puma concolor in shizuoka city nihondaira zoo2.jpg	Q35255	南北アメリカに広く分布。クーガーとも呼ぶ			
+OG-7708b548	動物	哺乳類	イリオモテヤマネコ	イリオモテヤマネコ		食肉目	ネコ科	Prionailurus bengalensis iriomotensis	Iriomote cat	絶滅	Iriomote cat Stuffed specimen.jpg	Q376135	西表島だけにすむ。特別天然記念物			
+OG-c43cf024	動物	哺乳類	ツシマヤマネコ	ツシマヤマネコ		食肉目	ネコ科	Prionailurus bengalensis euptilurus	Amur cat	絶滅	Tsushima Cat 001.jpg	Q1988192	対馬だけにすむ。ベンガルヤマネコの亜種			
+OG-20cd908a	動物	哺乳類	ネコ	ネコ		食肉目	ネコ科	Felis silvestris catus	{{lang|en|[[:en:Cat|Cat	愛玩	Cat poster 1.jpg	Q146	イエネコ。リビアヤマネコを家畜化したもの			
+OG-cbdb67a2	動物	哺乳類	イヌ	イヌ		食肉目	イヌ科	Canis lupus familiaris		愛玩	Coat types 3.jpg	Q144	オオカミを家畜化した最古の家畜			
+OG-d4c05a16	動物	哺乳類	オオカミ	オオカミ		食肉目	イヌ科	Canis lupus	[[:en:Wolf|Wolf	LC	4-10-12-wolf-1 (cropped).jpg	Q18498	群れで狩りをする。イヌの祖先。ニホンオオカミは絶滅			
+OG-6fb774f6	動物	哺乳類	キツネ	アカギツネ	哺乳綱	食肉目	イヌ科	Vulpes vulpes	Red Fox	LC	Vulpes vulpes sitting.jpg	Q8332	北半球に広く分布。日本にはホンドギツネとキタキツネ			
+OG-f3257c6c	動物	哺乳類	タヌキ	タヌキ		食肉目	イヌ科	Nyctereutes procyonoides			Nyctereutes procyonoides 16072008.jpg	Q2900104	東アジア原産のイヌ科。ため糞をする			
+OG-1bb726f8	動物	哺乳類	ホッキョクギツネ	ホッキョクギツネ		食肉目	イヌ科	Vulpus lagopus	Arctic fox	LC	Alopex lagopus, Asahikawa Asahiyama Zoological Park.jpg	Q82738	北極圏にすむ。冬は白、夏は灰褐色の毛			
+OG-5370f458	動物	哺乳類	フェネック	フェネック		食肉目	イヌ科	Vulpes zerda	Fennec	LC	Fennec Fox Vulpes zerda.jpg	Q131564	サハラ砂漠にすむ最小のイヌ科。大きな耳で熱を逃がす			
+OG-deb40745	動物	哺乳類	リカオン	リカオン		食肉目	イヌ科	Lycaon pictus	African hunting dog	EN	African wild dog (Lycaon pictus pictus).jpg	Q173651	アフリカの草原で群れで狩りをするイヌ科。まだら模様			
+OG-caedd6fc	動物	哺乳類	ブチハイエナ	ブチハイエナ		食肉目	ハイエナ科	Crocuta crocuta	Laughing hyena	LC	Spotted Hyena, Ngorongoro.jpg	Q178089	雌が群れを率いる。骨までかみ砕く強いあご			
+OG-fdf902e4	動物	哺乳類	ヒグマ	ヒグマ		食肉目	クマ科	Ursus arctos	[[w:Brown Bear|Brown bear	LC	Brown bear (Ursus arctos arctos) smiling.jpg	Q36341	日本では北海道にすむ（エゾヒグマ）。陸上で最大級の肉食獣			
+OG-9728ff71	動物	哺乳類	ツキノワグマ	ツキノワグマ		食肉目	クマ科	Ursus thibetanus	Asian black bear	VU	Ursus thibetanus 3 (Wroclaw zoo).JPG	Q124410	本州・四国にすむ。胸に三日月形の白い模様			
+OG-2771d5a8	動物	哺乳類	ホッキョクグマ	ホッキョクグマ		食肉目	クマ科	Ursus maritimus	Polar bear	VU	Polar Bear ANWR 1.jpg	Q33609	北極圏の海氷の上でアザラシを狩る。シロクマ			
+OG-4945cc8b	動物	哺乳類	ジャイアントパンダ	ジャイアントパンダ		食肉目	クマ科	Ailuropoda melanoleuca		VU	Berlin-BaoBao1-Asio.jpg	Q33602	中国の山地で竹を食べるクマ科。手に「第6の指」			
+OG-f12d7062	動物	哺乳類	レッサーパンダ	レッサーパンダ		食肉目	レッサーパンダ科	Ailurus fulgens	Lesser panda	EN	Red panda in Chausuyama Zoo 04.jpg	Q41960	ヒマラヤ〜中国南部。パンダの名はもともとこちら			
+OG-78d42cfe	動物	哺乳類	アライグマ	アライグマ		食肉目	アライグマ科	Procyon lotor	Common raccoon	LC	Raccoon climbing in tree clipped.jpg	Q121439	北アメリカ原産。日本では特定外来生物			
+OG-650933d8	動物	哺乳類	ラッコ	ラッコ		食肉目	イタチ科	Enhydra lutris	Sea otter	EN	Sea Otter (Enhydra lutris) (25169790524) crop.jpg	Q41407	北太平洋の沿岸。石で貝を割る。毛の密度が最も高い			
+OG-843b1390	動物	哺乳類	ニホンイタチ	ニホンイタチ		ネコ目（食肉目）	イタチ科	Mustela itatsi	Japanese Weasel	NT	Japanese weasel（Mustela itatsi）ニホンイタチ.jpg	Q628006	日本固有のイタチ。川辺でネズミやカエルを捕る			
+OG-df445a79	動物	哺乳類	オコジョ	オコジョ		食肉目	イタチ科	Mustela erminea	Ermine	LC	Mustela erminea upright.jpg	Q25345	高山にすむ小さなイタチ科。冬は白い毛になる			
+OG-144d73e9	動物	哺乳類	ニホンアナグマ	アナグマ		食肉目	イタチ科	Meles anakuma	Japanese badger	LC	Meles meles anakuma at Inokashira Park Zoo.jpg	Q1576038	日本固有。巣穴を掘ってくらす。ムジナとも呼ぶ			
+OG-2d2820cf	動物	哺乳類	ミーアキャット	ミーアキャット		食肉目	マングース科	Suricata suricatta	Meerkat	LC	WPKiW - ZOO - Surykatka.jpg	Q134015	アフリカ南部の乾燥地。立ち上がって見張りをするマングースの仲間			
+OG-7e6d490d	動物	哺乳類	ハクビシン	ハクビシン		食肉目	ジャコウネコ科	Paguma larvata	[[w:Masked palm civet|Masked musang	LC	Taipei Zoo (24301625776).jpg	Q626049	額から鼻に白い線。日本には外来とされる			
+OG-0f646637	動物	哺乳類	ゴマフアザラシ	ゴマフアザラシ		食肉目	アザラシ科	Phoca largha	Spotted Seal	LC	Spotted Seal mombestu2.jpg	Q494968	北海道の沿岸に来るアザラシ。ごま塩の斑点			
+OG-282e9263	動物	哺乳類	カリフォルニアアシカ	カリフォルニアアシカ		食肉目	アシカ科	Zalophus californianus	California sea lion	LC	Sea Lions At La Jolla Cove - 27.jpg	Q379732	水族館のショーでおなじみ。耳たぶがあり前あしで歩ける			
+OG-193dc47b	動物	哺乳類	セイウチ	セイウチ		食肉目	セイウチ科	Odobenus rosmarus	Walrus	VU	Noaa-walrus22.jpg	Q40994	北極海。長い牙と密なひげ			
+OG-e46f190b	動物	哺乳類	アフリカゾウ	アフリカゾウ		長鼻目	ゾウ科	Loxodonta africana	African bush elephant	EN	Elephant near ndutu.jpg	Q36557	陸上で最大の動物。耳が大きく、雌雄とも牙がある			
+OG-5e4b10a7	動物	哺乳類	アジアゾウ	アジアゾウ		長鼻目	ゾウ科	Elephas maximus	Asian elephant	EN	In the spotlight - A wild tusker photographed at Bardiya National Park.jpg	Q133006	アフリカゾウより小さく耳も小さい。使役にも使われる			
+OG-d89deddf	動物	哺乳類	キリン	キリン		偶蹄目	キリン科	Giraffa	giraffe		Giraffa camelopardalis camelopardalis (Al Ain Zoo, UAE), crop & flip.jpg	Q862089	最も背の高い動物。首の骨は7個で人と同じ			
+OG-79d556a6	動物	哺乳類	オカピ	オカピ		偶蹄目/鯨偶蹄目	キリン科	Okapia johnstoni	Okapi	EN	Okapia johnstoni1.jpg	Q82037	コンゴの森にすむキリン科。あしに縞。世界三大珍獣			
+OG-71551454	動物	哺乳類	カバ	カバ		偶蹄目/鯨偶蹄目	カバ科	Hippopotamus	Common hippopotamus	VU	Nijlpaard.jpg	Q34505	アフリカの川や湖。昼は水中、夜に陸で草を食べる			
+OG-b5f746ce	動物	哺乳類	シロサイ	シロサイ		奇蹄目	サイ科	Ceratotherium simum	Square-lipped rhinoceros	NT	Ceratotherium simum kwh 2.jpg	Q159918	サイで最大。口が幅広く、地面の草を食べる			
+OG-d8d13022	動物	哺乳類	インドサイ	インドサイ		奇蹄目	サイ科	Rhinoceros unicornis	Greater one-horned rhino	VU	One horn Rhino in Kaziranga national park.jpg	Q47910	角は1本。よろいのような皮膚			
+OG-84e7c18e	動物	哺乳類	サバンナシマウマ	サバンナシマウマ		ウマ目	ウマ科	Equus quagga	[[w:Plains zebra|Plains zebra	NT	Plains Zebra Equus quagga.jpg	Q245305	最もふつうのシマウマ。縞は個体ごとに違う			
+OG-d36c341a	動物	哺乳類	ウマ	ウマ		奇蹄目	ウマ科	Equus caballus	Domestic horse		Biandintz eta zaldiak - modified2.jpg	Q726	家畜。奇蹄目で、ひづめは1本			
+OG-8ea4a597	動物	哺乳類	ロバ	ロバ		奇蹄目	ウマ科	Equus africanus asinus			Donkey in Clovelly, North Devon, England.jpg	Q19707	アフリカノロバを家畜化。粗食に耐える			
+OG-edc4840a	動物	哺乳類	マレーバク	マレーバク		ウマ目	バク科	Tapirus indicus	[[w:Malayan_Tapir|Asian tapir	EN	Malayan Tapir.JPG	Q192710	白黒のツートンカラー。東南アジアの森			
+OG-62b00fd8	動物	哺乳類	ウシ	ウシ		偶蹄目	ウシ科	Bos taurus	Cattle		Koe zijaanzicht 2.JPG	Q830	家畜。オーロックスを家畜化。反芻する			
+OG-e9f229c6	動物	哺乳類	スイギュウ	スイギュウ		偶蹄目/鯨偶蹄目	ウシ科	Bubalus bubalis	Water buffalo（家畜種）	EN	Indian Water Buffalo Bubalus arnee by Dr Raju Kasambe IMG 0347 (11) (cropped).jpg	Q42710	アジアの水田で使われる家畜。乳はモッツァレラの原料			
+OG-89eae8a2	動物	哺乳類	アメリカバイソン	アメリカバイソン		偶蹄目	ウシ科	Bison bison	American bison	NT	Bison bison Wichita Mountain Oklahoma.jpg	Q82728	北アメリカの草原。乱獲で絶滅寸前になった			
+OG-d499888a	動物	哺乳類	ヤク	ヤク		偶蹄目	ウシ科	Bos grunniens	Yak	VU	Wild Yak Stuffed.jpg	Q13408062	チベット高原の家畜。長い毛			
+OG-5382cae9	動物	哺乳類	ヒツジ	ヒツジ		偶蹄目	ウシ科	Ovis aries	Sheep		Flock of sheep.jpg	Q7368	家畜。ムフロンの仲間を家畜化。毛は羊毛			
+OG-31d0789f	動物	哺乳類	ヤギ	ヤギ		偶蹄目	ウシ科	Capra hircus	Domestic goat		Irish Goat.jpg	Q2934	家畜。乳・肉・毛（カシミヤ、モヘア）を利用			
+OG-705ca662	動物	哺乳類	ニホンカモシカ	ニホンカモシカ		偶蹄目/鯨偶蹄目	ウシ科	Capricornis crispus	Japanese serow	LC	Nihonkamoshika-akita.JPG	Q754034	日本固有のウシ科。特別天然記念物			
+OG-ea747952	動物	哺乳類	オグロヌー	オグロヌー		偶蹄目/鯨偶蹄目	ウシ科	Connochaetes taurinus	Blinded gnu	LC	Gnu.jpg	Q328809	東アフリカで大移動をするウシ科			
+OG-5de850bd	動物	哺乳類	ニホンジカ	ニホンジカ		偶蹄目/鯨偶蹄目	シカ科	Cervus nippon	Sika	LC	Cervus nippon (male) eating grass.jpg	Q190516	雄の角は毎年生え替わる。食害が問題に			
+OG-f2f07ffe	動物	哺乳類	トナカイ	トナカイ		鯨偶蹄目	シカ科	Rangifer	[[w:Reindeer|Reindeer	VU	Rentier fws 1.jpg	Q39624	雌雄とも角がある唯一のシカ。北極圏で家畜にもなる			
+OG-0722dee6	動物	哺乳類	ヘラジカ	ヘラジカ		鯨偶蹄目	シカ科	Alces alces	Moose	LC	Winter im Wildpark Bad Mergentheim, Elch.jpg	Q35517	最大のシカ。手のひら状の角。ムース			
+OG-3a4a4124	動物	哺乳類	イノシシ	イノシシ		偶蹄目	イノシシ科	Sus scrofa	Wild boar	LC	Ausgewachsenes Wildschwein beim Suhlen.JPG	Q58697	ブタの祖先。子はうり坊			
+OG-8daf9d5a	動物	哺乳類	ブタ	ブタ		偶蹄目	イノシシ科	Sus domesticus	Domestic pig		Sow with piglet.jpg	Q787	イノシシを家畜化			
+OG-f87760ba	動物	哺乳類	ヒトコブラクダ	ヒトコブラクダ		偶蹄目（クジラ偶蹄目）	ラクダ科	Camelus dromedarius	Dromedary		07. Camel Profile, near Silverton, NSW, 07.07.2007.jpg	Q71516	こぶは脂肪。西アジア・北アフリカの乾燥地の家畜			
+OG-33cac14f	動物	哺乳類	フタコブラクダ	フタコブラクダ		鯨偶蹄目	ラクダ科	Camelus bactrianus	Bactrian camel （家畜種）	EN	HovsgolTemee.jpg	Q132922	中央アジアの家畜。野生のものは絶滅寸前			
+OG-4d6cba42	動物	哺乳類	リャマ	リャマ		鯨偶蹄目	ラクダ科	Lama glama	Llama		Llama La Paz Bolivia.jpg	Q42569	アンデスの荷役用の家畜。ラクダ科			
+OG-266d9914	動物	哺乳類	アルパカ	アルパカ		鯨偶蹄目	ラクダ科	Vicugna pacos	Alpaca		Corazon Full.jpg	Q81564	アンデスで毛を取るための家畜。ラクダ科			
+OG-5f67faef	動物	哺乳類	シロナガスクジラ	シロナガスクジラ		偶蹄目	ナガスクジラ科	Balaenoptera musculus	Blue whale	EN	Anim1754 - Flickr - NOAA Photo Library.jpg	Q42196	史上最大の動物。ヒゲクジラ			
+OG-6a53a001	動物	哺乳類	ザトウクジラ	ザトウクジラ		偶蹄目	ナガスクジラ科	Megaptera novaeangliae	Humpback Whale	LC	HIHWNMS - humpback and calf - Permit14682-37906 (26491391423).jpg	Q132905	長い胸びれ。歌とブリーチング（ジャンプ）			
+OG-fb6224ef	動物	哺乳類	マッコウクジラ	マッコウクジラ		偶蹄目/鯨偶蹄目	マッコウクジラ科	Physeter macrocephalus	Sperm whale	VU	Mother and baby sperm whale.jpg	Q81214	最大のハクジラ。深海でイカを食べる。竜涎香			
+OG-bb15bc32	動物	哺乳類	シャチ	シャチ		偶蹄目	マイルカ科	Orcinus orca	Orca	DD	Killerwhales jumping.jpg	Q26843	海の食物連鎖の頂点。白黒模様。群れで狩りをする			
+OG-cd630ed4	動物	哺乳類	ハンドウイルカ	ハンドウイルカ		偶蹄目	マイルカ科	Tursiops truncatus	Bottlenose Dolphin	LC	Sprung Bottlenose side.jpg	Q174199	水族館で最もよく見るイルカ。バンドウイルカ			
+OG-b5fa130c	動物	哺乳類	スナメリ	スナメリ		偶蹄目	ネズミイルカ科	Neophocaena asiaeorientalis sunameri	East Asian finless porpoise	EN	Neophocaena phocaenoides -Miyajima Aquarium -Japan-8a.jpg	Q322138	背びれが無い小型のイルカ。日本の沿岸にすむ			
+OG-e0d07ab6	動物	哺乳類	シロイルカ	シロイルカ		偶蹄目	イッカク科	Delphinapterus leucas	Beluga	LC	Oceanogràfic 29102004.jpg	Q132072	北極海の白いイルカ。ベルーガ			
+OG-eba23f88	動物	哺乳類	イッカク	イッカク		偶蹄目/鯨偶蹄目	イッカク科	Monodon monoceros	Narwhal	LC	Нарвал в российской Арктике.jpg	Q159426	北極海。雄の長い牙は左の歯が伸びたもの			
+OG-64a5adfe	動物	哺乳類	ジュゴン	ジュゴン		海牛目	ジュゴン科	Dugong dugon	Dugong	VU	Dugong Marsa Alam.jpg	Q129544	海草を食べる海牛類。人魚のモデル。日本では沖縄			
+OG-bb8e3abe	動物	哺乳類	アメリカマナティー	ニシインドマナティー		海牛目	マナティー科	Trichechus manatus	West Indian manatee	VU	FL fig04.jpg	Q40261	川や沿岸にすむ海牛類。尾はうちわ形			
+OG-95c81f1f	動物	哺乳類	ヒト	ヒト		霊長目	ヒト科	Homo sapiens			Akha cropped hires.JPG	Q5	ホモ・サピエンス。直立二足歩行をする霊長類			
+OG-730f0a07	動物	哺乳類	チンパンジー	チンパンジー		霊長目	ヒト科	Pan troglodytes	Chimpanzee	EN	Pan troglodytes (male).jpg	Q4126704	アフリカの類人猿。道具を使う。ヒトに最も近い			
+OG-ce9c1a74	動物	哺乳類	ボノボ	ボノボ		霊長目	ヒト科	Pan paniscus	Bonobo	EN	Bonobo cincyzoo.jpg	Q19537	コンゴ川の南にすむ類人猿。ピグミーチンパンジー			
+OG-3884a865	動物	哺乳類	ニシゴリラ	ニシゴリラ		霊長目	ヒト科	Gorilla gorilla	Western gorilla	CR	Bristol.zoo.western.lowland.gorilla.arp.jpg	Q737838	最大の霊長類。動物園のゴリラは多くがこの種（ニシローランドゴリラ）			
+OG-d5c7bda8	動物	哺乳類	ボルネオオランウータン	オランウータン		霊長目	ヒト科	Pongo	Orang-utan		Orang Utan in Tanjung Puting National Park, Kalimantan.jpg	Q41050	ボルネオ島の樹上でくらす類人猿。「森の人」			
+OG-968db36e	動物	哺乳類	シロテテナガザル	シロテテナガザル		霊長目	テナガザル科	Hylobates lar	Lar gibbon	EN	Weisshandgibbon tierpark berlin.jpg	Q208043	長い腕で枝から枝へ渡る（ブラキエーション）			
+OG-644eaf87	動物	哺乳類	ニホンザル	ニホンザル		霊長目	オナガザル科	Macaca fuscata	Japanese macaque	LC	Macaca fuscata fuscata1.jpg	Q191781	ヒト以外で最も北にすむ霊長類。温泉に入る群れも			
+OG-868d9431	動物	哺乳類	マンドリル	マンドリル		霊長目	オナガザル科	Mandrillus sphinx	Mandrill	VU	Mandrill Albert September 2015 Zoo Berlin (2).jpg	Q189868	西アフリカ。雄の顔は赤と青			
+OG-48daf7c2	動物	哺乳類	ワオキツネザル	ワオキツネザル		霊長目	キツネザル科	Lemur catta	Ring-tailed lemur	EN	Lemur catta 001.jpg	Q185385	マダガスカル。白黒の縞の尾			
+OG-be18c789	動物	哺乳類	アイアイ	アイアイ		霊長目	アイアイ科	Daubentonia madagascariensis	Aye-aye	EN	Aye-aye (Daubentonia madagascariensis) 1.jpg	Q186778	マダガスカル。細長い中指で幹の中の虫をかき出す			
+OG-4735a315	動物	哺乳類	アカカンガルー	アカカンガルー		双前歯目	カンガルー科	Osphranter rufus	Red kangaroo	LC	RedRoo.JPG	Q104831614	最大の有袋類。オーストラリアの乾燥地			
+OG-c44109bd	動物	哺乳類	コアラ	コアラ		双前歯目	コアラ科	Phascolarctos cinereus	Koala	VU	A koala at Featherdale Wildlife Park 2025 (6).jpg	Q36101	ユーカリの葉を食べる有袋類。1日の大半を寝てすごす			
+OG-0f16b0cf	動物	哺乳類	ウォンバット	ウォンバット		双前歯目	ウォンバット科	Vombatus ursinus	Coarse-haired wombat	LC	Vombatus ursinus -Maria Island National Park.jpg	Q752436	オーストラリア。穴を掘る有袋類。糞は四角い			
+OG-ee38a7ea	動物	哺乳類	タスマニアデビル	タスマニアデビル		フクロネコ形目	フクロネコ科	Sarcophilus harrisii	Tasmanian devil	EN	Sarcophilus harrisii taranna edit.jpg	Q134964	タスマニア島。最大の肉食の有袋類			
+OG-adef9118	動物	哺乳類	フクロモモンガ	フクロモモンガ		双前歯目	フクロモモンガ科	Petaurus breviceps	Sugar glider	LC	Petaurus breviceps 119464446.jpg	Q723435	飛膜で滑空する有袋類			
+OG-95b7e98d	動物	哺乳類	カモノハシ	カモノハシ		単孔目	カモノハシ科	Ornithorhynchus anatinus		NT	Platypus.jpg	Q15343	卵を産む哺乳類（単孔類）。くちばしと、雄の後あしの毒			
+OG-906d7b31	動物	哺乳類	ハリモグラ	ハリモグラ		単孔目	ハリモグラ科	Tachyglossus aculeatus	Short-beaked echidna	LC	Wild shortbeak echidna.jpg	Q193182	卵を産む哺乳類（単孔類）。針とアリを食べる長い舌			
+OG-405c7201	動物	哺乳類	オオアリクイ	オオアリクイ		有毛目	アリクイ科	Myrmecophaga tridactyla	Giant anteater	VU	Oso hormiguero (Myrmecophaga tridactyla) (8697865538).jpg	Q203033	歯が無く、長い舌でアリやシロアリを食べる。南アメリカ			
+OG-b2693603	動物	哺乳類	ナマケモノ	ナマケモノ		有毛目		Eurotamandua	Sloth		Bradypus.jpg	Q2274076	南アメリカの樹上でほとんど動かずにくらす			
+OG-ecc91e9e	動物	哺乳類	アルマジロ	ココノオビアルマジロ		被甲目	Dasypodidae	Dasypus novemcinctus		LC	Nine-banded Armadillo.jpg	Q649549	よろいのような甲。アメリカ大陸			
+OG-6d486854	動物	哺乳類	センザンコウ	ミミセンザンコウ		鱗甲目	センザンコウ科	Manis pentadactyla	Chinese pangolin	CR	Pangolin's tail.jpg	Q842283	うろこのある哺乳類。密猟が深刻			
+OG-34dcfe86	動物	哺乳類	ニホンリス	ニホンリス		齧歯目	リス科	Sciurus lis	Japanese squirrel	LC	Japanese Squirrel edit2.jpg	Q838575	本州・四国の森にすむ日本固有のリス			
+OG-ba9c80d9	動物	哺乳類	エゾリス	エゾリス		ネズミ目	リス科	Sciurus vulgaris orientis	Hokkaido Squirrel		Wiki-ezorisu3 (cropped).jpg	Q20903548	北海道のリス。キタリスの亜種			
+OG-81784737	動物	哺乳類	シマリス	シベリアシマリス		齧歯目	リス科	Eutamias sibiricus	Siberian Chipmunk	LC	Streifenhoernchen.jpg	Q329187	背中に5本の縞。ほお袋に餌をためる			
+OG-21a1b8a5	動物	哺乳類	ムササビ	ムササビ		齧歯目	リス科	Petaurista leucogenys	Japanese giant flying squirrel	LC	Pteromys leucogenys fauna japonica.jpg	Q1765345	飛膜で滑空する大型のリス。夜行性			
+OG-fa1a2afe	動物	哺乳類	ニホンモモンガ	ニホンモモンガ		齧歯目	リス科	Pteromys momonga	Japanese flying squirrel	LC	Pteromys momonga fauna japonica.jpg	Q1766561	小型で大きな目。滑空する。日本固有			
+OG-679639b0	動物	哺乳類	プレーリードッグ	プレーリードッグ		ネズミ目（齧歯目）	リス科	Cynomys	prairie dog		Cynomys ludovicianus5.jpg	Q30359	北アメリカの草原で巣穴の「町」を作るリスの仲間			
+OG-57aceef2	動物	哺乳類	アメリカビーバー	アメリカビーバー		齧歯目	ビーバー科	Castor canadensis	American beaver	LC	American Beaver.jpg	Q81056	木をかじり倒してダムを作る			
+OG-5dbb93c0	動物	哺乳類	カピバラ	カピバラ		齧歯目	テンジクネズミ科	Hydrochoerus hydrochaeris	Capybara	LC	Bristol.zoo.capybara.arp.jpg	Q131538	最大のげっ歯類。南アメリカの水辺			
+OG-d259a5b3	動物	哺乳類	ハツカネズミ	ハツカネズミ		ネズミ目	ネズミ科	Mus musculus	House mouse		Домовая мышь (Mus musculus), Москва.jpg	Q83310	実験用のマウスのもと			
+OG-3f956fc1	動物	哺乳類	ドブネズミ	ドブネズミ		齧歯目	ネズミ科	Rattus norvegicus			Brown Rat (Rattus norvegicus).jpg	Q184224	実験用のラットのもと。下水などにすむ			
+OG-b8edbb6f	動物	哺乳類	ゴールデンハムスター	ゴールデンハムスター		齧歯目	キヌゲネズミ科	Mesocricetus auratus	Golden hamster	EN	Goldhamster 2.jpg	Q204175	シリア原産。ペットのハムスターの代表			
+OG-7e283298	動物	哺乳類	モルモット	モルモット		ネズミ目（齧歯目）	テンジクネズミ科	Cavia porcellus	Guinea pig		Two adult Guinea Pigs (Cavia porcellus).jpg	Q79803	南アメリカ原産の家畜。テンジクネズミ			
+OG-d8068af2	動物	哺乳類	ヤマアラシ	タテガミヤマアラシ		齧歯目	ヤマアラシ科	Hystrix cristata	African porcupine	LC	Hystrix cristata Hardwicke.jpg	Q262307	背中の長い針を立てて身を守る			
+OG-be2df470	動物	哺乳類	ハダカデバネズミ	ハダカデバネズミ		齧歯目	Heterocephalidae Landry,&nbsp;1957	Heterocephalus glaber	Naked mole rat	LC	Naked Molerat 001.jpg	Q276290	地中で女王を中心とする社会を作る。長寿			
+OG-c0fc6b50	動物	哺乳類	ニホンノウサギ	ニホンノウサギ		兎形目	ウサギ科	Lepus brachyurus	Japanese hare	LC	Lepus brachyurus eating grass.JPG	Q1355766	日本固有。雪国では冬に白くなる			
+OG-7b48e2e1	動物	哺乳類	アマミノクロウサギ	アマミノクロウサギ		兎形目	ウサギ科	Pentalagus furnessi	Amami rabbit	EN	Pentalagus furnessi 387708672.jpg	Q687102	奄美大島と徳之島だけにすむ。特別天然記念物			
+OG-e0389bc7	動物	哺乳類	アナウサギ	アナウサギ		ウサギ目	ウサギ科	Oryctolagus cuniculus	European rabbit	EN	Oryctolagus cuniculus Tasmania.jpg	Q25851	ペットのウサギ（カイウサギ）のもと			
+OG-cfd956e5	動物	哺乳類	エゾナキウサギ	エゾナキウサギ		ウサギ目	ナキウサギ科	Ochotona hyperborea yesoensis	Northern Pika（キタナキウサギ）	準絶	Ochotona hyperborea yesoensis detail.jpg	Q11290165	北海道の岩場にすむ。氷期の生き残り			
+OG-3828febd	動物	哺乳類	アズマモグラ	アズマモグラ		真無盲腸目	モグラ科	Mogera imaizumii	Lesser Japanese mole	LC	Mogera imaizumii.jpg	Q1764997	東日本のモグラ。トンネルを掘ってミミズを食べる			
+OG-650c21ac	動物	哺乳類	ハリネズミ	ハリネズミ		真無盲腸目	ハリネズミ科	Mammal			Erinaceus europaeus LC0119.jpg	Q6120	背中に針。ペットにされる			
+OG-e9719508	動物	哺乳類	アブラコウモリ	アブラコウモリ		翼手目	ヒナコウモリ科	Alionoctula abramus	Japanese house bat	LC	Pipistrellus abramus from iNaturalist photo 216005126.jpg	Q1831672	家にすむ最も身近なコウモリ。イエコウモリ			
+OG-c0f2c122	動物	哺乳類	オオコウモリ	クビワオオコウモリ		コウモリ目	オオコウモリ科	Pteropus dasymallus	Ryukyu flying fox	VU	Pteropus-dasymallus-yayeyam.jpg	Q575969	果実を食べる大型のコウモリ。超音波を使わない			
+OG-f5ebe2fe	動物	鳥類	スズメ	スズメ		スズメ目	スズメ科	Passer montanus	[[:en:Eurasian Tree Sparrow|Tree Sparrow	LC	Tree Sparrow August 2007 Osaka Japan.jpg	Q25968	人のそばでくらす。ほおに黒い斑			
+OG-4e65fe5f	動物	鳥類	ハシブトガラス	ハシブトガラス	鳥綱	スズメ目	カラス科	Corvus macrorhynchos	Large-billed crow	LC	Jungle Crow 20171021 Aomori Prf Japan IMG 4540.jpg	Q111674	都会に多いカラス。くちばしが太く、額が出ている			
+OG-134ef1a3	動物	鳥類	ハシボソガラス	ハシボソガラス		スズメ目	カラス科	Corvus corone	Carrion crow	LC	Carrion crow 20090612.jpg	Q26198	農耕地に多いカラス。ガーガーと濁った声			
+OG-240ff044	動物	鳥類	ツバメ	ツバメ		スズメ目	ツバメ科	Hirundo rustica	Barn swallow	LC	Деревенская ласточка (Hirundo rustica), Мелихово.jpg	Q25429	春に来る夏鳥。軒下に泥の巣を作る			
+OG-4815f382	動物	鳥類	ヒヨドリ	ヒヨドリ		スズメ目	ヒヨドリ科	Hypsipetes amaurotis	Brown-eared Bulbul	LC	The brown-eared bulbul after playing with water.jpg	Q10770477	ピーヨと鳴く。日本周辺にしかほとんどいない			
+OG-28034d77	動物	鳥類	ムクドリ	ムクドリ		スズメ目	ムクドリ科	Spodiopsar cineraceus	White-cheeked Starling	LC	Spodiopsar cineraceus.jpg	Q27075595	オレンジのくちばしとあし。駅前に大群でねぐら			
+OG-1c4a42a2	動物	鳥類	メジロ	メジロ		スズメ目	メジロ科	Zosterops japonicus	Warbling white-eye	LC	Zosterops japonicus -Japan-8a (1).jpg	Q700028	目のまわりが白い。花の蜜を好む			
+OG-b98c0e4c	動物	鳥類	ウグイス	ウグイス		スズメ目	ウグイス科	Horornis diphone	Japanese Bush Warbler	LC	Cettia diphone.jpg	Q27075456	ホーホケキョ。春告鳥			
+OG-5a7fe407	動物	鳥類	シジュウカラ	シジュウカラ		スズメ目	シジュウカラ科	Parus cinereus	Cinereous Tit	LC	Japanese tit in Suita, Osaka, November 2016 - 683.jpg	Q177798	胸に黒いネクタイ模様。ツツピー			
+OG-824ed162	動物	鳥類	ヤマガラ	ヤマガラ		スズメ目	シジュウカラ科	Sittiparus varius	Varied tit	LC	Sittiparus varius Gumma-ken Japan 20240302- YAS1331-Edit.jpg	Q27075354	オレンジ色の腹。木の実を貯える			
+OG-99dbbaf3	動物	鳥類	エナガ	エナガ		スズメ目	エナガ科	Aegithalos caudatus	Long-tailed tit	LC	Aegithalos caudatus trivirgatus Gumma-ken Japan 20260112 YAS1111-Edit.jpg	Q170831	長い尾の小鳥。北海道の亜種がシマエナガ			
+OG-d639a22c	動物	鳥類	ハクセキレイ	ハクセキレイ		スズメ目	セキレイ科	Motacilla alba lugens	Japanese Pied Wagtail	LC	Motacilla alba lugens.jpg	Q2897097	白黒で、尾を上下に振る。駐車場にもいる			
+OG-319164e4	動物	鳥類	モズ	モズ		スズメ目	モズ科	Lanius bucephalus	Bull-headed shrike	LC	Lanius bucephalus male.JPG	Q804145	獲物を枝に刺す「はやにえ」			
+OG-0c752cc2	動物	鳥類	ヒバリ	ヒバリ		スズメ目	ヒバリ科	Alauda arvensis	[[w:Eurasian Skylark|Eurasian skylark	LC	Skylark 2, Lake District, England - June 2009.jpg	Q25961	草原の上空でさえずり続ける			
+OG-bbc49881	動物	鳥類	カワラヒワ	カワラヒワ		スズメ目	アトリ科	Chloris sinica	Oriental Greenfinch	LC	Kawarahiwa 05y0035s.jpg	Q27075786	翼に黄色い斑。種子を食べる			
+OG-8ea21402	動物	鳥類	ジョウビタキ	ジョウビタキ		スズメ目	ヒタキ科	Phoenicurus auroreus	Daurian redstart	LC	Phoenicurus auroreus female side.JPG	Q616456	冬鳥。雄は橙色の腹、翼に白い斑			
+OG-1ccf6fb6	動物	鳥類	ツグミ	ツグミ		スズメ目	ツグミ科	Turdus eunomus	Dusky Thrush	LC	Turdus eunomus s3.jpg	Q1591651	冬鳥。地面をはねては胸を張って止まる			
+OG-b3356f8a	動物	鳥類	オオルリ	オオルリ		スズメ目	ヒタキ科	Cyanoptila cyanomelana	Blue-and-White Flycatcher	LC	wiki-c-ooruri.jpg	Q73477	青い夏鳥。日本三鳴鳥の1つ			
+OG-2cf4b731	動物	鳥類	キビタキ	キビタキ		スズメ目	ヒタキ科	Ficedula narcissina	Narcissus Flycatcher	LC	Ficedula narcissina 362189160 (cropped).jpg	Q1367236	黄色と黒の夏鳥			
+OG-be61f847	動物	鳥類	コマドリ	コマドリ		スズメ目	ヒタキ科	Larvivora akahige	Japanese robin	LC	wiki-komadori.jpg	Q27075673	ヒンカラカラと鳴く。日本三鳴鳥の1つ			
+OG-9542b8f9	動物	鳥類	ルリビタキ	ルリビタキ		スズメ目	ヒタキ科	Tarsiger cyanurus	Red-flanked bluetail	LC	Tarsiger cyanurus.jpg	Q129219	雄は青い。「幸せの青い鳥」			
+OG-bc6d1f29	動物	鳥類	カワセミ	カワセミ		ブッポウソウ目	カワセミ科	Alcedo atthis	Common Kingfisher	LC	日本のカワセミ.jpg	Q79915	青い背とオレンジの腹。水に飛び込んで魚を捕る			
+OG-94d9c151	動物	鳥類	キジバト	キジバト		ハト目	ハト科	Streptopelia orientalis	[[w:Oriental Turtle Dove|Eastern turtle dove	LC	2026-08-27 Streptopelia orientalis in Chitose.jpg	Q704987	デデッポッポーと鳴く。ヤマバト			
+OG-3fd1953b	動物	鳥類	カワラバト	カワラバト		ハト目	ハト科	Columba livia	rock dove	LC	Columba livia in Japan.JPG	Q42326	公園のハト（ドバト）。伝書鳩のもと			
+OG-b21bab9c	動物	鳥類	カッコウ	カッコウ		カッコウ目	カッコウ科	Cuculus canorus	Common cuckoo	LC	Kuckuck (Cuculus canorus) by Tim Peukert.jpg	Q18845	托卵をする。夏鳥			
+OG-574a1e29	動物	鳥類	ホトトギス	ホトトギス		カッコウ目	カッコウ科	Cuculus poliocephalus		LC	Lesser Cuckoo by Tisha Mukherjee 16.jpg	Q495144	托卵をする。「特許許可局」			
+OG-a335718c	動物	鳥類	コゲラ	コゲラ		キツツキ目	キツツキ科	Yungipicus kizuki	[[:en:Pygmy Woodpecker|Japanese Pygmy Woodpecker	LC	Dendrocopos kizuki on tree.JPG	Q27074882	日本で最小のキツツキ			
+OG-98bd14a6	動物	鳥類	アカゲラ	アカゲラ		キツツキ目	キツツキ科	Dendrocopos major	Great Spotted Woodpecker	LC	Dendrocopos major hondoensis-male Gumma-ken Japan 20240313 YAS5736.jpg	Q26209	白黒に赤い下腹のキツツキ			
+OG-3e8eea38	動物	鳥類	キジ	キジ		キジ目	キジ科	Phasianus versicolor	Green Pheasant	LC	Phasianus versicolor in field.JPG	Q425900	日本の国鳥。雄は緑の体に赤い顔			
+OG-68efaf8a	動物	鳥類	ライチョウ	ライチョウ		キジ目	キジ科	Lagopus muta	Ptarmigan	LC	Rock Ptarmigan (Lagopus Muta).jpg	Q205930	高山にすむ。冬は白。特別天然記念物			
+OG-c5ecebc9	動物	鳥類	ウズラ	ウズラ		キジ目	キジ科	Coturnix japonica	Japanese quail	NT	Japanese Quail.jpg	Q716869	卵を食用にする小型のキジ科			
+OG-1c5c5c71	動物	鳥類	ニワトリ	ニワトリ	鳥綱	キジ目	キジ科	Gallus gallus domesticus	Chicken		Ryujin.tif	Q780	セキショクヤケイを家畜化			
+OG-452dd1bb	動物	鳥類	インドクジャク	インドクジャク		キジ目	キジ科	Pavo cristatus	[[w:en:Indian_Peafowl|Common peafowl	LC	Pavo cristatus male.jpg	Q61865	雄の飾り羽（上尾筒）を広げる。インドの国鳥			
+OG-f733aa26	動物	鳥類	シチメンチョウ	シチメンチョウ		キジ目	キジ科	Meleagris gallopavo	Wild turkey	LC	Meleagris gallopavo Wild Turkey.jpg	Q26844	北アメリカ原産の家禽			
+OG-0ef9e897	動物	鳥類	トビ	トビ		タカ目	タカ科	Milvus migrans	Black Kite	LC	Wahlberg's Eagle 2364818940.jpg	Q80362	ピーヒョロロ。尾が三味線のばち形			
+OG-7acf4676	動物	鳥類	オオタカ	オオタカ		タカ目	タカ科	Astur gentilis	Eurasian Goshawk	LC	Northern Goshawk ad M2.jpg	Q137474876	里山の食物連鎖の頂点。鷹狩りに使われた			
+OG-0fb73788	動物	鳥類	イヌワシ	イヌワシ		タカ目	タカ科	Aquila chrysaetos	Golden eagle	LC	Aquila chrysaetos Flickr.jpg	Q41181	山地にすむ大型のワシ。翼を広げると2m			
+OG-2f87aa77	動物	鳥類	オオワシ	オオワシ		タカ目	タカ科	Haliaeetus pelagicus	Steller's sea eagle	VU	Haliaeetus pelagicus Hokkaido.jpg	Q269896	冬に北海道へ来る。黄色い大きなくちばし			
+OG-d91e6af6	動物	鳥類	オジロワシ	オジロワシ		タカ目	タカ科	Haliaeetus albicilla	White-tailed eagle,erneなど		wiki-c-ojirowashi.jpg	Q25438	尾が白い大型のワシ			
+OG-e5c843b8	動物	鳥類	ハクトウワシ	ハクトウワシ		タカ目	タカ科	Haliaeetus leucocephalus	Bald eagle	LC	Bald eagle about to fly in Alaska (2016).jpg	Q127216	アメリカの国鳥。頭が白い			
+OG-913ea875	動物	鳥類	ハヤブサ	ハヤブサ		ハヤブサ目	ハヤブサ科	Falco peregrinus	Peregrine Falcon	LC	Falco peregrinus tethered.jpg	Q30535	急降下は時速300kmを超え、動物で最速			
+OG-d6bf1fdf	動物	鳥類	コンドル	コンドル		タカ目	コンドル科	Vultur gryphus	Andean condor	VU	AndeanCondorMale.jpg	Q170598	アンデス。翼を広げると3m。死肉を食べる			
+OG-5f913719	動物	鳥類	フクロウ	フクロウ		フクロウ目	フクロウ科	Strix uralensis	Ural owl	LC	Strix uralensis, Kotka, Finland 1.jpg	Q190083	羽音を立てずに飛ぶ。ゴロスケホッホ			
+OG-3903512d	動物	鳥類	シマフクロウ	シマフクロウ		フクロウ目	フクロウ科	Bubo blakistoni	Blakiston's Fish-owl、Blakiston's Eagle-owl	VU	Bubo blakistoni.jpg	Q1137288	北海道にすむ日本最大のフクロウ。魚を捕る			
+OG-40e1c704	動物	鳥類	シロフクロウ	シロフクロウ	鳥綱	フクロウ目	フクロウ科	Bubo scandiacus	Snowy Owl	VU	Snowy.owl.overall.arp.750pix.jpg	Q170177	北極圏の白いフクロウ			
+OG-719fe252	動物	鳥類	マガモ	マガモ		カモ目	カモ科	Anas platyrhynchos	Mallard	LC	Anas platyrhynchos male female quadrat.jpg	Q25348	雄は緑の頭。アヒルのもと			
+OG-83d9a961	動物	鳥類	カルガモ	カルガモ		カモ目	カモ科	Anas zonorhyncha	spot-billed duck	LC	Anas zonorhyncha.jpg	Q1268169	一年中いるカモ。親子の引っ越し			
+OG-88f55086	動物	鳥類	オシドリ	オシドリ		カモ目	カモ科	Aix galericulata	Mandarin duck	LC	Aix galericulata (wild living in Warsaw).JPG	Q200339	雄は銀杏羽。「おしどり夫婦」だが毎年相手を替える			
+OG-17aaa98b	動物	鳥類	オオハクチョウ	オオハクチョウ		カモ目	カモ科	Cygnus cygnus	Whooper swan	LC	Singschwan.jpg	Q25612	冬鳥。くちばしの黄色が広い			
+OG-da27818d	動物	鳥類	コブハクチョウ	コブハクチョウ	鳥綱	カモ目	カモ科	Cygnus olor	Mute Swan	LC	Zwaan Haarlem.JPG	Q25402	くちばしはオレンジで、付け根に黒いこぶ			
+OG-2a2688bc	動物	鳥類	マガン	マガン		カモ目	カモ科	Anser albifrons	Greater white-fronted goose	LC	White-fronted.goose.750pix.jpg	Q172093	冬鳥。V字の編隊で飛ぶ。天然記念物			
+OG-0ae444c4	動物	鳥類	アオサギ	アオサギ		ペリカン目	サギ科	Ardea cinerea	Grey heron	LC	Blauwe Reiger.jpg	Q25273	日本で最大のサギ			
+OG-60bc34e4	動物	鳥類	ダイサギ	ダイサギ		ペリカン目	サギ科	Ardea alba	Great Egret	LC	Daisagi 05p4601s.jpg	Q130730	大型の白いサギ			
+OG-bf449eff	動物	鳥類	コサギ	コサギ		ペリカン目	サギ科	Egretta garzetta	Little egret	LC	Little egret at Varkala beach 19.jpg	Q131709	小型の白いサギ。あしの指が黄色い			
+OG-5ccbac79	動物	鳥類	トキ	トキ		ペリカン目	トキ科	Nipponia nippon	Asian crested ibis	EN	Nipponia nippon.jpg	Q493173	学名ニッポニア・ニッポン。日本産は絶滅し、中国産で再導入			
+OG-2b5455fd	動物	鳥類	コウノトリ	コウノトリ		コウノトリ目	コウノトリ科	Ciconia boyciana	Japanese white stork	EN	Bocian czarnodzioby Ciconia boyciana RB7.jpg	Q998495	日本の野生は一度絶滅。兵庫県豊岡で再導入			
+OG-119fd921	動物	鳥類	タンチョウ	タンチョウ		ツル目	ツル科	Grus japonensis	Japanese crane	VU	Mandschurenkranich.jpg	Q232906	頭のてっぺんが赤いツル。北海道東部			
+OG-bb977480	動物	鳥類	ナベヅル	ナベヅル		ツル目	ツル科	Grus monacha	Hooded crane	VU	Grus monacha from iNaturalist photo 102488507.jpg	Q494983	冬に鹿児島県出水に集まる			
+OG-a468445a	動物	鳥類	カワウ	カワウ		カツオドリ目	ウ科	Phalacrocorax carbo	Great Cormorant	LC	Great Cormorant (26 September 2015), Osaka, Japan.jpg	Q25440	水にもぐって魚を捕る。コロニーで糞害			
+OG-74d03d16	動物	鳥類	ウミウ	ウミウ		カツオドリ目	ウ科	Phalacrocorax capillatus	[[w:Japanese_Cormorant|Japanese Cormorant	LC	Phalacrocorax capillatus from iNaturalist photo 525002458.jpg	Q727214	長良川などの鵜飼いに使う			
+OG-74cb2d7f	動物	鳥類	ユリカモメ	ユリカモメ		チドリ目	カモメ科	Chroicocephalus ridibundus	Black-headed Gull	LC	Lachmöwe (Larus ridibundus) 4.jpg	Q25634	冬鳥。赤いくちばしとあし。東京都の鳥			
+OG-ea6e0773	動物	鳥類	ウミネコ	ウミネコ		チドリ目	カモメ科	Larus crassirostris	Black-tailed gull	LC	Gull in water3.jpg	Q623194	ネコのような声。尾に黒い帯			
+OG-cedbd6a2	動物	鳥類	アホウドリ	アホウドリ		ミズナギドリ目	アホウドリ科	Phoebastria albatrus	Short-tailed albatross	VU	Short tailed Albatross1.jpg	Q853412	伊豆諸島の鳥島で繁殖。羽毛目当ての乱獲で激減			
+OG-062d8bfb	動物	鳥類	エトピリカ	エトピリカ		チドリ目	ウミスズメ科	Fratercula cirrhata	Tufted Puffin	LC	Tufted Puffin (Fratercula cirrhata) - Flickr - Gregory "Slobirdr" Smith.jpg	Q838607	オレンジの大きなくちばしの海鳥			
+OG-3c408510	動物	鳥類	コウテイペンギン	コウテイペンギン		ペンギン目	ペンギン科	Aptenodytes forsteri	Emperor penguin	EN	Emperor Penguin Manchot empereur.jpg	Q161829	最大のペンギン。南極の冬に雄が卵を抱く			
+OG-2fb5a009	動物	鳥類	アデリーペンギン	アデリーペンギン		ペンギン目	ペンギン科	Pygoscelis adeliae	Adelie penguin	LC	Adelie Penguin.jpg	Q187958	南極の代表的なペンギン。目のまわりが白い			
+OG-0be59826	動物	鳥類	フンボルトペンギン	フンボルトペンギン		ペンギン目	ペンギン科	Spheniscus humboldti	Humboldt penguin	VU	Humboldt Penguin RWD2.jpg	Q224151	日本の動物園・水族館で最も多い。南アメリカ西岸			
+OG-f4196eb1	動物	鳥類	イワトビペンギン	イワトビペンギン		ペンギン目	ペンギン科	Eudyptes chrysocome	Rockhopper Penguin		Gorfou sauteur - Rockhopper Penguin.jpg	Q688641	黄色い飾り羽。岩場をはねる			
+OG-5c3445e8	動物	鳥類	ダチョウ	ダチョウ		ダチョウ目	ダチョウ科	Struthio camelus	Common ostrich	LC	Struthio camelus - Etosha 2014 (3).jpg	Q17592	最大の鳥。飛べないが時速70kmで走る			
+OG-25b772d9	動物	鳥類	エミュー	エミュー		ヒクイドリ目	ヒクイドリ科	Dromaius novaehollandiae	Emu	LC	Emu-wild.jpg	Q93208	オーストラリアの飛べない鳥			
+OG-3a862c71	動物	鳥類	ヒクイドリ	ヒクイドリ		ヒクイドリ目	ヒクイドリ科	Casuarius casuarius	Australian cassowary	LC	Southern Cassowary in rainforest.jpg	Q375790	ニューギニアとオーストラリア北部。頭にとさか、鋭い爪			
+OG-475abee0	動物	鳥類	キーウィ	キーウィ (鳥)		キーウィ目	キーウィ科	Apteryx			Tokoeka.jpg	Q43642	ニュージーランドの飛べない鳥。夜行性			
+OG-44ceec75	動物	鳥類	オオフラミンゴ	オオフラミンゴ		フラミンゴ目	フラミンゴ科	Phoenicopterus roseus	Greater Flamingo	LC	Phoenicopterus roseus (Walvis Bay).jpg	Q179863	最大のフラミンゴ。色は餌の色素による			
+OG-3ab58c9d	動物	鳥類	ハシビロコウ	ハシビロコウ		ペリカン目	ハシビロコウ科	Balaeniceps rex	[[w:Shoebill|Shoebill	VU	Balaeniceps rex 2.jpg	Q18700	アフリカの湿地。動かずに魚を待つ			
+OG-974de0ff	動物	鳥類	モモイロペリカン	モモイロペリカン		ペリカン目	ペリカン科	Pelecanus onocrotalus	Great white pelican	LC	Pelecanus onocrotalus Great White Pelecan Liesbeek.JPG	Q199427	のど袋で魚をすくう			
+OG-7edfbcf3	動物	鳥類	ベニコンゴウインコ	ベニコンゴウインコ		オウム目	ヨウム科	Ara chloropterus	Green-winged macaw	LC	Ara chloropterus pair.jpg	Q739089	中南米の大型のインコ			
+OG-fd923696	動物	鳥類	セキセイインコ	セキセイインコ		オウム目	インコ科	Melopsittacus undulatus	common parakeet	LC	Budgerigar-male-strzelecki-qld.jpg	Q121221	オーストラリア原産。ペットのインコの代表			
+OG-f72b9416	動物	鳥類	オカメインコ	オカメインコ	鳥綱	オウム目	オウム科	Nymphicus hollandicus	Cockatiel		CockatielImage2.jpg	Q514809	オーストラリア原産。冠羽とほおの橙色			
+OG-46b83389	動物	鳥類	ヨウム	ヨウム		オウム目	ヨウム科	Psittacus erithacus	Grey Parrot	EN	2007-10-28 AfricanGrayParrot Meru.jpg	Q220328	アフリカの灰色のオウム。言葉をよく覚える			
+OG-4fba4580	動物	鳥類	オニオオハシ	オニオオハシ		キツツキ目	オオハシ科	Ramphastos toco	Toco Toucan	LC	006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent.jpg	Q376038	南アメリカ。大きなオレンジのくちばし			
+OG-67f6de58	動物	鳥類	ハチドリ	ノドアカハチドリ		アマツバメ目	ハチドリ科	Archilochus colubris	Ruby-throated Hummingbird	LC	Rubythroathummer65.jpg	Q834843	空中で止まって蜜を吸う。ハチドリ科は最小の鳥を含む			
+OG-c97ae470	動物	鳥類	ヤンバルクイナ	ヤンバルクイナ		ツル目	クイナ科	Hypotaenidia okinawae	Okinawa rail	EN	Okinawa Rail imported from iNaturalist photo 388492786 on 12 June 2024.jpg	Q28114050	沖縄島北部だけにすむ飛べない鳥。1981年に発見			
+OG-337344ee	動物	鳥類	ノグチゲラ	ノグチゲラ		キツツキ目	キツツキ科	Dendrocopos noguchii	[[w:Okinawa_Woodpecker|Okinawa woodpecker	EN	PicusNoguchiiKeulemans.jpg	Q21948535	沖縄島北部だけにすむキツツキ。特別天然記念物			
+OG-5f2aa37a	動物	鳥類	ドードー	ドードー		ハト目	ハト科	Raphus cucullatus	Dodo	EX	Didus cucullatus.jpg	Q43502	モーリシャス島の飛べない鳥。17世紀に絶滅			
+OG-66274eaf	動物	鳥類	リョコウバト	リョコウバト		ハト目	ハト科	Ectopistes migratorius	Passenger Pigeon, Wild Pigeon	EX	Ectopistes migratoriusAAP042CA.jpg	Q191968	北アメリカに数十億羽いたが、1914年に絶滅			
+OG-00692e1f	動物	爬虫類	ニホンヤモリ	ニホンヤモリ		有鱗目	ヤモリ科	Gekko japonicus	Schlegel's Japanese gecko		Gekko japonicus.JPG	Q1077651	家の壁や窓にいる。指の裏の毛で張り付く			
+OG-6135ecc7	動物	爬虫類	ニホントカゲ	ニホントカゲ		有鱗目	トカゲ科	Plestiodon japonicus		LC	Nihontokage060920-1.jpg	Q3392323	幼体は尾が青い			
+OG-14fc8eb2	動物	爬虫類	ニホンカナヘビ	ニホンカナヘビ		有鱗目	カナヘビ科	Takydromus tachydromoides	Japanese grass lizard	LC	Takydromus tachydromoides (long tail).JPG	Q615871	尾が長く、うろこがざらつく			
+OG-b5484fd5	動物	爬虫類	アオダイショウ	アオダイショウ		有鱗目	ナミヘビ科	Elaphe climacophora	Japanese rat snake	LC	Elaphe climacophora in Yokohama.jpg	Q2562020	日本本土で最大のヘビ。毒は無い			
+OG-801cfd38	動物	爬虫類	シマヘビ	シマヘビ		有鱗目	ナミヘビ科	Elaphe quadrivirgata	Japanese striped snake	LC	Elaphe quadrivirgata.JPG	Q2705745	4本の黒い縦じま。毒は無い			
+OG-9a18e4a6	動物	爬虫類	ヤマカガシ	ヤマカガシ		有鱗目	ナミヘビ科	Rhabdophis tigrinus	tiger keelback	LC	Rhabdophis tigrinus IMG 6559.retouch.JPG	Q1308639	首と奥歯に毒がある			
+OG-b719ad86	動物	爬虫類	ニホンマムシ	ニホンマムシ		有鱗目	クサリヘビ科	Gloydius blomhoffii	Mamushi	LC	Gloydius blomhoffii (Mount Tengura).JPG	Q1184903	毒ヘビ。銭形の模様。胴が太く短い			
+OG-1b4d1a07	動物	爬虫類	ハブ	ハブ (動物)		有鱗目	クサリヘビ科	Protobothrops flavoviridis	Habu	LC	Habu-pitviper.jpg	Q46112	奄美・沖縄の毒ヘビ			
+OG-5b88e3d5	動物	爬虫類	キングコブラ	キングコブラ		有鱗目	コブラ科	Ophiophagus hannah	Hamadryad	VU	12 - The Mystical King Cobra and Coffee Forests.jpg	Q48186	最大の毒ヘビ。ほかのヘビを食べる			
+OG-64dcc552	動物	爬虫類	アミメニシキヘビ	アミメニシキヘビ		有鱗目	ニシキヘビ科	Malayopython reticulatus	Reticulated python	LC	Python reticulatus сетчатый питон-2.jpg	Q216136	世界最長のヘビ。東南アジア			
+OG-60fc4166	動物	爬虫類	オオアナコンダ	オオアナコンダ		有鱗目	ボア科	Eunectes murinus	Green anaconda	ワシ	Sucuri verde.jpg	Q207347	最も重いヘビ。南アメリカの水辺			
+OG-a878b57e	動物	爬虫類	ニホンイシガメ	ニホンイシガメ		カメ目	イシガメ科	Mauremys japonica	Japanese pond turtle	LR	Mauremys japonica ishigame.jpg	Q1361877	日本固有の淡水ガメ			
+OG-d7a0ea14	動物	爬虫類	クサガメ	クサガメ		カメ目	イシガメ科	Mauremys reevesii	[[w:Chinese_Pond_Turtle|Chinese three-keeled pond turtle	EN	kusagame01.jpg	Q495153	首に黄色い線。甲に3本の盛り上がり			
+OG-53204939	動物	爬虫類	ミシシッピアカミミガメ	アカミミガメ		カメ目	ヌマガメ科	Trachemys scripta	Common slider	LC	Yellow-bellied Slider.jpg	Q142985	ミドリガメ。北アメリカ原産の外来種			
+OG-01d73f09	動物	爬虫類	ニホンスッポン	スッポン		カメ目	スッポン科	Pelodiscus japonicus		VU	Pelodiscus.jpg	Q754028	甲がやわらかい。食用			
+OG-03358732	動物	爬虫類	アオウミガメ	アオウミガメ		カメ目	ウミガメ科	Chelonia mydas	Green sea turtle	LC	Green Turtle (Chelonia mydas) (8504162944).jpg	Q199458	海草を食べる。小笠原などで産卵			
+OG-8b85345d	動物	爬虫類	アカウミガメ	アカウミガメ		カメ目	ウミガメ科	Caretta caretta	Loggerhead	VU	Caretta caretta 060417w2.jpg	Q192095	日本の砂浜で最も多く産卵するウミガメ			
+OG-65c11b02	動物	爬虫類	ガラパゴスゾウガメ	ガラパゴスゾウガメ		カメ目	リクガメ科	Chelonoidis niger	Galapagos giant tortoises	ワシ	Chathamensis.jpg	Q20014035	最大のリクガメ。島ごとに甲の形が違う			
+OG-2bc98e77	動物	爬虫類	ナイルワニ	ナイルワニ		ワニ目	クロコダイル科	Crocodylus niloticus	Nile crocodile	LR	NileCrocodile.jpg	Q168745	アフリカの大型のワニ			
+OG-85ca414b	動物	爬虫類	イリエワニ	イリエワニ		ワニ目	クロコダイル科	Crocodylus porosus	Salt-water crocodile	LC	SaltwaterCrocodile('Maximo').jpg	Q182599	最大の爬虫類。海水にも入る			
+OG-dc38e77d	動物	爬虫類	ミシシッピワニ	アメリカアリゲーター		ワニ目	アリゲーター科	Alligator mississippiensis	American alligator	LC	Two american alligators.jpg	Q193327	アメリカアリゲーター。口を閉じると下の歯が見えない			
+OG-e2afd377	動物	爬虫類	コモドオオトカゲ	コモドオオトカゲ		有鱗目	オオトカゲ科	Varanus komodoensis	Komodo dragon	EN	Varanus komodoensis (2).jpg	Q4504	最大のトカゲ。インドネシアのコモド島など			
+OG-feef574e	動物	爬虫類	グリーンイグアナ	グリーンイグアナ	爬虫綱	有鱗目	イグアナ科	Iguana iguana		ワシ	Iguana iguana01.jpg	Q215376	中南米の樹上性の大型トカゲ			
+OG-1368f5a7	動物	爬虫類	ウミイグアナ	ウミイグアナ		有鱗目	イグアナ科	Amblyrhynchus cristatus	Galápagos marine iguana	VU	Marine Iguana, Fernandina, Punta Espinosa.jpg	Q208796	ガラパゴス諸島。海にもぐって海藻を食べる			
+OG-8410a13a	動物	爬虫類	エリマキトカゲ	エリマキトカゲ		有鱗目	アガマ科	Chlamydosaurus kingii	Frilled lizard	LC	Frill-necked Lizard (Chlamydosaurus kingii) (8692622586).jpg	Q501566	えりを広げて威嚇し、二本あしで走る			
+OG-9c00f5e2	動物	爬虫類	カメレオン	パンサーカメレオン		有鱗目	カメレオン科	Furcifer pardalis	Panther chameleon	ワシ	Chamaeleon1a.jpg	Q838578	体の色を変え、左右別々に動く目と長い舌を持つ			
+OG-d077dcd1	動物	爬虫類	ムカシトカゲ	ムカシトカゲ		ムカシトカゲ目	ムカシトカゲ科	Sphenodon punctatus	Tuatara		Tuatara.jpg	Q163283	ニュージーランド。トカゲではない独立した目。「生きた化石」			
+OG-040b30c6	動物	両生類	ニホンアマガエル	ニホンアマガエル		無尾目	アマガエル科	Dryophytes japonicus	Japanese tree frog	LC	Tree frog2.jpg	Q733704	雨の前に鳴く。まわりに合わせて色を変える			
+OG-8f51dc4d	動物	両生類	トノサマガエル	トノサマガエル		カエル目	アカガエル科	Pelophylax nigromaculatus	Black-spotted Pond Frog	NT	Pelophylax nigromaculatus s1.JPG	Q1072424	水田のカエル。関東平野にはいない			
+OG-de706478	動物	両生類	ニホンヒキガエル	ニホンヒキガエル		無尾目	ヒキガエル科	Bufo japonicus	Japanese toad	LC	Bufo japonicus formosus.jpg	Q2669893	ガマガエル。耳の後ろから毒を出す			
+OG-eb660d8d	動物	両生類	ウシガエル	ウシガエル		無尾目	アカガエル科	Lithobates catesbeianus	(American) bullfrog	LC	North-American-bullfrog1.jpg	Q159404	北アメリカ原産の食用ガエル。特定外来生物			
+OG-b83807bf	動物	両生類	モリアオガエル	モリアオガエル		無尾目	アオガエル科	Zhangixalus arboreus	Forest Green Tree Frog	LC	Rhacophorus arboreus 01s.JPG	Q106446886	木の枝に泡の巣を作って卵を産む			
+OG-17dd084f	動物	両生類	ヤドクガエル	イチゴヤドクガエル		無尾目	ヤドクガエル科	Dendrobates pumilio		LC	Dendrobates pumilio.jpg	Q786955	中南米。派手な色は毒の警告			
+OG-25b2fdef	動物	両生類	オオサンショウウオ	オオサンショウウオ		有尾目	オオサンショウウオ科	Andrias japonicus	Japanese giant salamander	VU	Japanese giant salamander in Tottori Prefecture, Japan.jpg	Q112045	世界最大級の両生類。特別天然記念物			
+OG-1a3ca1bc	動物	両生類	アカハライモリ	アカハライモリ		有尾目	イモリ科	Cynops pyrrhogaster	Japanese fire belly newt	NT	Cynops pyrrhogaster 03.jpg	Q394395	腹が赤く、フグと同じ毒を持つ。再生力が強い			
+OG-dcb25791	動物	両生類	メキシコサンショウウオ	メキシコサンショウウオ		有尾目	トラフサンショウウオ科	Ambystoma mexicanum	Axolotl	CR	Axolotl ganz.jpg	Q22718	ウーパールーパー。えらを残したまま大人になる（幼形成熟）			
+OG-2c16b310	動物	魚類	メダカ	ミナミメダカ	条鰭綱	ダツ目	メダカ科	Oryzias latipes	Japanese rice fish	LC	Oryzias latipes(Hamamatsu,Shizuoka,Japan,2007)-1.jpg	Q1142975	水田や小川の小さな魚。絶滅危惧種			
+OG-d4eada2a	動物	魚類	コイ	コイ		コイ目	コイ科	Cyprinus carpio	Eurasian carp	LC	Cyprinus carpio 2008 G1 (cropped).jpg	Q81110	ニシキゴイはこの改良品種			
+OG-0091b451	動物	魚類	キンギョ	キンギョ		コイ目	コイ科	Carassius auratus	Goldfish	観賞	Goldfishs.jpg	Q123141	フナを改良した観賞魚			
+OG-de55f3b2	動物	魚類	ギンブナ	ギンブナ	条鰭綱	コイ目	コイ科	Carassius langsdorfii	Ginbuna		Carassius auratus langsdorfii by OpenCage.jpg	Q5037741	雌だけで増える			
+OG-a89286de	動物	魚類	ドジョウ	ドジョウ		コイ目	ドジョウ科	Misgurnus anguillicaudatus	Pond loach	LC	Misgurnus anguillicaudatus.jpg	Q697487	ひげが10本。腸でも呼吸する			
+OG-ddd1c335	動物	魚類	ナマズ	ナマズ		ナマズ目	ナマズ科	Silurus asotus	Japanese common catfish		Silurus.jpg	Q481718	長いひげ。夜行性			
+OG-5e0b3cb1	動物	魚類	アユ	アユ		キュウリウオ目	アユ科	Plecoglossus altivelis	Ayu	DD	Sweetfish, Plecoglossus altivelis.jpg	Q642906	川と海を行き来する。1年で一生を終える（年魚）			
+OG-36dcb8c6	動物	魚類	ニホンウナギ	ニホンウナギ		ウナギ目	ウナギ科	Anguilla japonica	Japanese eel	EN	Anguilla japonica.jpg	Q1140081	マリアナの海で生まれ、川で育つ			
+OG-0853e54a	動物	魚類	サケ	サケ	硬骨魚綱	サケ目	サケ科	Oncorhynchus keta	Chum salmon		Salmon (breeding color).jpg	Q475211	シロザケ。川で生まれ、海で育ち、生まれた川に戻る			
+OG-e32fdf91	動物	魚類	ベニザケ	ベニザケ	条鰭綱	サケ目	サケ科	Oncorhynchus nerka	Sockeye salmon	LC	Oncorhynchus nerka 2.jpg	Q44064	陸封型がヒメマス			
+OG-85f717d1	動物	魚類	ヤマメ	ヤマメ	条鰭綱	サケ目	サケ科	Oncorhynchus masou masou	Cherry trout		Oncorhynchus masou masou-1.jpg	Q9052432	海に下るものがサクラマス			
+OG-5d474239	動物	魚類	イワナ	イワナ	硬骨魚綱	サケ目	サケ科	Salvelinus leucomaenis			Salvelinus leucomaenis japonicus-3.jpg	Q2636424	川の最上流にすむ			
+OG-196400fa	動物	魚類	ニジマス	ニジマス		サケ目	サケ科	Oncorhynchus mykiss			Trout.jpg	Q187986	北アメリカ原産。養殖される			
+OG-534420c3	動物	魚類	オオクチバス	オオクチバス		サンフィッシュ目	サンフィッシュ科	Micropterus nigricans	Largemouth bass		Micropterus salmoides Tokyo Sea Life Park.jpg	Q755105	ブラックバス。特定外来生物			
+OG-f3cc898f	動物	魚類	ブルーギル	ブルーギル		サンフィッシュ目	サンフィッシュ科	Lepomis macrochirus	Bluegill		Bluegill (Lepomis macrochirus).jpg	Q1148148	北アメリカ原産。特定外来生物			
+OG-8f39bbdd	動物	魚類	マイワシ	マイワシ	条鰭綱	ニシン目	マイワシ科	Sardinops melanosticta	Japanese sardine		Sardinops melanostictus.jpg	Q2946834	大衆魚。体の横に黒い点が並ぶ			
+OG-e5af10d9	動物	魚類	マアジ	マアジ		アジ目	アジ科	Trachurus japonicus	Japanese jack mackerel	NT	Trachurus japonicus Umi-Tamago.jpg	Q1330320	尾の近くに「ぜいご」			
+OG-1b63d6ec	動物	魚類	マサバ	マサバ		サバ目	サバ科	Scomber japonicus	Chub mackerel	LC	Scomber japonicus.png	Q815837	背に青黒い波模様			
+OG-c174eb59	動物	魚類	サンマ	サンマ		ダツ目	サンマ科	Cololabis saira	Pacific saury		Sanma01.jpg	Q1195079	秋の魚。胃が無い			
+OG-c0bd9cd3	動物	魚類	ニシン	ニシン		ニシン目	ニシン科	Clupea pallasii	Pacific herring	DD	Clupea pallasii by OpenCage.jpg	Q3127419	卵は数の子			
+OG-03d79195	動物	魚類	カツオ	カツオ		サバ目	サバ科	Katsuwonus pelamis	Bonito	LC	Kapel u0.gif	Q633957	腹の縦じまは死後に出る。かつお節			
+OG-9be63c0a	動物	魚類	クロマグロ	クロマグロ	条鰭綱	サバ目	サバ科	Thunnus orientalis	Pacific bluefin tuna	NT	Pacific bluefin tuna.jpg	Q1766955	本マグロ。泳ぎ続けないと呼吸できない			
+OG-91fd4b77	動物	魚類	ブリ	ブリ		アジ目	アジ科	Seriola quinqueradiata		LC	Seriola quinqueradiata (200810).jpg	Q1202973	出世魚（ワカシ・イナダ・ワラサ・ブリ）			
+OG-2d29cd30	動物	魚類	マダイ	マダイ		ニザダイ目	タイ科	Pagrus major	Red seabream	LC	Pagrus major Red seabream ja01.jpg	Q1196387	祝いの魚。赤い体に青い点			
+OG-dc39f710	動物	魚類	ヒラメ	ヒラメ		アジ目	ヒラメ科	Paralichthys olivaceus	Bastard halibut		Paralichthys olivaceus.jpg	Q1322753	目が体の左側（左ヒラメに右カレイ）			
+OG-8dbf067b	動物	魚類	マガレイ	マガレイ		アジ目	カレイ科	Pseudopleuronectes herzensteini	Yellow striped flounder	LC		Q2708192	目が体の右側			
+OG-70ab4832	動物	魚類	スズキ	スズキ (魚)		ホタルジャコ目	スズキ科	Lateolabrax japonicus	Japanese sea bass	LC	スズキ.jpg	Q1151311	出世魚（セイゴ・フッコ・スズキ）			
+OG-655573cb	動物	魚類	マダラ	マダラ		タラ目	タラ科	Gadus macrocephalus	Pacific cod		Gadus macrocephalus Kamo 4.jpg	Q783575	白子とたらこ（たらこはスケトウダラ）			
+OG-a3d343ee	動物	魚類	トラフグ	トラフグ		フグ目	フグ科	Takifugu rubripes	Japanese pufferfish	NT	Takifugu rubripes Kamo aquarium2.jpg	Q1065355	肝臓や卵巣にテトロドトキシン			
+OG-07b7eac1	動物	魚類	マンボウ	マンボウ		フグ目	マンボウ科	Mola mola	Ocean sunfish	VU	mola mola.jpg	Q192285	尾びれが無い。最大級の硬骨魚			
+OG-0f999ce1	動物	魚類	カクレクマノミ	カクレクマノミ		ギンポ目	スズメダイ科	Amphiprion ocellaris	Ocellaris clownfish, Common clownfish		Ocellaris clownfish.JPG	Q1126155	イソギンチャクと共生。雄から雌に性転換する			
+OG-e686784b	動物	魚類	タツノオトシゴ	タツノオトシゴ		ヨウジウオ目	ヨウジウオ科	Hippocampus	Seahorse		Spotted seahorse (Hippocampus kuda) (40554459970).jpg	Q74363	雄が育児のうで子を育てる			
+OG-09bb073a	動物	魚類	トビウオ	トビウオ		ダツ目	トビウオ科	Exocoetidae			Cheilopogon melanurusPCCA20070623-3956B.jpg	Q183686	胸びれで滑空する			
+OG-39bd0999	動物	魚類	チョウチンアンコウ	チョウチンアンコウ		アンコウ目	チョウチンアンコウ科	Himantolophus sagamius	Pacific footballfish	LC	Himantolophus sagamius (Football Fish).jpg	Q4016818	頭の発光器で獲物を誘う深海魚。雄は小さい			
+OG-7a6fdab8	動物	魚類	リュウグウノツカイ	リュウグウノツカイ		アカマンボウ目	リュウグウノツカイ科	Regalecus russelii	Oarfish		Regalecus russelii Academia Sinica.jpg	Q5300744	最長の硬骨魚。深海魚			
+OG-e978d644	動物	魚類	ホホジロザメ	ホホジロザメ	軟骨魚綱	ネズミザメ目	ネズミザメ科	Carcharodon carcharias		VU	White shark.jpg	Q129026	大型の肉食のサメ。映画『ジョーズ』			
+OG-ea9423c1	動物	魚類	ジンベエザメ	ジンベエザメ	軟骨魚綱	テンジクザメ目	ジンベエザメ科	Rhincodon typus	Whale shark	EN	Whale shark Georgia aquarium.jpg	Q80378	最大の魚。プランクトンを食べる			
+OG-eea607e8	動物	魚類	シュモクザメ	アカシュモクザメ	軟骨魚綱	メジロザメ目	シュモクザメ科	Sphyrna lewini	Scalloped hammerhead	CR	Scalloped hammerhead cocos.jpg	Q873701	頭がT字形（ハンマーヘッド）			
+OG-5a17ce8c	動物	魚類	オニイトマキエイ	オニイトマキエイ	軟骨魚綱	トビエイ目	イトマキエイ科	Mobula birostris	Giant manta	EN	Manta birostris-Thailand4.jpg	Q321976	マンタ。最大のエイ			
+OG-cb3962ad	動物	魚類	アカエイ	アカエイ	軟骨魚綱	トビエイ目	アカエイ科	Hemitrygon akajei	Red stingray	NT	Akajei.jpg	Q28776833	尾に毒のとげ			
+OG-cf9042a6	動物	魚類	シーラカンス	シーラカンス	硬骨魚綱	シーラカンス目		Coelacanthiformes	Coelacanth		Latimeria Chalumnae - Coelacanth - NHMW.jpg	Q59166	「生きた化石」。1938年に南アフリカで見つかった			
+OG-8705391c	動物	魚類	ピラルクー	ピラルクー	条鰭綱	アロワナ目	アロワナ科	Arapaima gigas	Arapaima		Arapaima-full.jpg	Q145409	アマゾン川。最大級の淡水魚			
+OG-96f1beef	動物	魚類	ピラニア	ピラニア・ナッテリー		カラシン目	セルラサルムス科	Pygocentrus nattereri	Red bellied piranha		Micro Zoo de Saint Malo - Pygocentrus nattereri 04.jpg	Q928382	アマゾン川。鋭い歯			
+OG-e88ab1da	動物	魚類	デンキウナギ	デンキウナギ		デンキウナギ目	ギュムノートゥス科	Electrophorus electricus	Electric eel		Electric-eel.jpg	Q201235	最大800ボルトの発電。ウナギの仲間ではない			
+OG-874689c2	動物	魚類	チョウザメ	チョウザメ科	硬骨魚綱	チョウザメ目	チョウザメ科	Acipenseridae	Sturgeon		White Sturgeon (Acipenser transmontanus) (7007251148).jpg	Q181871	卵はキャビア。サメではない			
+OG-c7efb5a5	動物	昆虫	カブトムシ	カブトムシ		コウチュウ目（鞘翅目）	コガネムシ科	Trypoxylus dichotomus	Japanese rhinoceros beetle		カブトムシ オス.JPG	Q1334311	雄に大きな角。クヌギの樹液に集まる			
+OG-cdac9b52	動物	昆虫	ノコギリクワガタ	ノコギリクワガタ	昆虫綱	コウチュウ目	クワガタムシ科	Prosopocoilus inclinatus			Nokogirikuwagata.JPG	Q1189294	雄の大あごは水牛の角のように曲がる			
+OG-edd8de18	動物	昆虫	ミヤマクワガタ	ミヤマクワガタ		甲虫目	クワガタムシ科	Lucanus maculifemoratus	Miyama Stag Beetle		Lucanus70.JPG	Q1142147	雄の頭に耳のような突起			
+OG-b7446184	動物	昆虫	オオクワガタ	オオクワガタ		コウチュウ目	クワガタムシ科	Dorcus hopei binodulosus		絶滅	Dorcushopeibinodulosus.JPG	Q5362978	日本最大級のクワガタ。「黒いダイヤ」			
+OG-42c9fbf0	動物	昆虫	ヘラクレスオオカブト	ヘラクレスオオカブト		コウチュウ目	コガネムシ科	Dynastes hercules	Hercules beetle <!--	LC	Dynastes hercules hercules01.JPG	Q503799	世界最長のカブトムシ。中南米			
+OG-a158d81f	動物	昆虫	ナナホシテントウ	ナナホシテントウ		コウチュウ目（鞘翅目）	テントウムシ科	Coccinella septempunctata	Seven-spot ladybird		BIEDRONA.JPG	Q159543	赤に7つの黒い点。アブラムシを食べる			
+OG-d3dcc66c	動物	昆虫	ゲンジボタル	ゲンジボタル		コウチュウ目（鞘翅目）	ホタル科	Nipponoluciola cruciata	Japanese firefly		Luciola cruciata.jpg	Q133677982	清流のホタル。幼虫はカワニナを食べる			
+OG-040c8864	動物	昆虫	ヘイケボタル	ヘイケボタル		コウチュウ目	ホタル科	Aquatica lateralis	Japanese firefly		Japanese Firefly ヘイケボタル Luciola lateralis.jpg	Q133696464	水田のホタル。ゲンジボタルより小さい			
+OG-783ce905	動物	昆虫	タマムシ	タマムシ		コウチュウ目（鞘翅目）	タマムシ科	Chrysochroa fulgidissima			W tamamusi2081.jpg	Q1952770	金属光沢の緑。玉虫厨子			
+OG-cca39fb3	動物	昆虫	ゲンゴロウ	ゲンゴロウ		コウチュウ目（鞘翅目）	ゲンゴロウ科	Motschulsky		絶滅	Predaceous diving beetle.jpg	Q3140500	水生の甲虫。絶滅危惧種			
+OG-153640b8	動物	昆虫	カミキリムシ	ゴマダラカミキリ		コウチュウ目(鞘翅目)	カミキリムシ科	Anoplophora malasiaca	white spotted longicorn beetle	NE	Anoplophora malasiaca.jpg	Q7736558	長い触角。黒地に白い斑点			
+OG-ba76aab9	動物	昆虫	モンシロチョウ	モンシロチョウ		チョウ目（鱗翅目）	シロチョウ科	Pieris rapae	[[:en:Small White|Small White		Pieris rapae MHNT.jpg	Q27653	幼虫はアオムシで、キャベツを食べる			
+OG-4f4fcec9	動物	昆虫	アゲハチョウ	ナミアゲハ		チョウ目（鱗翅目）	アゲハチョウ科	Papilio xuthus	Asian Swallowtail、Chinese Yellow Swallowtail、Xuthus Swallowtail	NE	Papilio xuthus 1024px.jpg	Q132092	幼虫はミカン科の葉を食べる			
+OG-5319d280	動物	昆虫	キアゲハ	キアゲハ		チョウ目（鱗翅目）	アゲハチョウ科	Papilio machaon	Old World Swallowtail		Papilio machaon on grass.JPG	Q179530	幼虫はセリ科（ニンジン、パセリ）を食べる			
+OG-6756c703	動物	昆虫	オオムラサキ	オオムラサキ	昆虫綱	チョウ目（鱗翅目）	タテハチョウ科	Sasakia charonda	Great purple emperor	準絶	Sasakia charonda (male).jpg	Q714716	日本の国蝶。幼虫はエノキを食べる			
+OG-f9472bdd	動物	昆虫	アサギマダラ	アサギマダラ		チョウ目（鱗翅目）	タテハチョウ科	Parantica sita	Chestnut Tiger		Parantica sita.jpg	Q707043	海を渡って千km以上移動するチョウ			
+OG-62ca6d43	動物	昆虫	オオカバマダラ	オオカバマダラ		チョウ目（鱗翅目）	タテハチョウ科	Danaus plexippus			Danaus plexippus Cirsium.jpg	Q212398	北アメリカからメキシコへ大移動する			
+OG-620ba74a	動物	昆虫	モルフォチョウ	モルフォチョウ属	昆虫綱	チョウ目（鱗翅目）	タテハチョウ科	Morpho			Morpho didius Male Dos MHNT.jpg	Q645804	中南米。青い金属光沢は構造色			
+OG-3c74e7ae	動物	昆虫	カイコ	カイコ		チョウ目（鱗翅目）	カイコガ科	Bombyx mori	Domestic silk moth		Bombyx mori1.jpg	Q134747	繭から絹を取る。野生には戻れない家畜			
+OG-78fb9a85	動物	昆虫	オオミズアオ	オオミズアオ		チョウ目	ヤママユガ科	Actias aliena			Actias artemis.jpg	Q13228158	青白い大型のガ			
+OG-aa666986	動物	昆虫	ヨナグニサン	ヨナグニサン		チョウ目（鱗翅目）	ヤママユガ科	Attacus atlas			Attacus atlas-01 (xndr).jpg	Q167435	世界最大級のガ。与那国島など			
+OG-f0367279	動物	昆虫	アブラゼミ	アブラゼミ		カメムシ目（半翅目）	セミ科	Graptopsaltria nigrofuscata	Large Brown Cicada	NE	Graptopsaltria nigrofuscata1.jpg	Q904355	ジージーと鳴く。翅が茶色く不透明			
+OG-88ca9fed	動物	昆虫	ミンミンゼミ	ミンミンゼミ		カメムシ目（半翅目）	セミ科	Hyalessa maculaticollis			Oncotympana maculaticollis in Mount Ibuki.JPG	Q5976819	ミーンミンミン			
+OG-43205963	動物	昆虫	クマゼミ	クマゼミ		カメムシ目（半翅目）	セミ科	Cryptotympana facialis	-->		Cryptotympana facialis1.jpg	Q11239839	シャーシャー。西日本に多い			
+OG-cdc0a2c6	動物	昆虫	ツクツクボウシ	ツクツクボウシ		カメムシ目（半翅目）	セミ科	Meimuna opalifera	-->		Meimuna opalifera1.jpg	Q5976242	夏の終わりに鳴く			
+OG-fb88e5cb	動物	昆虫	ヒグラシ	ヒグラシ		カメムシ目（半翅目）	セミ科	Tanna japonensis	Evening cicada		Tanna japonensis.JPG	Q1036339	カナカナ。朝夕に鳴く			
+OG-9f959f22	動物	昆虫	ニイニイゼミ	ニイニイゼミ		カメムシ目（半翅目）	セミ科	Platypleura kaempferi	-->		Platypleura kaempferi s3.JPG	Q5976705	梅雨明けに鳴き始める小型のセミ			
+OG-3680954c	動物	昆虫	オニヤンマ	オニヤンマ	昆虫綱	トンボ目	オニヤンマ科	Anotogaster sieboldii	Golden-ringed dragonfly		Anotogaster sieboldii,2017-07-16.jpg	Q1303921	日本最大のトンボ。黒と黄の縞			
+OG-e5c2318f	動物	昆虫	ギンヤンマ	ギンヤンマ		トンボ目（蜻蛉目）	ヤンマ科	Anax parthenope julius	Lesser Emperor	LC	Anax parthenope 20100710.jpg	Q1746487	腹の付け根が水色（雄）			
+OG-6f5a63bc	動物	昆虫	シオカラトンボ	シオカラトンボ		トンボ目	トンボ科	Orthetrum albistylum speciosum	Common skimmer	LC	Libellule-15-04-26.JPG	Q65031	雄は白い粉をふく。雌はムギワラトンボ			
+OG-4f1aa3ad	動物	昆虫	アキアカネ	アキアカネ		トンボ目	トンボ科	Sympetrum frequens	Autumn darter		Sympetrum frequens (male).JPG	Q1314491	赤とんぼの代表。夏は山で過ごす			
+OG-bf736c27	動物	昆虫	オオカマキリ	オオカマキリ		カマキリ目	カマキリ科	Tenodera sinensis	Japanese giant mantis		Tenodera aridifolia DSCN9675.jpg	Q705799	日本最大級のカマキリ			
+OG-eae0083b	動物	昆虫	トノサマバッタ	トノサマバッタ	昆虫綱	バッタ目(直翅目)	バッタ科	Locusta migratoria	Migratory locust		Locusta migratoria.jpg	Q1059580	密度が高いと群生相になり、蝗害を起こす			
+OG-f863064b	動物	昆虫	ショウリョウバッタ	ショウリョウバッタ		バッタ目（直翅目）	バッタ科	Acrida cinerea	Oriental longheaded locust		Shoryobatta 06z1482sv.jpg	Q10400045	頭がとがる。雄は飛ぶときキチキチと鳴らす			
+OG-e4adb3ff	動物	昆虫	エンマコオロギ	エンマコオロギ		バッタ目（直翅目）	コオロギ科	Teleogryllus emma	emma field cricket		Teleogryllus emma from iNaturalist photo 570943835.jpg	Q5353744	コロコロリーと鳴く			
+OG-2f260691	動物	昆虫	スズムシ	スズムシ		バッタ目	スズムシ科	Meloimorpha japonicus	bell cricket		Suzumushi.jpg	Q3506153	リーンリーンと鳴く			
+OG-2df3a123	動物	昆虫	キリギリス	キリギリス		バッタ目（直翅目）	キリギリス科	Gampsocleis sedakovii	Japanese katydid		Gampsocleis buergeri from iNaturalist 115779253.jpg	Q10502628	ギーッチョンと鳴く			
+OG-c8b09744	動物	昆虫	ナナフシ	ナナフシ		ナナフシ目		Phasmatodea	phasmids		Myronides glaucus Hennemann, 2021 female.jpg	Q188029	枝にそっくりな擬態			
+OG-788a11c8	動物	昆虫	ミツバチ	セイヨウミツバチ		ハチ目（膜翅目）	ミツバチ科	Apis mellifera	Western honey bee		Apis mellifera Western honey bee.jpg	Q30034	蜜を集める。8の字ダンスで蜜のありかを伝える			
+OG-87b585c9	動物	昆虫	ニホンミツバチ	ニホンミツバチ		ハチ目（膜翅目）	ミツバチ科	Apis cerana japonica	Japanese honeybee		Vespa simillima xanthoptera01.jpg	Q5309982	日本在来。蜂球でスズメバチを蒸し殺す			
+OG-52b2c77b	動物	昆虫	オオスズメバチ	オオスズメバチ		ハチ目（膜翅目）	スズメバチ科	Vespa mandarinia	Northern giant hornet		Vespa Mandarinia Magnifica - Filippo Turetta.jpg	Q121791	世界最大のスズメバチ			
+OG-d0922b38	動物	昆虫	クロオオアリ	クロオオアリ		ハチ目（膜翅目）	アリ科	Camponotus japonicus	Japanese carpenter ant		Camponotus japonicus1.JPG	Q5028513	日本最大級のアリ			
+OG-24b95d17	動物	昆虫	ヒアリ	ヒアリ		ハチ目（膜翅目）	アリ科	Solenopsis invicta	red imported fire ant		Fire ants 01.jpg	Q1194382	南アメリカ原産。刺されると激しく痛む。特定外来生物			
+OG-4378af11	動物	昆虫	ヤマトシロアリ	ヤマトシロアリ		ゴキブリ目	ミゾガシラシロアリ科	Reticulitermes speratus	Japanese subterranean termite		Reticulitermes speratus 19790928 1.jpg	Q5977511	木材を食べる。アリではなくゴキブリに近い			
+OG-75d1ae87	動物	昆虫	クロゴキブリ	クロゴキブリ		ゴキブリ目	ゴキブリ科	Validiblatta fuliginosa	Smoky-brown cockroach		Cockroach egglaying 2.jpg	Q4667372	家の中の大型のゴキブリ			
+OG-9fd424dd	動物	昆虫	イエバエ	イエバエ		ハエ目（双翅目）	イエバエ科	Musca domestica			Musca domestica housefly.jpg	Q166111	人家に多いハエ			
+OG-30e5f454	動物	昆虫	キイロショウジョウバエ	キイロショウジョウバエ		ハエ目（双翅目）	ショウジョウバエ科	Drosophila melanogaster	-->		Biology Illustration Animals Insects Drosophila melanogaster.svg	Q130888	遺伝学のモデル生物			
+OG-2bad9978	動物	昆虫	ヒトスジシマカ	ヒトスジシマカ		ハエ目（双翅目）	カ科	Aedes	Asian Tiger Mosquito		Aedes albopictus on human skin.jpg	Q477918	ヤブカ。デング熱を媒介する			
+OG-c52b0b4b	動物	昆虫	アメンボ	アメンボ		カメムシ目（半翅目）	アメンボ科	Gerridae	water striders		WaterstriderEnWiki.jpg	Q270322	水面を滑るカメムシの仲間			
+OG-450f4c54	動物	昆虫	タガメ	タガメ		半翅目	コオイムシ科	Kirkaldyia deyrolli	Giant water bug	絶滅	Lethocerus.jpg	Q430655	日本最大の水生昆虫。雄が卵を守る			
+OG-5b68c7f1	動物	昆虫	クサギカメムシ	クサギカメムシ		カメムシ目（半翅目）	カメムシ科	Halyomorpha halys			Brown marmorated stink bug.jpg	Q3270185	くさいにおいを出す			
+OG-78e5d675	動物	昆虫	ウスバカゲロウ	ウスバカゲロウ	昆虫綱	アミメカゲロウ目	ウスバカゲロウ科	Myrmeleontidae			Distoleon tetragrammicus01.jpg	Q231439	幼虫はアリジゴク			
+OG-6755c2f8	動物	その他の無脊椎動物	ジョロウグモ	ジョロウグモ	クモ綱	クモ目	ジョロウグモ科	Trichonephila clavata		LC	Nephila-clavata-f-eating-and-2-m.jpg	Q104386227	黄と黒の大きなクモ。金色の網			
+OG-ddaf1730	動物	その他の無脊椎動物	アシダカグモ	アシダカグモ	クモ綱（蛛形綱）	クモ目	アシダカグモ科	Heteropoda venatoria	Brown huntsman spider		Heteropoda venatoria.png	Q1147592	家の中でゴキブリを捕る大型のクモ。網を張らない			
+OG-6d112496	動物	その他の無脊椎動物	セアカゴケグモ	セアカゴケグモ	クモ綱	クモ目	ヒメグモ科	Latrodectus hasseltii	Red-back spider<BR>Red-back widow spider	NE	Redback frontal view.jpg	Q82544	オーストラリア原産の毒グモ。特定外来生物			
+OG-7f7f3887	動物	その他の無脊椎動物	タランチュラ	オオツチグモ科	クモ綱（蛛形綱）	クモ目	オオツチグモ科	Theraphosidae			Brachypelma edit.jpg	Q213383	毛深い大型のクモ			
+OG-3c13c5bb	動物	その他の無脊椎動物	サソリ	サソリ	クモガタ綱	サソリ目		Scorpiones	Scorpion		Scorpiones-01.jpg	Q19125	尾の先に毒針。クモの仲間			
+OG-f52e9077	動物	その他の無脊椎動物	カブトガニ	カブトガニ	節口綱	カブトガニ目	カブトガニ科	Tachypleus tridentatus	Chinese horseshoe crab	EN	Tachypleus tridentatus-3.jpg	Q1328469	「生きた化石」。青い血が医薬品の検査に使われる			
+OG-a66edaae	動物	その他の無脊椎動物	トビズムカデ	トビズムカデ	ムカデ綱（唇脚綱）	オオムカデ目	オオムカデ科	Scolopendra mutilans	Chinese red-headed centipede		Scolopendra subspinipes mutilans.jpg	Q130038	日本最大級のムカデ。かむ			
+OG-fa65e110	動物	その他の無脊椎動物	オカダンゴムシ	オカダンゴムシ	軟甲綱	ワラジムシ目（等脚目）	オカダンゴムシ科	Armadillidium vulgare	-->		ArmadillidiumVulgare.jpg	Q1300629	丸くなる。エビやカニの仲間			
+OG-7f5446b1	動物	その他の無脊椎動物	ダイオウグソクムシ	ダイオウグソクムシ	軟甲綱	等脚目	スナホリムシ科	Bathynomus giganteus	Giant Isopod		giant isopod.jpg	Q1366514	深海の巨大なダンゴムシの仲間			
+OG-31bd8876	動物	その他の無脊椎動物	アメリカザリガニ	アメリカザリガニ	甲殻綱	エビ目(十脚目)	アメリカザリガニ科	Procambarus clarkii	Red swamp crayfish		Procambarus clarkii.jpg	Q1133124	北アメリカ原産。条件付特定外来生物			
+OG-29ab76b1	動物	その他の無脊椎動物	ニホンザリガニ	ニホンザリガニ	軟甲綱	十脚目(エビ目)	アジアザリガニ科	Cambaroides japonicus	Japanese crayfish, Zarigani	DD	Cambaroides japonicus Yamano3.jpg	Q13403251	北海道と東北北部の冷たい沢にすむ			
+OG-b8ef727c	動物	その他の無脊椎動物	サワガニ	サワガニ	エビ綱(軟甲綱)	エビ目(十脚目)	サワガニ科	Geothelphusa dehaani	Japanese Freshwater Crab	LC	Geothelphusa dehaani 01.jpg	Q6618459	一生を淡水ですごすカニ			
+OG-39a163e3	動物	その他の無脊椎動物	ズワイガニ	ズワイガニ	軟甲綱	十脚目（エビ目）	ケセンガニ科	Chionoecetes opilio	Snow crab		Chionoecetes opilio Kanikkokan.jpg	Q798471	松葉ガニ・越前ガニ			
+OG-85a61215	動物	その他の無脊椎動物	タラバガニ	タラバガニ	軟甲綱	十脚目（エビ目）	タラバガニ科	Paralithodes camtschaticus	red king crab		KingCrab.jpg	Q721171	カニではなくヤドカリの仲間			
+OG-e5b9c288	動物	その他の無脊椎動物	タカアシガニ	タカアシガニ	軟甲綱	十脚目	タカアシガニ科	Macrocheira kaempferi	Japanese spider crab		Spider crab at manila ocean park.jpg	Q273655	世界最大の節足動物。日本近海の深海			
+OG-f04dfe06	動物	その他の無脊椎動物	クルマエビ	クルマエビ	軟甲綱（エビ綱）	十脚目（エビ目）	クルマエビ科	Marsupenaeus japonicus			Marsupenaeus japonicus (MNHN-IU-2011-5734).jpeg	Q908130	高級な食用のエビ			
+OG-27f1d1a8	動物	その他の無脊椎動物	イセエビ	イセエビ	軟甲綱	十脚目	イセエビ科	Panulirus japonicus	Japanese spiny lobster	DD	PanulirusJaponicus.jpg	Q1147579	長い触角。祝いの料理に使う			
+OG-4885cb95	動物	その他の無脊椎動物	ナンキョクオキアミ	ナンキョクオキアミ	軟甲綱	オキアミ目	オキアミ科	Euphausia superba	Antarctic krill		Krill666.jpg	Q571443	南極海の生態系を支える			
+OG-ac944aef	動物	その他の無脊椎動物	ミジンコ	ミジンコ	鰓脚綱	双殻目	ミジンコ科	Daphnia pulex	water flea		Daphnia pulex.png	Q1080188	池のプランクトン。甲殻類			
+OG-e225e351	動物	その他の無脊椎動物	フジツボ	フジツボ	六幼生綱	無柄目		Balanomorpha			Seepocken&Miesmuscheln Galicien2005.jpg	Q933688	岩に張り付く甲殻類			
+OG-6f6ffdef	動物	その他の無脊椎動物	マダコ	マダコ	頭足綱	八腕目（タコ目）	マダコ科	Octopus sinensis	East Asian Common octopus		Octopus sinensis.jpg	Q61684087	あしは8本。知能が高い			
+OG-b0777d77	動物	その他の無脊椎動物	ミズダコ	ミズダコ	頭足綱	八腕形目	ミズダコ科	Enteroctopus dofleini	North Pacific Giant Octopus		Enteroctopus dofleini in aquarium rotated.jpg	Q912404	世界最大のタコ			
+OG-7546235c	動物	その他の無脊椎動物	スルメイカ	スルメイカ	頭足綱	開眼目	アカイカ科	Todarodes pacificus	Japanese flying squid		Todarodes pacificus ruler.jpg	Q780352	日本で最も多く食べられるイカ			
+OG-c66e7caa	動物	その他の無脊椎動物	ダイオウイカ	ダイオウイカ	頭足綱	開眼目	ダイオウイカ科	Architeuthis dux		LC	Giant squid Ranheim.jpg	Q13537131	最大級の無脊椎動物。深海			
+OG-d1c07d52	動物	その他の無脊椎動物	ホタルイカ	ホタルイカ	頭足綱	開眼目	ホタルイカモドキ科<	Watasenia scintillans	firefly squid<BR>toyama squid<BR>Luminescent dwarf squid<BR>Sparkling Enope Squid		Watasenia scintillans.jpg	Q303718	富山湾で春に光る			
+OG-366bfd47	動物	その他の無脊椎動物	オウムガイ	オウムガイ	頭足綱	オウムガイ目	オウムガイ科	Nautilidae			Nautilus.jpg	Q223939	「生きた化石」。殻を持つ頭足類			
+OG-43f01abc	動物	その他の無脊椎動物	アサリ	アサリ	二枚貝綱		マルスダレガイ科	Ruditapes philippinarum			Ruditapes philippinarum.jpg	Q15703958	潮干狩りの貝			
+OG-e7c6b6fa	動物	その他の無脊椎動物	ハマグリ	ハマグリ	二枚貝綱		マルスダレガイ科	Meretrix lusoria			Meretrix lusoria.jpg	Q1134457	ひな祭りの吸い物。貝合わせ			
+OG-a99c179d	動物	その他の無脊椎動物	ヤマトシジミ	ヤマトシジミ (貝)	二枚貝綱	マルスダレガイ目	シジミ科	Corbicula japonica	Japanese basket clams	準絶	yamatoshijimiTe080831.jpg	Q11345179	汽水域の貝。みそ汁			
+OG-81cbcc21	動物	その他の無脊椎動物	ホタテガイ	ホタテガイ	二枚貝綱	イタヤガイ目	イタヤガイ科	Mizuhopecten yessoensis	Japanese scallop		Japan sea animal, Ezo giant scallop (Mizuhopecten yessoensis) (15152229484).jpg	Q1132485	大きな貝柱。殻を開閉して泳ぐ			
+OG-606c31d9	動物	その他の無脊椎動物	マガキ	マガキ	二枚貝綱	カキ目	イタボガキ科	Crassostrea gigas	Pacific oyster		Pacific oysters 01.jpg	Q20857	食用のカキの代表。「海のミルク」			
+OG-736d5a11	動物	その他の無脊椎動物	アコヤガイ	アコヤガイ	二枚貝綱	ウグイスガイ目	ウグイスガイ科	Pinctada fucata martensii	Japanese Pearl Oyster		Akoya-gai from Ago Bay.jpg	Q420600	真珠を作る貝			
+OG-edc687ab	動物	その他の無脊椎動物	サザエ	サザエ	腹足綱	古腹足目	リュウテン科	Turbo sazae			Turbo cornutus 1.jpg	Q60452494	つぼ焼きにする巻き貝			
+OG-43a0d16e	動物	その他の無脊椎動物	クロアワビ	アワビ	腹足綱	原始腹足目	ミミガイ科	Haliotis	ear shells		White abalone Haliotis sorenseni.jpg	Q190093	高級な巻き貝。ワカメやコンブを食べる			
+OG-6aa9caf0	動物	その他の無脊椎動物	カタツムリ	ミスジマイマイ	腹足綱	有肺目	ナンバンマイマイ科	Euhadra peliomphala			Euhadra peliomphala.jpg	Q11342012	陸にすむ巻き貝			
+OG-288af443	動物	その他の無脊椎動物	ナメクジ	ナメクジ	腹足綱				slug		Meghimatium fruhstorferi.JPG	Q1953597	殻が退化した陸の巻き貝			
+OG-b518028c	動物	その他の無脊椎動物	ウミウシ	アオウミウシ	腹足綱	裸鰓目	イロウミウシ科	Hypselodoris festiva			Hypselodoris festiva aoumiusi01.jpg	Q3787991	殻が無い海の巻き貝。色が鮮やか			
+OG-89704d48	動物	その他の無脊椎動物	クリオネ	ハダカカメガイ属	腹足綱	翼足目	ハダカカメガイ科	Clione			Sea angel.jpg	Q1072943	流氷の天使。巻き貝の仲間			
+OG-bf95616c	動物	その他の無脊椎動物	ミズクラゲ	ミズクラゲ	鉢虫綱	旗口クラゲ目	ミズクラゲ科	Aurelia coerulea	Asian Moon Jelly		Aurelia aurita 001.JPG	Q26864	最もふつうのクラゲ。かさに4つの輪			
+OG-281718c9	動物	その他の無脊椎動物	カツオノエボシ	カツオノエボシ	ヒドロ虫綱	クダクラゲ目	カツオノエボシ科	Physalia physalis	Portuguese Man O' War		Portuguese Man-O-War (Physalia physalis).jpg	Q202526	電気クラゲ。強い毒			
+OG-28b1aab6	動物	その他の無脊椎動物	エチゼンクラゲ	エチゼンクラゲ	鉢虫綱	根口クラゲ目	ビゼンクラゲ科	Nemopilema nomurai	Nomura's jellyfish		Nemopilema nomurai Kamo1.jpg	Q133389	かさが1mを超える大型のクラゲ			
+OG-95303771	動物	その他の無脊椎動物	イソギンチャク	ウメボシイソギンチャク	花虫綱	イソギンチャク目	ウメボシイソギンチャク科	Actinia equina	Beadlet anemone		Tomate de mar (Actinia equina), Setúbal, Portugal, 2020-08-01, DD 11.jpg	Q580826	触手の刺胞で獲物を捕る			
+OG-e5956604	動物	その他の無脊椎動物	サンゴ	サンゴ	花虫綱				Coral		Coral Outcrop Flynn Reef.jpg	Q171446	褐虫藻と共生し、サンゴ礁を作る			
+OG-ac03fc8c	動物	その他の無脊椎動物	ムラサキウニ	ムラサキウニ	ウニ綱	ホンウニ目	ナガウニ科	Heliocidaris crassispina			Fresh Sea Urchin (2678940158).jpg	Q1894680	食用のウニ			
+OG-40c6047e	動物	その他の無脊椎動物	マナマコ	マナマコ	ナマコ綱	楯手目	シカクナマコ科	Apostichopus armata			Apostichopus japonicus.jpg	Q2198517	食用のナマコ			
+OG-ba4b8d6e	動物	その他の無脊椎動物	ヒトデ	キヒトデ	ヒトデ綱	キヒトデ目(叉棘目)	キヒトデ科	Asterias amurensis	Northern Pacific seastar		海星（正面）.JPG	Q1140786	5本の腕。貝を食べる			
+OG-e3432b48	動物	その他の無脊椎動物	オニヒトデ	オニヒトデ	ヒトデ綱	アカヒトデ目	オニヒトデ科	Acanthaster planci	crown-of-thorns starfish		Acanthaster planci(kaiyukan).jpg	Q26634	サンゴを食べる。とげに毒			
+OG-7b852550	動物	その他の無脊椎動物	マボヤ	ホヤ	ホヤ綱			Ascidiacea	ascidian, Sea Pineapple, sea squirt		SeasquirtJI1.jpg	Q190090	「海のパイナップル」。幼生は脊索を持つ			
+OG-51d98874	動物	その他の無脊椎動物	ミミズ	シマミミズ	貧毛綱	ナガミミズ目	ツリミミズ科	Eisenia fetida	brandling earthworm、tiger earthworm		Eisenia foetida R.H. (8).JPG	Q1501422	土を耕す。環形動物			
+OG-ae80db7e	動物	その他の無脊椎動物	クマムシ	緩歩動物				Tardigrada	{{en|Tardigrade		waterbear.jpg	Q5194	乾燥や放射線に耐える（乾眠）			
+OG-a357237a	動物	その他の無脊椎動物	プラナリア	ナミウズムシ		三岐腸目（ウズムシ目）	サンカクアタマウズムシ科	Dugesia japonica	Planaria		Two headed Dugesia japonica.jpg	Q1865696	切っても再生する			
+OG-7343a967	動物	その他の無脊椎動物	カイメン	海綿動物				Porifera	sponge		Haeckel Calcispongiae.jpg	Q18960	最も単純なつくりの動物の1つ			
+OG-3380fbcf	植物	樹木	ソメイヨシノ	ソメイヨシノ	双子葉植物綱	バラ目	バラ科	Cerasus			2020-04-07 Prunus × yedoensis Tambasasayama,Hyogo(丹波篠山市篠山川のソメイヨシノ)DSCF2986☆彡.jpg	Q163078	サクラの代表的な園芸品種。接ぎ木で増やしたクローン			
+OG-d2cf5c50	植物	樹木	ヤマザクラ	ヤマザクラ		バラ目	バラ科	Cerasus			Prunus jamasakura1.jpg	Q5721717	日本の野生のサクラの代表。花と葉が同時に出る			
+OG-049c97d0	植物	樹木	ウメ	ウメ		バラ目	バラ科	Prunus mume	Chinese plum Japanese apricot[https://gd.eppo.int/taxon/PRNMM Prunus mume (PRNMM)&#91;Overview&#93;	LC	Prunus mume.JPG	Q157763	早春に咲く。中国原産。実は梅干しに			
+OG-d7912997	植物	樹木	モモ	モモ		バラ目	バラ科	Prunus persica	Peach		Illustration Prunus persica0.jpg	Q13189	ひな祭りの花。中国原産			
+OG-2ce948bd	植物	樹木	イチョウ	イチョウ	イチョウ綱	イチョウ目	イチョウ科	Ginkgo biloba		EN	Ginkgo 2024.jpg	Q43284	「生きた化石」。雌雄異株で、実は銀杏			
+OG-93311acc	植物	樹木	イロハモミジ	イロハモミジ		ムクロジ目	ムクロジ科	Acer palmatum	Japanese maple	LC	Kaede 07d4617c.jpg	Q269224	紅葉の代表。葉は5〜7つに裂ける			
+OG-f0e8db42	植物	樹木	ケヤキ	ケヤキ		バラ目	ニレ科	Zelkova serrata	Japanese zelkova		Noma-no-Okeyaki, zenkei.jpg	Q920344	ほうき形の樹形。街路樹			
+OG-74097e06	植物	樹木	クスノキ	クスノキ		クスノキ目	クスノキ科	Camphora officinarum	camphor tree, camphorwood, camphor laurel, Japanese camphortree	LC	Tsuboi-Hachimangu Kusunoki(Osaka midorino hyakusen).jpg	Q158722	樟脳を取る。神社の巨木			
+OG-f375ed57	植物	樹木	スギ	スギ	マツ綱	ヒノキ目	ヒノキ科	Cryptomeria	Japanese cedar, Japanese redwood	NT	Taro-sugi 20111002.jpg	Q147388	日本固有。建材。花粉症の主な原因			
+OG-0395f4c5	植物	樹木	ヒノキ	ヒノキ	マツ綱	ヒノキ目	ヒノキ科	Chamaecyparis obtusa	Hinoki cypress, Japanese cypress	NT	Chamaecyparis obtusa 01.jpg	Q917187	高級な建材。法隆寺や伊勢神宮			
+OG-16bd504b	植物	樹木	アカマツ	アカマツ	マツ綱	マツ目	マツ科	Pinus densiflora	Japanese Red Pine	LC	Pinus densiflora Towada.jpg	Q1044186	幹が赤い。マツタケが生える			
+OG-14bfd9a8	植物	樹木	クロマツ	クロマツ	マツ綱	マツ目	マツ科	Pinus thunbergii	Japanese Black Pine	LC	三保の松原, Miho no matsubara - panoramio.jpg	Q854884	海岸の防風林。幹が黒い			
+OG-d8c70b99	植物	樹木	カラマツ	カラマツ	マツ綱	マツ目	マツ科	Larix kaempferi	Japanese Larch	LC	Larix leptolepis2.JPG	Q147439	日本の針葉樹でただ1つ落葉する			
+OG-d1389e1b	植物	樹木	モミ	モミ	マツ綱	マツ目	マツ科	Abies firma	Momi fir	LC	Abies firma3.JPG	Q1718147	クリスマスツリーに使われる仲間			
+OG-ddd12545	植物	樹木	ブナ	ブナ		ブナ目	ブナ科	Fagus crenata	Japanese Beech	LC	Bijinbayashi means beautiful forest.jpg	Q1078985	冷温帯の落葉広葉樹林の代表。白神山地			
+OG-6e68cbd6	植物	樹木	コナラ	コナラ		ブナ目	ブナ科	Quercus serrata		LC	Quercus serrata 03.jpg	Q847209	里山の雑木林の代表。どんぐり			
+OG-1b428e4d	植物	樹木	クヌギ	クヌギ		ブナ目	ブナ科	Quercus acutissima		LC	Quercus acutissima.jpg	Q1034859	樹液に昆虫が集まる。丸いどんぐり			
+OG-b76cb94c	植物	樹木	ミズナラ	ミズナラ		ブナ目	ブナ科	Quercus crispula			Quercus mongolica mongolian oak MN 2007.JPG	Q11342134	冷涼な山地のナラ。ウイスキーの樽			
+OG-c08833c8	植物	樹木	スダジイ	スダジイ		ブナ目	ブナ科	Castanopsis sieboldii			Castanopsis sieboldii2.jpg	Q846994	照葉樹林の代表。実は食べられる			
+OG-6bd23455	植物	樹木	シラカバ	シラカンバ		ブナ目	カバノキ科	Betula platyphylla	White Birch, Japanese White Birch		Birches in a summer meadow - Flickr - northofsweden.jpg	Q1373854	白い樹皮。高原の木			
+OG-938330f6	植物	樹木	クリ	クリ		ブナ目	ブナ科	Castanea crenata	Japanese Chestnut		Japanese Chestnut04.jpg	Q717827	いがの中の実を食べる。縄文時代から利用			
+OG-ce26432d	植物	樹木	トチノキ	トチノキ		ムクロジ目	ムクロジ科	Aesculus turbinata	Japanese horsechestnut	LC	Aesculus turbinata, Barge walk.jpg	Q1132580	実はとち餅に。葉は大きな掌状			
+OG-3e009052	植物	樹木	ホオノキ	ホオノキ		モクレン目	モクレン科	Magnolia obovata	Japanese whitebark magnolia	LC	Magnolia hypoleuca 2.jpg	Q2386378	大きな葉は朴葉みそに			
+OG-c9b796e1	植物	樹木	コブシ	コブシ		モクレン目	モクレン科	Magnolia kobus	kobushi magnolia, kobus magnolia, northern Japanese magnolia	DD	W kobusi5041.jpg	Q942409	早春に白い花。モクレンの仲間			
+OG-dd17903a	植物	樹木	ハクモクレン	ハクモクレン		モクレン目	モクレン科	Magnolia denudata	lilytree	LC	Kouzouji temple.jpg	Q794061	春に大きな白い花が上向きに咲く			
+OG-7c36e3c0	植物	樹木	ハナミズキ	ハナミズキ		ミズキ目	ミズキ科	Cornus florida	flowering dogwood		Benthamidia florida7.jpg	Q887221	北アメリカ原産。桜の返礼に贈られた			
+OG-d49062f9	植物	樹木	ツバキ	ツバキ		ツツジ目	ツバキ科	Camellia japonica	Camellia / Camellia japonica	LC	Camellia japonica BotGardBln271207C.jpg	Q160121	冬〜春に赤い花。種から椿油			
+OG-40d7debd	植物	樹木	サザンカ	サザンカ		ツツジ目	ツバキ科	Camellia sasanqua	sasanqua		Camellia sasanqua SZ83.png	Q2590046	秋〜冬に咲く。花びらが1枚ずつ散る			
+OG-467a91f1	植物	樹木	チャノキ	チャノキ		ツツジ目	ツバキ科	Camellia sinensis	Tea plant		Camellia sinensis - Köhler–s Medizinal-Pflanzen-025.jpg	Q101815	葉を茶にする。ツバキ科			
+OG-66ecb243	植物	樹木	キンモクセイ	キンモクセイ		シソ目	モクセイ科	Osmanthus fragrans	fragrant orange-colored olive		Osmanthus fragrans (orange flowers).jpg	Q11297955	秋に香りの強い橙色の花			
+OG-81911c14	植物	樹木	ジンチョウゲ	ジンチョウゲ	双子葉植物綱	フトモモ目	ジンチョウゲ科	Daphne odora	Winter Daphne		Daphne odora-ja01.jpg	Q1156295	早春に香りの強い花			
+OG-ae822130	植物	樹木	クチナシ	クチナシ		リンドウ目	アカネ科	Gardenia jasminoides	common gardenia	LC	Gardenia jasminoides in Mount Yagi 2008-06-13.jpg	Q1072101	初夏に香りの強い白い花。実は黄色の染料			
+OG-a2e7e97e	植物	樹木	アジサイ	アジサイ		ミズキ目	アジサイ科	Hydrangea macrophylla	bigleaf hydrangea		Hydrangea of Shimoda 下田のあじさい (2630826953).jpg	Q159219	梅雨の花。土の酸性度で色が変わる			
+OG-b3356e16	植物	樹木	ツツジ	ヤマツツジ		ツツジ目	ツツジ科	Rhododendron kaempferi			Rhododendron kaempferi 3.JPG	Q11345163	春に咲く。ツツジ科			
+OG-83d18175	植物	樹木	サツキ	サツキ		ツツジ目	ツツジ科	Rhododendron indicum			R-indicum satsuki blossom.jpg	Q5366359	ツツジより遅れて咲く。盆栽			
+OG-8f740d3e	植物	樹木	フジ	フジ (植物)		マメ目	マメ科	Wisteria floribunda	Japanese wisteria		Wisteria floribunda5.jpg	Q1329209	紫の花房が垂れる。つるは右巻き			
+OG-ea8f2bc3	植物	樹木	ヤマブキ	ヤマブキ		バラ目	バラ科	Kerria japonica	Japanese kerria		Kerria japonica 001 JPN.jpg	Q157401	春に山吹色の花			
+OG-03775382	植物	樹木	ナンテン	ナンテン		キンポウゲ目	メギ科	Nandina domestica	heavenly bamboo		Starr 070621-7407 Nandina domestica.jpg	Q1153858	冬に赤い実。「難を転ずる」			
+OG-de295bde	植物	樹木	サルスベリ	サルスベリ		フトモモ目	ミソハギ科	Lagerstroemia indica	Crape-myrtle		Lagerstroemia indica Blanco1.207-cropped.jpg	Q1148692	夏に長く咲く（百日紅）。幹がつるつる			
+OG-bc7ca50f	植物	樹木	ムクゲ	ムクゲ		アオイ目	アオイ科	Hibiscus syriacus	Rose of Sharon		Hibiscus syriacus 2.jpg	Q157756	夏の花。韓国の国花			
+OG-534559d7	植物	樹木	ヤナギ	シダレヤナギ		キントラノオ目	ヤナギ科	Salix babylonica	Weeping Willow		Yanagi.jpg	Q156307	枝が垂れる。水辺に植える			
+OG-fd515006	植物	樹木	ポプラ	セイヨウハコヤナギ		ヤナギ目	ヤナギ科	Populus nigra	Lombardy Poplar		Populus nigra.Italica.01.jpg	Q147064	細長い樹形。北海道大学の並木			
+OG-87fd638d	植物	樹木	プラタナス	モミジバスズカケノキ		ヤマモガシ目	スズカケノキ科	Platanus	London planetree		London plane flower.jpg	Q161374	街路樹。樹皮がまだらにはがれる			
+OG-ad030d1c	植物	樹木	ユリノキ	ユリノキ		モクレン目	モクレン科	Liriodendron tulipifera	American tulip tree, tuliptree, tulip tree, tulip poplar, yellow poplar, canary whitewood	LC	Liriodendron tulipifera Tulpenbaum Baden 4152.jpg	Q158783	チューリップに似た花。北アメリカ原産			
+OG-d85d4e6e	植物	樹木	メタセコイア	メタセコイア	マツ綱	ヒノキ目	ヒノキ科	Metasequoia glyptostroboides	dawn redwood, dawn cypress, water fir	EN	Dawn redwood inside Bachkovo Monastery 01.jpg	Q156800	化石で先に知られ、のちに中国で生きた木が見つかった			
+OG-8e1f7086	植物	樹木	ソテツ	ソテツ	ソテツ綱	ソテツ目	ソテツ科	Cycas revoluta	sago palm, king sago palm, Japanese sago palm, Japanese fern palm	LC	Starr 080716-9529 Cycas revoluta.jpg	Q161517	裸子植物。暖地の海岸			
+OG-46820bd7	植物	樹木	タケ	モウソウチク		イネ目	イネ科	Phyllostachys edulis	Moso bamboo		W mousoutiku2121.jpg	Q1330347	最大の竹。たけのこを食べる			
+OG-b7c40a3a	植物	樹木	ガジュマル	ガジュマル		バラ目	クワ科	Ficus microcarpa	Chinese Banyan		Ficus microcarpa - La Gomera 01.jpg	Q714180	気根を垂らす。沖縄			
+OG-d3194926	植物	樹木	マングローブ	メヒルギ		キントラノオ目	ヒルギ科	Kandelia obovata			Kandelia obovata mehirugi hana.jpg	Q2641342	熱帯・亜熱帯の河口に生える木の総称。代表の1つ			
+OG-ad10210e	植物	樹木	ココヤシ	ココヤシ		ヤシ目	ヤシ科	Cocos nucifera			1859-Martinique.web.jpg	Q13187	実がココナッツ			
+OG-a4506ce8	植物	樹木	バオバブ	アフリカバオバブ		アオイ目	アオイ科	Adansonia digitata	African Baobab		Baobob tree.jpg	Q158742	太い幹に水をためる。アフリカ			
+OG-7bb85414	植物	樹木	ユーカリ	ユーカリ		フトモモ目	フトモモ科	Eucalyptus			Eucalipto (Eucalyptus sp.) na zona rural de Bagé.jpg	Q45669	オーストラリア原産。コアラの餌			
+OG-0d9ec03b	植物	樹木	セコイア	セコイア	マツ綱	ヒノキ目	ヒノキ科	Sequoia sempervirens	coast redwood, coastal redwood, California redwood, Humboldt redwood, redwood	EN	Sequoia sempervirens Big Basin Redwoods State Park 1.jpg	Q150129	世界一背の高い木（レッドウッド）			
+OG-8e60634b	植物	樹木	オリーブ	オリーブ		シソ目	モクセイ科	Olea europaea	Olive		Olea europaea subsp europaeaOliveTree.jpg	Q37083	実から油を取る。地中海沿岸			
+OG-9a02510c	植物	樹木	ゴムノキ	パラゴムノキ		キントラノオ目	トウダイグサ科	Hevea brasiliensis			Rubber tree plantation.JPG	Q156538	樹液が天然ゴムになる			
+OG-4d2804ce	植物	樹木	カカオ	カカオ		アオイ目	アオイ科	Theobroma cacao	Cacao		Cacao mexico 2008-11-3.jpg	Q42385	種子がチョコレートの原料			
+OG-6ca14b09	植物	樹木	コーヒーノキ	アラビカコーヒーノキ		リンドウ目	アカネ科	Coffea arabica		EN	Coffea arabica01.jpg	Q47685	種子がコーヒー豆			
+OG-3ee66985	植物	草花	タンポポ	セイヨウタンポポ		キク目	キク科	Taraxacum officinale	dandelion		Loewenzahn Taraxacum officinale.jpg	Q131219	ヨーロッパ原産。総苞が反り返る			
+OG-300d3f77	植物	草花	シロツメクサ	シロツメクサ		マメ目	マメ科	Trifolium repens	White clover		シロツメクサ.jpg	Q148675	クローバー。葉はふつう3枚			
+OG-b4dc7d26	植物	草花	ナズナ	ナズナ		アブラナ目	アブラナ科	Capsella bursa-pastoris	shepherd's purse		Capsella bursa-pastoris 03.jpg	Q27264	ぺんぺん草。春の七草			
+OG-63774a82	植物	草花	ハコベ	コハコベ		ナデシコ目	ナデシコ科	Stellaria media	Common chickweed		Kaldari Stellaria media 01.jpg	Q158711	春の七草（はこべら）			
+OG-36ca8249	植物	草花	オオイヌノフグリ	オオイヌノフグリ		シソ目	オオバコ科	Veronica persica	Bird's-Eye		Veronica persica Sturm47.jpg	Q157397	早春に青い小さな花			
+OG-8651f26e	植物	草花	ホトケノザ	ホトケノザ		シソ目	シソ科	Lamium amplexicaule	henbit、common henbit、giraffehead、henbit deadnettle		572 Lamium amplexicaule.jpg	Q159008	春に紫の花。春の七草の「ほとけのざ」は別の草			
+OG-b9f372e4	植物	草花	スミレ	スミレ		キントラノオ目	スミレ科	Viola mandshurica			Viola mandshurica 1-1.jpg	Q5369958	春に濃い紫の花			
+OG-06bc6a06	植物	草花	レンゲソウ	ゲンゲ		マメ目	マメ科	Astragalus sinicus	Chinese milk vetch		ゲンゲ.jpg	Q5368920	緑肥として田に植えた			
+OG-328aebb1	植物	草花	ツクシ	スギナ	トクサ綱	トクサ目	トクサ科	Equisetum arvense	Field Horsetail		スギナ.JPG	Q107592	スギナの胞子茎がつくし。シダ植物			
+OG-b66d1b34	植物	草花	ヨモギ	ヨモギ		キク目	キク科	Artemisia indica	mugwort		Artemisia princeps 2.JPG	Q1076280	草餅ともぐさ			
+OG-4024994b	植物	草花	ドクダミ	ドクダミ		コショウ目	ドクダミ科	Houttuynia cordata	fish mint, fish plant, Vietnamese fish plant, fishwort, chameleon, chameleon plant, heartleaf, heart-leaved houttuynia, heartleaf houttuynia, houttuynia, edible houttuynia, wild houttuynia, white chaplu		Houttuynia cordata Pstrolistka sercowata 2009-07-11 01.jpg	Q164091	独特のにおい。十薬			
+OG-9bb7cf37	植物	草花	オオバコ	オオバコ		シソ目	オオバコ科	Plantago asiatica	Chinese Plantain, Arnoglossa		W oobako4041.jpg	Q1193995	踏まれても強い			
+OG-fe2c7929	植物	草花	ススキ	ススキ		イネ目	イネ科	Miscanthus sinensis			Japanese pampas grass ススキの穂波PB080105.jpg	Q1073621	秋の七草（尾花）。月見			
+OG-cffe5218	植物	草花	エノコログサ	エノコログサ		イネ目	イネ科	Setaria viridis	green bristlegrass		Setaria viridis 15-p.bot-seta.viridi-09.jpg	Q163052	ねこじゃらし			
+OG-fa68b4ef	植物	草花	ヒガンバナ	ヒガンバナ		キジカクシ目	ヒガンバナ科	Lycoris radiata	red spider lily		Lycoris radiata - Kinchakuda 2018 - 1.jpg	Q161828	秋の彼岸に咲く。球根に毒			
+OG-536a3aca	植物	草花	セイタカアワダチソウ	セイタカアワダチソウ		キク目	キク科	Solidago altissima	Tall goldenrod		W seitakaawadatisou4111.jpg	Q254436	北アメリカ原産の外来種。秋に黄色い花			
+OG-a090b7cb	植物	草花	ヨシ	ヨシ		イネ目	イネ科	Phragmites australis	common reed	LC	Illustration Phragmites australis0.jpg	Q28557	水辺の背の高い草。アシ			
+OG-4a8eb0e1	植物	草花	クズ	クズ		マメ目	マメ科	Pueraria lobata	kudzu		Pueraria lobata ja02.jpg	Q15198502	秋の七草。根から葛粉			
+OG-6137378b	植物	草花	キキョウ	キキョウ		キク目	キキョウ科	Platycodon grandiflorus	balloon flower		130803 Tonomine highland Kamikawa Hyogo pref Japan10bs5.jpg	Q805322	秋の七草。星形の青紫の花			
+OG-f80a4496	植物	草花	ナデシコ	カワラナデシコ	双子葉植物綱	ナデシコ目	ナデシコ科	Dianthus superbus			カワラナデシコ Dianthus superbus var. longicalycinus.JPG	Q3497207	秋の七草。花びらが細かく裂ける			
+OG-d034b01e	植物	草花	オミナエシ	オミナエシ		マツムシソウ目	スイカズラ科	Patrinia scabiosifolia			Patrinia scabiosifolia2.jpg	Q851698	秋の七草。黄色い小さな花			
+OG-d7bbf6ac	植物	草花	フジバカマ	フジバカマ		キク目	キク科	Eupatorium japonicum	Thoroughwort		Eupatorium japonicum flower leaf.jpg	Q1030487	秋の七草。アサギマダラが集まる			
+OG-56251c5d	植物	草花	ハギ	ヤマハギ		マメ目	マメ科	Lespedeza bicolor			Lespedeza ja01.jpg	Q232652	秋の七草。マメ科			
+OG-27474252	植物	草花	リンドウ	リンドウ	双子葉植物綱	リンドウ目	リンドウ科	Gentiana scabra	Japanese gentian		W rindou1111.jpg	Q926053	秋に青紫の花			
+OG-5d83ef77	植物	草花	カタクリ	カタクリ		ユリ目	ユリ科	Erythronium japonicum	Katakuri		Erythronium japonicum 2006 005.jpg	Q163120	早春の花。鱗茎から片栗粉を取った			
+OG-5693bc5f	植物	草花	フクジュソウ	フクジュソウ	双子葉植物綱	キンポウゲ目	キンポウゲ科	Adonis ramosa	forked-stem adonis		Adonis ramosa fukujyusou fujiwaradake 2009 3 2.jpg	Q15363077	早春に黄色い花。毒がある			
+OG-5ea8b8b7	植物	草花	ミズバショウ	ミズバショウ		オモダカ目	サトイモ科	Lysichiton camtschatcensis	Asian skunk cabbage		Lysichite blanc à Shiramine (Hakusan) - 08 - 2016-04-25.jpg	Q772647	湿原に白い苞。尾瀬			
+OG-3499e832	植物	草花	ニッコウキスゲ	ゼンテイカ		キジカクシ目	ワスレグサ科	Hemerocallis middendorffii	Daylily		Pcs34560 nikkokisuge.JPG	Q10903906	高原に咲く黄色い花			
+OG-7ba7f075	植物	草花	コマクサ	コマクサ		キンポウゲ目	ケシ科	Dicentra peregrina			Komakusa.jpg	Q1407467	高山植物の女王			
+OG-84d4ee28	植物	草花	エーデルワイス	セイヨウウスユキソウ		キク目	キク科	Leontopodium alpinum			LeontopodiumAlpinum-1.jpg	Q178265	アルプスの高山植物			
+OG-2252d920	植物	草花	スズラン	スズラン		キジカクシ目	キジカクシ科	Convallaria majalis	Lily of the valley		Convallaria majalis - Köhler–s Medizinal-Pflanzen-045.jpg	Q101711	白い鈴形の花。毒がある			
+OG-f7fdb506	植物	草花	ヤマユリ	ヤマユリ		ユリ目	ユリ科	Lilium auratum		NE	Lilium auratum1.jpg	Q134486	日本固有。大きく香りの強い花			
+OG-ce93ed04	植物	草花	アサガオ	アサガオ		ナス目	ヒルガオ科	Ipomoea nil	Japanese morning-glory		Ipomoea nil Akatsukinoumi1.jpg	Q162117	夏の朝に咲く。江戸時代に変化朝顔			
+OG-af6005e6	植物	草花	ヒマワリ	ヒマワリ		キク目	キク科	Helianthus annuus	Sunflower		20180729 1018 słonecznik 4501 DxO.jpg	Q171497	北アメリカ原産。種子から油			
+OG-2d28a6e2	植物	草花	チューリップ	チューリップ		ユリ目	ユリ科	Tulipa			Mount Fuji and Tulips 4.jpg	Q93201	球根。オランダで17世紀に球根バブル			
+OG-49a64713	植物	草花	バラ	バラ		バラ目	バラ科				Mrs. Herbert Stevens May 2008.jpg	Q64140922	園芸品種が非常に多い。香料			
+OG-4d3b3291	植物	草花	キク	キク		キク目	キク科	Chrysanthemum	florists’ daisy		Kiku yellow01.jpg	Q15530181	日本の秋を代表する花。皇室の紋			
+OG-19811c52	植物	草花	カーネーション	カーネーション		ナデシコ目	ナデシコ科	Dianthus caryophyllus	carnation		W carnation4051.jpg	Q158984	母の日の花			
+OG-709eb1a0	植物	草花	コスモス	コスモス		キク目	キク科	Cosmos			Cosmos Kinchakuda 3.JPG	Q476937	メキシコ原産。秋桜			
+OG-c60d646a	植物	草花	パンジー	パンジー		キントラノオ目	スミレ科	Viola	Pansy		Pansy aka.jpg	Q12861234	スミレの園芸種			
+OG-00f09342	植物	草花	スイセン	スイセン		キジカクシ目	ヒガンバナ科	Narcissus tazetta			Narcissus-tazetta-0006a.jpg	Q6965683	早春の花。球根と葉に毒			
+OG-e1c310c2	植物	草花	アヤメ	アヤメ		キジカクシ目	アヤメ科	Iris sanguinea			Iris sanguinea 01.JPG	Q907937	乾いた草地に咲く。花びらの付け根に網目			
+OG-e7ffe9ee	植物	草花	ハナショウブ	ハナショウブ		キジカクシ目	アヤメ科	Iris ensata			Iris ensata cv kumoinogan.jpg	Q21558856	水辺に咲く。花びらの付け根に黄色い筋			
+OG-bff55f4c	植物	草花	カキツバタ	カキツバタ		キジカクシ目	アヤメ科	Iris laevigata			Kakitsubata1.jpg	Q159320	水辺に咲く。花びらの付け根に白い筋			
+OG-ad905be0	植物	草花	ボタン	ボタン (植物)		ユキノシタ目	ボタン科	Paeonia suffruticosa	Peony		Paeonia suffruticosa01 2048.jpg	Q163018	大輪の花。木			
+OG-0fff601d	植物	草花	シャクヤク	シャクヤク		ユキノシタ目	ボタン科	Paeonia lactiflora			Paeonia lactiflora Pink Hawaiian Coral.jpg	Q163076	ボタンに似るが草			
+OG-6a8f9615	植物	草花	ハス	ハス		ヤマモガシ目	ハス科	Nelumbo nucifera	Lotus		GyodaAncientlotus.jpg	Q16528	水面より高く花を上げる。根はれんこん			
+OG-ac7c93d6	植物	草花	スイレン	スイレン属		スイレン目	スイレン科	Nymphaea	water lilies		White Waterlily.jpg	Q146628	水面に花と葉を浮かべる			
+OG-be9072f7	植物	草花	ラベンダー	ラベンダー		シソ目	シソ科	Lavandula			Single lavender flower02.jpg	Q171892	紫の花と香り。富良野			
+OG-762abbef	植物	草花	アブラナ	アブラナ		アブラナ目	アブラナ科	Brassica rapa	Turnip rape, Chinese colza		Brassica rapa ja02.jpg	Q3337246	菜の花。種子から菜種油			
+OG-3670013e	植物	草花	ラフレシア	ラフレシア・アルノルディイ		キントラノオ目	ラフレシア科	Rafflesia arnoldii			Rafflesia sumatra.jpg	Q161888	世界最大の花。寄生植物			
+OG-a22def06	植物	草花	ショクダイオオコンニャク	ショクダイオオコンニャク		オモダカ目	サトイモ科	Amorphophallus titanum	Titan arum	EN	Bunga Bangkai ( Amorphophallus Titanum ).jpg	Q431224	世界最大級の花序。強い悪臭			
+OG-f863f073	植物	草花	ハエトリグサ	ハエトリグサ	双子葉植物綱	ナデシコ目	モウセンゴケ科	Dionaea muscipula	Venus Flytrap		ハエトリソウ"Dingleys Giant".JPG	Q155825	葉を閉じて虫を捕る食虫植物			
+OG-6f35c2c9	植物	草花	ウツボカズラ	ウツボカズラ		ナデシコ目	ウツボカズラ科	Nepenthes rafflesiana			Johorraff1.jpg	Q138821	袋に虫を落とす食虫植物			
+OG-68fd3d24	植物	草花	オジギソウ	オジギソウ		マメ目	マメ科	Mimosa pudica	sensitive plant		Mimosa pudica HabitusLeavesInflorescences BotGardBln0906a.jpg	Q148532	触ると葉を閉じる			
+OG-179ac0b1	植物	草花	サボテン	ベンケイチュウ		ナデシコ目	サボテン科	Carnegiea gigantea	Saguaro	LC	Carnegiea gigantea in Saguaro National Park near Tucson, Arizona during November (58).jpg	Q275573	アメリカ大陸の乾燥地。弁慶柱は西部劇のサボテン			
+OG-befc9437	植物	草花	アロエ	アロエ		キジカクシ目	ワスレグサ科	Aloe	Aloe		Aloe arborescens Compton.JPG	Q127134	多肉植物。民間薬			
+OG-7caba362	植物	草花	トリカブト	トリカブト		キンポウゲ目	キンポウゲ科	Aconitum	monkshood		Torikabuto 01.jpg	Q155904	根に猛毒。漢方では附子			
+OG-e1aa22db	植物	草花	ケシ	ケシ		キンポウゲ目	ケシ科	Papaver somniferum	Opium poppy		Papaver somniferum - Köhler–s Medizinal-Pflanzen-102.jpg	Q131584	未熟な実からアヘン			
+OG-247757a8	植物	草花	アサ	アサ		バラ目	アサ科	Cannabis	Cannabis		Cannabis sativa - Köhler–s Medizinal-Pflanzen-026.jpg	Q26726	繊維と種子を利用。大麻			
+OG-946f8ba5	植物	作物	イネ	イネ		イネ目	イネ科	Oryza sativa			US long grain rice.jpg	Q161426	米。世界三大穀物			
+OG-b1671500	植物	作物	コムギ	コムギ		イネ目	イネ科	Triticum	Wheat		Koeh-274.jpg	Q15645384	パン、めん。世界三大穀物			
+OG-74c8bb92	植物	作物	トウモロコシ	トウモロコシ		イネ目	イネ科	Zea mays			VegCorn.jpg	Q11575	アメリカ大陸原産。世界三大穀物			
+OG-a247c527	植物	作物	オオムギ	オオムギ		イネ目	イネ科	Hordeum vulgare			Korea-Barley-01.jpg	Q11577	ビール、麦茶、みそ			
+OG-7e3919a5	植物	作物	ソバ	ソバ		ナデシコ目	タデ科	Fagopyrum esculentum	buckwheat		Fagopyrum esculentum0.jpg	Q132734	タデ科。やせた土地でも育つ			
+OG-43aea047	植物	作物	ダイズ	ダイズ		マメ目	マメ科	Glycine max			W daizu4111.jpg	Q11006	とうふ、みそ、しょうゆ。根粒菌と共生			
+OG-ba2f35b0	植物	作物	アズキ	アズキ		マメ目	マメ科	Vigna angularis	azuki bean		W azuki1091.jpg	Q380279	あんこ、赤飯			
+OG-635a3b73	植物	作物	ラッカセイ	ラッカセイ		マメ目	マメ科	Arachis hypogaea	peanut		Koeh-163.jpg	Q37383	花のあと地中にもぐって実がなる			
+OG-32e16c5f	植物	作物	ジャガイモ	ジャガイモ		ナス目	ナス科	Solanum tuberosum	potato		Potatoes.jpg	Q10998	アンデス原産。食べるのは地下茎。芽にソラニン			
+OG-3c266d7d	植物	作物	サツマイモ	サツマイモ		ナス目	ヒルガオ科	Ipomoea batatas	Sweet potato		Ipomoea batatas.jpg	Q37937	中南米原産。食べるのは根			
+OG-047213c8	植物	作物	サトイモ	サトイモ		オモダカ目	サトイモ科	Colocasia esculenta	Taro		Colocasia esculenta in Gwangju Korea.JPG	Q227997	東南アジア原産。親いもに子いもが付く			
+OG-5233f40b	植物	作物	キャッサバ	キャッサバ		キントラノオ目	トウダイグサ科	Manihot esculenta	Cassava		Koeh-090.jpg	Q83124	根からタピオカ			
+OG-68c44130	植物	作物	サトウキビ	サトウキビ		イネ目	イネ科	Saccharum officinarum	Sugarcane		Saccharum officinarum - Köhler–s Medizinal-Pflanzen-125.jpg	Q3391243	茎から砂糖			
+OG-e3709054	植物	作物	テンサイ	テンサイ		ナデシコ目	ヒユ科	Beta vulgaris	Sugar beet		Zuckerrübe.jpg	Q151964	根から砂糖。北海道			
+OG-f1fe55f1	植物	作物	ワタ	ワタ属		アオイ目	アオイ科	Gossypium			Feld mit reifer Baumwolle.jpeg	Q719312	種子の毛が木綿			
+OG-88f91799	植物	作物	トマト	トマト		ナス目	ナス科	Solanum lycopersicum			Tomatoes-on-the-bush.jpg	Q23501	ナス科。アンデス原産			
+OG-6dc654b6	植物	作物	ナス	ナス		ナス目	ナス科	Solanum melongena	aubergine（英）		Aubergine.jpg	Q7540	インド原産			
+OG-f46951f3	植物	作物	ピーマン	トウガラシ		ナス目	ナス科	Capsicum annuum	chile pepper		Capsicum annuum - Köhler–s Medizinal-Pflanzen-027.jpg	Q1380	トウガラシの辛みの無い品種			
+OG-fe3a058d	植物	作物	キュウリ	キュウリ		ウリ目	ウリ科	Cucumis sativus	Cucumber		ARS cucumber.jpg	Q23425	ウリ科。インド原産			
+OG-bc0e030f	植物	作物	カボチャ	カボチャ		ウリ目	ウリ科		Pumpkin		Cucurbita 2011 G1 Large.jpg	Q165308	ウリ科。アメリカ大陸原産			
+OG-5eaedaa2	植物	作物	スイカ	スイカ		ウリ目	ウリ科	Citrullus lanatus	Water melon		Citrullus lanatus5SHSU.jpg	Q17507129	ウリ科。アフリカ原産			
+OG-503168f2	植物	作物	ダイコン	ダイコン		アブラナ目	アブラナ科	Raphanus sativus	Daikon		Daikon.Japan.jpg	Q7224565	アブラナ科。春の七草（すずしろ）			
+OG-6395eac3	植物	作物	カブ	カブ		アブラナ目	アブラナ科	Brassica rapa	Turnip		Kabu.Japan.JPG	Q3916957	アブラナ科。春の七草（すずな）			
+OG-0639aa3c	植物	作物	キャベツ	キャベツ		アブラナ目	アブラナ科	Brassica oleracea	Cabbage		Cabbage.jpg	Q35051	アブラナ科。ブロッコリーやケールと同じ種			
+OG-cc157af4	植物	作物	ハクサイ	ハクサイ		アブラナ目	アブラナ科	Brassica rapa	Chinese cabbage		Starr 070730-7855 Brassica rapa.jpg	Q13360268	アブラナ科。中国原産			
+OG-16bc0c18	植物	作物	ホウレンソウ	ホウレンソウ		ナデシコ目	ヒユ科	Spinacia oleracea	Spinach		Spinach produce-1.jpg	Q81464	ヒユ科。雌雄異株			
+OG-c1244cbf	植物	作物	レタス	レタス		キク目	キク科	Lactuca sativa	Lettuce		Lettuce iceberg variety.jpeg	Q83193	キク科			
+OG-b1007150	植物	作物	ニンジン	ニンジン		セリ目	セリ科	Daucus carota	carrot		Mrkva.JPG	Q81	セリ科			
+OG-1a554963	植物	作物	ゴボウ	ゴボウ		キク目	キク科	Arctium lappa	edible burdock		W gobou4031.jpg	Q26932	キク科。根を食べるのは主に日本			
+OG-1080ec40	植物	作物	タマネギ	タマネギ		キジカクシ目	ヒガンバナ科	Allium cepa	Onion		Onions.jpg	Q23485	食べるのは鱗茎（葉）			
+OG-412450f5	植物	作物	ネギ	ネギ		キジカクシ目	ヒガンバナ科	Allium fistulosum	Welsh onion		Scallion Negi.jpg	Q27938	ヒガンバナ科			
+OG-da302bc0	植物	作物	ニンニク	ニンニク		キジカクシ目	ヒガンバナ科	Allium sativum	Garlic		Allium sativum Woodwill 1793.jpg	Q23400	鱗茎を食べる			
+OG-d55980a1	植物	作物	ショウガ	ショウガ		ショウガ目	ショウガ科	Zingiber officinale	Ginger		Koeh-146-no text.jpg	Q35625	根茎を食べる			
+OG-cdbd66fa	植物	作物	ワサビ	ワサビ		アブラナ目	アブラナ科	Eutrema japonicum	Wasabi		Azumino Wasabi fields.jpg	Q49855	日本原産。清流で育てる			
+OG-c4122062	植物	作物	セリ	セリ		セリ目	セリ科	Oenanthe javanica	Water dropwort		Oenanthe javanica iNat-153293280-4.jpg	Q905974	春の七草			
+OG-07903913	植物	作物	シソ	シソ		シソ目	シソ科	Perilla frutescens			Red Shiso - Perilla frutescens var. crispa f. purpurea.jpg	Q15750255	大葉			
+OG-d5e27e0e	植物	作物	オクラ	オクラ		アオイ目	アオイ科	Abelmoschus esculentus	okra		Bucket of raw okra pods.jpg	Q80531	アオイ科。アフリカ原産			
+OG-1135db83	植物	作物	イチゴ	イチゴ		バラ目	バラ科	Fragaria	Garden strawberry		Strawberries.JPG	Q13158	食べる部分は花托。粒が果実			
+OG-8d395f10	植物	作物	リンゴ	リンゴ		バラ目	バラ科	Malus domestica	apple, orchard apple		Red Apple.jpg	Q89	バラ科			
+OG-c583e4e1	植物	作物	ナシ	ナシ		バラ目	バラ科	Pyrus pyrifolia	Nashi Pear		Pear-tree,katori-city,japan.JPG	Q56886361	日本のナシ（和梨）			
+OG-ea87c974	植物	作物	カキ	カキノキ		ツツジ目	カキノキ科	Diospyros kaki	Kaki Persimmon		Kaki.JPG	Q158482	東アジア原産。学名にも kaki			
+OG-f08704b5	植物	作物	ウンシュウミカン	ウンシュウミカン		ムクロジ目	ミカン科	Citrus unshiu			Citrus unshiu 20101127 c.jpg	Q875262	日本のミカンの代表			
+OG-6abd545a	植物	作物	ユズ	ユズ		ムクロジ目	ミカン科	Citrus junos	Yuzu		Yuzu oranges (6459456959).jpg	Q867776	香りのよい柑橘。冬至のゆず湯			
+OG-c26fc8c7	植物	作物	レモン	レモン		ムクロジ目	ミカン科	Citrus limon	lemon		Citrus x limon - Köhler–s Medizinal-Pflanzen-041.jpg	Q500	酸味の強い柑橘			
+OG-29abc84d	植物	作物	ブドウ	ブドウ		ブドウ目	ブドウ科	Vitis			Autumn Royal grapes.jpg	Q10978	ワインの原料			
+OG-402f18b7	植物	作物	ビワ	ビワ		バラ目	バラ科	Rhaphiolepis bibas	(Japanese) Loquat		Eriobotrya japonica C.jpg	Q41505	初夏に橙色の実			
+OG-ae777475	植物	作物	キウイフルーツ	キウイフルーツ							Kiwi (Actinidia chinensis) 1 Luc Viatour.jpg	Q13194	中国原産。ニュージーランドで改良			
+OG-5a57ba84	植物	作物	バナナ	バナナ		ショウガ目	バショウ科		Banana		Luxor, Banana Island, Banana Tree, Egypt, Oct 2004.jpg	Q503	ふつう種が無く、株分けで増やす			
+OG-03697fab	植物	作物	パイナップル	パイナップル		イネ目	パイナップル科	Ananas comosus	Pineapple		Ananas pflanze.jpg	Q1493	南アメリカ原産			
+OG-92c847fe	植物	作物	マンゴー	マンゴー	双子葉植物綱	ムクロジ目	ウルシ科	Mangifera indica	Mango	DD	Mango and cross section edit.jpg	Q169	ウルシ科			
+OG-dc0a069d	植物	作物	アボカド	アボカド		クスノキ目	クスノキ科	Persea americana	avocado, alligator pear		Avocado Hass - single and halved.jpg	Q37153	「森のバター」			
+OG-bb687a1d	植物	作物	ヘチマ	ヘチマ	双子葉植物綱	ウリ目	ウリ科	Luffa aegyptiaca	Luffa, Loofah, Loofa		Luffa aegyptica.jpg	Q2308434	たわし、化粧水			
+OG-c5bf3395	植物	作物	ヒョウタン	ヒョウタン		ウリ目	ウリ科	Lagenaria siceraria	Gourd		Courge encore verte.jpg	Q1277255	容器にする			
+OG-97048655	植物	作物	コショウ	コショウ		コショウ目	コショウ科	Piper nigrum	pepper		Piper nigrum 04236.jpg	Q43084	香辛料の王			
+OG-d90c650c	植物	作物	バニラ	バニラ		キジカクシ目	ラン科	Vanilla planifolia	vanilla	EN	Vanilla planifolia 1.jpg	Q7224923	ラン科。さやを香料に			
+OG-48ac92ab	植物	作物	コンニャク	コンニャク		オモダカ目	サトイモ科	Amorphophallus konjac			Amorphophallus konjac CBM.png	Q674443	球茎からこんにゃく			
+OG-d2b16b2e	植物	作物	イグサ	イグサ		イネ目	イグサ科	Juncus decipiens	rush		Juncus effuses.jpg	Q161677	畳表			
+OG-683c9895	植物	作物	アイ	アイ (植物)		タデ目	タデ科	Persicaria tinctoria	indigo plant		2016 1010 1119 dsc07615.jpg	Q11833922	葉から藍色の染料			
+OG-0e88970b	植物	作物	ベニバナ	ベニバナ		キク目	キク科	Carthamus tinctorius	Safflower		Safflower.jpg	Q156625	花から紅。種子から油			
+OG-2370291c	植物	作物	ホップ	ホップ	双子葉植物綱	イラクサ目	アサ科	Humulus lupulus	hop		Hopfen3.jpg	Q104212	ビールの苦みと香り			
+OG-ef1ab852	植物	シダ・コケ・藻類	ワラビ	ワラビ	シダ綱	シダ目	コバノイシカグマ科	Pteridium aquilinum	Japanese bracken fern		Adelaarsvaren plant Pteridium aquilinum.jpg	Q42711143	山菜。あく抜きが必要			
+OG-b0a92e25	植物	シダ・コケ・藻類	ゼンマイ	ゼンマイ	シダ綱	ゼンマイ目	ゼンマイ科	Osmunda japonica			Osmunda japonica zenmai01.jpg	Q23363	山菜。若芽が渦巻き			
+OG-4a3f720c	植物	シダ・コケ・藻類	ヘゴ	ヘゴ	シダ綱	ヘゴ目	ヘゴ科	Cyathea spinulosa	large spiny tree fern		Cyathea spinulosa.jpg	Q11113609	木のようになるシダ			
+OG-dc6edf44	植物	シダ・コケ・藻類	ゼニゴケ	ゼニゴケ	ゼニゴケ綱	ゼニゴケ目	ゼニゴケ科	Marchantia polymorpha	Common liverwort		MarchantiaPolymorpha.jpg	Q992846	苔類。雌株に傘のような器官			
+OG-c4282796	植物	シダ・コケ・藻類	スギゴケ	スギゴケ	スギゴケ綱	スギゴケ目	スギゴケ科	Polytrichum juniperinum			Polytrichum juniperinum.jpg	Q140352	蘚類。庭園の苔			
+OG-fc4f6444	植物	シダ・コケ・藻類	ミズゴケ	ミズゴケ属	ミズゴケ綱	ミズゴケ目	ミズゴケ科	Sphagnum			SphagnumFallax.jpg	Q30019	湿原で泥炭を作る			
+OG-6bb641b8	植物	シダ・コケ・藻類	マコンブ	マコンブ	褐藻綱	コンブ目	コンブ科	Saccharina japonica			FMIB 41730 Laminaria japonica.jpeg	Q11260230	だしを取る。北海道			
+OG-8f52d578	植物	シダ・コケ・藻類	ワカメ	ワカメ	褐藻綱	コンブ目	チガイソ科	Undaria pinnatifida	sea mustard, precious sea grass, wakame		CSIRO ScienceImage 904 Undaria pinnatifida Japanese kelp.jpg	Q864682	みそ汁の海藻。褐藻			
+OG-9919af68	植物	シダ・コケ・藻類	ヒジキ	ヒジキ	褐藻綱	ヒバマタ目	ホンダワラ科	Sargassum fusiforme			Icones of Japanese algae (Pl. CXXVIII) (8006311177).jpg	Q1204264	褐藻			
+OG-bd2cd388	植物	シダ・コケ・藻類	アマノリ	スサビノリ	ウシケノリ綱	ウシケノリ目	ウシケノリ科	Pyropia	nori, open sea nori		Neopyropia yezoensis.jpg	Q5785013	のり。紅藻			
+OG-abed70c3	植物	シダ・コケ・藻類	テングサ	テングサ	紅藻綱	テングサ目	テングサ科	Gelidiaceae			Tengusa work.jpg	Q1042529	ところてん、寒天。紅藻			
+OG-a1e6ebfe	植物	シダ・コケ・藻類	アオサ	アオサ	アオサ藻綱	アオサ目	アオサ科	Ulva	sea lettuce, green laver		Marée verte - Ulva Armoricana - en nord Finistère - 005.JPG	Q1109330	緑藻			
+OG-dcc9c3c7	植物	シダ・コケ・藻類	マリモ	マリモ	アオサ藻綱	シオグサ目	アオミソウ科	Aegagropila brownii	Marimo, lake ball, Cladophora ball moss ball		Marimo lake akann.jpg	Q149096	球になる緑藻。阿寒湖。特別天然記念物			
+OG-9dd74664	植物	シダ・コケ・藻類	アオミドロ	アオミドロ	ホシミドロ綱	アオミドロ目	アオミドロ科	Spirogyra	water silk		The freshwater alga Spirogyra.jpg	Q148710	池の糸状の緑藻。らせんの葉緑体			
+OG-8f351570	植物	シダ・コケ・藻類	ミカヅキモ	ミカヅキモ	ホシミドロ綱	チリモ目	ミカヅキモ科	Closterium			Одноклеточная водоросль Closterium.jpg	Q141751	三日月形の単細胞の緑藻			
+OG-eb89b128	植物	シダ・コケ・藻類	ボルボックス	ボルボックス	緑藻綱	ボルボックス目	ボルボックス科	Volvox			Alga volvox.png	Q310495	細胞が集まって球になる緑藻			
+OG-7ee755e4	植物	シダ・コケ・藻類	クロレラ	クロレラ	トレボウクシア藻綱	クロレラ目	クロレラ科	Chlorella			Chlorella vulgaris NIES2170.jpg	Q133017	単細胞の緑藻			
+OG-c8cdd124	植物	シダ・コケ・藻類	ミドリムシ	ミドリムシ	ユーグレナ藻綱	ユーグレナ目（ミドリムシ目）		Euglena			Euglena - 400x (8999902391).jpg	Q236001	ユーグレナ。光合成もし、鞭毛で動く			
+OG-59fcfe63	植物	きのこ	シイタケ	シイタケ	ハラタケ綱	ハラタケ目	ツキヨタケ科	Lentinula edodes	Shiitake		Shiitakegrowing.jpg	Q320999	日本で最も身近な食用きのこ			
+OG-c4e199b2	植物	きのこ	マツタケ	マツタケ	ハラタケ綱	ハラタケ目	キシメジ科	Tricholoma matsutake	Matsutake	VU	Matsutake.jpg	Q509308	アカマツの根と共生。人工栽培ができない			
+OG-12ae63f7	植物	きのこ	エノキタケ	エノキタケ	ハラタケ綱	ハラタケ目	タマバリタケ科	Flammulina velutipes			Flammulina velutipes.JPG	Q372893	野生のものは茶色			
+OG-7e062a61	植物	きのこ	ブナシメジ	ブナシメジ	ハラタケ綱	ハラタケ目	シメジ科	Hypsizygus tessulatus	buna shimeji		Hypsizygus marmoreus.jpg	Q10530825	「シメジ」として売られる			
+OG-4c8019ae	植物	きのこ	マイタケ	マイタケ	ハラタケ綱	タマチョレイタケ目	マイタケ科	Grifola frondosa	Hen-of-the-Woods		Eikhaas.JPG	Q1165686	見つけると舞うほどうれしい			
+OG-2ceb4813	植物	きのこ	ナメコ	ナメコ	ハラタケ綱	ハラタケ目	モエギタケ科	Pholiota microspora	butterscotch mushroom		Pholiota microspora 2.JPG	Q108183340	ぬめりがある			
+OG-acbc6443	植物	きのこ	エリンギ	エリンギ		ハラタケ目	ヒラタケ科	Pleurotus eryngii	king trumpet mushroom		Pleurotus eryngii.jpg	Q901105	日本には自生しない			
+OG-76dbc35d	植物	きのこ	マッシュルーム	マッシュルーム	ハラタケ綱	ハラタケ目	ハラタケ科	Agaricus bisporus	White mushroom		マッシュルーム.jpg	Q227690	世界で最も多く栽培されるきのこ			
+OG-0c61ed08	植物	きのこ	キクラゲ	キクラゲ	ハラタケ綱	キクラゲ目	キクラゲ科	Auricularia auricula-judae	Jew's Ear Fungus		キクラゲ.JPG	Q107506789	ゼリー質。中華料理			
+OG-abcd88b6	植物	きのこ	トリュフ	セイヨウショウロ	チャワンタケ綱	チャワンタケ目	セイヨウショウロ科	Tuber			Truffe noire du Périgord.jpg	Q7850807	地中にできる。世界三大珍味			
+OG-a142a3a9	植物	きのこ	ベニテングタケ	ベニテングタケ	ハラタケ綱	ハラタケ目	テングタケ科	Amanita muscaria	Fly Agaric		2006-10-25 Amanita muscaria crop.jpg	Q131227	赤に白いいぼの毒きのこ			
+OG-9ca860b6	植物	きのこ	ドクツルタケ	ドクツルタケ	ハラタケ綱	ハラタケ目	テングタケ科	Amanita virosa	(European) Destroying Angel 、Death Angel		Amanita virosa a1 (7).JPG	Q472817	白い猛毒きのこ。「殺しの天使」			
+OG-02a33fe4	植物	きのこ	ツキヨタケ	ツキヨタケ	ハラタケ綱	ハラタケ目	ツキヨタケ科	Omphalotus japonicus	Moonlight Mushroom		Omphalotus guepiniformis Berk Neda 01.jpg	Q7090731	光る毒きのこ。日本で中毒が最も多い			
+OG-c07af00d	植物	きのこ	カエンタケ	カエンタケ	フンタマカビ綱	ニクザキン目	ニクザキン科	Trichoderma cornu-damae	Poison fire coral		Podostroma cornu-damae.jpg	Q864070	赤い猛毒きのこ。触るだけでも危険			
+OG-fb8491ec	植物	きのこ	サルノコシカケ	コフキサルノコシカケ	ハラタケ綱	タマチョレイタケ目	マンネンタケ科	Ganoderma applanatum			Ganoderma applanatum01.jpg	Q774576	木の幹に棚のように付く			
+OG-e81094c7	植物	きのこ	コウジカビ	ニホンコウジカビ	ユーロチウム菌綱	ユーロチウム目	マユハキタケ科	Aspergillus oryzae			Aspergillus oryzae (麹).jpg	Q22662068	みそ・しょうゆ・酒を作る。日本の「国菌」			
+OG-0b088745	植物	きのこ	アオカビ	アオカビ	ユーロチウム菌綱	ユーロチウム目	マユハキタケ科	Penicillium			Penicillium.jpg	Q843136	ペニシリン。チーズにも			
+OG-a9f3b863	植物	きのこ	酵母	出芽酵母	半子嚢菌綱	サッカロミケス目	サッカロミケス科	Saccharomyces cerevisiae	en:Budding yeast		Saccharomyces cerevisiae x400.jpg	Q719725	パン、酒の発酵			

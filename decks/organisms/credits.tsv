@@ -1,0 +1,599 @@
+# 画像の出どころ（自動で書かれる。手で直さない）。
+# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
+file	commons_title	author	license	license_url	source_url
+og_OG-00692e1f.jpg	Gekko japonicus.JPG	おむこさん志望	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Gekko_japonicus.JPG
+og_OG-0091b451.jpg	Goldfishs.jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Goldfishs.jpg
+og_OG-00f09342.jpg	Narcissus-tazetta-0006a.jpg	Zachi Evenor	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Narcissus-tazetta-0006a.jpg
+og_OG-01d73f09.jpg	Pelodiscus.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Pelodiscus.jpg
+og_OG-02a33fe4.jpg	Omphalotus guepiniformis Berk Neda 01.jpg	あおもりくま（aomorikuma）	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Omphalotus_guepiniformis_Berk_Neda_01.jpg
+og_OG-03358732.jpg	Green Turtle (Chelonia mydas) (8504162944).jpg	Bernard DUPONT from FRANCE	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Green_Turtle_(Chelonia_mydas)_(8504162944).jpg
+og_OG-03697fab.jpg	Ananas pflanze.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Ananas_pflanze.jpg
+og_OG-03775382.jpg	Starr 070621-7407 Nandina domestica.jpg	Forest & Kim Starr	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Starr_070621-7407_Nandina_domestica.jpg
+og_OG-0395f4c5.jpg	Chamaecyparis obtusa 01.jpg	Σ64	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Chamaecyparis_obtusa_01.jpg
+og_OG-03d79195.gif	Kapel u0.gif		Public domain		https://commons.wikimedia.org/wiki/File:Kapel_u0.gif
+og_OG-040b30c6.jpg	Tree frog2.jpg	池田正樹 (talk)masaki ikeda	Public domain		https://commons.wikimedia.org/wiki/File:Tree_frog2.jpg
+og_OG-040c8864.jpg	Japanese Firefly ヘイケボタル Luciola lateralis.jpg	yellow_bird_woodstock さん https://www.flickr.com/photos/yellow_bird_woodstock/	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Japanese_Firefly_%E3%83%98%E3%82%A4%E3%82%B1%E3%83%9C%E3%82%BF%E3%83%AB_Luciola_lateralis.jpg
+og_OG-047213c8.jpg	Colocasia esculenta in Gwangju Korea.JPG	Dalgial	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Colocasia_esculenta_in_Gwangju_Korea.JPG
+og_OG-049c97d0.jpg	Prunus mume.JPG	Kakidai	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Prunus_mume.JPG
+og_OG-062d8bfb.jpg	Tufted Puffin (Fratercula cirrhata) - Flickr - Gregory "Slobirdr" Smith.jpg	Gregory "Slobirdr" Smith	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Tufted_Puffin_(Fratercula_cirrhata)_-_Flickr_-_Gregory_%22Slobirdr%22_Smith.jpg
+og_OG-0639aa3c.jpg	Cabbage.jpg	Bill Tarpenning	Public domain		https://commons.wikimedia.org/wiki/File:Cabbage.jpg
+og_OG-06bc6a06.jpg	ゲンゲ.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:%E3%82%B2%E3%83%B3%E3%82%B2.jpg
+og_OG-0722dee6.jpg	Winter im Wildpark Bad Mergentheim, Elch.jpg	Holger Uwe Schmitt	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Winter_im_Wildpark_Bad_Mergentheim,_Elch.jpg
+og_OG-07903913.jpg	Red Shiso - Perilla frutescens var. crispa f. purpurea.jpg	Namazu-tron	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Red_Shiso_-_Perilla_frutescens_var._crispa_f._purpurea.jpg
+og_OG-07b7eac1.jpg	mola mola.jpg	U.S. National Oceanic and Atmospheric Administration	Public domain		https://commons.wikimedia.org/wiki/File:Mola_mola.jpg
+og_OG-0853e54a.jpg	Salmon (breeding color).jpg	No machine-readable author provided. Vineyard assumed (based on copyright claims).	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Salmon_(breeding_color).jpg
+og_OG-09bb073a.jpg	Cheilopogon melanurusPCCA20070623-3956B.jpg	Patrick Coin (Patrick Coin)	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Cheilopogon_melanurusPCCA20070623-3956B.jpg
+og_OG-0ae444c4.jpg	Blauwe Reiger.jpg	Dick Mudde	Public domain		https://commons.wikimedia.org/wiki/File:Blauwe_Reiger.jpg
+og_OG-0b088745.jpg	Penicillium.jpg	Y_tambe	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Penicillium.jpg
+og_OG-0be59826.jpg	Humboldt Penguin RWD2.jpg	DickDaniels (http://carolinabirds.org/)	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Humboldt_Penguin_RWD2.jpg
+og_OG-0c61ed08.jpg	キクラゲ.JPG	Akira.Sasaki	Public domain		https://commons.wikimedia.org/wiki/File:%E3%82%AD%E3%82%AF%E3%83%A9%E3%82%B2.JPG
+og_OG-0c752cc2.jpg	Skylark 2, Lake District, England - June 2009.jpg	User:Diliff	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Skylark_2,_Lake_District,_England_-_June_2009.jpg
+og_OG-0d9ec03b.jpg	Sequoia sempervirens Big Basin Redwoods State Park 1.jpg	Brian Gratwicke from DC, USA	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Sequoia_sempervirens_Big_Basin_Redwoods_State_Park_1.jpg
+og_OG-0e88970b.jpg	Safflower.jpg		Copyrighted free use		https://commons.wikimedia.org/wiki/File:Safflower.jpg
+og_OG-0ef9e897.jpg	Wahlberg's Eagle 2364818940.jpg	Chris Eason	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Black_Kite_2364818940.jpg
+og_OG-0f16b0cf.jpg	Vombatus ursinus -Maria Island National Park.jpg	JJ Harrison (jjharrison89@facebook.com)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Vombatus_ursinus_-Maria_Island_National_Park.jpg
+og_OG-0f646637.jpg	Spotted Seal mombestu2.jpg	コムケ	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Spotted_Seal_mombestu2.jpg
+og_OG-0f999ce1.jpg	Ocellaris clownfish.JPG	Metatron	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Ocellaris_clownfish.JPG
+og_OG-0fb73788.jpg	Aquila chrysaetos Flickr.jpg	Rocky	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Aquila_chrysaetos_Flickr.jpg
+og_OG-0fff601d.jpg	Paeonia lactiflora Pink Hawaiian Coral.jpg	User:Charvex	Public domain		https://commons.wikimedia.org/wiki/File:Paeonia_lactiflora_Pink_Hawaiian_Coral.jpg
+og_OG-1080ec40.jpg	Onions.jpg		GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Onions.jpg
+og_OG-1135db83.jpg	Strawberries.JPG		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Strawberries.JPG
+og_OG-119fd921.jpg	Mandschurenkranich.jpg		CC BY-SA 2.0 de	https://creativecommons.org/licenses/by-sa/2.0/de/deed.en	https://commons.wikimedia.org/wiki/File:Mandschurenkranich.jpg
+og_OG-12ae63f7.jpg	Flammulina velutipes.JPG	Archenzo	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Flammulina_velutipes.JPG
+og_OG-134ef1a3.jpg	Carrion crow 20090612.jpg	Aomorikuma（あおもりくま）	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Carrion_crow_20090612.jpg
+og_OG-1368f5a7.jpg	Marine Iguana, Fernandina, Punta Espinosa.jpg	putneymark	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Marine_Iguana,_Fernandina,_Punta_Espinosa.jpg
+og_OG-144d73e9.jpg	Meles meles anakuma at Inokashira Park Zoo.jpg	Nzrst1jx	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Meles_meles_anakuma_at_Inokashira_Park_Zoo.jpg
+og_OG-14bfd9a8.jpg	三保の松原, Miho no matsubara - panoramio.jpg	xe zna	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BF%9D%E3%81%AE%E6%9D%BE%E5%8E%9F,_Miho_no_matsubara_-_panoramio.jpg
+og_OG-14fc8eb2.jpg	Takydromus tachydromoides (long tail).JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Takydromus_tachydromoides_(long_tail).JPG
+og_OG-153640b8.jpg	Anoplophora malasiaca.jpg	No machine-readable author provided. Iwatebud assumed (based on copyright claims).	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Anoplophora_malasiaca.jpg
+og_OG-16bc0c18.jpg	Spinach produce-1.jpg	Quadell	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Spinach_produce-1.jpg
+og_OG-16bd504b.jpg	Pinus densiflora Towada.jpg	Joka2000 at Flickr	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Pinus_densiflora_Towada.jpg
+og_OG-179ac0b1.jpg	Carnegiea gigantea in Saguaro National Park near Tucson, Arizona during November (58).jpg	WClarke	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Carnegiea_gigantea_in_Saguaro_National_Park_near_Tucson,_Arizona_during_November_(58).jpg
+og_OG-17aaa98b.jpg	Singschwan.jpg	Andreas Trepte	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Singschwan.jpg
+og_OG-17dd084f.jpg	Dendrobates pumilio.jpg	No machine-readable author provided. Pstevendactylus~commonswiki assumed (based on copyright claims).	Public domain		https://commons.wikimedia.org/wiki/File:Dendrobates_pumilio.jpg
+og_OG-193dc47b.jpg	Noaa-walrus22.jpg	Captain Budd Christman, NOAA Corps	Public domain		https://commons.wikimedia.org/wiki/File:Noaa-walrus22.jpg
+og_OG-196400fa.jpg	Trout.jpg	Jonathunder	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Trout.jpg
+og_OG-19811c52.jpg	W carnation4051.jpg	草花写真館	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_carnation4051.jpg
+og_OG-1a3ca1bc.jpg	Cynops pyrrhogaster 03.jpg	Σ64	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Cynops_pyrrhogaster_03.jpg
+og_OG-1a554963.jpg	W gobou4031.jpg	The original uploader was たね at Japanese Wikipedia.	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_gobou4031.jpg
+og_OG-1b428e4d.jpg	Quercus acutissima.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Quercus_acutissima.jpg
+og_OG-1b4d1a07.jpg	Habu-pitviper.jpg	No specific photographer credit	Public domain		https://commons.wikimedia.org/wiki/File:Habu-pitviper.jpg
+og_OG-1b63d6ec.png	Scomber japonicus.png	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Scomber_japonicus.png
+og_OG-1bb726f8.jpg	Alopex lagopus, Asahikawa Asahiyama Zoological Park.jpg	欅 (Keyaki)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Alopex_lagopus,_Asahikawa_Asahiyama_Zoological_Park.jpg
+og_OG-1c4a42a2.jpg	Zosterops japonicus -Japan-8a (1).jpg	su neko	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Zosterops_japonicus_-Japan-8a_(1).jpg
+og_OG-1c5c5c71.png	Ryujin.tif	竹之内 惇	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Ryujin.tif
+og_OG-1ccf6fb6.jpg	Turdus eunomus s3.jpg	Alpsdake	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Turdus_eunomus_s3.jpg
+og_OG-20cd908a.jpg	Cat poster 1.jpg	Alvesgaspar, Martin Bahmann, Hisashi, Von.grzanka, Dovenetel	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Cat_poster_1.jpg
+og_OG-21a1b8a5.jpg	Pteromys leucogenys fauna japonica.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Pteromys_leucogenys_fauna_japonica.jpg
+og_OG-2252d920.jpg	Convallaria majalis - Köhler–s Medizinal-Pflanzen-045.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Convallaria_majalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-045.jpg
+og_OG-2370291c.jpg	Hopfen3.jpg	No machine-readable author provided. Hagen Graebner assumed (based on copyright claims).	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Hopfen3.jpg
+og_OG-240ff044.jpg	Деревенская ласточка (Hirundo rustica), Мелихово.jpg	Dion Art	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80%D0%B5%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BB%D0%B0%D1%81%D1%82%D0%BE%D1%87%D0%BA%D0%B0_(Hirundo_rustica),_%D0%9C%D0%B5%D0%BB%D0%B8%D1%85%D0%BE%D0%B2%D0%BE.jpg
+og_OG-247757a8.jpg	Cannabis sativa - Köhler–s Medizinal-Pflanzen-026.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Cannabis_sativa_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-026.jpg
+og_OG-24b95d17.jpg	Fire ants 01.jpg	Stephen Ausmus	Public domain		https://commons.wikimedia.org/wiki/File:Fire_ants_01.jpg
+og_OG-25b2fdef.jpg	Japanese giant salamander in Tottori Prefecture, Japan.jpg	Salamandra2021	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Japanese_giant_salamander_in_Tottori_Prefecture,_Japan.jpg
+og_OG-25b772d9.jpg	Emu-wild.jpg	Benjamint444	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Emu-wild.jpg
+og_OG-266d9914.jpg	Corazon Full.jpg	Notnoisy	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Corazon_Full.jpg
+og_OG-27474252.jpg	W rindou1111.jpg	Kāru Ojisan	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_rindou1111.jpg
+og_OG-2771d5a8.jpg	Polar Bear ANWR 1.jpg	Alan D. Wilson	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Polar_Bear_ANWR_1.jpg
+og_OG-27f1d1a8.jpg	PanulirusJaponicus.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:PanulirusJaponicus.jpg
+og_OG-28034d77.jpg	Spodiopsar cineraceus.jpg	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Spodiopsar_cineraceus.jpg
+og_OG-281718c9.jpg	Portuguese Man-O-War (Physalia physalis).jpg	Image courtesy of Islands in the Sea 2002, NOAA/OER.	Public domain		https://commons.wikimedia.org/wiki/File:Portuguese_Man-O-War_(Physalia_physalis).jpg
+og_OG-282e9263.jpg	Sea Lions At La Jolla Cove - 27.jpg	Jarek Tuszyński	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Sea_Lions_At_La_Jolla_Cove_-_27.jpg
+og_OG-288af443.jpg	Meghimatium fruhstorferi.JPG		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Meghimatium_fruhstorferi.JPG
+og_OG-28b1aab6.jpg	Nemopilema nomurai Kamo1.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Nemopilema_nomurai_Kamo1.jpg
+og_OG-29ab76b1.jpg	Cambaroides japonicus Yamano3.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Cambaroides_japonicus_Yamano3.jpg
+og_OG-29abc84d.jpg	Autumn Royal grapes.jpg	Bob Nichols, USDA ARS	Public domain		https://commons.wikimedia.org/wiki/File:Autumn_Royal_grapes.jpg
+og_OG-2a2688bc.jpg	White-fronted.goose.750pix.jpg		Public domain		https://commons.wikimedia.org/wiki/File:White-fronted.goose.750pix.jpg
+og_OG-2b5455fd.jpg	Bocian czarnodzioby Ciconia boyciana RB7.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Bocian_czarnodzioby_Ciconia_boyciana_RB7.jpg
+og_OG-2bad9978.jpg	Aedes albopictus on human skin.jpg	James Gathany	Public domain		https://commons.wikimedia.org/wiki/File:Aedes_albopictus_on_human_skin.jpg
+og_OG-2bc98e77.jpg	NileCrocodile.jpg	Dewet	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg
+og_OG-2c16b310.jpg	Oryzias latipes(Hamamatsu,Shizuoka,Japan,2007)-1.jpg	Seotaro	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Oryzias_latipes(Hamamatsu,Shizuoka,Japan,2007)-1.jpg
+og_OG-2ce948bd.jpg	Ginkgo 2024.jpg	Qian2007	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Ginkgo_2024.jpg
+og_OG-2ceb4813.jpg	Pholiota microspora 2.JPG	Qwert1234	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Pholiota_microspora_2.JPG
+og_OG-2cf4b731.jpg	Ficedula narcissina 362189160 (cropped).jpg	muangpaisuetrong	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Ficedula_narcissina_362189160_(cropped).jpg
+og_OG-2d2820cf.jpg	WPKiW - ZOO - Surykatka.jpg	Lestat (Jan Mehlich)	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:WPKiW_-_ZOO_-_Surykatka.jpg
+og_OG-2d28a6e2.jpg	Mount Fuji and Tulips 4.jpg	Arashiyama	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Tulips_4.jpg
+og_OG-2d29cd30.jpg	Pagrus major Red seabream ja01.jpg	Miya	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Pagrus_major_Red_seabream_ja01.jpg
+og_OG-2df3a123.jpg	Gampsocleis buergeri from iNaturalist 115779253.jpg	heikindai_87	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Gampsocleis_buergeri_from_iNaturalist_115779253.jpg
+og_OG-2f260691.jpg	Suzumushi.jpg	Monami at Japanese Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Suzumushi.jpg
+og_OG-2f87aa77.jpg	Haliaeetus pelagicus Hokkaido.jpg	Sammy Sam at Picasa Web Albums	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Haliaeetus_pelagicus_Hokkaido.jpg
+og_OG-2fb5a009.jpg	Adelie Penguin.jpg	Stan Shebs	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Adelie_Penguin.jpg
+og_OG-300d3f77.jpg	シロツメクサ.jpg	なかと	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:%E3%82%B7%E3%83%AD%E3%83%84%E3%83%A1%E3%82%AF%E3%82%B5.jpg
+og_OG-30e5f454.png	Biology Illustration Animals Insects Drosophila melanogaster.svg	Madboy74	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Biology_Illustration_Animals_Insects_Drosophila_melanogaster.svg
+og_OG-319164e4.jpg	Lanius bucephalus male.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Lanius_bucephalus_male.JPG
+og_OG-31bd8876.jpg	Procambarus clarkii.jpg	No machine-readable author provided. MikeMurphy assumed (based on copyright claims).	Public domain		https://commons.wikimedia.org/wiki/File:Procambarus_clarkii.jpg
+og_OG-31d0789f.jpg	Irish Goat.jpg	Steve Ford Elliott	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Irish_Goat.jpg
+og_OG-328aebb1.jpg	スギナ.JPG	Σ64	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%82%AE%E3%83%8A.JPG
+og_OG-32e16c5f.jpg	Potatoes.jpg	From http://www.usda.gov/oc/photo/94cs3834.htm, public domain. Originally uploaded on English Wikipedia by Ed g2s.	Public domain		https://commons.wikimedia.org/wiki/File:Potatoes.jpg
+og_OG-337344ee.jpg	PicusNoguchiiKeulemans.jpg	J G Keulemans	Public domain		https://commons.wikimedia.org/wiki/File:PicusNoguchiiKeulemans.jpg
+og_OG-3380fbcf.jpg	2020-04-07 Prunus × yedoensis Tambasasayama,Hyogo(丹波篠山市篠山川のソメイヨシノ)DSCF2986☆彡.jpg	松岡明芳	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:2020-04-07_Prunus_%C3%97_yedoensis_Tambasasayama,Hyogo(%E4%B8%B9%E6%B3%A2%E7%AF%A0%E5%B1%B1%E5%B8%82%E7%AF%A0%E5%B1%B1%E5%B7%9D%E3%81%AE%E3%82%BD%E3%83%A1%E3%82%A4%E3%83%A8%E3%82%B7%E3%83%8E)DSCF2986%E2%98%86%E5%BD%A1.jpg
+og_OG-33cac14f.jpg	HovsgolTemee.jpg	Yaan	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:HovsgolTemee.jpg
+og_OG-3499e832.jpg	Pcs34560 nikkokisuge.JPG	pcs34560	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Pcs34560_nikkokisuge.JPG
+og_OG-34dcfe86.jpg	Japanese Squirrel edit2.jpg	Ma2bara	Public domain		https://commons.wikimedia.org/wiki/File:Japanese_Squirrel_edit2.jpg
+og_OG-366bfd47.jpg	Nautilus.jpg		CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Nautilus.jpg
+og_OG-3670013e.jpg	Rafflesia sumatra.jpg	ma_suska	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Rafflesia_sumatra.jpg
+og_OG-3680954c.jpg	Anotogaster sieboldii,2017-07-16.jpg	R78G addz	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Anotogaster_sieboldii,2017-07-16.jpg
+og_OG-36ca8249.jpg	Veronica persica Sturm47.jpg	Johann Georg Sturm (Painter: Jacob Sturm)	Public domain		https://commons.wikimedia.org/wiki/File:Veronica_persica_Sturm47.jpg
+og_OG-36dcb8c6.jpg	Anguilla japonica.jpg	opencage	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Anguilla_japonica.jpg
+og_OG-3828febd.jpg	Mogera imaizumii.jpg	Koolah (talk)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Mogera_imaizumii.jpg
+og_OG-3884a865.jpg	Bristol.zoo.western.lowland.gorilla.arp.jpg	Adrian Pingstone	Public domain		https://commons.wikimedia.org/wiki/File:Bristol.zoo.western.lowland.gorilla.arp.jpg
+og_OG-3903512d.jpg	Bubo blakistoni.jpg	Tokumi	Public domain		https://commons.wikimedia.org/wiki/File:Bubo_blakistoni.jpg
+og_OG-39a163e3.jpg	Chionoecetes opilio Kanikkokan.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Chionoecetes_opilio_Kanikkokan.jpg
+og_OG-39bd0999.jpg	Himantolophus sagamius (Football Fish).jpg	mark6mauno	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Himantolophus_sagamius_(Football_Fish).jpg
+og_OG-3a4a4124.jpg	Ausgewachsenes Wildschwein beim Suhlen.JPG	4028mdk09	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Ausgewachsenes_Wildschwein_beim_Suhlen.JPG
+og_OG-3a862c71.jpg	Southern Cassowary in rainforest.jpg	Dave Kimble	Public domain		https://commons.wikimedia.org/wiki/File:Southern_Cassowary_in_rainforest.jpg
+og_OG-3ab58c9d.jpg	Balaeniceps rex 2.jpg	Tetsuru at Japanese Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_2.jpg
+og_OG-3c13c5bb.jpg	Scorpiones-01.jpg	MathKnight	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Scorpiones-01.jpg
+og_OG-3c266d7d.jpg	Ipomoea batatas.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Ipomoea_batatas.jpg
+og_OG-3c408510.jpg	Emperor Penguin Manchot empereur.jpg	This illustration was made by Samuel Blanc. If you plan on using it, an email to samuel @ sblanc.com would be greatly appreciated.	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Emperor_Penguin_Manchot_empereur.jpg
+og_OG-3c74e7ae.jpg	Bombyx mori1.jpg	Zivya	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Bombyx_mori1.jpg
+og_OG-3e009052.jpg	Magnolia hypoleuca 2.jpg	Sphl	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Magnolia_hypoleuca_2.jpg
+og_OG-3e8eea38.jpg	Phasianus versicolor in field.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Phasianus_versicolor_in_field.JPG
+og_OG-3ee66985.jpg	Loewenzahn Taraxacum officinale.jpg	Joe MiGo	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Loewenzahn_Taraxacum_officinale.jpg
+og_OG-3f956fc1.jpg	Brown Rat (Rattus norvegicus).jpg	Dunpharlain	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Brown_Rat_(Rattus_norvegicus).jpg
+og_OG-3fd1953b.jpg	Columba livia in Japan.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Columba_livia_in_Japan.JPG
+og_OG-4024994b.jpg	Houttuynia cordata Pstrolistka sercowata 2009-07-11 01.jpg	Agnieszka Kwiecień, Nova	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Houttuynia_cordata_Pstrolistka_sercowata_2009-07-11_01.jpg
+og_OG-402f18b7.jpg	Eriobotrya japonica C.jpg	Wouter Hagens	Public domain		https://commons.wikimedia.org/wiki/File:Eriobotrya_japonica_C.jpg
+og_OG-405c7201.jpg	Oso hormiguero (Myrmecophaga tridactyla) (8697865538).jpg	Fernando Flores from Caracas, Venezuela	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Oso_hormiguero_(Myrmecophaga_tridactyla)_(8697865538).jpg
+og_OG-40c6047e.jpg	Apostichopus japonicus.jpg	OpenCage	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Apostichopus_japonicus.jpg
+og_OG-40d7debd.png	Camellia sasanqua SZ83.png	Philipp Franz von Siebold and Joseph Gerhard Zuccarini	Public domain		https://commons.wikimedia.org/wiki/File:Camellia_sasanqua_SZ83.png
+og_OG-40e1c704.jpg	Snowy.owl.overall.arp.750pix.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Snowy.owl.overall.arp.750pix.jpg
+og_OG-412450f5.jpg	Scallion Negi.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Scallion_Negi.jpg
+og_OG-42c9fbf0.jpg	Dynastes hercules hercules01.JPG	Furry yui	Public domain		https://commons.wikimedia.org/wiki/File:Dynastes_hercules_hercules01.JPG
+og_OG-43205963.jpg	Cryptotympana facialis1.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Cryptotympana_facialis1.jpg
+og_OG-4378af11.jpg	Reticulitermes speratus 19790928 1.jpg	No machine-readable author provided. Flavon assumed (based on copyright claims).	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Reticulitermes_speratus_19790928_1.jpg
+og_OG-43a0d16e.jpg	White abalone Haliotis sorenseni.jpg	The original uploader was Geographer at English Wikipedia.	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:White_abalone_Haliotis_sorenseni.jpg
+og_OG-43aea047.jpg	W daizu4111.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_daizu4111.jpg
+og_OG-43f01abc.jpg	Ruditapes philippinarum.jpg	Original file	Public domain		https://commons.wikimedia.org/wiki/File:Ruditapes_philippinarum.jpg
+og_OG-44ceec75.jpg	Phoenicopterus roseus (Walvis Bay).jpg	Hans Hillewaert	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_(Walvis_Bay).jpg
+og_OG-450f4c54.jpg	Lethocerus.jpg	Dieno	Public domain		https://commons.wikimedia.org/wiki/File:Lethocerus.jpg
+og_OG-452dd1bb.jpg	Pavo cristatus male.jpg	Bautsch	Public domain		https://commons.wikimedia.org/wiki/File:Pavo_cristatus_male.jpg
+og_OG-467a91f1.jpg	Camellia sinensis - Köhler–s Medizinal-Pflanzen-025.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Camellia_sinensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-025.jpg
+og_OG-46820bd7.jpg	W mousoutiku2121.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_mousoutiku2121.jpg
+og_OG-46b83389.jpg	2007-10-28 AfricanGrayParrot Meru.jpg	OPi@Toumoto(おぴ～＠とうもと（・Θ・）) http://opi.toumoto.net	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:2007-10-28_AfricanGrayParrot_Meru.jpg
+og_OG-4735a315.jpg	RedRoo.JPG	Rileypie	Public domain		https://commons.wikimedia.org/wiki/File:RedRoo.JPG
+og_OG-475abee0.jpg	Tokoeka.jpg	Glen Fergus	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Tokoeka.jpg
+og_OG-4815f382.jpg	The brown-eared bulbul after playing with water.jpg	Laitche	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:The_brown-eared_bulbul_after_playing_with_water.jpg
+og_OG-4885cb95.jpg	Krill666.jpg	Uwe Kils I am willing to give the image in 1700 resolution to Wikipedia Uwe Kils	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Krill666.jpg
+og_OG-48ac92ab.png	Amorphophallus konjac CBM.png	Walter Hood Fitch	Public domain		https://commons.wikimedia.org/wiki/File:Amorphophallus_konjac_CBM.png
+og_OG-48daf7c2.jpg	Lemur catta 001.jpg	Alex Dunkel (Maky)	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Lemur_catta_001.jpg
+og_OG-4945cc8b.jpg	Berlin-BaoBao1-Asio.jpg	Asio otus	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Berlin-BaoBao1-Asio.jpg
+og_OG-49a64713.jpg	Mrs. Herbert Stevens May 2008.jpg	Laitche	Public domain		https://commons.wikimedia.org/wiki/File:Mrs._Herbert_Stevens_May_2008.jpg
+og_OG-4a3f720c.jpg	Cyathea spinulosa.jpg	self	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Cyathea_spinulosa.jpg
+og_OG-4a8eb0e1.jpg	Pueraria lobata ja02.jpg	Miya	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Pueraria_lobata_ja02.jpg
+og_OG-4c8019ae.jpg	Eikhaas.JPG	Pethan at Dutch Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Eikhaas.JPG
+og_OG-4d2804ce.jpg	Cacao mexico 2008-11-3.jpg	Reforma.imufomot	Public domain		https://commons.wikimedia.org/wiki/File:Cacao_mexico_2008-11-3.jpg
+og_OG-4d3b3291.jpg	Kiku yellow01.jpg	Miya	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Kiku_yellow01.jpg
+og_OG-4d6cba42.jpg	Llama La Paz Bolivia.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Llama_La_Paz_Bolivia.jpg
+og_OG-4e65fe5f.jpg	Jungle Crow 20171021 Aomori Prf Japan IMG 4540.jpg	あおもりくま,(Aomorikuma)	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Jungle_Crow_20171021_Aomori_Prf_Japan_IMG_4540.jpg
+og_OG-4f1aa3ad.jpg	Sympetrum frequens (male).JPG	Alpsdake	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Sympetrum_frequens_(male).JPG
+og_OG-4f4fcec9.jpg	Papilio xuthus 1024px.jpg	Laitche	Public domain		https://commons.wikimedia.org/wiki/File:Papilio_xuthus_1024px.jpg
+og_OG-4fba4580.jpg	006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent.jpg	Giles Laurent	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg
+og_OG-503168f2.jpg	Daikon.Japan.jpg	Chris 73	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Daikon.Japan.jpg
+og_OG-51d98874.jpg	Eisenia foetida R.H. (8).JPG	Rob Hille	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Eisenia_foetida_R.H._(8).JPG
+og_OG-5233f40b.jpg	Koeh-090.jpg	Franz Eugen Köhler, Köhlers Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Manihot_esculenta_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-090.jpg
+og_OG-52b2c77b.jpg	Vespa Mandarinia Magnifica - Filippo Turetta.jpg	Filippo Turetta	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Vespa_Mandarinia_Magnifica_-_Filippo_Turetta.jpg
+og_OG-5319d280.jpg	Papilio machaon on grass.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Papilio_machaon_on_grass.JPG
+og_OG-53204939.jpg	Yellow-bellied Slider.jpg	John J. Mosesso, NBII	Public domain		https://commons.wikimedia.org/wiki/File:Yellow-bellied_Slider.jpg
+og_OG-534420c3.jpg	Micropterus salmoides Tokyo Sea Life Park.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Micropterus_salmoides_Tokyo_Sea_Life_Park.jpg
+og_OG-534559d7.jpg	Yanagi.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Yanagi.jpg
+og_OG-536a3aca.jpg	W seitakaawadatisou4111.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_seitakaawadatisou4111.jpg
+og_OG-5370f458.jpg	Fennec Fox Vulpes zerda.jpg	Drew Avery	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg
+og_OG-5382cae9.jpg	Flock of sheep.jpg	Keith Weller	Public domain		https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg
+og_OG-5528464d.jpg	Lightmatter snowleopard.jpg		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Lightmatter_snowleopard.jpg
+og_OG-56251c5d.jpg	Lespedeza ja01.jpg	user:Miya.m	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Lespedeza_ja01.jpg
+og_OG-5693bc5f.jpg	Adonis ramosa fukujyusou fujiwaradake 2009 3 2.jpg	Alpsdake	Public domain		https://commons.wikimedia.org/wiki/File:Adonis_ramosa_fukujyusou_fujiwaradake_2009_3_2.jpg
+og_OG-574a1e29.jpg	Lesser Cuckoo by Tisha Mukherjee 16.jpg	Tisha Mukherjee	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Lesser_Cuckoo_by_Tisha_Mukherjee_16.jpg
+og_OG-57aceef2.jpg	American Beaver.jpg	Steve from Washington, DC, USA	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:American_Beaver.jpg
+og_OG-59fcfe63.jpg	Shiitakegrowing.jpg	frankenstoen from Portland, Oregon	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Shiitakegrowing.jpg
+og_OG-5a17ce8c.jpg	Manta birostris-Thailand4.jpg	jon hanson from london, UK	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Manta_birostris-Thailand4.jpg
+og_OG-5a57ba84.jpg	Luxor, Banana Island, Banana Tree, Egypt, Oct 2004.jpg		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Luxor,_Banana_Island,_Banana_Tree,_Egypt,_Oct_2004.jpg
+og_OG-5a7fe407.jpg	Japanese tit in Suita, Osaka, November 2016 - 683.jpg	Laitche	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Japanese_tit_in_Suita,_Osaka,_November_2016_-_683.jpg
+og_OG-5b68c7f1.jpg	Brown marmorated stink bug.jpg	Lildobe	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Brown_marmorated_stink_bug.jpg
+og_OG-5b88e3d5.jpg	12 - The Mystical King Cobra and Coffee Forests.jpg	Michael Allen Smith from Seattle, USA	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:12_-_The_Mystical_King_Cobra_and_Coffee_Forests.jpg
+og_OG-5bb607a3.jpg	Standing jaguar.jpg	USFWS	Public domain		https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg
+og_OG-5c3445e8.jpg	Struthio camelus - Etosha 2014 (3).jpg	Yathin S Krishnappa	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg
+og_OG-5ccbac79.jpg	Nipponia nippon.jpg	Danielinblue	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Nipponia_nippon.jpg
+og_OG-5d474239.jpg	Salvelinus leucomaenis japonicus-3.jpg	Apple2000	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Salvelinus_leucomaenis_japonicus-3.jpg
+og_OG-5d83ef77.jpg	Erythronium japonicum 2006 005.jpg	Kropsoq	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Erythronium_japonicum_2006_005.jpg
+og_OG-5dbb93c0.jpg	Bristol.zoo.capybara.arp.jpg	Adrian Pingstone	Public domain		https://commons.wikimedia.org/wiki/File:Bristol.zoo.capybara.arp.jpg
+og_OG-5de850bd.jpg	Cervus nippon (male) eating grass.jpg	Alpsdake	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Cervus_nippon_(male)_eating_grass.jpg
+og_OG-5e0b3cb1.jpg	Sweetfish, Plecoglossus altivelis.jpg	OAS at Japanese Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Sweetfish,_Plecoglossus_altivelis.jpg
+og_OG-5e4b10a7.jpg	In the spotlight - A wild tusker photographed at Bardiya National Park.jpg	Shadow Ayush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:In_the_spotlight_-_A_wild_tusker_photographed_at_Bardiya_National_Park.jpg
+og_OG-5ea8b8b7.jpg	Lysichite blanc à Shiramine (Hakusan) - 08 - 2016-04-25.jpg	MathieuMD	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Lysichite_blanc_%C3%A0_Shiramine_(Hakusan)_-_08_-_2016-04-25.jpg
+og_OG-5eaedaa2.jpg	Citrullus lanatus5SHSU.jpg	Shu Suehiro	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Citrullus_lanatus5SHSU.jpg
+og_OG-5f2aa37a.jpg	Didus cucullatus.jpg	Frederick William Frohawk (16 July 1861 - 10 December 1946), an English zoological artist	Public domain		https://commons.wikimedia.org/wiki/File:Didus_cucullatus.jpg
+og_OG-5f67faef.jpg	Anim1754 - Flickr - NOAA Photo Library.jpg	NOAA Photo Library	Public domain		https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg
+og_OG-5f913719.jpg	Strix uralensis, Kotka, Finland 1.jpg	Jyrki Salmi from Finland	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Strix_uralensis,_Kotka,_Finland_1.jpg
+og_OG-606c31d9.jpg	Pacific oysters 01.jpg	David Monniaux, mod. by Peter Gugerell	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Pacific_oysters_01.jpg
+og_OG-60bc34e4.jpg	Daisagi 05p4601s.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Daisagi_05p4601s.jpg
+og_OG-60fc4166.jpg	Sucuri verde.jpg	MKAMPIS	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Sucuri_verde.jpg
+og_OG-6135ecc7.jpg	Nihontokage060920-1.jpg	ふうけ	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Nihontokage060920-1.jpg
+og_OG-6137378b.jpg	130803 Tonomine highland Kamikawa Hyogo pref Japan10bs5.jpg	663highland	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:130803_Tonomine_highland_Kamikawa_Hyogo_pref_Japan10bs5.jpg
+og_OG-620ba74a.jpg	Morpho didius Male Dos MHNT.jpg	Didier Descouens	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Morpho_didius_Male_Dos_MHNT.jpg
+og_OG-62b00fd8.jpg	Koe zijaanzicht 2.JPG		CC BY 1.0	https://creativecommons.org/licenses/by/1.0	https://commons.wikimedia.org/wiki/File:Koe_zijaanzicht_2.JPG
+og_OG-62ca6d43.jpg	Danaus plexippus Cirsium.jpg	Bruce Marlin	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Danaus_plexippus_Cirsium.jpg
+og_OG-635a3b73.jpg	Koeh-163.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg
+og_OG-63774a82.jpg	Kaldari Stellaria media 01.jpg	Kaldari	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Kaldari_Stellaria_media_01.jpg
+og_OG-6395eac3.jpg	Kabu.Japan.JPG	ja:User:Kitsuki.c	Public domain		https://commons.wikimedia.org/wiki/File:Kabu_Japan.jpg
+og_OG-644eaf87.jpg	Macaca fuscata fuscata1.jpg	KENPEI	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Macaca_fuscata_fuscata1.jpg
+og_OG-64a5adfe.jpg	Dugong Marsa Alam.jpg	Julien Willem	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Dugong_Marsa_Alam.jpg
+og_OG-64dcc552.jpg	Python reticulatus сетчатый питон-2.jpg	This photography was created by Mariluna. Other photos see here.	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Python_reticulatus_%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D1%8B%D0%B9_%D0%BF%D0%B8%D1%82%D0%BE%D0%BD-2.jpg
+og_OG-650933d8.jpg	Sea Otter (Enhydra lutris) (25169790524) crop.jpg	Marshal Hedin from San Diego	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg
+og_OG-650c21ac.jpg	Erinaceus europaeus LC0119.jpg	Jörg Hempel	CC BY-SA 2.0 de	https://creativecommons.org/licenses/by-sa/2.0/de/deed.en	https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg
+og_OG-655573cb.jpg	Gadus macrocephalus Kamo 4.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Gadus_macrocephalus_Kamo_4.jpg
+og_OG-65c11b02.jpg	Chathamensis.jpg	mtkopone	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Chathamensis.jpg
+og_OG-66274eaf.jpg	Ectopistes migratoriusAAP042CA.jpg	Louis Agassiz Fuertes	Public domain		https://commons.wikimedia.org/wiki/File:Ectopistes_migratoriusAAP042CA.jpg
+og_OG-66ecb243.jpg	Osmanthus fragrans (orange flowers).jpg	Laitr Keiows	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Osmanthus_fragrans_(orange_flowers).jpg
+og_OG-6755c2f8.jpg	Nephila-clavata-f-eating-and-2-m.jpg	Micha L. Rieser	Attribution		https://commons.wikimedia.org/wiki/File:Nephila-clavata-f-eating-and-2-m.jpg
+og_OG-6756c703.jpg	Sasakia charonda (male).jpg	Alpsdake	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Sasakia_charonda_(male).jpg
+og_OG-679639b0.jpg	Cynomys ludovicianus5.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Cynomys_ludovicianus5.jpg
+og_OG-67f6de58.jpg	Rubythroathummer65.jpg	Steve Maslowski	Public domain		https://commons.wikimedia.org/wiki/File:Rubythroathummer65.jpg
+og_OG-683c9895.jpg	2016 1010 1119 dsc07615.jpg	Kenlo Nasahara	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:2016_1010_1119_dsc07615.jpg
+og_OG-68c44130.jpg	Saccharum officinarum - Köhler–s Medizinal-Pflanzen-125.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Saccharum_officinarum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-125.jpg
+og_OG-68efaf8a.jpg	Rock Ptarmigan (Lagopus Muta).jpg	Jan Frode Haugseth	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Rock_Ptarmigan_(Lagopus_Muta).jpg
+og_OG-68fd3d24.jpg	Mimosa pudica HabitusLeavesInflorescences BotGardBln0906a.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Mimosa_pudica_HabitusLeavesInflorescences_BotGardBln0906a.jpg
+og_OG-6a53a001.jpg	HIHWNMS - humpback and calf - Permit14682-37906 (26491391423).jpg	National Marine Sanctuaries	Public domain		https://commons.wikimedia.org/wiki/File:HIHWNMS_-_humpback_and_calf_-_Permit14682-37906_(26491391423).jpg
+og_OG-6a8f9615.jpg	GyodaAncientlotus.jpg	ゲンチャイターラークラーン	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:GyodaAncientlotus.jpg
+og_OG-6aa9caf0.jpg	Euhadra peliomphala.jpg	Takahashi	Public domain		https://commons.wikimedia.org/wiki/File:Euhadra_peliomphala.jpg
+og_OG-6abd545a.jpg	Yuzu oranges (6459456959).jpg	Nikita from Russian Federation	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Yuzu_oranges_(6459456959).jpg
+og_OG-6bb641b8.jpg	FMIB 41730 Laminaria japonica.jpeg	Hugh McCormick Smith	Public domain		https://commons.wikimedia.org/wiki/File:FMIB_41730_Laminaria_japonica.jpeg
+og_OG-6bd23455.jpg	Birches in a summer meadow - Flickr - northofsweden.jpg	northofsweden from Sweden	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Birches_in_a_summer_meadow_-_Flickr_-_northofsweden.jpg
+og_OG-6ca14b09.jpg	Coffea arabica01.jpg	Liné1	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Coffea_arabica01.jpg
+og_OG-6d112496.jpg	Redback frontal view.jpg	Fir0002	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Redback_frontal_view.jpg
+og_OG-6d486854.jpg	Pangolin's tail.jpg	verdammelt	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Pangolin%27s_tail.jpg
+og_OG-6dc654b6.jpg	Aubergine.jpg	Horst Frank	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Aubergine.jpg
+og_OG-6e68cbd6.jpg	Quercus serrata 03.jpg	Σ64	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Quercus_serrata_03.jpg
+og_OG-6f35c2c9.jpg	Johorraff1.jpg	Robert Tan Hung Huat	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Johorraff1.jpg
+og_OG-6f5a63bc.jpg	Libellule-15-04-26.JPG	Thomas Bresson	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Libellule-15-04-26.JPG
+og_OG-6f6ffdef.jpg	Octopus sinensis.jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Octopus_sinensis.jpg
+og_OG-6fb774f6.jpg	Vulpes vulpes sitting.jpg	National Park Service	Public domain		https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_sitting.jpg
+og_OG-705ca662.jpg	Nihonkamoshika-akita.JPG	Kei hashi	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Nihonkamoshika-akita.JPG
+og_OG-709eb1a0.jpg	Cosmos Kinchakuda 3.JPG	Kakidai	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Cosmos_Kinchakuda_3.JPG
+og_OG-70ab4832.jpg	スズキ.jpg	Kinori	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%82%BA%E3%82%AD.jpg
+og_OG-71551454.jpg	Nijlpaard.jpg	P. Brundel	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Nijlpaard.jpg
+og_OG-719fe252.jpg	Anas platyrhynchos male female quadrat.jpg	This picture was realized by Richard Bartz by using a Canon EF 70-300mm f/4-5.6 IS USM Lens	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg
+og_OG-730f0a07.jpg	Pan troglodytes (male).jpg	Hans Hillewaert	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Pan_troglodytes_(male).jpg
+og_OG-7343a967.jpg	Haeckel Calcispongiae.jpg	Ernst Haeckel	Public domain		https://commons.wikimedia.org/wiki/File:Haeckel_Calcispongiae.jpg
+og_OG-736d5a11.jpg	Akoya-gai from Ago Bay.jpg	Miyuki Meinaka	Public domain		https://commons.wikimedia.org/wiki/File:Akoya-gai_from_Ago_Bay.jpg
+og_OG-74097e06.jpg	Tsuboi-Hachimangu Kusunoki(Osaka midorino hyakusen).jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Tsuboi-Hachimangu_Kusunoki(Osaka_midorino_hyakusen).jpg
+og_OG-74c8bb92.jpg	VegCorn.jpg	The original Uploader was wstoakLL at English Wikipedia	Public domain		https://commons.wikimedia.org/wiki/File:VegCorn.jpg
+og_OG-74cb2d7f.jpg	Lachmöwe (Larus ridibundus) 4.jpg	Darkone (talk · contribs)	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Lachm%C3%B6we_(Larus_ridibundus)_4.jpg
+og_OG-74d03d16.jpg	Phalacrocorax capillatus from iNaturalist photo 525002458.jpg	Andrew Bazdyrev (andrewbazdyrev)	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Phalacrocorax_capillatus_from_iNaturalist_photo_525002458.jpg
+og_OG-7546235c.jpg	Todarodes pacificus ruler.jpg	self	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Todarodes_pacificus_ruler.jpg
+og_OG-75d1ae87.jpg	Cockroach egglaying 2.jpg	Toby Hudson	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Cockroach_egglaying_2.jpg
+og_OG-762abbef.jpg	Brassica rapa ja02.jpg	Miya	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Brassica_rapa_ja02.jpg
+og_OG-76dbc35d.jpg	マッシュルーム.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AB%E3%83%BC%E3%83%A0.jpg
+og_OG-7708b548.jpg	Iriomote cat Stuffed specimen.jpg	Momotarou2012	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Iriomote_cat_Stuffed_specimen.jpg
+og_OG-783ce905.jpg	W tamamusi2081.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_tamamusi2081.jpg
+og_OG-788a11c8.jpg	Apis mellifera Western honey bee.jpg	Andreas Trepte	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg
+og_OG-78d42cfe.jpg	Raccoon climbing in tree clipped.jpg	David Menke	Public domain		https://commons.wikimedia.org/wiki/File:Raccoon_climbing_in_tree_clipped.jpg
+og_OG-78e5d675.jpg	Distoleon tetragrammicus01.jpg		Attribution		https://commons.wikimedia.org/wiki/File:Distoleon_tetragrammicus01.jpg
+og_OG-78fb9a85.jpg	Actias artemis.jpg	No machine-readable author provided. Miwasatoshi assumed (based on copyright claims).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Actias_artemis.jpg
+og_OG-79d556a6.jpg	Okapia johnstoni1.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Okapia_johnstoni1.jpg
+og_OG-7a6fdab8.jpg	Regalecus russelii Academia Sinica.jpg	MDV	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Regalecus_russelii_Academia_Sinica.jpg
+og_OG-7acf4676.jpg	Northern Goshawk ad M2.jpg	Norbert Kenntner, Berlin	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Northern_Goshawk_ad_M2.jpg
+og_OG-7b48e2e1.jpg	Pentalagus furnessi 387708672.jpg	Wich’yanan (Jay) Limparungpatthanakij	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Pentalagus_furnessi_387708672.jpg
+og_OG-7b852550.jpg	SeasquirtJI1.jpg	Joi Ito	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:SeasquirtJI1.jpg
+og_OG-7ba7f075.jpg	Komakusa.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Komakusa.jpg
+og_OG-7bb85414.jpg	Eucalipto (Eucalyptus sp.) na zona rural de Bagé.jpg	Gabriel Collares	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Eucalipto_(Eucalyptus_sp.)_na_zona_rural_de_Bag%C3%A9.jpg
+og_OG-7c36e3c0.jpg	Benthamidia florida7.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Benthamidia_florida7.jpg
+og_OG-7caba362.jpg	Torikabuto 01.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Torikabuto_01.jpg
+og_OG-7e062a61.jpg	Hypsizygus marmoreus.jpg	Akira.Sasaki	Public domain		https://commons.wikimedia.org/wiki/File:Hypsizygus_marmoreus.jpg
+og_OG-7e283298.jpg	Two adult Guinea Pigs (Cavia porcellus).jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Two_adult_Guinea_Pigs_(Cavia_porcellus).jpg
+og_OG-7e3919a5.jpg	Fagopyrum esculentum0.jpg	Kurt Stüber [1]	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Fagopyrum_esculentum0.jpg
+og_OG-7e6d490d.jpg	Taipei Zoo (24301625776).jpg	Laika ac from UK	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Taipei_Zoo_(24301625776).jpg
+og_OG-7ecb1fc4.jpg	Panthera tigris tigris.jpg	Hollingsworth, John and Karen, retouched by Zwoenitzer	Public domain		https://commons.wikimedia.org/wiki/File:Panthera_tigris_tigris.jpg
+og_OG-7edfbcf3.jpg	Ara chloropterus pair.jpg	Lea Maimone	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Ara_chloropterus_pair.jpg
+og_OG-7ee755e4.jpg	Chlorella vulgaris NIES2170.jpg	ja:User:NEON / User:NEON_ja	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Chlorella_vulgaris_NIES2170.jpg
+og_OG-7f5446b1.jpg	giant isopod.jpg	NOAA	Public domain		https://commons.wikimedia.org/wiki/File:Giant_isopod.jpg
+og_OG-7f7f3887.jpg	Brachypelma edit.jpg	User:Fir0002	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Brachypelma_edit.jpg
+og_OG-801cfd38.jpg	Elaphe quadrivirgata.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Elaphe_quadrivirgata.JPG
+og_OG-810033ef.jpg	Puma concolor in shizuoka city nihondaira zoo2.jpg	Misei sen	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Puma_concolor_in_shizuoka_city_nihondaira_zoo2.jpg
+og_OG-81784737.jpg	Streifenhoernchen.jpg	AndiW 10:51:45, 2005-09-04 (UTC)	Public domain		https://commons.wikimedia.org/wiki/File:Streifenhoernchen.jpg
+og_OG-81911c14.jpg	Daphne odora-ja01.jpg	Miya	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Daphne_odora-ja01.jpg
+og_OG-81cbcc21.jpg	Japan sea animal, Ezo giant scallop (Mizuhopecten yessoensis) (15152229484).jpg	harum.koh from Kobe city, Japan	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Japan_sea_animal,_Ezo_giant_scallop_(Mizuhopecten_yessoensis)_(15152229484).jpg
+og_OG-824ed162.jpg	Sittiparus varius Gumma-ken Japan 20240302- YAS1331-Edit.jpg	Yasuo Hamashima	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Sittiparus_varius_Gumma-ken_Japan_20240302-_YAS1331-Edit.jpg
+og_OG-82be86bf.jpg	Namibie Etosha Leopard 01edit.jpg	Patrick Giraud (edited to fix white balance)	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Namibie_Etosha_Leopard_01edit.jpg
+og_OG-83d18175.jpg	R-indicum satsuki blossom.jpg	Gombe	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:R-indicum_satsuki_blossom.jpg
+og_OG-83d9a961.jpg	Anas zonorhyncha.jpg	Kuribo	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Anas_zonorhyncha.jpg
+og_OG-8410a13a.jpg	Frill-necked Lizard (Chlamydosaurus kingii) (8692622586).jpg	Matt from Melbourne, Australia	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg
+og_OG-843b1390.jpg	Japanese weasel（Mustela itatsi）ニホンイタチ.jpg	Ken Ishigaki	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Japanese_weasel%EF%BC%88Mustela_itatsi%EF%BC%89%E3%83%8B%E3%83%9B%E3%83%B3%E3%82%A4%E3%82%BF%E3%83%81.jpg
+og_OG-84d4ee28.jpg	LeontopodiumAlpinum-1.jpg	Tobias Gasser	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:LeontopodiumAlpinum-1.jpg
+og_OG-84e7c18e.jpg	Plains Zebra Equus quagga.jpg	Muhammad Mahdi Karim	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Plains_Zebra_Equus_quagga.jpg
+og_OG-85a61215.jpg	KingCrab.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:KingCrab.jpg
+og_OG-85ca414b.jpg	SaltwaterCrocodile('Maximo').jpg	Obtained from Molly Ebersold of the St. Augustine Alligator Farm	Public domain		https://commons.wikimedia.org/wiki/File:SaltwaterCrocodile(%27Maximo%27).jpg
+og_OG-85f717d1.jpg	Oncorhynchus masou masou-1.jpg	Apple2000	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Oncorhynchus_masou_masou-1.jpg
+og_OG-8651f26e.jpg	572 Lamium amplexicaule.jpg	Carl Axel Magnus Lindman	Public domain		https://commons.wikimedia.org/wiki/File:572_Lamium_amplexicaule.jpg
+og_OG-868d9431.jpg	Mandrill Albert September 2015 Zoo Berlin (2).jpg	Katma0601	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Mandrill_Albert_September_2015_Zoo_Berlin_(2).jpg
+og_OG-8705391c.jpg	Arapaima-full.jpg	Superbass	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Arapaima-full.jpg
+og_OG-874689c2.jpg	White Sturgeon (Acipenser transmontanus) (7007251148).jpg	Cliff from Arlington, Virginia, USA	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:White_Sturgeon_(Acipenser_transmontanus)_(7007251148).jpg
+og_OG-87b585c9.jpg	Vespa simillima xanthoptera01.jpg	Takahashi	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Vespa_simillima_xanthoptera01.jpg
+og_OG-87fd638d.jpg	London plane flower.jpg	fir0002 flagstaffotos [at] gmail.com Canon 20D + Tamron 28-75mm f/2.8	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:London_plane_flower.jpg
+og_OG-88ca9fed.jpg	Oncotympana maculaticollis in Mount Ibuki.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Oncotympana_maculaticollis_in_Mount_Ibuki.JPG
+og_OG-88f55086.jpg	Aix galericulata (wild living in Warsaw).JPG	Rovdyr	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Aix_galericulata_(wild_living_in_Warsaw).JPG
+og_OG-88f91799.jpg	Tomatoes-on-the-bush.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Tomatoes-on-the-bush.jpg
+og_OG-89704d48.jpg	Sea angel.jpg	Matt Wilson/Jay Clark, NOAA NMFS AFSC	Public domain		https://commons.wikimedia.org/wiki/File:Sea_angel.jpg
+og_OG-89eae8a2.jpg	Bison bison Wichita Mountain Oklahoma.jpg	katsrcool from Edmond, OK, USA	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Bison_bison_Wichita_Mountain_Oklahoma.jpg
+og_OG-8b85345d.jpg	Caretta caretta 060417w2.jpg	Strobilomyces	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Caretta_caretta_060417w2.jpg
+og_OG-8d395f10.jpg	Red Apple.jpg	Abhijit Tembhekar from Mumbai, India	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Red_Apple.jpg
+og_OG-8daf9d5a.jpg	Sow with piglet.jpg	Scott Bauer, USDA	Public domain		https://commons.wikimedia.org/wiki/File:Sow_with_piglet.jpg
+og_OG-8e1f7086.jpg	Starr 080716-9529 Cycas revoluta.jpg	Forest & Kim Starr	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Starr_080716-9529_Cycas_revoluta.jpg
+og_OG-8e60634b.jpg	Olea europaea subsp europaeaOliveTree.jpg	(RNBC) member [?] at en.wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Olea_europaea_subsp_europaeaOliveTree.jpg
+og_OG-8ea21402.jpg	Phoenicurus auroreus female side.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Phoenicurus_auroreus_female_side.JPG
+og_OG-8ea4a597.jpg	Donkey in Clovelly, North Devon, England.jpg	Adrian Pingstone	Public domain		https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly,_North_Devon,_England.jpg
+og_OG-8f351570.jpg	Одноклеточная водоросль Closterium.jpg	Andrei Savitsky	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%B2%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D1%81%D0%BB%D1%8C_Closterium.jpg
+og_OG-8f39bbdd.jpg	Sardinops melanostictus.jpg		CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Sardinops_melanostictus.jpg
+og_OG-8f51dc4d.jpg	Pelophylax nigromaculatus s1.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Pelophylax_nigromaculatus_s1.JPG
+og_OG-8f52d578.jpg	CSIRO ScienceImage 904 Undaria pinnatifida Japanese kelp.jpg	division, CSIRO	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_904_Undaria_pinnatifida_Japanese_kelp.jpg
+og_OG-8f740d3e.jpg	Wisteria floribunda5.jpg	Raul654	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Wisteria_floribunda5.jpg
+og_OG-906d7b31.jpg	Wild shortbeak echidna.jpg	User:Fir0002	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Wild_shortbeak_echidna.jpg
+og_OG-913ea875.jpg	Falco peregrinus tethered.jpg	Carl Mueller	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Falco_peregrinus_tethered.jpg
+og_OG-91fd4b77.jpg	Seriola quinqueradiata (200810).jpg	E-190's	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Seriola_quinqueradiata_(200810).jpg
+og_OG-92c847fe.jpg	Mango and cross section edit.jpg	Fir0002	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Mango_and_cross_section_edit.jpg
+og_OG-93311acc.jpg	Kaede 07d4617c.jpg	ISAKA Yoji ( cory )[ Recent works / Other works ]	CC BY 2.1 jp	https://creativecommons.org/licenses/by/2.1/jp/deed.en	https://commons.wikimedia.org/wiki/File:Kaede_07d4617c.jpg
+og_OG-938330f6.jpg	Japanese Chestnut04.jpg	Apple2000	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Japanese_Chestnut04.jpg
+og_OG-946f8ba5.jpg	US long grain rice.jpg	Keith Weller	Public domain		https://commons.wikimedia.org/wiki/File:US_long_grain_rice.jpg
+og_OG-94d9c151.jpg	2026-08-27 Streptopelia orientalis in Chitose.jpg	J. Patrick Fischer	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:2026-08-27_Streptopelia_orientalis_in_Chitose.jpg
+og_OG-95303771.jpg	Tomate de mar (Actinia equina), Setúbal, Portugal, 2020-08-01, DD 11.jpg	Diego Delso	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Tomate_de_mar_(Actinia_equina),_Set%C3%BAbal,_Portugal,_2020-08-01,_DD_11.jpg
+og_OG-9542b8f9.jpg	Tarsiger cyanurus.jpg	M.Nishimura	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Tarsiger_cyanurus.jpg
+og_OG-95b7e98d.jpg	Platypus.jpg	Stefan Kraft	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Platypus.jpg
+og_OG-95c81f1f.jpg	Akha cropped hires.JPG	Weltenbummler84	CC BY-SA 2.0 de	https://creativecommons.org/licenses/by-sa/2.0/de/deed.en	https://commons.wikimedia.org/wiki/File:Akha_cropped_hires.JPG
+og_OG-968db36e.jpg	Weisshandgibbon tierpark berlin.jpg	de:User:Matthias Trautsch	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Weisshandgibbon_tierpark_berlin.jpg
+og_OG-96f1beef.jpg	Micro Zoo de Saint Malo - Pygocentrus nattereri 04.jpg	Tylwyth Eldar	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Micro_Zoo_de_Saint_Malo_-_Pygocentrus_nattereri_04.jpg
+og_OG-97048655.jpg	Piper nigrum 04236.jpg	Vengolis	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Piper_nigrum_04236.jpg
+og_OG-9728ff71.jpg	Ursus thibetanus 3 (Wroclaw zoo).JPG	Guérin Nicolas (messages)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_3_(Wroclaw_zoo).JPG
+og_OG-974de0ff.jpg	Pelecanus onocrotalus Great White Pelecan Liesbeek.JPG	Andrew massyn	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Pelecanus_onocrotalus_Great_White_Pelecan_Liesbeek.JPG
+og_OG-98bd14a6.jpg	Dendrocopos major hondoensis-male Gumma-ken Japan 20240313 YAS5736.jpg	Yasuo Hamashima	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Dendrocopos_major_hondoensis-male_Gumma-ken_Japan_20240313_YAS5736.jpg
+og_OG-9919af68.jpg	Icones of Japanese algae (Pl. CXXVIII) (8006311177).jpg	Okamura, Kintaro	Public domain		https://commons.wikimedia.org/wiki/File:Icones_of_Japanese_algae_(Pl._CXXVIII)_(8006311177).jpg
+og_OG-99dbbaf3.jpg	Aegithalos caudatus trivirgatus Gumma-ken Japan 20260112 YAS1111-Edit.jpg	Yasuo Hamashima	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_trivirgatus_Gumma-ken_Japan_20260112_YAS1111-Edit.jpg
+og_OG-9a02510c.jpg	Rubber tree plantation.JPG		Public domain		https://commons.wikimedia.org/wiki/File:Rubber_tree_plantation.JPG
+og_OG-9a18e4a6.jpg	Rhabdophis tigrinus IMG 6559.retouch.JPG	Yasunori Koide	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Rhabdophis_tigrinus_IMG_6559.retouch.JPG
+og_OG-9bb7cf37.jpg	W oobako4041.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_oobako4041.jpg
+og_OG-9be63c0a.jpg	Pacific bluefin tuna.jpg	aes256	CC BY 2.1 jp	https://creativecommons.org/licenses/by/2.1/jp/deed.en	https://commons.wikimedia.org/wiki/File:Pacific_bluefin_tuna.jpg
+og_OG-9c00f5e2.jpg	Chamaeleon1a.jpg	http://www.ac-reunion.fr/pedagogie1/sciencesecole/index.html	Copyrighted free use		https://commons.wikimedia.org/wiki/File:Chamaeleon1a.jpg
+og_OG-9ca860b6.jpg	Amanita virosa a1 (7).JPG	Jerzy Opioła	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Amanita_virosa_a1_(7).JPG
+og_OG-9dd74664.jpg	The freshwater alga Spirogyra.jpg	Wiedehopf20	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:The_freshwater_alga_Spirogyra.jpg
+og_OG-9f959f22.jpg	Platypleura kaempferi s3.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Platypleura_kaempferi_s3.JPG
+og_OG-9fd424dd.jpg	Musca domestica housefly.jpg	Muhammad Mahdi Karim	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Musca_domestica_housefly.jpg
+og_OG-a090b7cb.jpg	Illustration Phragmites australis0.jpg	Otto Wilhelm Thomé	Public domain		https://commons.wikimedia.org/wiki/File:Illustration_Phragmites_australis0.jpg
+og_OG-a142a3a9.jpg	2006-10-25 Amanita muscaria crop.jpg	Amanita_muscaria_3_vliegenzwammen_op_rij.jpg: Onderwijsgek derivative work: Ak ccm	CC BY-SA 3.0 nl	https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en	https://commons.wikimedia.org/wiki/File:2006-10-25_Amanita_muscaria_crop.jpg
+og_OG-a158d81f.jpg	BIEDRONA.JPG		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:BIEDRONA.JPG
+og_OG-a1e6ebfe.jpg	Marée verte - Ulva Armoricana - en nord Finistère - 005.JPG	Thesupermat	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Mar%C3%A9e_verte_-_Ulva_Armoricana_-_en_nord_Finist%C3%A8re_-_005.JPG
+og_OG-a22def06.jpg	Bunga Bangkai ( Amorphophallus Titanum ).jpg	Maizal Chaniago	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Bunga_Bangkai_(_Amorphophallus_Titanum_).jpg
+og_OG-a247c527.jpg	Korea-Barley-01.jpg	Craig Nagy	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Korea-Barley-01.jpg
+og_OG-a2e7e97e.jpg	Hydrangea of Shimoda 下田のあじさい (2630826953).jpg	Yamaguchi Yoshiaki from Japan	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Hydrangea_of_Shimoda_%E4%B8%8B%E7%94%B0%E3%81%AE%E3%81%82%E3%81%98%E3%81%95%E3%81%84_(2630826953).jpg
+og_OG-a335718c.jpg	Dendrocopos kizuki on tree.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Dendrocopos_kizuki_on_tree.JPG
+og_OG-a357237a.jpg	Two headed Dugesia japonica.jpg	Taisaku Nogi, Dan Zhang, John D. Chan, Jonathan S. Marchant	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Two_headed_Dugesia_japonica.jpg
+og_OG-a3d343ee.jpg	Takifugu rubripes Kamo aquarium2.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Takifugu_rubripes_Kamo_aquarium2.jpg
+og_OG-a4506ce8.jpg	Baobob tree.jpg	Quinn Norton	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Baobob_tree.jpg
+og_OG-a468445a.jpg	Great Cormorant (26 September 2015), Osaka, Japan.jpg	Laitche	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Great_Cormorant_(26_September_2015),_Osaka,_Japan.jpg
+og_OG-a66edaae.jpg	Scolopendra subspinipes mutilans.jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Scolopendra_subspinipes_mutilans.jpg
+og_OG-a878b57e.jpg	Mauremys japonica ishigame.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Mauremys_japonica_ishigame.jpg
+og_OG-a89286de.jpg	Misgurnus anguillicaudatus.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Misgurnus_anguillicaudatus.jpg
+og_OG-a99c179d.jpg	yamatoshijimiTe080831.jpg	KOH	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:YamatoshijimiTe080831.jpg
+og_OG-a9f3b863.jpg	Saccharomyces cerevisiae x400.jpg	Y tambe	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_x400.jpg
+og_OG-aa666986.jpg	Attacus atlas-01 (xndr).jpg	Svdmolen	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Attacus_atlas-01_(xndr).jpg
+og_OG-abcd88b6.jpg	Truffe noire du Périgord.jpg	moi-même	Public domain		https://commons.wikimedia.org/wiki/File:Truffe_noire_du_P%C3%A9rigord.jpg
+og_OG-abed70c3.jpg	Tengusa work.jpg	self	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Tengusa_work.jpg
+og_OG-ac03fc8c.jpg	Fresh Sea Urchin (2678940158).jpg	Naotake Murayama from San Francisco, CA, USA	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Fresh_Sea_Urchin_(2678940158).jpg
+og_OG-ac7c93d6.jpg	White Waterlily.jpg	Leif Bolding	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:White_Waterlily.jpg
+og_OG-ac944aef.png	Daphnia pulex.png	(Photo: Paul Hebert)	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Daphnia_pulex.png
+og_OG-acbc6443.jpg	Pleurotus eryngii.jpg	Lemon-s	Public domain		https://commons.wikimedia.org/wiki/File:Pleurotus_eryngii.jpg
+og_OG-ad030d1c.jpg	Liriodendron tulipifera Tulpenbaum Baden 4152.jpg	Karl Gruber	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Liriodendron_tulipifera_Tulpenbaum_Baden_4152.jpg
+og_OG-ad10210e.jpg	1859-Martinique.web.jpg	Patrick Verdier, Free On Line Photos	Copyrighted free use		https://commons.wikimedia.org/wiki/File:1859-Martinique.web.jpg
+og_OG-ad905be0.jpg	Paeonia suffruticosa01 2048.jpg	663highland	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Paeonia_suffruticosa01_2048.jpg
+og_OG-adef9118.jpg	Petaurus breviceps 119464446.jpg	Greg Tasney	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Petaurus_breviceps_119464446.jpg
+og_OG-ae777475.jpg	Kiwi (Actinidia chinensis) 1 Luc Viatour.jpg	Luc Viatour	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg
+og_OG-ae80db7e.jpg	waterbear.jpg	Bob Goldstein and Vicky Madden, UNC Chapel Hill	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Waterbear.jpg
+og_OG-ae822130.jpg	Gardenia jasminoides in Mount Yagi 2008-06-13.jpg	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Gardenia_jasminoides_in_Mount_Yagi_2008-06-13.jpg
+og_OG-af6005e6.jpg	20180729 1018 słonecznik 4501 DxO.jpg	Jakub Hałun	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:20180729_1018_s%C5%82onecznik_4501_DxO.jpg
+og_OG-b0777d77.jpg	Enteroctopus dofleini in aquarium rotated.jpg	User:Bachrach44	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Enteroctopus_dofleini_in_aquarium_rotated.jpg
+og_OG-b0a92e25.jpg	Osmunda japonica zenmai01.jpg	Keisotyo	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Osmunda_japonica_zenmai01.jpg
+og_OG-b1007150.jpg	Mrkva.JPG	Roberta F.	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Mrkva.JPG
+og_OG-b1671500.jpg	Koeh-274.jpg	Walther Otto Müller	Public domain		https://commons.wikimedia.org/wiki/File:Triticum_aestivum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-274.jpg
+og_OG-b21bab9c.jpg	Kuckuck (Cuculus canorus) by Tim Peukert.jpg	Tim Peukert	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Kuckuck_(Cuculus_canorus)_by_Tim_Peukert.jpg
+og_OG-b2693603.jpg	Bradypus.jpg	Stefan Laube (Tauchgurke)	Public domain		https://commons.wikimedia.org/wiki/File:Bradypus.jpg
+og_OG-b3356e16.jpg	Rhododendron kaempferi 3.JPG	Qwert1234	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Rhododendron_kaempferi_3.JPG
+og_OG-b3356f8a.jpg	wiki-c-ooruri.jpg	Tokumi Ohsaka	Public domain		https://commons.wikimedia.org/wiki/File:Wiki-c-ooruri.jpg
+og_OG-b4dc7d26.jpg	Capsella bursa-pastoris 03.jpg	Σ64	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Capsella_bursa-pastoris_03.jpg
+og_OG-b518028c.jpg	Hypselodoris festiva aoumiusi01.jpg	Keisotyo	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Hypselodoris_festiva_aoumiusi01.jpg
+og_OG-b5484fd5.jpg	Elaphe climacophora in Yokohama.jpg	Takahashi	Public domain		https://commons.wikimedia.org/wiki/File:Elaphe_climacophora_in_Yokohama.jpg
+og_OG-b5f746ce.jpg	Ceratotherium simum kwh 2.jpg	No machine-readable author provided. Kwh~commonswiki assumed (based on copyright claims).	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Ceratotherium_simum_kwh_2.jpg
+og_OG-b5fa130c.jpg	Neophocaena phocaenoides -Miyajima Aquarium -Japan-8a.jpg	ori2uru	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Neophocaena_phocaenoides_-Miyajima_Aquarium_-Japan-8a.jpg
+og_OG-b66d1b34.jpg	Artemisia princeps 2.JPG	Qwert1234	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Artemisia_princeps_2.JPG
+og_OG-b719ad86.jpg	Gloydius blomhoffii (Mount Tengura).JPG	Alpsdake	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Gloydius_blomhoffii_(Mount_Tengura).JPG
+og_OG-b7446184.jpg	Dorcushopeibinodulosus.JPG	keusju	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Dorcushopeibinodulosus.JPG
+og_OG-b76cb94c.jpg	Quercus mongolica mongolian oak MN 2007.JPG	SEWilco	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Quercus_mongolica_mongolian_oak_MN_2007.JPG
+og_OG-b7c40a3a.jpg	Ficus microcarpa - La Gomera 01.jpg	H. Zell	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Ficus_microcarpa_-_La_Gomera_01.jpg
+og_OG-b83807bf.jpg	Rhacophorus arboreus 01s.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Rhacophorus_arboreus_01s.JPG
+og_OG-b8edbb6f.jpg	Goldhamster 2.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Goldhamster_2.jpg
+og_OG-b8ef727c.jpg	Geothelphusa dehaani 01.jpg	fumiyas707	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Geothelphusa_dehaani_01.jpg
+og_OG-b98c0e4c.jpg	Cettia diphone.jpg	M.Nishimura	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Cettia_diphone.jpg
+og_OG-b9f372e4.jpg	Viola mandshurica 1-1.jpg	柑橘類 (talk)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Viola_mandshurica_1-1.jpg
+og_OG-ba2f35b0.jpg	W azuki1091.jpg	The original uploader was たね at Japanese Wikipedia.	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_azuki1091.jpg
+og_OG-ba4b8d6e.jpg	海星（正面）.JPG	No machine-readable author provided. Lycoo assumed (based on copyright claims).	Public domain		https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E6%98%9F%EF%BC%88%E6%AD%A3%E9%9D%A2%EF%BC%89.JPG
+og_OG-ba76aab9.jpg	Pieris rapae MHNT.jpg	Didier Descouens	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Pieris_rapae_MHNT.jpg
+og_OG-ba9c80d9.jpg	Wiki-ezorisu3 (cropped).jpg	The original uploader was Craft GIN at Wikimedia Commons.	Copyrighted free use		https://commons.wikimedia.org/wiki/File:Wiki-ezorisu3_(cropped).jpg
+og_OG-bb15bc32.jpg	Killerwhales jumping.jpg	Robert Pittman	Public domain		https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg
+og_OG-bb687a1d.jpg	Luffa aegyptica.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Luffa_aegyptica.jpg
+og_OG-bb8e3abe.jpg	FL fig04.jpg	U.S. Department of the Interior, U.S. Geological Survey	Public domain		https://commons.wikimedia.org/wiki/File:FL_fig04.jpg
+og_OG-bb977480.jpg	Grus monacha from iNaturalist photo 102488507.jpg	Christoph Moning (christoph_moning)	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Grus_monacha_from_iNaturalist_photo_102488507.jpg
+og_OG-bbc49881.jpg	Kawarahiwa 05y0035s.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Kawarahiwa_05y0035s.jpg
+og_OG-bc0e030f.jpg	Cucurbita 2011 G1 Large.jpg	George Chernilevsky	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Cucurbita_2011_G1_Large.jpg
+og_OG-bc6d1f29.jpg	日本のカワセミ.jpg	dokure	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:%E6%97%A5%E6%9C%AC%E3%81%AE%E3%82%AB%E3%83%AF%E3%82%BB%E3%83%9F.jpg
+og_OG-bc7ca50f.jpg	Hibiscus syriacus 2.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Hibiscus_syriacus_2.jpg
+og_OG-bd2cd388.jpg	Neopyropia yezoensis.jpg	Anonymous Powered	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Neopyropia_yezoensis.jpg
+og_OG-be18c789.jpg	Aye-aye (Daubentonia madagascariensis) 1.jpg	Tom Junek	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Aye-aye_(Daubentonia_madagascariensis)_1.jpg
+og_OG-be2df470.jpg	Naked Molerat 001.jpg	Ltshears	Public domain		https://commons.wikimedia.org/wiki/File:Naked_Molerat_001.jpg
+og_OG-be61f847.jpg	wiki-komadori.jpg	Tokumi Ohsaka	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Wiki-komadori.jpg
+og_OG-be9072f7.jpg	Single lavender flower02.jpg	User:Fir0002	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Single_lavender_flower02.jpg
+og_OG-befc9437.jpg	Aloe arborescens Compton.JPG	Andrew massyn	Public domain		https://commons.wikimedia.org/wiki/File:Aloe_arborescens_Compton.JPG
+og_OG-bf449eff.jpg	Little egret at Varkala beach 19.jpg	Navaneeth Krishnan S	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Little_egret_at_Varkala_beach_19.jpg
+og_OG-bf736c27.jpg	Tenodera aridifolia DSCN9675.jpg	Yasunori Koide	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Tenodera_aridifolia_DSCN9675.jpg
+og_OG-bf95616c.jpg	Aurelia aurita 001.JPG	No machine-readable author provided. Yosemite~commonswiki assumed (based on copyright claims).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Aurelia_aurita_001.JPG
+og_OG-bff55f4c.jpg	Kakitsubata1.jpg	Dennis L. Lindwall	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Kakitsubata1.jpg
+og_OG-c07af00d.jpg	Podostroma cornu-damae.jpg	Kouchan	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg
+og_OG-c08833c8.jpg	Castanopsis sieboldii2.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Castanopsis_sieboldii2.jpg
+og_OG-c0bd9cd3.jpg	Clupea pallasii by OpenCage.jpg		CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Clupea_pallasii_by_OpenCage.jpg
+og_OG-c0f2c122.jpg	Pteropus-dasymallus-yayeyam.jpg	Koolah (talk)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Pteropus-dasymallus-yayeyam.jpg
+og_OG-c0fc6b50.jpg	Lepus brachyurus eating grass.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Lepus_brachyurus_eating_grass.JPG
+og_OG-c1244cbf.jpg	Lettuce iceberg variety.jpeg		Public domain		https://commons.wikimedia.org/wiki/File:Lettuce_iceberg_variety.jpeg
+og_OG-c174eb59.jpg	Sanma01.jpg	Miya	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Sanma01.jpg
+og_OG-c26fc8c7.jpg	Citrus x limon - Köhler–s Medizinal-Pflanzen-041.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Citrus_x_limon_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-041.jpg
+og_OG-c4122062.jpg	Oenanthe javanica iNat-153293280-4.jpg	Yung-Lun Lin	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Oenanthe_javanica_iNat-153293280-4.jpg
+og_OG-c4282796.jpg	Polytrichum juniperinum.jpg	Juni from Kyoto, Japan	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Polytrichum_juniperinum.jpg
+og_OG-c43cf024.jpg	Tsushima Cat 001.jpg	Pontafon	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Tsushima_Cat_001.jpg
+og_OG-c44109bd.jpg	A koala at Featherdale Wildlife Park 2025 (6).jpg	Sadopaul	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:A_koala_at_Featherdale_Wildlife_Park_2025_(6).jpg
+og_OG-c4e199b2.jpg	Matsutake.jpg	Tomomarusan	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Matsutake.jpg
+og_OG-c52b0b4b.jpg	WaterstriderEnWiki.jpg	PD	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:WaterstriderEnWiki.jpg
+og_OG-c583e4e1.jpg	Pear-tree,katori-city,japan.JPG	katorisi	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Pear-tree,katori-city,japan.JPG
+og_OG-c5bf3395.jpg	Courge encore verte.jpg	撮影者はカールおじさんです。	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Courge_encore_verte.jpg
+og_OG-c5ecebc9.jpg	Japanese Quail.jpg	Ingrid Taylar	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Japanese_Quail.jpg
+og_OG-c60d646a.jpg	Pansy aka.jpg	André Karwath aka Aka	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Pansy_aka.jpg
+og_OG-c66e7caa.jpg	Giant squid Ranheim.jpg	NTNU Vitenskapsmuseet	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Giant_squid_Ranheim.jpg
+og_OG-c7efb5a5.jpg	カブトムシ オス.JPG	Kinokoekuwagata	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:%E3%82%AB%E3%83%96%E3%83%88%E3%83%A0%E3%82%B7_%E3%82%AA%E3%82%B9.JPG
+og_OG-c8b09744.jpg	Myronides glaucus Hennemann, 2021 female.jpg	Frank Hennemann	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Myronides_glaucus_Hennemann,_2021_female.jpg
+og_OG-c8cdd124.jpg	Euglena - 400x (8999902391).jpg	Picturepest	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Euglena_-_400x_(8999902391).jpg
+og_OG-c97ae470.jpg	Okinawa Rail imported from iNaturalist photo 388492786 on 12 June 2024.jpg	(c) Wich’yanan L, some rights reserved (CC BY)	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Okinawa_Rail_imported_from_iNaturalist_photo_388492786_on_12_June_2024.jpg
+og_OG-c9b796e1.jpg	W kobusi5041.jpg	‘Uncle Carl’ (カールおじさん).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:W_kobusi5041.jpg
+og_OG-caedd6fc.jpg	Spotted Hyena, Ngorongoro.jpg	D. Gordon E. Robertson	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Spotted_Hyena,_Ngorongoro.jpg
+og_OG-cb3962ad.jpg	Akajei.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Akajei.jpg
+og_OG-cbdb67a2.jpg	Coat types 3.jpg	Томасина, Taru T Torpström, Tuomas Rinta, danny O., Pat028, Sevenfatdogs, whartonds, dancing with wolves, Shnauzer, Missledwidge	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Coat_types_3.jpg
+og_OG-cc157af4.jpg	Starr 070730-7855 Brassica rapa.jpg	Forest & Kim Starr	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Starr_070730-7855_Brassica_rapa.jpg
+og_OG-cca39fb3.jpg	Predaceous diving beetle.jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Predaceous_diving_beetle.jpg
+og_OG-cd630ed4.jpg	Sprung Bottlenose side.jpg	Frank Wirth Whales-dolphins	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Sprung_Bottlenose_side.jpg
+og_OG-cdac9b52.jpg	Nokogirikuwagata.JPG	keusju	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Nokogirikuwagata.JPG
+og_OG-cdbd66fa.jpg	Azumino Wasabi fields.jpg	江戸村のとくぞう	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Azumino_Wasabi_fields.jpg
+og_OG-cdc0a2c6.jpg	Meimuna opalifera1.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Meimuna_opalifera1.jpg
+og_OG-ce26432d.jpg	Aesculus turbinata, Barge walk.jpg	Jonathan Cardy	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Aesculus_turbinata,_Barge_walk.jpg
+og_OG-ce93ed04.jpg	Ipomoea nil Akatsukinoumi1.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Ipomoea_nil_Akatsukinoumi1.jpg
+og_OG-ce9c1a74.jpg	Bonobo cincyzoo.jpg	Ltshears	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Bonobo_cincyzoo.jpg
+og_OG-cedbd6a2.jpg	Short tailed Albatross1.jpg	Jlfutari at English Wikipedia	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Short_tailed_Albatross1.jpg
+og_OG-cf9042a6.jpg	Latimeria Chalumnae - Coelacanth - NHMW.jpg	Alberto Fernandez Fernandez	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Latimeria_Chalumnae_-_Coelacanth_-_NHMW.jpg
+og_OG-cfd956e5.jpg	Ochotona hyperborea yesoensis detail.jpg	ほくなん	Public domain		https://commons.wikimedia.org/wiki/File:Ochotona_hyperborea_yesoensis_detail.jpg
+og_OG-cffe5218.jpg	Setaria viridis 15-p.bot-seta.viridi-09.jpg	Ayotte, Gilles, 1948-	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Setaria_viridis_15-p.bot-seta.viridi-09.jpg
+og_OG-d034b01e.jpg	Patrinia scabiosifolia2.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Patrinia_scabiosifolia2.jpg
+og_OG-d077dcd1.jpg	Tuatara.jpg	No machine-readable author provided. Knutschie assumed (based on copyright claims).	Public domain		https://commons.wikimedia.org/wiki/File:Tuatara.jpg
+og_OG-d0922b38.jpg	Camponotus japonicus1.JPG	Imuzak	Public domain		https://commons.wikimedia.org/wiki/File:Camponotus_japonicus1.JPG
+og_OG-d1389e1b.jpg	Abies firma3.JPG	Inti-sol	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Abies_firma3.JPG
+og_OG-d1c07d52.jpg	Watasenia scintillans.jpg	ja:user:Dieno	Public domain		https://commons.wikimedia.org/wiki/File:Watasenia_scintillans.jpg
+og_OG-d259a5b3.jpg	Домовая мышь (Mus musculus), Москва.jpg	Dion Art	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C_(Mus_musculus),_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0.jpg
+og_OG-d2b16b2e.jpg	Juncus effuses.jpg	The original uploader was Meggar at English Wikipedia.	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Juncus_effuses.jpg
+og_OG-d2cf5c50.jpg	Prunus jamasakura1.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Prunus_jamasakura1.jpg
+og_OG-d3194926.jpg	Kandelia obovata mehirugi hana.jpg	No machine-readable author provided. Keisotyo assumed (based on copyright claims).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Kandelia_obovata_mehirugi_hana.jpg
+og_OG-d36c341a.jpg	Biandintz eta zaldiak - modified2.jpg	Mikel Ortega from Errenteria, Basque Country, Spain, with a retouche by Richard Bartz. See the original file here.	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Biandintz_eta_zaldiak_-_modified2.jpg
+og_OG-d3dcc66c.jpg	Luciola cruciata.jpg	Alpsdake	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Luciola_cruciata.jpg
+og_OG-d49062f9.jpg	Camellia japonica BotGardBln271207C.jpg	User:BotBln	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Camellia_japonica_BotGardBln271207C.jpg
+og_OG-d499888a.jpg	Wild Yak Stuffed.jpg	Jim, the Photographer	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Wild_Yak_Stuffed.jpg
+og_OG-d4c05a16.jpg	4-10-12-wolf-1 (cropped).jpg	GlacierNPS	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:4-10-12-wolf-1_(cropped).jpg
+og_OG-d4eada2a.jpg	Cyprinus carpio 2008 G1 (cropped).jpg	George Chernilevsky	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg
+og_OG-d55980a1.jpg	Koeh-146-no text.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Koeh-146-no_text.jpg
+og_OG-d5c7bda8.jpg	Orang Utan in Tanjung Puting National Park, Kalimantan.jpg	George Arif Kurniawan	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Orang_Utan_in_Tanjung_Puting_National_Park,_Kalimantan.jpg
+og_OG-d5e27e0e.jpg	Bucket of raw okra pods.jpg	Bill Tarpenning	Public domain		https://commons.wikimedia.org/wiki/File:Bucket_of_raw_okra_pods.jpg
+og_OG-d639a22c.jpg	Motacilla alba lugens.jpg	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Motacilla_alba_lugens.jpg
+og_OG-d6bf1fdf.jpg	AndeanCondorMale.jpg	Greg Hume	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:AndeanCondorMale.jpg
+og_OG-d7912997.jpg	Illustration Prunus persica0.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Illustration_Prunus_persica0.jpg
+og_OG-d7a0ea14.jpg	kusagame01.jpg	mekadon3xvtzr	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Kusagame01.jpg
+og_OG-d7bbf6ac.jpg	Eupatorium japonicum flower leaf.jpg	No machine-readable author provided. Koba-chan assumed (based on copyright claims).	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Eupatorium_japonicum_flower_leaf.jpg
+og_OG-d8068af2.jpg	Hystrix cristata Hardwicke.jpg	Thomas Hardwicke	Public domain		https://commons.wikimedia.org/wiki/File:Hystrix_cristata_Hardwicke.jpg
+og_OG-d848a29c.jpg	Lion waiting in Namibia.jpg	Kevin Pluck	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg
+og_OG-d85d4e6e.jpg	Dawn redwood inside Bachkovo Monastery 01.jpg	Kritzolina	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Dawn_redwood_inside_Bachkovo_Monastery_01.jpg
+og_OG-d89deddf.jpg	Giraffa camelopardalis camelopardalis (Al Ain Zoo, UAE), crop & flip.jpg	Doug Belshaw	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_camelopardalis_(Al_Ain_Zoo,_UAE),_crop_%26_flip.jpg
+og_OG-d8c70b99.jpg	Larix leptolepis2.JPG	Inti-sol	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Larix_leptolepis2.JPG
+og_OG-d8d13022.jpg	One horn Rhino in Kaziranga national park.jpg	Anuwar ali hazarika	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:One_horn_Rhino_in_Kaziranga_national_park.jpg
+og_OG-d90c650c.jpg	Vanilla planifolia 1.jpg	Everglades National Park	Public domain		https://commons.wikimedia.org/wiki/File:Vanilla_planifolia_1.jpg
+og_OG-d91e6af6.jpg	wiki-c-ojirowashi.jpg	Craft GIN	Public domain		https://commons.wikimedia.org/wiki/File:Wiki-c-ojirowashi.jpg
+og_OG-da27818d.jpg	Zwaan Haarlem.JPG	Tasja	Public domain		https://commons.wikimedia.org/wiki/File:Zwaan_Haarlem.JPG
+og_OG-da302bc0.jpg	Allium sativum Woodwill 1793.jpg	https://web.archive.org/web/20050304045828/http://www.meemelink.com/prints%20pages/16759.Liliaceae%20-%20Allium%20sativum.htm	Public domain		https://commons.wikimedia.org/wiki/File:Allium_sativum_Woodwill_1793.jpg
+og_OG-dc0a069d.jpg	Avocado Hass - single and halved.jpg	Ivar Leidus	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg
+og_OG-dc38e77d.jpg	Two american alligators.jpg	Mfield, Matthew Field - http://www.photography.mattfield.com	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Two_american_alligators.jpg
+og_OG-dc39f710.jpg	Paralichthys olivaceus.jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Paralichthys_olivaceus.jpg
+og_OG-dc6edf44.jpg	MarchantiaPolymorpha.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:MarchantiaPolymorpha.jpg
+og_OG-dcb25791.jpg	Axolotl ganz.jpg	LoKiLeCh	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg
+og_OG-dcc9c3c7.jpg	Marimo lake akann.jpg	コムケ at Japanese Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Marimo_lake_akann.jpg
+og_OG-dd17903a.jpg	Kouzouji temple.jpg	Giro kanou	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Kouzouji_temple.jpg
+og_OG-ddaf1730.png	Heteropoda venatoria.png	ja:user:Dieno	Public domain		https://commons.wikimedia.org/wiki/File:Heteropoda_venatoria.png
+og_OG-ddd12545.jpg	Bijinbayashi means beautiful forest.jpg	Nihongo1234	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Bijinbayashi_means_beautiful_forest.jpg
+og_OG-ddd1c335.jpg	Silurus.jpg	rhosoi	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Silurus.jpg
+og_OG-de295bde.jpg	Lagerstroemia indica Blanco1.207-cropped.jpg	Francisco Manuel Blanco (O.S.A.)	Public domain		https://commons.wikimedia.org/wiki/File:Lagerstroemia_indica_Blanco1.207-cropped.jpg
+og_OG-de55f3b2.jpg	Carassius auratus langsdorfii by OpenCage.jpg		CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Carassius_auratus_langsdorfii_by_OpenCage.jpg
+og_OG-de706478.jpg	Bufo japonicus formosus.jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Bufo_japonicus_formosus.jpg
+og_OG-deb40745.jpg	African wild dog (Lycaon pictus pictus).jpg	Charles J. Sharp	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:African_wild_dog_(Lycaon_pictus_pictus).jpg
+og_OG-debc70ae.jpg	Africat Cheetah.jpg	Falense	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Africat_Cheetah.jpg
+og_OG-df445a79.jpg	Mustela erminea upright.jpg	Steve Hillebrand, USFWS	Public domain		https://commons.wikimedia.org/wiki/File:Mustela_erminea_upright.jpg
+og_OG-e0389bc7.jpg	Oryctolagus cuniculus Tasmania.jpg	JJ Harrison (https://www.jjharrison.com.au/)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_Tasmania.jpg
+og_OG-e0d07ab6.jpg	Oceanogràfic 29102004.jpg	Javier Yaya Tur / CIUDAD DE LAS ARTES Y LAS CIENCIAS from Valencia, España	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Oceanogr%C3%A0fic_29102004.jpg
+og_OG-e1aa22db.jpg	Papaver somniferum - Köhler–s Medizinal-Pflanzen-102.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Papaver_somniferum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-102.jpg
+og_OG-e1c310c2.jpg	Iris sanguinea 01.JPG	Qwert1234	Public domain		https://commons.wikimedia.org/wiki/File:Iris_sanguinea_01.JPG
+og_OG-e225e351.jpg	Seepocken&Miesmuscheln Galicien2005.jpg	Janek Pfeifer	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Seepocken%26Miesmuscheln_Galicien2005.jpg
+og_OG-e2afd377.jpg	Varanus komodoensis (2).jpg	TimVickers	Public domain		https://commons.wikimedia.org/wiki/File:Varanus_komodoensis_(2).jpg
+og_OG-e32fdf91.jpg	Oncorhynchus nerka 2.jpg	David Menke	Public domain		https://commons.wikimedia.org/wiki/File:Oncorhynchus_nerka_2.jpg
+og_OG-e3432b48.jpg	Acanthaster planci(kaiyukan).jpg	Daiju Azuma	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Acanthaster_planci(kaiyukan).jpg
+og_OG-e3709054.jpg	Zuckerrübe.jpg	User:MarkusHagenlocher	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Zuckerr%C3%BCbe.jpg
+og_OG-e46f190b.jpg	Elephant near ndutu.jpg	The author is nickandmel2006 on flickr	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Elephant_near_ndutu.jpg
+og_OG-e4adb3ff.jpg	Teleogryllus emma from iNaturalist photo 570943835.jpg	りなべる (re_nebel)	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Teleogryllus_emma_from_iNaturalist_photo_570943835.jpg
+og_OG-e5956604.jpg	Coral Outcrop Flynn Reef.jpg	Toby Hudson	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Coral_Outcrop_Flynn_Reef.jpg
+og_OG-e5af10d9.jpg	Trachurus japonicus Umi-Tamago.jpg	Totti	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Trachurus_japonicus_Umi-Tamago.jpg
+og_OG-e5b9c288.jpg	Spider crab at manila ocean park.jpg	User:Tsarli (Charles Laigo) at en.wikipedia	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Spider_crab_at_manila_ocean_park.jpg
+og_OG-e5c2318f.jpg	Anax parthenope 20100710.jpg	Navian	Public domain		https://commons.wikimedia.org/wiki/File:Anax_parthenope_20100710.jpg
+og_OG-e5c843b8.jpg	Bald eagle about to fly in Alaska (2016).jpg	Andy Morffew from Itchen Abbas, Hampshire, UK	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg
+og_OG-e686784b.jpg	Spotted seahorse (Hippocampus kuda) (40554459970).jpg	Rickard Zerpe	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Spotted_seahorse_(Hippocampus_kuda)_(40554459970).jpg
+og_OG-e7c6b6fa.jpg	Meretrix lusoria.jpg	self	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Meretrix_lusoria.jpg
+og_OG-e7ffe9ee.jpg	Iris ensata cv kumoinogan.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Iris_ensata_cv_kumoinogan.jpg
+og_OG-e81094c7.jpg	Aspergillus oryzae (麹).jpg	Forrest O.	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Aspergillus_oryzae_(%E9%BA%B9).jpg
+og_OG-e88ab1da.jpg	Electric-eel.jpg	Steven G. Johnson	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Electric-eel.jpg
+og_OG-e9719508.jpg	Pipistrellus abramus from iNaturalist photo 216005126.jpg	WATANABE Hitoshi 渡辺仁 (tbc_watanabe)	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Pipistrellus_abramus_from_iNaturalist_photo_216005126.jpg
+og_OG-e978d644.jpg	White shark.jpg	Pterantula (Terry Goss) at en.wikipedia	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:White_shark.jpg
+og_OG-e9f229c6.jpg	Indian Water Buffalo Bubalus arnee by Dr Raju Kasambe IMG 0347 (11) (cropped).jpg	Dr. Raju Kasambe	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Indian_Water_Buffalo_Bubalus_arnee_by_Dr_Raju_Kasambe_IMG_0347_(11)_(cropped).jpg
+og_OG-ea6e0773.jpg	Gull in water3.jpg	Angie from Sawara, Chiba-ken, Japan	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Gull_in_water3.jpg
+og_OG-ea747952.jpg	Gnu.jpg	Johnny Ljunggren (spouse of Helga)	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Gnu.jpg
+og_OG-ea87c974.jpg	Kaki.JPG	Tomomarusan	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Kaki.JPG
+og_OG-ea8f2bc3.jpg	Kerria japonica 001 JPN.jpg	ignis	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Kerria_japonica_001_JPN.jpg
+og_OG-ea9423c1.jpg	Whale shark Georgia aquarium.jpg	User:Zac Wolf (original), en:User:Stefan (cropping)	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:Whale_shark_Georgia_aquarium.jpg
+og_OG-eae0083b.jpg	Locusta migratoria.jpg	Matsumomushi	Public domain		https://commons.wikimedia.org/wiki/File:Locusta_migratoria.jpg
+og_OG-eb660d8d.jpg	North-American-bullfrog1.jpg	Carl D. Howe	CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	https://commons.wikimedia.org/wiki/File:North-American-bullfrog1.jpg
+og_OG-eb89b128.png	Alga volvox.png	Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Alga_volvox.png
+og_OG-eba23f88.jpg	Нарвал в российской Арктике.jpg	пресс-служба ПАО "Газпром нефть"	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg
+og_OG-ecc91e9e.jpg	Nine-banded Armadillo.jpg	http://www.birdphotos.com	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Nine-banded_Armadillo.jpg
+og_OG-edc4840a.jpg	Malayan Tapir.JPG		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Malayan_Tapir.JPG
+og_OG-edc687ab.jpg	Turbo cornutus 1.jpg	Takahashi	Public domain		https://commons.wikimedia.org/wiki/File:Turbo_cornutus_1.jpg
+og_OG-edd8de18.jpg	Lucanus70.JPG	keusju	Public domain		https://commons.wikimedia.org/wiki/File:Lucanus70.JPG
+og_OG-ee38a7ea.jpg	Sarcophilus harrisii taranna edit.jpg	Sarcophilus_harrisii_taranna.jpg: JJ Harrison (jjharrison89@facebook.com) derivative work: Purpy Pupple (talk)	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Sarcophilus_harrisii_taranna_edit.jpg
+og_OG-eea607e8.jpg	Scalloped hammerhead cocos.jpg	Barry Peters`	CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_cocos.jpg
+og_OG-ef1ab852.jpg	Adelaarsvaren plant Pteridium aquilinum.jpg	Rasbak	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Adelaarsvaren_plant_Pteridium_aquilinum.jpg
+og_OG-f0367279.jpg	Graptopsaltria nigrofuscata1.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Graptopsaltria_nigrofuscata1.jpg
+og_OG-f04dfe06.jpg	Marsupenaeus japonicus (MNHN-IU-2011-5734).jpeg	Chan T. Y. & Lin C. W.	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Marsupenaeus_japonicus_(MNHN-IU-2011-5734).jpeg
+og_OG-f08704b5.jpg	Citrus unshiu 20101127 c.jpg	Batholith	Public domain		https://commons.wikimedia.org/wiki/File:Citrus_unshiu_20101127_c.jpg
+og_OG-f0e8db42.jpg	Noma-no-Okeyaki, zenkei.jpg	Saigen Jiro	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Noma-no-Okeyaki,_zenkei.jpg
+og_OG-f12d7062.jpg	Red panda in Chausuyama Zoo 04.jpg	Douglas Perkins	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Red_panda_in_Chausuyama_Zoo_04.jpg
+og_OG-f1fe55f1.jpg	Feld mit reifer Baumwolle.jpeg		Public domain		https://commons.wikimedia.org/wiki/File:Feld_mit_reifer_Baumwolle.jpeg
+og_OG-f2f07ffe.jpg	Rentier fws 1.jpg	Jon Nickles	Public domain		https://commons.wikimedia.org/wiki/File:Rentier_fws_1.jpg
+og_OG-f3257c6c.jpg	Nyctereutes procyonoides 16072008.jpg	Jukka A. Lång	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_16072008.jpg
+og_OG-f375ed57.jpg	Taro-sugi 20111002.jpg	Batholith	Public domain		https://commons.wikimedia.org/wiki/File:Taro-sugi_20111002.jpg
+og_OG-f3cc898f.jpg	Bluegill (Lepomis macrochirus).jpg	Ltshears	Public domain		https://commons.wikimedia.org/wiki/File:Bluegill_(Lepomis_macrochirus).jpg
+og_OG-f4196eb1.jpg	Gorfou sauteur - Rockhopper Penguin.jpg	This illustration was made by Samuel Blanc. If you plan on using it, an email to samuel @ sblanc.com would be greatly appreciated.	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Gorfou_sauteur_-_Rockhopper_Penguin.jpg
+og_OG-f46951f3.jpg	Capsicum annuum - Köhler–s Medizinal-Pflanzen-027.jpg	Franz Eugen Köhler, Köhler's Medizinal-Pflanzen	Public domain		https://commons.wikimedia.org/wiki/File:Capsicum_annuum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-027.jpg
+og_OG-f52e9077.jpg	Tachypleus tridentatus-3.jpg	Togabi	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Tachypleus_tridentatus-3.jpg
+og_OG-f5ebe2fe.jpg	Tree Sparrow August 2007 Osaka Japan.jpg	Laitche	Public domain		https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg
+og_OG-f72b9416.jpg	CockatielImage2.jpg	No machine-readable author provided. Ltshears assumed (based on copyright claims).	Public domain		https://commons.wikimedia.org/wiki/File:CockatielImage2.jpg
+og_OG-f733aa26.jpg	Meleagris gallopavo Wild Turkey.jpg	MONGO	Public domain		https://commons.wikimedia.org/wiki/File:Meleagris_gallopavo_Wild_Turkey.jpg
+og_OG-f7fdb506.jpg	Lilium auratum1.jpg	KENPEI	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Lilium_auratum1.jpg
+og_OG-f80a4496.jpg	カワラナデシコ Dianthus superbus var. longicalycinus.JPG	Qwert1234	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:%E3%82%AB%E3%83%AF%E3%83%A9%E3%83%8A%E3%83%87%E3%82%B7%E3%82%B3_Dianthus_superbus_var._longicalycinus.JPG
+og_OG-f863064b.jpg	Shoryobatta 06z1482sv.jpg	No machine-readable author provided. Cory assumed (based on copyright claims).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Shoryobatta_06z1482sv.jpg
+og_OG-f863f073.jpg	ハエトリソウ"Dingleys Giant".JPG	Mucrow	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:%E3%83%8F%E3%82%A8%E3%83%88%E3%83%AA%E3%82%BD%E3%82%A6%22Dingleys_Giant%22.JPG
+og_OG-f87760ba.jpg	07. Camel Profile, near Silverton, NSW, 07.07.2007.jpg	Jjron	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg
+og_OG-f9472bdd.jpg	Parantica sita.jpg	Andrzej Kaim at English Wikipedia	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Parantica_sita.jpg
+og_OG-fa1a2afe.jpg	Pteromys momonga fauna japonica.jpg		Public domain		https://commons.wikimedia.org/wiki/File:Pteromys_momonga_fauna_japonica.jpg
+og_OG-fa65e110.jpg	ArmadillidiumVulgare.jpg		CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:ArmadillidiumVulgare.jpg
+og_OG-fa68b4ef.jpg	Lycoris radiata - Kinchakuda 2018 - 1.jpg	Kakidai	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:Lycoris_radiata_-_Kinchakuda_2018_-_1.jpg
+og_OG-fb6224ef.jpg	Mother and baby sperm whale.jpg	Gabriel Barathieu	CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg
+og_OG-fb8491ec.jpg	Ganoderma applanatum01.jpg	Eric Steinert	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Ganoderma_applanatum01.jpg
+og_OG-fb88e5cb.jpg	Tanna japonensis.JPG	Alpsdake	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Tanna_japonensis.JPG
+og_OG-fc4f6444.jpg	SphagnumFallax.jpg	Christian Fischer	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:SphagnumFallax.jpg
+og_OG-fd515006.jpg	Populus nigra.Italica.01.jpg	No machine-readable author provided. JoJan assumed (based on copyright claims).	CC BY-SA 3.0	http://creativecommons.org/licenses/by-sa/3.0/	https://commons.wikimedia.org/wiki/File:Populus_nigra.Italica.01.jpg
+og_OG-fd923696.jpg	Budgerigar-male-strzelecki-qld.jpg	Benjamint444	GFDL 1.2	http://www.gnu.org/licenses/old-licenses/fdl-1.2.html	https://commons.wikimedia.org/wiki/File:Budgerigar-male-strzelecki-qld.jpg
+og_OG-fdf902e4.jpg	Brown bear (Ursus arctos arctos) smiling.jpg	Malene Thyssen	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Brown_bear_(Ursus_arctos_arctos)_smiling.jpg
+og_OG-fe2c7929.jpg	Japanese pampas grass ススキの穂波PB080105.jpg	松岡明芳	CC BY 3.0	https://creativecommons.org/licenses/by/3.0	https://commons.wikimedia.org/wiki/File:Japanese_pampas_grass_%E3%82%B9%E3%82%B9%E3%82%AD%E3%81%AE%E7%A9%82%E6%B3%A2PB080105.jpg
+og_OG-fe3a058d.jpg	ARS cucumber.jpg	Stephen Ausmus, USDA ARS	Public domain		https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg
+og_OG-feef574e.jpg	Iguana iguana01.jpg	Liné1	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Iguana_iguana01.jpg
