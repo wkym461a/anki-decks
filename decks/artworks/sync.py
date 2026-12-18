@@ -336,6 +336,8 @@ def main():
 
     rows, by_jawiki, dropped = [], {}, []
     for q, d in sorted(items.items(), key=lambda kv: (-links.get(kv[0], 0), int(kv[0][1:]))):
+        if q not in cands:   # 取り置きにだけ残っている項目（canon_ids.tsv から外したもの）
+            continue
         type_names = names(d["types"])
         hint = cands[q]["kind"]
         ok = [k for k in ("絵画", "彫刻") if (not hint or hint == k) and any(w in type_names for w in GOOD[k])]
@@ -404,8 +406,10 @@ def main():
         row = by_id.get(canon_q.get(c["id"], ""))
         if row is not None and row["id"] not in taken:
             taken[row["id"]] = c
+    # canon_ids.tsv の label に「（外した: Q…」と書いた項目は、取り違えと分かったもの。名前でも結び付けない
+    banned = set(re.findall(r"外した: (Q\d+)", (DECK_DIR / "canon_ids.tsv").read_text(encoding="utf-8")))
     found = canon.match([c for c in works if c["id"] not in {v["id"] for v in taken.values()}],
-                        [r for r in rows if r["id"] not in taken])
+                        [r for r in rows if r["id"] not in taken and r["id"] not in banned])
     for c in works:
         if c["id"] in found:
             taken[found[c["id"]]["id"]] = c
