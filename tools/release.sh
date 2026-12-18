@@ -40,6 +40,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/hazmat/build.py
 .venv/bin/python decks/anatomy/build.py
 .venv/bin/python decks/geography/build.py
+.venv/bin/python decks/music/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -60,11 +61,13 @@ Anki で開くと取り込めます（画像も入っています）。
 - artworks.apkg: 美術作品（時代・流派ごとの定番の絵画と彫刻、985件。画像→作品名、画像→作者。画像が無い約270件は作品名→作者）
 - anatomy.apkg: 人体（骨・筋肉・臓器・血管・脳と神経の280件。図→名称）
 - geography.apkg: 世界の自然地理（山脈・川・湖・島・海など534件。地図→名称、名称→所在国）
+- music-theory.apkg: 音楽理論（五線譜→和音名、調号→主音、音の並び→音階名、和音の並び→コード進行名）
 
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
 ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
 地図は Natural Earth、世界の自然地理の衛星画像は NASA の Blue Marble Next Generation、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
+音楽理論の五線譜の図は自作で、記号は Bravura フォント（SIL Open Font License）です。
 元素の数値と分類は PubChem の周期表データによります。
 美術作品の一覧と作品名・作者・年・所蔵先は Wikidata と、ウィキペディア日本語版の「国宝絵画の一覧」「国宝彫刻の一覧」によります。
 人体の図は BodyParts3D（© ライフサイエンス統合データベースセンター、CC 表示 4.0 国際）の 3D データから描いたものです。
@@ -74,7 +77,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

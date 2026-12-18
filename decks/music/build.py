@@ -1,0 +1,144 @@
+"""音楽理論のデッキを作る。
+
+    .venv/bin/python decks/music/build.py            # デッキを作る（無い図だけ描く）
+    .venv/bin/python decks/music/build.py --draw     # 図をすべて描き直す
+
+サブデッキは4つ。どれも五線譜の図を見て、名前を答える:
+    和音        重ねた音符 → 和音名（chords.tsv の種類 × 12の根音。いちばん下の音が根音）
+    主音        調号（♯・♭の並び）→ 長調・短調の主音
+    音階        ドから並べた音 → 音階名（scales.tsv）
+    コード進行  ハ長調で書いた和音の並びと度数 → 進行名（progressions.tsv）
+図は score.py が描く（自作）。
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+DECK_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(DECK_DIR))
+
+from ankigen import data, deck  # noqa: E402
+import score  # noqa: E402
+from score import Note, spell  # noqa: E402
+
+MEDIA = DECK_DIR / "media"
+SOURCE = "五線譜の図は自作（記号は Bravura フォント、SIL Open Font License）。内容は AI の下書き"
+# 和音の根音（12個。♯ と ♭ のどちらで書くかは、よく使うほう）
+ROOTS = [("C", 0), ("D", -1), ("D", 0), ("E", -1), ("E", 0), ("F", 0), ("F", 1), ("G", 0), ("A", -1), ("A", 0),
+         ("B", -1), ("B", 0)]
+LETTER_READING = {"C": "シー", "D": "ディー", "E": "イー", "F": "エフ", "G": "ジー", "A": "エー", "B": "ビー"}
+JA_LETTER = {"C": "ハ", "D": "ニ", "E": "ホ", "F": "ヘ", "G": "ト", "A": "イ", "B": "ロ"}
+FIFTHS = ["F", "C", "G", "D", "A", "E", "B"]   # 五度圏の順（♭ 側は同じ並びに ♭ を付けたもの）
+MARK = {-2: "♭♭", -1: "♭", 0: "", 1: "♯", 2: "♯♯"}
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
+
+
+def reading(letter, acc):
+    return LETTER_READING[letter] + {0: "", 1: "・シャープ", -1: "・フラット"}[acc]
+
+
+def names(notes, kana):
+    return "・".join(n.name(kana) for n in notes)
+
+
+def both(notes):
+    """「ド・ミ・ソ（C・E・G）」の形。"""
+    return f"{names(notes, True)}（{names(notes, False)}）"
+
+
+def tonic(count, minor):
+    """調号（♯ の数。♭ は負）から、長調・短調の主音。"""
+    i = 1 + count + (3 if minor else 0)   # FIFTHS の中の位置（C が 1）
+    return Note(FIFTHS[i % 7], i // 7)
+
+
+def key_name(n, minor):
+    return {1: "嬰", -1: "変", 0: ""}[n.acc] + JA_LETTER[n.letter] + ("短調" if minor else "長調")
+
+
+def chord_of(token, kinds):
+    """度数の書き方（"IVM7" "bII7" "#Idim7"）から、ハ長調での和音（Note の並び）・和音名・図に書く度数。"""
+    m = re.fullmatch(r"([b#]?)(VII|VI|IV|V|III|II|I)(.*)", token)
+    acc, roman, suffix = m.groups()
+    root = spell(Note("C"), f"{acc}{ROMAN[roman]}")[0]
+    kind = kinds[suffix]
+    mark = {"b": "♭", "#": "♯", "": ""}[acc]
+    return spell(root, kind["degrees"]), root.name() + kind["suffix"], f"{mark}{roman}{kind['suffix']}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--draw", action="store_true")
+    args = ap.parse_args()
+    config = deck.load_config(DECK_DIR)
+    MEDIA.mkdir(exist_ok=True)
+    notes = []
+
+    def add(nid, kind, flag, image, draw, fields, tags):
+        out = MEDIA / image
+        if args.draw or not out.exists():
+            draw(out)
+        base = {"ID": nid, "Kind": kind, "Score": deck.img(image), "Source": SOURCE, "Ask": "", "Notes": "",
+                "Formula": "", "Related": "", "Memo": "", "Sub": "",
+                "IsChord": "", "IsKey": "", "IsScale": "", "IsProg": ""}
+        base.update(fields)
+        base[flag] = "1"
+        notes.append({"id": nid, "fields": base, "media": [out], "tags": [f"種類::{kind}"] + tags})
+
+    # 和音: 種類 × 根音
+    kinds = data.read_tsv(DECK_DIR / "chords.tsv")
+    for letter, acc in ROOTS:
+        root = Note(letter, acc)
+        for k in kinds:
+            tones = spell(root, k["degrees"])
+            slug = letter + {0: "", 1: "s", -1: "b"}[acc]
+            add(f"chord-{slug}-{k['id']}", "和音", "IsChord", f"music_chord_{slug}_{k['id']}.png",
+                lambda out, tones=tones: score.chord_image(tones, out),
+                {"Name": root.name() + k["suffix"], "Sub": f"{reading(letter, acc)}・{k['reading']}",
+                 "Notes": both(tones), "Formula": k["formula"], "Related": k["name_ja"]},
+                [f"和音::{k['reading'].replace('・', '')}", f"根音::{root.name()}"])
+
+    # 主音: 調号 × 長調・短調
+    for count in range(-7, 8):
+        sign = "調号なし" if not count else f"{'♯' if count > 0 else '♭'} {abs(count)}つ"
+        which = [Note(l) for l in (FIFTHS[:count] if count > 0 else FIFTHS[::-1][:-count])]
+        if which:
+            sign += f"（{'・'.join(n.name(True) for n in which)}）"
+        for minor in (False, True):
+            t, other = tonic(count, minor), tonic(count, not minor)
+            slug = f"{'s' if count > 0 else 'f' if count < 0 else 'n'}{abs(count)}"
+            add(f"key-{slug}-{'minor' if minor else 'major'}", "主音", "IsKey", f"music_key_{slug}.png",
+                lambda out, count=count: score.key_image(count, out),
+                {"Name": t.name(True), "Ask": "短調" if minor else "長調", "Notes": sign,
+                 "Sub": f"{key_name(t, minor)}（{t.name()} {'minor' if minor else 'major'}）",
+                 "Related": f"{key_name(other, not minor)}（主音は{other.name(True)}）"},
+                ["調::短調" if minor else "調::長調"])
+
+    # 音階: ドから並べる
+    for r in data.read_tsv(DECK_DIR / "scales.tsv"):
+        tones = spell(Note("C"), r["degrees"] + " 8")
+        gaps = [b.midi - a.midi for a, b in zip(tones, tones[1:])]
+        add(f"scale-{r['id']}", "音階", "IsScale", f"music_scale_{r['id']}.png",
+            lambda out, tones=tones: score.scale_image(tones, out),
+            {"Name": r["name"], "Sub": r["alias"], "Notes": both(tones[:-1]),
+             "Formula": "半音の数で " + "–".join(str(g) for g in gaps) + "（2 が全音、1 が半音）",
+             "Memo": r["note"]},
+            [f"音階::{r['group'].replace('・', '_')}"])
+
+    # コード進行: ハ長調で書く
+    by_suffix = {k["suffix"].replace("(♭5)", "b5"): k for k in kinds}
+    for r in data.read_tsv(DECK_DIR / "progressions.tsv"):
+        parts = [chord_of(t, by_suffix) for t in r["degrees"].split()]
+        add(f"prog-{r['id']}", "コード進行", "IsProg", f"music_prog_{r['id']}.png",
+            lambda out, parts=parts: score.progression_image([p[0] for p in parts], [p[2] for p in parts], out),
+            {"Name": r["name"], "Sub": r["alias"], "Notes": " – ".join(p[2] for p in parts),
+             "Formula": " – ".join(p[1] for p in parts), "Memo": r["note"]},
+            [])
+    deck.build(config, notes)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5 @@
+/* 音楽理論デッキだけの見た目。五線譜の図は白地なので、夜間モードでも白い紙のまま出す */
+.q-score img, .s-fig.score img { max-width: 100%; max-height: 60vh; height: auto !important; object-fit: contain !important;
+  background: #fff; border-radius: 6px; padding: 6px 8px; box-sizing: border-box; }
+.q-hint { display: block; font-size: 0.85em; margin-top: 4px; }
+.m-ask { font-size: 0.6em; font-weight: 400; color: #7b7f86; margin-left: 4px; }

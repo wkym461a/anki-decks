@@ -1,0 +1,13 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}{{#IsKey}}<span class="m-ask">（{{Ask}}）</span>{{/IsKey}}</div>
+  <div class="s-en">{{Sub}}</div>
+  <div class="s-sub"><span class="tag">{{Kind}}</span></div>
+  <div class="s-figs"><div class="s-fig score">{{Score}}</div></div>
+  <dl class="s-facts">
+    {{#Notes}}<div class="s-row"><dt>{{#IsChord}}構成音{{/IsChord}}{{#IsKey}}調号{{/IsKey}}{{#IsScale}}構成音{{/IsScale}}{{#IsProg}}度数{{/IsProg}}</dt><dd class="s-big">{{Notes}}</dd></div>{{/Notes}}
+    {{#Formula}}<div class="s-row"><dt>{{#IsChord}}成り立ち{{/IsChord}}{{#IsKey}}調{{/IsKey}}{{#IsScale}}音の間隔{{/IsScale}}{{#IsProg}}ハ長調では{{/IsProg}}</dt><dd>{{Formula}}</dd></div>{{/Formula}}
+    {{#Related}}<div class="s-row"><dt>{{#IsChord}}日本語名{{/IsChord}}{{#IsKey}}平行調{{/IsKey}}{{#IsScale}}別名{{/IsScale}}{{#IsProg}}別名{{/IsProg}}</dt><dd>{{Related}}</dd></div>{{/Related}}
+    {{#Memo}}<div class="s-row"><dt>補足</dt><dd>{{Memo}}</dd></div>{{/Memo}}
+  </dl>
+  <div class="s-foot">{{Source}}</div>
+</div>
