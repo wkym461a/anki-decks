@@ -5,7 +5,8 @@
 
 サブデッキは4つ。どれも五線譜の図を見て、名前を答える:
     和音        重ねた音符 → 和音名（chords.tsv の種類 × 12の根音。いちばん下の音が根音）
-    和音::転回形  転回形 → C/E の形の和音名（長三和音・短三和音・7・M7 だけ）
+                転回形（長三和音・短三和音・7・M7 だけ。答えは C/E の形）と、通称のある変わった和音
+                （ブラックアダー・コード、special_chords.tsv）も同じサブデッキに混ぜる
     主音        調号（♯・♭の並び）→ 長調・短調の主音
     音階        ドから並べた音 → 音階名（scales.tsv）
     コード進行  ハ長調で書いた和音の並びと度数 → 進行名（progressions.tsv）
@@ -102,6 +103,24 @@ def main():
                 {"Name": root.name() + k["suffix"], "Sub": f"{reading(letter, acc)}・{k['reading']}",
                  "Notes": both(tones), "Formula": k["formula"], "Related": k["name_ja"]},
                 [f"和音::{k['reading'].replace('・', '')}", f"根音::{root.name()}"])
+
+    # 通称のある変わった和音。ブラックアダー・コードは12の低音で作り、ほかは決まった音で1枚ずつ
+    for letter, acc in ROOTS:
+        bass = Note(letter, acc)
+        tones = spell(bass, "1 2 #4 #6")
+        slug = letter + {0: "", 1: "s", -1: "b"}[acc]
+        add(f"chord-{slug}-blackadder", "和音", "IsChord", f"music_chord_{slug}_blackadder.png",
+            lambda out, tones=tones: score.chord_image(tones, out),
+            {"Name": "ブラックアダー・コード", "Sub": f"{tones[1].name()}aug/{bass.name()}（イキスギコードとも呼ばれる）",
+             "Notes": both(tones), "Formula": "オーギュメント（増三和音）の下に、その根音より全音低い音を置く",
+             "Related": "", "Memo": "低音から見ると、9th・♯11th・短7度にあたる音が乗った形。J-POP やアニメソングで、強い浮遊感を出すのに使われる"},
+            ["和音::通称のある和音", f"根音::{bass.name()}"])
+    for r in data.read_tsv(DECK_DIR / "special_chords.tsv"):
+        tones = [Note(m[0], m[1:-1].count("#") - m[1:-1].count("b"), int(m[-1])) for m in r["notes"].split()]
+        add(f"chord-x-{r['id']}", "和音", "IsChord", f"music_chord_x_{r['id']}.png",
+            lambda out, tones=tones: score.chord_image(tones, out),
+            {"Name": r["name"], "Sub": r["alias"], "Notes": both(tones), "Formula": r["formula"], "Memo": r["memo"]},
+            ["和音::通称のある和音"])
 
     # 和音の転回形。転回しても名前が1つに決まる種類だけ（6 や m7 は、転回すると別の和音と同じ音になる）
     for letter, acc in ROOTS:

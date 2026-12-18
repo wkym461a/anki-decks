@@ -150,7 +150,7 @@ class Sheet:
                 cols.append(n.step)
                 i = len(cols) - 1
             ch = ACC[n.acc]
-            x = left - S * 0.25 - self.width(ch) - i * S * 1.15 - (S * 0.5 if abs(n.acc) == 2 and i else 0)
+            x = left - S * 0.25 - self.width(ch) - i * S * 1.45 - (S * 0.5 if abs(n.acc) == 2 and i else 0)
             self.glyph(ch, x, n.step)
 
     def label(self, text, center, size=1.0, below=True):
@@ -189,7 +189,7 @@ def accidental_room(notes):
                 break
         else:
             cols.append(n.step)
-    return len(cols) * S * 1.2 + (S * 0.6 if any(abs(n.acc) == 2 for n in notes) else 0)
+    return len(cols) * S * 1.5 + (S * 0.6 if any(abs(n.acc) == 2 for n in notes) else 0)
 
 
 def stack(rows, gap=0.5):
