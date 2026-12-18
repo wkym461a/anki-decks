@@ -2,151 +2,151 @@
 # 作者の無い作品は、説明に「絵・像」などの言葉がある項目）。違っていたら qid を直すか空にする。
 id	qid	work	artist	label
 CN-e86e0ae7	Q172125	ラスコー洞窟壁画		ラスコー洞窟 / 壁画で有名なフランスの洞窟
-CN-c136263b		アルタミラ洞窟壁画		
-CN-d57cd7a1		ツタンカーメンの黄金のマスク		
-CN-1f7dad38		書記座像		
-CN-e17cfb6c		ハンムラビ法典		
-CN-1866b63c		ナラム・シンの戦勝碑		
-CN-064252fa		ラマッス		
+CN-c136263b	Q133575	アルタミラ洞窟壁画		jawiki: アルタミラ洞窟（手で選んだ）
+CN-d57cd7a1	Q9048095	ツタンカーメンの黄金のマスク		検索: mask of Tutankhamun / gold mask of the Egyptian pharaoh Tutankhamun
+CN-1f7dad38	Q378034	書記座像		検索: The Seated Scribe / statue depicting a scribe with crossed legs and writing tools ready
+CN-e17cfb6c	Q93304	ハンムラビ法典		jawiki: ハンムラビ法典（一致）
+CN-1866b63c	Q897474	ナラム・シンの戦勝碑		検索: Stele of Naram-Sim / Old-Akkadian victory stele
+CN-064252fa		ラマッス		（外した: Q616332 は別の像）
 CN-3dc9d7b9	Q1136305	ドリュフォロス	ポリュクレイトス	lost statue by Polykleitos / type of statue
 CN-f0524706	Q2070605	アテナ・パルテノス	フェイディアス	sculpture by Phidias
-CN-c16ba992		デルポイの御者像		
-CN-2a3363e9		アルテミシオンのポセイドーン		
+CN-c16ba992	Q1230882	デルポイの御者像		検索: Charioteer of Delphi / ancient Greek bronze statue in Delphi, Greece
+CN-2a3363e9	Q1573003	アルテミシオンのポセイドーン		検索: Artemision Bronze / ancient Greek sculpture
 CN-88f8fc52	Q848790	瀕死のガリア人		瀕死のガラティア人 / sculpture by unknown artist
-CN-06c732d2		ペルガモンの大祭壇		
+CN-06c732d2	Q158058	ペルガモンの大祭壇		検索: Pergamon Altar / ancient Greek building from Pergamon, today in the Antikensammlung Berlin
 CN-d1ac7357	Q937330	クーロス		クーロス / free-standing ancient Greek sculpture depicting a young man
-CN-215d843e		マルクス・アウレリウス騎馬像		（外した: Q19609384 マルクス・アウレリウス騎馬像、トラヤヌス記念柱、神殿の見える空想のローマ景観 / painting by Hubert Robert）
-CN-a672cc3a		トラヤヌスの記念柱		
-CN-67bf2667		カピトリーノの雌狼		
+CN-215d843e	Q907387	マルクス・アウレリウス騎馬像		検索: equestrian statue of Marcus Aurelius / sculpture formerly at Piazza del Campidoglio
+CN-a672cc3a	Q192784	トラヤヌスの記念柱		jawiki: トラヤヌスの記念柱（一致）
+CN-67bf2667	Q408623	カピトリーノの雌狼		検索: Capitoline Wolf / bronze sculpture of a she-wolf suckling twin infants, inspired by the founding legend of Rome, on display in the Capitoline Museums,  Rome
 CN-29d829ef	Q623612	アラ・パキス		アラ・パキス / ancient Roman monument in Rome
-CN-94975155		アレクサンダー・モザイク		
-CN-3380e26c		秘儀荘の壁画		
+CN-94975155	Q841762	アレクサンダー・モザイク		検索: Alexander Mosaic / Roman mosaic of Pompeii
+CN-3380e26c		秘儀荘の壁画		（外した: Q1241298 は建物の航空写真）
 CN-5d8e64d5		ユスティニアヌス帝と随臣のモザイク		
-CN-d40ddc32		バイユーのタペストリー		
-CN-7fe5ebb5		ケルズの書		
-CN-d64b65b2		リンディスファーンの福音書		
+CN-d40ddc32	Q187483	バイユーのタペストリー		jawiki: バイユーのタペストリー（一致）
+CN-7fe5ebb5	Q204221	ケルズの書		jawiki: ケルズの書（一致）
+CN-d64b65b2	Q80935	リンディスファーンの福音書		jawiki: リンディスファーンの福音書（一致）
 CN-5112b840	Q1813497	ウィルトンの二連祭壇画		ウィルトンの二連祭壇画 / painting by an unknown artist
 CN-c6612fa3		オータン大聖堂のタンパン		
 CN-f024a727		シャルトル大聖堂の王の扉口		
-CN-612ce359		ランス大聖堂の微笑みの天使		
+CN-612ce359	Q3201978	ランス大聖堂の微笑みの天使		検索: Smiling Angel / statue of an angel in Reims, France
 CN-d488890b	Q211062	ベリー公のいとも豪華なる時祷書	ランブール兄弟	illuminated manuscript book of hours
 CN-f10f8fc9	Q1608116	荘厳の聖母	チマブーエ	painting by the school of Cimabue, Louvre
 CN-59b495bc	Q667202	マエスタ	ドゥッチョ	two sided altarpiece by Duccio for Siena Cathedral, dismembered and partially lost
 CN-9289feec	Q948745	ルチェッライの聖母	ドゥッチョ	painting by Duccio di Buoninsegna (1285)
-CN-87294c7f		スクロヴェーニ礼拝堂の壁画	ジョット	
+CN-87294c7f		スクロヴェーニ礼拝堂の壁画	ジョット	（外した: Q963954 は建物の外観）
 CN-92e6a828	Q3504778	ユダの接吻	ジョット	fresco by Giotto di Bondone
-CN-eea44671		荘厳の聖母	ジョット	
+CN-eea44671	Q2016193	荘厳の聖母	ジョット	欧文名: Ognissanti-Madonna | Ognissanti Madonna | Maestà di Ognissanti （候補2）
 CN-a1c750d1	Q979440	受胎告知	シモーネ・マルティーニ	painting by Simone Martini and Lippo Memmi Uffizi, Florence
-CN-bd094bb6		善政の寓意	アンブロージョ・ロレンツェッティ	
-CN-fdd5c927		ピサ洗礼堂の説教壇	ニコラ・ピサーノ	
+CN-bd094bb6	Q2401235	善政の寓意	アンブロージョ・ロレンツェッティ	欧文名: The Allegory of Good and Bad Government | Alegoría del Buen y del Mal Gobierno | Les Effets du bon et du mauvais gouvernement （候補6）
+CN-fdd5c927	Q3925516	ピサ洗礼堂の説教壇	ニコラ・ピサーノ	欧文名: Kanzel im Baptisterium | Pulpit in the Pisa Baptistery | Púlpito del Baptisterio de Pisa
 CN-51b8c425	Q977200	聖三位一体	マザッチオ	fresco by Masaccio
 CN-6bd2d669	Q1759631	貢の銭	マザッチオ	fresco by Masaccio
 CN-55096ce4	Q2736379	楽園追放	マザッチオ	fresco by Masaccio, Brancacci Chapel, Santa Maria del Carmine, Florence
 CN-81b9777f	Q771017	ガッタメラータ騎馬像	ドナテッロ	sculpture by Donatello
-CN-f32405ea		マグダラのマリア	ドナテッロ	
-CN-15642a41		聖ゲオルギウス	ドナテッロ	
-CN-e92e1f23		天国の門	ギベルティ	
+CN-f32405ea	Q3275776	マグダラのマリア	ドナテッロ	欧文名: Madeleine | Maddalena penitente | Büßende Maria Magdalena
+CN-15642a41	Q3947208	聖ゲオルギウス	ドナテッロ	欧文名: Saint George | San Giorgio | Heiliger Georg （候補2）
+CN-e92e1f23	Q2480856	天国の門	ギベルティ	検索: Gates of Paradise / church portal by Lorenzo Ghiberti
 CN-46f39fbc	Q2378567	受胎告知	フラ・アンジェリコ	altarpiece by Fra Angelico, Museo del Prado
 CN-2ecdbc03	Q2265370	サン・ロマーノの戦い	パオロ・ウッチェロ	painting series by Paolo Uccello
 CN-ca2638f4	Q2632688	キリストの洗礼	ピエロ・デラ・フランチェスカ	painting by Piero della Francesca
-CN-84ccec59		ウルビーノ公夫妻の肖像	ピエロ・デラ・フランチェスカ	
+CN-84ccec59	Q1227359	ウルビーノ公夫妻の肖像	ピエロ・デラ・フランチェスカ	欧文名: Diptychon des Federico da Montefeltro mit seiner Gattin Battista Sforza | Diptych of Federico da Montefeltro and Battista Sforza | Duques de Urbino
 CN-ccc1f842	Q2755131	聖十字架伝説	ピエロ・デラ・フランチェスカ	sequence of frescoes painted by Piero della Francesca in the Basilica of San Francesco in Arezzo
-CN-9a2659e9		聖母子と二天使	フィリッポ・リッピ	（外した: Q3558025 聖母子 （候補4））
+CN-9a2659e9	Q1055111	聖母子と二天使	フィリッポ・リッピ	欧文名: Madonna and Child | Madonna mit Kind und zwei Engeln | Virgen con el Niño y dos ángeles （候補2）
 CN-c85568b0	Q1217187	誹謗	サンドロ・ボッティチェッリ	painting by Sandro Botticelli
 CN-9c53d041	Q2529899	夫婦の間	アンドレア・マンテーニャ	room frescoed with illusionistic paintings by Andrea Mantegna in the Ducal Palace, Mantua, Italy
-CN-8571d222		コッレオーニ騎馬像	ヴェロッキオ	
-CN-9045e411		老人と孫	ギルランダイオ	
+CN-8571d222	Q473237	コッレオーニ騎馬像	ヴェロッキオ	欧文名: Reiterstandbild Bartolomeo Colleoni | Statue of Bartolomeo Colleoni | Monumento a Bartolomeo Colleoni
+CN-9045e411	Q23915	老人と孫	ギルランダイオ	jawiki: 老人と孫（一致）
 CN-cfa2c352	Q2715353	書斎の聖ヒエロニムス	アントネロ・ダ・メッシーナ	1474 painting by Antonello da Messina
 CN-0cea5924	Q1759759	レオナルド・ロレダンの肖像	ジョヴァンニ・ベッリーニ	painting by Giovanni Bellini, National Gallery
-CN-91a81a31		神々の祝祭	ジョヴァンニ・ベッリーニ	
-CN-2d362168		岩窟の聖母	レオナルド・ダ・ヴィンチ	
-CN-3a00238b		洗礼者聖ヨハネ	レオナルド・ダ・ヴィンチ	
+CN-91a81a31	Q15008032	神々の祝祭	ジョヴァンニ・ベッリーニ	欧文名: Le Festin des Dieux | The Feast of the Gods | Fest der Götter
+CN-2d362168	Q269342	岩窟の聖母	レオナルド・ダ・ヴィンチ	jawiki: 岩窟の聖母（一致）
+CN-3a00238b	Q783215	洗礼者聖ヨハネ	レオナルド・ダ・ヴィンチ	jawiki: 洗礼者聖ヨハネ (レオナルド・ダ・ヴィンチ)（一致）
 CN-391e230d	Q1989744	モーセ像	ミケランジェロ	sculpture by Michelangelo
 CN-d9b44b4f	Q1144620	バッカス	ミケランジェロ	sculpture by Michelangelo
 CN-46c95645	Q2344368	ガラテイアの凱旋	ラファエロ	fresco by Raphael
 CN-522c6f9c	Q546977	バルダッサーレ・カスティリオーネの肖像	ラファエロ	painting by Raphael
 CN-936e2544	Q3686086	田園の奏楽	ジョルジョーネ	painting by Titian
 CN-f373327f	Q1634112	ダナエ	ティツィアーノ	painting series by Titian and his workshop
-CN-4423de90		聖マルコの奇跡	ティントレット	
+CN-4423de90	Q2273890	聖マルコの奇跡	ティントレット	欧文名: Der heilige Markus befreit den gefesselten Sklaven | Miracle of the Slave | San Marcos liberando al esclavo
 CN-17247ceb	Q5996597	天国	ティントレット	painting by Jacopo Tintoretto in the Doge&#039;s Palace, Venice
-CN-c7846ee0		十字架降下	ポントルモ	
+CN-c7846ee0	Q3705703	十字架降下	ポントルモ	欧文名: El Descendimiento de la cruz | Deposizione | Kreuzabnahme Christi （候補2）
 CN-ddf0dd3c	Q699319	凸面鏡の自画像	パルミジャニーノ	painting by Parmigianino
 CN-c3b2c638		エレオノーラ・ディ・トレドと息子の肖像	ブロンズィーノ	
 CN-0510cb49	Q16582179	無原罪の御宿り	エル・グレコ	painting by El Greco
-CN-ae82903b		トレド眺望	エル・グレコ	
+CN-ae82903b	Q883994	トレド眺望	エル・グレコ	欧文名: Vue de Tolède | View of Toledo | Vista de Toledo （候補3）
 CN-6c2645c8	Q5411596	受胎告知	エル・グレコ	painting by El Greco in the Thyssen-Bornemisza Museum (c. 1576)
 CN-33efd683		聖母被昇天	コレッジョ	
-CN-d0643a41		夏	アルチンボルド	
+CN-d0643a41	Q18572318	夏	アルチンボルド	欧文名: Summer | Sommer | Estate （候補5）
 CN-902d1801		メドゥーサの頭を持つペルセウス	チェッリーニ	
-CN-a82ba471		サビニの女たちの略奪	ジャンボローニャ	
-CN-7131d401		ガブリエル・デストレとその妹	フォンテーヌブロー派	
+CN-a82ba471		サビニの女たちの略奪	ジャンボローニャ	（外した: Q1048568 は主題一般の項目）
+CN-7131d401	Q542066	ガブリエル・デストレとその妹	フォンテーヌブロー派	jawiki: ガブリエル・デストレとその妹（一致）
 CN-b1ce27f7		ターバンの男の肖像	ヤン・ファン・エイク	
 CN-2b2fee42	Q285392	メロードの祭壇画	ロベルト・カンピン	15th-century painting by the workshop of Robert Campin
-CN-782b89d4		干し草車	ヒエロニムス・ボス	
+CN-782b89d4	Q2213811	干し草車	ヒエロニムス・ボス	欧文名: Heuwagen-Triptychon | The Haywain Triptych | Le Chariot de foin （候補2）
 CN-a59fc50a	Q699091	バベルの塔	ピーテル・ブリューゲル	three paintings by Pieter Bruegel the Elder
 CN-157d8d39	Q95562	農民の踊り	ピーテル・ブリューゲル	painting by Pieter Bruegel the Elder
 CN-037e3b74	Q829270	四人の使徒	アルブレヒト・デューラー	diptych by Albrecht Dürer at the Alte Pinakothek
 CN-77059250	Q351300	アダムとイヴ	アルブレヒト・デューラー	アダムとイヴ （候補2）
-CN-82f82fc5		野うさぎ	アルブレヒト・デューラー	
+CN-82f82fc5	Q699388	野うさぎ	アルブレヒト・デューラー	欧文名: Feldhase | Le Lièvre | Young Hare （候補2）
 CN-a2fb79fa	Q699552	祈る手	アルブレヒト・デューラー	祈る手
 CN-4d2d5acb	Q1198912	書斎の聖ヒエロニムス	アルブレヒト・デューラー	書斎の聖ヒエロニムス （候補2）
-CN-d4f50739		黙示録の四騎士	アルブレヒト・デューラー	（外した: Q618854 黙示録）
+CN-d4f50739	Q5980742	黙示録の四騎士	アルブレヒト・デューラー	欧文名: Los cuatro jinetes del Apocalipsis | Les Quatre Cavaliers de l'Apocalypse | I quattro cavalieri dell'Apocalisse
 CN-3d135ef6	Q591762	イーゼンハイム祭壇画	マティアス・グリューネヴァルト	イーゼンハイム祭壇画
 CN-3402cb44	Q3605055	アダムとイヴ	ルーカス・クラナッハ	アダムとイヴ （候補21）
 CN-bfd829de		マルティン・ルターの肖像	ルーカス・クラナッハ	
-CN-70f8c84c		ヘンリー8世の肖像	ハンス・ホルバイン	
-CN-b5d97901		エラスムスの肖像	ハンス・ホルバイン	
+CN-70f8c84c	Q118859377	ヘンリー8世の肖像	ハンス・ホルバイン	欧文名: Bildnis Heinrichs VIII. von England | Portrait of Henry VIII of England | Retrato de Enrique VIII de Inglaterra （候補14）
+CN-b5d97901	Q19943528	エラスムスの肖像	ハンス・ホルバイン	欧文名: Erasmus | Porträt des schreibenden Erasmus (1467-1536) | Portrait of Erasmus (1467-1536) writing （候補18）
 CN-0fac0042		ムランの聖母子	ジャン・フーケ	
-CN-624f40d9		聖マタイの召命	カラヴァッジョ	
-CN-a1100ce6		バッカス	カラヴァッジョ	
-CN-648e2f4b		エマオの晩餐	カラヴァッジョ	
-CN-54bea9fa		聖母の死	カラヴァッジョ	
-CN-5481a79e		ホロフェルネスの首を斬るユディト	カラヴァッジョ	
-CN-8960137d		キリストの埋葬	カラヴァッジョ	
-CN-aa58197e		メドゥーサ	カラヴァッジョ	
-CN-b715b43b		聖パウロの回心	カラヴァッジョ	
-CN-c16a81be		女占い師	カラヴァッジョ	
-CN-8b263b2f		果物籠を持つ少年	カラヴァッジョ	
-CN-5f783b9f		ファルネーゼ宮殿の天井画	アンニーバレ・カラッチ	
+CN-624f40d9	Q969377	聖マタイの召命	カラヴァッジョ	jawiki: 聖マタイの召命（一致）
+CN-a1100ce6	Q2011510	バッカス	カラヴァッジョ	jawiki: バッカス (カラヴァッジョ)（一致）
+CN-648e2f4b	Q2097931	エマオの晩餐	カラヴァッジョ	jawiki: エマオの晩餐 (カラヴァッジョ、ミラノ)（一致）
+CN-54bea9fa	Q597114	聖母の死	カラヴァッジョ	欧文名: La Mort de la Vierge | Morte della Vergine | Death of the Virgin
+CN-5481a79e	Q2470123	ホロフェルネスの首を斬るユディト	カラヴァッジョ	jawiki: ホロフェルネスの首を斬るユディト (カラヴァッジョ)（一致）
+CN-8960137d	Q1213151	キリストの埋葬	カラヴァッジョ	jawiki: キリストの埋葬 (カラヴァッジョ)（一致）
+CN-aa58197e	Q2293905	メドゥーサ	カラヴァッジョ	jawiki: メドゥーサの首 (カラヴァッジョ)（手で選んだ）
+CN-b715b43b	Q2273517	聖パウロの回心	カラヴァッジョ	欧文名: La Conversion de saint Paul sur le chemin de Damas | Conversione di san Paolo | Bekehrung Saulus （候補2）
+CN-c16a81be		女占い師	カラヴァッジョ	（外した: Q379906 はラ・トゥールの作品）
+CN-8b263b2f	Q2610936	果物籠を持つ少年	カラヴァッジョ	jawiki: 果物籠を持つ少年（一致）
+CN-5f783b9f	Q7749083	ファルネーゼ宮殿の天井画	アンニーバレ・カラッチ	欧文名: Galleria Farnese | The Loves of the Gods | Fresques de la galerie Farnèse （候補4）
 CN-7deafc02	Q1232131	豆を食べる男	アンニーバレ・カラッチ	豆を食べる男 (カラッチの絵画)
 CN-9b424b8a	Q777124	アウローラ	グイド・レーニ	アウローラ (レーニ)
-CN-01a6691e		ベアトリーチェ・チェンチの肖像	グイド・レーニ	
-CN-eacfeda2		アポロンとダフネ	ベルニーニ	
-CN-5fef83c7		ダヴィデ	ベルニーニ	
-CN-b30aa0ff		四大河の噴水	ベルニーニ	
-CN-614e884d		聖ペテロの司教座	ベルニーニ	
+CN-01a6691e	Q119800993	ベアトリーチェ・チェンチの肖像	グイド・レーニ	欧文名: Beatrice Cenci (1577–1599) （候補2）
+CN-eacfeda2	Q945850	アポロンとダフネ	ベルニーニ	jawiki: アポロンとダフネ (ベルニーニ)（一致）
+CN-5fef83c7	Q41370	ダヴィデ	ベルニーニ	jawiki: ダビデ（一致）
+CN-b30aa0ff	Q655470	四大河の噴水	ベルニーニ	検索: Four Rivers Fountain / Fountain in Rome designed by Gian Lorenzo Bernini
+CN-614e884d	Q733893	聖ペテロの司教座	ベルニーニ	検索: Chair of Saint Peter / relic at St. Peter's Basilica
 CN-0899dd83	Q2667782	キリスト降架	ルーベンス	キリスト降架 | キリストの降架 | 十字架降架 （候補5）
 CN-e9b94980	Q2558141	マリー・ド・メディシスの生涯	ルーベンス	マリー・ド・メディシスの生涯
 CN-a22d6b4d	Q2273452	パリスの審判	ルーベンス	パリスの審判 (ルーベンス) （候補6）
 CN-739e4575	Q2268524	三美神	ルーベンス	三美神 (ルーベンス、プラド美術館) （候補3）
-CN-5b61c7c0		麦わら帽子	ルーベンス	
-CN-458c76c5		狩場のチャールズ1世	ヴァン・ダイク	
-CN-fb921cd8		織女たち	ベラスケス	
+CN-5b61c7c0	Q3228387	麦わら帽子	ルーベンス	欧文名: Le chapeau de paille | Porträt der Susanna Lunden | Portrait of Susanna Lunden （候補2）
+CN-458c76c5	Q3937485	狩場のチャールズ1世	ヴァン・ダイク	検索: Charles I at the Hunt / painting by Anthony van Dyck
+CN-fb921cd8	Q984058	織女たち	ベラスケス	欧文名: Les Fileuses | Die Spinnerinnen | Las Hilanderas
 CN-31cc0c7a	Q2627810	セビーリャの水売り	ベラスケス	セビーリャの水売り
 CN-245376cb	Q2264914	青いドレスのマルガリータ王女	ベラスケス	青いドレスのマルガリータ王女
 CN-f74d4ab1	Q4693305	神の仔羊	スルバラン	神の仔羊 (スルバラン) （候補2）
 CN-a96cb23d	Q2456003	無原罪の御宿り	ムリーリョ	無原罪の御宿り (ムリーリョ) | 無原罪の御宿り・ベネラブレス | 無原罪の御宿り（スルト元師の、またはベネラブレスの）
 CN-28d7f06e	Q5659824	蚤をとる少年	ムリーリョ	蚤をとる少年
-CN-e25bb70e		えび足の少年	リベーラ	
+CN-e25bb70e	Q24118	えび足の少年	リベーラ	jawiki: えび足の少年（一致）
 CN-e1411de8	Q1167932	ベルシャザルの饗宴	レンブラント	ベルシャザルの酒宴 | ベルシャザールの饗宴
 CN-f26f451e	Q3630750	自画像	レンブラント	自画像 （候補14）
-CN-e0075b88		手紙を読む青衣の女	フェルメール	
-CN-6ba4042e		笑う騎士	フランス・ハルス	
+CN-e0075b88	Q166937	手紙を読む青衣の女	フェルメール	欧文名: Briefleserin in Blau | Woman in Blue Reading a Letter | Mujer leyendo una carta
+CN-6ba4042e	Q965124	笑う騎士	フランス・ハルス	欧文名: Laughing Cavalier | Der lachende Kavalier | Caballero sonriente
 CN-4c86dfe6	Q650635	陽気な酒飲み	フランス・ハルス	陽気な酒飲み
 CN-04695b82	Q3206722	ジプシー女	フランス・ハルス	ジプシー女
-CN-88e27e8d		ワイク・バイ・ドゥールステーデの風車	ヤーコプ・ファン・ロイスダール	
-CN-19014ec9		ユダヤ人墓地	ヤーコプ・ファン・ロイスダール	
+CN-88e27e8d	Q2881603	ワイク・バイ・ドゥールステーデの風車	ヤーコプ・ファン・ロイスダール	欧文名: Die Mühle von Wijk | The Windmill at Wijk bij Duurstede | El molino de Wijk bij Duurstede
+CN-19014ec9	Q5824293	ユダヤ人墓地	ヤーコプ・ファン・ロイスダール	欧文名: Judenfriedhof | The Jewish Cemetery | Cimitero ebraico （候補3）
 CN-861f6444	Q9210889	ミッデルハルニスの並木道	ホッベマ	ミッデルハルニスの並木道
-CN-214c25ee		デルフトの中庭	ピーテル・デ・ホーホ	
-CN-d97fd86d		聖ニコラウスの祭り	ヤン・ステーン	
-CN-30af4a07		アルカディアの牧人たち	ニコラ・プッサン	
-CN-619fc6a7		サビニの女たちの略奪	ニコラ・プッサン	
+CN-214c25ee	Q7727872	デルフトの中庭	ピーテル・デ・ホーホ	欧文名: The Courtyard of a House in Delft | Patio de una casa de Delft | La Cour d'une maison à Delft （候補2）
+CN-d97fd86d	Q764831	聖ニコラウスの祭り	ヤン・ステーン	欧文名: The Feast of Saint Nicholas | Fest des hl.Nikolaus | La fiesta de San Nicolás （候補3）
+CN-30af4a07	Q1140358	アルカディアの牧人たち	ニコラ・プッサン	欧文名: Et in Arcadia ego | Les Bergers d'Arcadie （候補3）
+CN-619fc6a7	Q27096409	サビニの女たちの略奪	ニコラ・プッサン	欧文名: L'Enlèvement des Sabines | El rapto de las sabinas | The Abduction of the Sabine Women （候補3）
 CN-bb6afab0	Q7731855	シバの女王の乗船	クロード・ロラン	シバの女王の乗船
 CN-370c269b	Q743643	大工の聖ヨセフ	ジョルジュ・ド・ラ・トゥール	大工の聖ヨセフ
 CN-1f1bd35b	Q1193312	いかさま師	ジョルジュ・ド・ラ・トゥール	ダイヤのエースを持ついかさま師
-CN-f37e8c08		悔い改めるマグダラのマリア	ジョルジュ・ド・ラ・トゥール	
-CN-bad8c66a		農民の家族	ル・ナン兄弟	
-CN-b3e80bed		ルイ14世の肖像	イアサント・リゴー	
+CN-f37e8c08	Q3210253	悔い改めるマグダラのマリア	ジョルジュ・ド・ラ・トゥール	欧文名: Büßende Maria Magdalena mit dem Öllicht | Magdalene with the Smoking Flame | Magdalena penitente de la lamparilla （候補6）
+CN-bad8c66a	Q52252033	農民の家族	ル・ナン兄弟	欧文名: A Peasant Family | Paysans dans une creutte
+CN-b3e80bed	Q3399440	ルイ14世の肖像	イアサント・リゴー	欧文名: Retrato de Luis XIV | Ritratto di Luigi XIV | Portrait of Louis XIV （候補13）
 CN-588c07b2	Q19820267	シテール島への巡礼	アントワーヌ・ヴァトー	シテール島への巡礼 (シュテーデル美術館)
 CN-ca07006a	Q3387944	ピエロ	アントワーヌ・ヴァトー	ピエロ (ヴァトー)
 CN-2d3d469e	Q766011	ジェルサンの看板	アントワーヌ・ヴァトー	ジェルサンの看板
@@ -154,46 +154,46 @@ CN-1a513acc	Q12841555	ポンパドゥール夫人	フランソワ・ブーシェ
 CN-80cd7cdb	Q18602132	ヴィーナスの化粧	フランソワ・ブーシェ	ヴィーナスの化粧 (ブーシェ、ストックホルム) （候補2）
 CN-1bb4e2e8	Q3556817	水浴のディアナ	フランソワ・ブーシェ	水浴のディアナ
 CN-9d8dfad7	Q3228069	閂	フラゴナール	閂 (絵画)
-CN-8d901d8f		赤エイ	シャルダン	
-CN-d1f15ea4		食前の祈り	シャルダン	
+CN-8d901d8f	Q3212142	赤エイ	シャルダン	jawiki: 赤エイ (シャルダンの絵画)（一致）
+CN-d1f15ea4	Q26921374	食前の祈り	シャルダン	jawiki: 食前の祈り（一致）
 CN-8efbc8e8		買い物帰りの女中	シャルダン	
-CN-4e223fb8		村の花嫁	グルーズ	
-CN-508d94f9		壊れた甕	グルーズ	
-CN-01823587		マリー・アントワネットと子供たち	ヴィジェ＝ルブラン	（外した: Q3937618 バラを持つマリー・アントワネット | マリー・アントワネット | 薔薇を持つマリー・アントワネット）
+CN-4e223fb8	Q3201415	村の花嫁	グルーズ	jawiki: 村の花嫁（一致）
+CN-508d94f9	Q4388208	壊れた甕	グルーズ	jawiki: 壊れた甕 (グルーズの絵画)（一致）
+CN-01823587	Q3937621	マリー・アントワネットと子供たち	ヴィジェ＝ルブラン	欧文名: Marie Antoinette und ihre Kinder | Marie Antoinette and Her Children | María Antonieta y sus hijos
 CN-92699d39		ヴュルツブルク司教館の天井画	ティエポロ	
 CN-cb293dc3	Q3902309	サン・マルコ広場	カナレット	サン・マルコ広場 (カナレットの絵画) （候補2）
 CN-5a7cffdb	Q5220868	当世風結婚	ウィリアム・ホガース	当世風結婚
 CN-38ba868d	Q300536	放蕩一代記	ウィリアム・ホガース	放蕩一代記 | 放蕩息子一代記 | 放蕩者のなりゆき | 放蕩者一代記
-CN-5e1dce06		ヴォルテール座像	ウードン	
-CN-ca8a9fbd		ナポレオンの戴冠式	ジャック＝ルイ・ダヴィッド	
+CN-5e1dce06	Q97378834	ヴォルテール座像	ウードン	検索: Portrait of Voltaire, Seated / statue by Houdon
+CN-ca8a9fbd	Q1231009	ナポレオンの戴冠式	ジャック＝ルイ・ダヴィッド	欧文名: Le Sacre de Napoléon | The Coronation of Napoleon | La coronación de Napoleón （候補2）
 CN-9f40db0c	Q59201	サン＝ベルナール峠を越えるボナパルト	ジャック＝ルイ・ダヴィッド	サン＝ベルナール峠を越えるボナパルト | アルプスを越えるナポレオン | アルプス越えのナポレオン
 CN-258c686a	Q2619037	レカミエ夫人	ジャック＝ルイ・ダヴィッド	レカミエ夫人の肖像 | マダム・レカミエの肖像
-CN-1c8afbc5		ヴァルパンソンの浴女	ドミニク・アングル	
-CN-c9bfe8e0		ルイ13世の誓願	ドミニク・アングル	
+CN-1c8afbc5	Q3080509	ヴァルパンソンの浴女	ドミニク・アングル	欧文名: Die Badende von Valpençon | The Valpinçon Bather | La bañista de Valpinçon
+CN-c9bfe8e0	Q15918248	ルイ13世の誓願	ドミニク・アングル	jawiki: ルイ13世の誓願（一致）
 CN-1b767fa5	Q3202169	ホメロス礼賛	ドミニク・アングル	ホメーロスの神格化 | ホメロス礼賛
-CN-654f6195		ヴィーナスとしてのパオリーナ・ボルゲーゼ	アントニオ・カノーヴァ	
+CN-654f6195	Q1093113	ヴィーナスとしてのパオリーナ・ボルゲーゼ	アントニオ・カノーヴァ	欧文名: Venus Victrix | Vénus Victrix | Paolina Borghese Bonaparte come Venere Vincitrice （候補2）
 CN-b4bca1ce	Q19347884	三美神	アントニオ・カノーヴァ	三美神
 CN-1c695140	Q1282978	アルコレ橋のボナパルト	アントワーヌ＝ジャン・グロ	アルコレ橋のボナパルト
-CN-7ba7f0da		ジャファのペスト患者を見舞うナポレオン	アントワーヌ＝ジャン・グロ	
+CN-7ba7f0da	Q2909916	ジャファのペスト患者を見舞うナポレオン	アントワーヌ＝ジャン・グロ	欧文名: Bonaparte Visiting the Plague Victims of Jaffa | Bonaparte visitant les pestiférés de Jaffa | Bonaparte visita gli appestati di Giaffa （候補2）
 CN-21262565	Q429753	エプソムの競馬	テオドール・ジェリコー	エプソムの競馬
-CN-b7077391		マドリード、1808年5月2日	フランシスコ・デ・ゴヤ	
+CN-b7077391	Q2983399	マドリード、1808年5月2日	フランシスコ・デ・ゴヤ	欧文名: Dos de Mayo | Kampf mit den Mamelucken am 2. Mai 1808 in Madrid | The Second of May 1808 （候補2）
 CN-2b8edc0c	Q2413468	巨人	フランシスコ・デ・ゴヤ	巨人 (絵画) （候補2）
-CN-d272770a		海辺の修道士	カスパー・ダーヴィト・フリードリヒ	
-CN-c6de8624		山上の十字架	カスパー・ダーヴィト・フリードリヒ	
-CN-9a6c8ad8		樫の森の中の修道院	カスパー・ダーヴィト・フリードリヒ	
-CN-e43856ad		吹雪	ウィリアム・ターナー	
+CN-d272770a	Q693746	海辺の修道士	カスパー・ダーヴィト・フリードリヒ	jawiki: 海辺の修道士（一致）
+CN-c6de8624	Q884782	山上の十字架	カスパー・ダーヴィト・フリードリヒ	欧文名: Cross in the Mountains | Tetschener Altar | Cruz en las montañas （候補4）
+CN-9a6c8ad8	Q334360	樫の森の中の修道院	カスパー・ダーヴィト・フリードリヒ	欧文名: Abtei im Eichwald | The Abbey in the Oakwood | Abadía en el robledal
+CN-e43856ad	Q16038731	吹雪	ウィリアム・ターナー	欧文名: Schneesturm - ein Dampfschiff im flachen Wasser vor einer Hafeneinfahrt gibt Leuchtsignale ab | Snow Storm: Steam-Boat off a Harbour's Mouth | Tempesta di neve. Battello a vapore al largo di Harbour's Mouth （候補2）
 CN-6f3f28fe	Q219344	奴隷船	ウィリアム・ターナー	奴隷船
-CN-6900e96a		国会議事堂の火災	ウィリアム・ターナー	
+CN-6900e96a	Q80974590	国会議事堂の火災	ウィリアム・ターナー	欧文名: The Burning of the Houses of Lords and Commons | L'Incendie de la Chambre des lords et des communes, le 16 octobre 1834 | L'incendio delle Camere dei Lord e dei Comuni （候補4）
 CN-10511fdd	Q398126	ソールズベリー大聖堂	ジョン・コンスタブル	草原から見たソールズベリー大聖堂 （候補2）
-CN-7c35a0bb		日の老いたる者	ウィリアム・ブレイク	
-CN-fb073cb9		ニュートン	ウィリアム・ブレイク	
-CN-cb13d380		ラ・マルセイエーズ	フランソワ・リュード	
-CN-ec5d3eae		石割り	ギュスターヴ・クールベ	
+CN-7c35a0bb	Q2324840	日の老いたる者	ウィリアム・ブレイク	欧文名: The Ancient of Days | El anciano de los días | Le Grand Architecte （候補3）
+CN-fb073cb9	Q1996494	ニュートン	ウィリアム・ブレイク	欧文名: Newton
+CN-cb13d380	Q28061748	ラ・マルセイエーズ	フランソワ・リュード	欧文名: Le Départ des volontaires de 1792 | The Departure of the volunteers of 1792 | La partenza dei volontari del 1792 （候補5）
+CN-ec5d3eae	Q2914912	石割り	ギュスターヴ・クールベ	欧文名: The Stone Breakers | Die Steinklopfer | Los rompe piedras （候補2）
 CN-410a350c	Q23947978	波	ギュスターヴ・クールベ	波
 CN-64410933	Q20540661	種まく人	ジャン＝フランソワ・ミレー	種をまく人 | 種まく人
 CN-7b741d1d	Q18203240	羊飼いの少女	ジャン＝フランソワ・ミレー	羊飼いの少女
 CN-f76e4126	Q7571529	モルトフォンテーヌの思い出	カミーユ・コロー	モルトフォンテーヌの思い出
-CN-5098f3f4		真珠の女	カミーユ・コロー	
+CN-5098f3f4	Q18177774	真珠の女	カミーユ・コロー	欧文名: The Woman with a Pearl | La Femme à la perle
 CN-e05e42bd	Q3228340	三等客車	オノレ・ドーミエ	三等客車 (絵画)
 CN-bc55d0cf	Q40432	馬市	ローザ・ボヌール	馬の市
 CN-ce7b7f01	Q960157	両親の家のキリスト	ジョン・エヴァレット・ミレー	両親の家のキリスト | 大工の仕事場
@@ -201,90 +201,90 @@ CN-844f0089	Q2712679	ベアタ・ベアトリクス	ダンテ・ゲイブリエ�
 CN-98eb8050	Q977777	プロセルピナ	ダンテ・ゲイブリエル・ロセッティ	プロセルピナ
 CN-7a978e30	Q1757920	世の光	ウィリアム・ホルマン・ハント	世の光 (絵画)
 CN-85dab3e0	Q7715071	良心の目覚め	ウィリアム・ホルマン・ハント	良心の目覚め
-CN-ef8077eb		黄金の階段	エドワード・バーン＝ジョーンズ	
-CN-6a4860e1		灰色と黒のアレンジメント第1番	ホイッスラー	
-CN-022a92df		黒と金色のノクターン―落下する花火	ホイッスラー	
-CN-7aaa8ead		皇帝マキシミリアンの処刑	エドゥアール・マネ	
-CN-363bb087		エミール・ゾラの肖像	エドゥアール・マネ	
+CN-ef8077eb	Q7737113	黄金の階段	エドワード・バーン＝ジョーンズ	欧文名: The Golden Stairs | La escalera dorada (Pintura) | L'Escalier d'or
+CN-6a4860e1	Q687182	灰色と黒のアレンジメント第1番	ホイッスラー	欧文名: Whistler's Mother | Retrato de la madre del artista | Arrangement in Grau und Schwarz: Porträt der Mutter des Künstlers （候補3）
+CN-022a92df	Q646337	黒と金色のノクターン―落下する花火	ホイッスラー	欧文名: Nocturne in Schwarz und Gold: Die fallende Rakete | Nocturne in Black and Gold – The Falling Rocket | Nuit en noir et or, la fusée qui retombe
+CN-7aaa8ead	Q1212269	皇帝マキシミリアンの処刑	エドゥアール・マネ	jawiki: 皇帝マキシミリアンの処刑（一致）
+CN-363bb087	Q2529703	エミール・ゾラの肖像	エドゥアール・マネ	jawiki: エミール・ゾラの肖像（一致）
 CN-1fc6c859	Q1189907	睡蓮	クロード・モネ	睡蓮 （候補3）
 CN-09e38411	Q557000	積みわら	クロード・モネ	積みわら
 CN-17e68b39	Q637414	ルーアン大聖堂	クロード・モネ	ルーアン大聖堂
 CN-a638619e	Q2270028	サン＝ラザール駅	クロード・モネ	サン＝ラザール駅 （候補2）
 CN-8b349e39	Q10322900	ラ・ジャポネーズ	クロード・モネ	日本の衣装を着けたマダム・モネ | ラ・ジャポネーズ
-CN-e9b4b3d9		ひなげし	クロード・モネ	（外した: Q1114220 ヴェトゥイユ近郊のひなげし畑 （候補2））
+CN-e9b4b3d9	Q3231771	ひなげし	クロード・モネ	jawiki: ひなげし (モネ)（一致）
 CN-e049cde6	Q3937570	イレーヌ・カーン・ダンヴェール嬢	ピエール＝オーギュスト・ルノワール	イレーヌ・カーン・ダンヴェール嬢
 CN-ebdb6e34	Q4451145	ブージヴァルのダンス	ピエール＝オーギュスト・ルノワール	ブージヴァルのダンス
 CN-57adf55a		エトワール	エドガー・ドガ	
 CN-a8d85fb9	Q18758802	ダンス教室	エドガー・ドガ	ダンス教室
 CN-0591648a	Q2734209	14歳の小さな踊り子	エドガー・ドガ	14才の少女ダンサー | 14歳の小さな踊り子 | 14歳の少女ダンサー
-CN-9f5577d7		モンマルトル大通り	カミーユ・ピサロ	
-CN-ab417f89		赤い屋根	カミーユ・ピサロ	
+CN-9f5577d7	Q4949655	モンマルトル大通り	カミーユ・ピサロ	欧文名: Boulevard Montmartre, Mardi Gras （候補11）
+CN-ab417f89	Q2843906	赤い屋根	カミーユ・ピサロ	欧文名: Die roten Dächer | The Red Roofs, Côte Saint-Denis at Pontoise, Winter Effect | Los tejados rojos
 CN-6903373e		ポール＝マルリーの洪水	アルフレッド・シスレー	
 CN-b6ec7b2f	Q5966403	ゆりかご	ベルト・モリゾ	ゆりかご
-CN-6cf33924		子供の入浴	メアリー・カサット	
+CN-6cf33924	Q3172226	子供の入浴	メアリー・カサット	欧文名: El baño | Le Bain | The Child's Bath （候補2）
 CN-b97202e6	Q1766454	床削り	ギュスターヴ・カイユボット	床削り
 CN-aa44de18	Q325981	家族の集い	フレデリック・バジール	家族の集い
 CN-6187511b	Q19883434	フェリックス・フェネオンの肖像	ポール・シニャック	七色に彩られた尺度と角度、色調と色相のリズミカルな背景のフェリックス・フェネオンの肖像
 CN-613d70e0	Q3494409	サント・ヴィクトワール山	ポール・セザンヌ	サント＝ヴィクトワール山 | サント・ヴィクトワール山 (セザンヌ)
 CN-89a8eee8	Q17277950	カード遊びをする人々	ポール・セザンヌ	カード遊びをする人々
-CN-07c1a632		リンゴとオレンジのある静物	ポール・セザンヌ	
+CN-07c1a632	Q3873326	リンゴとオレンジのある静物	ポール・セザンヌ	欧文名: Apples and Oranges | Stilleben mit Äpfeln und Orangen | Pommes et Oranges （候補2）
 CN-79769001	Q2270805	赤いチョッキの少年	ポール・セザンヌ	赤いチョッキの少年
 CN-05a5cdcf	Q3821663	首吊りの家	ポール・セザンヌ	首吊りの家
 CN-f5a074ae	Q157541	ひまわり	フィンセント・ファン・ゴッホ	ひまわり | ひまわり (絵画) （候補2）
 CN-4284fa94	Q724377	ファンゴッホの寝室	フィンセント・ファン・ゴッホ	ファンゴッホの寝室
 CN-29dadb96	Q2714571	包帯をしてパイプをくわえた自画像	フィンセント・ファン・ゴッホ	包帯をしてパイプをくわえた自画像
 CN-2fed0a9e	Q843044	医師ガシェの肖像	フィンセント・ファン・ゴッホ	医師ガシェの肖像 | ガシェ博士の肖像 （候補2）
-CN-428bf155		種まく人	フィンセント・ファン・ゴッホ	
-CN-b5f392c8		我々はどこから来たのか 我々は何者か 我々はどこへ行くのか	ポール・ゴーギャン	（外した: Q4179466 どこへ行くの （候補2））
+CN-428bf155	Q4418141	種まく人	フィンセント・ファン・ゴッホ	jawiki: 種まく人（一致）
+CN-b5f392c8	Q890678	我々はどこから来たのか 我々は何者か 我々はどこへ行くのか	ポール・ゴーギャン	jawiki: 我々はどこから来たのか 我々は何者か 我々はどこへ行くのか（一致）
 CN-ba2d896a	Q1764395	説教の後の幻影	ポール・ゴーギャン	説教の後の幻影
 CN-047f9b44	Q1118465	イア・オラナ・マリア	ポール・ゴーギャン	イア・オラナ・マリア
 CN-ecd516e3	Q28797047	かぐわしき大地	ポール・ゴーギャン	かぐわしき大地
-CN-3ba0d35c		ムーラン・ルージュにて	アンリ・ド・トゥールーズ＝ロートレック	（外した: Q3607521 ムーラン・ルージュ）
-CN-23d44b3a		ムーラン・ルージュのラ・グーリュ	アンリ・ド・トゥールーズ＝ロートレック	（外した: Q3607521 ムーラン・ルージュ）
-CN-788ce877		ディヴァン・ジャポネ	アンリ・ド・トゥールーズ＝ロートレック	
+CN-3ba0d35c	Q3607521	ムーラン・ルージュにて	アンリ・ド・トゥールーズ＝ロートレック	欧文名: At the Moulin Rouge | Das Promenoir des »Moulin Rouge« | En el Moulin Rouge （候補11）
+CN-23d44b3a	Q17026577	ムーラン・ルージュのラ・グーリュ	アンリ・ド・トゥールーズ＝ロートレック	欧文名: »Moulin Rouge«: La Goulue | Moulin Rouge: La Goulue | Moulin Rouge La Goulue （候補8）
+CN-788ce877	Q18758800	ディヴァン・ジャポネ	アンリ・ド・トゥールーズ＝ロートレック	欧文名: Divan Japonais （候補2）
 CN-9bad2c4f	Q548141	夢	アンリ・ルソー	夢
 CN-8773eed8	Q3207251	蛇使いの女	アンリ・ルソー	蛇使いの女
-CN-7f43a546		私自身：肖像＝風景	アンリ・ルソー	
+CN-7f43a546	Q3319184	私自身：肖像＝風景	アンリ・ルソー	欧文名: Moi-même | Selbstportrait - Landschaft | Myself: Portrait – Landscape
 CN-31dee48c	Q7741023	飢えたライオン	アンリ・ルソー	飢えたライオン
 CN-f66d1d2f	Q3818663	出現	ギュスターヴ・モロー	出現 (ギュスターヴ・モロー)
 CN-fe6ac24c	Q293990	オイディプスとスフィンクス	ギュスターヴ・モロー	オイディプスとスフィンクス
-CN-eab247b7		キュクロプス	オディロン・ルドン	
+CN-eab247b7	Q128430	キュクロプス	オディロン・ルドン	jawiki: キュクロープス（一致）
 CN-21c88047		眼＝気球	オディロン・ルドン	
-CN-26ef1227		貧しき漁夫	ピュヴィス・ド・シャヴァンヌ	
-CN-7ca79037		叫び	エドヴァルド・ムンク	
-CN-1543e104		マドンナ	エドヴァルド・ムンク	
-CN-688fc1b4		思春期	エドヴァルド・ムンク	
-CN-0858af56		生命のダンス	エドヴァルド・ムンク	
-CN-6c10b292		病める子	エドヴァルド・ムンク	
+CN-26ef1227	Q9171012	貧しき漁夫	ピュヴィス・ド・シャヴァンヌ	検索: The Poor Fisherman / painting by Pierre Puvis de Chavannes
+CN-7ca79037	Q471379	叫び	エドヴァルド・ムンク	jawiki: 叫び (エドヴァルド・ムンク)（一致）
+CN-1543e104	Q1564372	マドンナ	エドヴァルド・ムンク	jawiki: マドンナ（一致）
+CN-688fc1b4	Q3432673	思春期	エドヴァルド・ムンク	jawiki: 思春期 (エドヴァルド・ムンク)（一致）
+CN-0858af56	Q3208135	生命のダンス	エドヴァルド・ムンク	欧文名: Dance of Life | La Danse de la vie | Der Tanz des Lebens （候補3）
+CN-6c10b292	Q2267579	病める子	エドヴァルド・ムンク	欧文名: The Sick Child | L'Enfant malade | Das kranke Kind （候補10）
 CN-9b43a8ea	Q684689	ベートーヴェン・フリーズ	グスタフ・クリムト	ベートーヴェン・フリーズ
-CN-fadf97d8		生命の樹	グスタフ・クリムト	
-CN-3eede9e2		死と乙女	エゴン・シーレ	
-CN-e1455340		ほおずきの実のある自画像	エゴン・シーレ	
+CN-fadf97d8	Q17029800	生命の樹	グスタフ・クリムト	欧文名: The Tree of Life | Entwurf für den Wandfries im Palais Stoclet in Brüssel, Detail: Lebensbaum | El árbol de la vida, Friso Stoclet （候補2）
+CN-3eede9e2	Q2438357	死と乙女	エゴン・シーレ	欧文名: Death and the Maiden | Tod und Mädchen | La Muerte y la doncella
+CN-e1455340	Q28797693	ほおずきの実のある自画像	エゴン・シーレ	欧文名: Selbstbildnis mit Lampionfrüchten | Self-Portrait with Physalis
 CN-92dee312	Q669994	死の島	アルノルト・ベックリン	死の島 （候補6）
 CN-9d53c6ce	Q3203172	キリストのブリュッセル入城	ジェームズ・アンソール	キリストのブリュッセル入城
-CN-7cb76653		愛撫	フェルナン・クノップフ	
-CN-2fb5c816		夜	フェルディナント・ホドラー	
+CN-7cb76653	Q30880783	愛撫	フェルナン・クノップフ	欧文名: Kunst (Die Zärtlichkeit der Sphinx) | The Sphinx, or, The Caresses | Des caresses
+CN-2fb5c816	Q46352560	夜	フェルディナント・ホドラー	欧文名: The Night | La Nuit | Die Nacht
 CN-c9e5ecb8	Q3107798	ジスモンダ	アルフォンス・ミュシャ	ジスモンダ （候補2）
 CN-c9040e99	Q499643	スラヴ叙事詩	アルフォンス・ミュシャ	スラヴ叙事詩
-CN-57801ad4		サロメ	オーブリー・ビアズリー	
-CN-993dd7d1		タリスマン	ポール・セリュジエ	
-CN-6619ea05		ボール	フェリックス・ヴァロットン	
+CN-57801ad4	Q1149498	サロメ	オーブリー・ビアズリー	jawiki: サロメ (戯曲)（一致）
+CN-993dd7d1	Q3227509	タリスマン	ポール・セリュジエ	欧文名: Le Talisman | Le Talisman, l'Aven au Bois d'Amour
+CN-6619ea05	Q227889	ボール	フェリックス・ヴァロットン	jawiki: ボール (曖昧さ回避)（一致）
 CN-83c83fb3	Q18003128	考える人	オーギュスト・ロダン	考える人
 CN-5504cfa5	Q2003287	地獄の門	オーギュスト・ロダン	地獄の門
 CN-4bb54d2a	Q978987	カレーの市民	オーギュスト・ロダン	カレーの市民
-CN-87b58b05		バルザック記念像	オーギュスト・ロダン	
+CN-87b58b05	Q2770535	バルザック記念像	オーギュスト・ロダン	欧文名: Monument à Balzac | Monumento a Balzac | Monument to Balzac （候補18）
 CN-5e78b732	Q526178	青銅時代	オーギュスト・ロダン	青銅時代
 CN-966e15b4	Q122310355	弓をひくヘラクレス	アントワーヌ・ブールデル	弓をひくヘラクレス （候補3）
-CN-223b21fe		地中海	アリスティド・マイヨール	
-CN-f3c7c4a8		ワルツ	カミーユ・クローデル	
-CN-cc255a07		ダンス	ジャン＝バティスト・カルポー	
+CN-223b21fe	Q3210962	地中海	アリスティド・マイヨール	欧文名: La Méditerranée | La Mediterránea | Il Mediterraneo （候補7）
+CN-f3c7c4a8	Q19945289	ワルツ	カミーユ・クローデル	欧文名: La Valse | El gran vals | The Waltz
+CN-cc255a07	Q3208129	ダンス	ジャン＝バティスト・カルポー	欧文名: La Danse | La Danza | La danza （候補4）
 CN-02e0c0ce	Q164517	ダンス	アンリ・マティス	ダンス I | ダンス
 CN-c10283d5	Q921429	赤い部屋	アンリ・マティス	赤のハーモニー | 赤い部屋
 CN-7438faa9	Q1437492	帽子の女	アンリ・マティス	帽子の女
-CN-34e833d8		生きる喜び	アンリ・マティス	
+CN-34e833d8	Q2538580	生きる喜び	アンリ・マティス	欧文名: Gioia di vivere | La alegría de vivir | La Joie de vivre （候補4）
 CN-76c158d7	Q3268045	豪奢、静寂、逸楽	アンリ・マティス	豪奢、静寂、逸楽
-CN-6b0d7e4d		緑の筋のあるマティス夫人	アンリ・マティス	
-CN-8575a7e0		金魚	アンリ・マティス	
+CN-6b0d7e4d	Q2902188	緑の筋のあるマティス夫人	アンリ・マティス	欧文名: La Raie verte | The Green Stripe | La raya verde
+CN-8575a7e0	Q3791123	金魚	アンリ・マティス	欧文名: Goldfish | Les Poissons rouges | I pesci rossi （候補7）
 CN-71772c27	Q1684457	ジャズ	アンリ・マティス	ジャズ
 CN-3910646e		コリウールの港	アンドレ・ドラン	
 CN-93b6329e		聖顔	ジョルジュ・ルオー	
@@ -299,66 +299,66 @@ CN-939eb920		夢	パブロ・ピカソ
 CN-78d116f3		アンブロワーズ・ヴォラールの肖像	パブロ・ピカソ	
 CN-4e897dda		籐椅子のある静物	パブロ・ピカソ	
 CN-b59abcad	Q495447	朝鮮の虐殺	パブロ・ピカソ	朝鮮の虐殺
-CN-a812db9a		レスタックの家	ジョルジュ・ブラック	
-CN-c8d13541		ポルトガル人	ジョルジュ・ブラック	
+CN-a812db9a	Q1162671	レスタックの家	ジョルジュ・ブラック	欧文名: Häuser in L’Estaque | Houses at l'Estaque | Casas en L'Estaque （候補3） ［画像なし］
+CN-c8d13541	Q60313515	ポルトガル人	ジョルジュ・ブラック	欧文名: The Portuguese | El Portugués | Le Portugais ［画像なし］
 CN-f534daa7		都市	フェルナン・レジェ	
 CN-0e3adfce		三人の女	フェルナン・レジェ	
-CN-1d90a572		ピカソの肖像	フアン・グリス	
-CN-dca28228		エッフェル塔	ロベール・ドローネー	
+CN-1d90a572	Q3399451	ピカソの肖像	フアン・グリス	欧文名: Portrait de Pablo Picasso | Portrait of Pablo Picasso | Ritratto di Pablo Picasso
+CN-dca28228	Q28061050	エッフェル塔	ロベール・ドローネー	欧文名: Eiffel Tower | Tour Eiffel | Eiffelturm (Bilderserie von Delaunay) （候補26）
 CN-81072194		街	エルンスト・ルートヴィヒ・キルヒナー	
-CN-5f1cac11		ベルリンの街頭	エルンスト・ルートヴィヒ・キルヒナー	
-CN-c550700d		コンポジション VII	ワシリー・カンディンスキー	
-CN-94bf9002		コンポジション VIII	ワシリー・カンディンスキー	
+CN-5f1cac11	Q19883652	ベルリンの街頭	エルンスト・ルートヴィヒ・キルヒナー	検索: Street, Berlin / 1913 painting by Ernst Ludwig Kirchner
+CN-c550700d	Q2990634	コンポジション VII	ワシリー・カンディンスキー	欧文名: Composition VII | Composición VII | Composizione VII （候補5）
+CN-94bf9002	Q19609199	コンポジション VIII	ワシリー・カンディンスキー	欧文名: Komposition 8 | Composition VIII | Composizione VIII
 CN-7dda1650	Q3793374	青騎士	ワシリー・カンディンスキー	青騎士 (カンディンスキー)
-CN-af29fab0		黄・赤・青	ワシリー・カンディンスキー	
-CN-daf7a15c		青い馬 I	フランツ・マルク	
-CN-fc62e685		動物の運命	フランツ・マルク	
-CN-4bbbaedb		セネキオ	パウル・クレー	
-CN-4d1b4788		パルナッソス山へ	パウル・クレー	
-CN-a0164c77		黄金の魚	パウル・クレー	
-CN-29dac798		新しい天使	パウル・クレー	
-CN-83108121		風の花嫁	オスカー・ココシュカ	
-CN-1f81392d		夜	マックス・ベックマン	
-CN-df19b554		戦争	オットー・ディクス	
+CN-af29fab0	Q18705525	黄・赤・青	ワシリー・カンディンスキー	欧文名: Gelb-Rot-Blau | Yellow-Red-Blue | Amarillo, rojo y azul
+CN-daf7a15c	Q2592400	青い馬 I	フランツ・マルク	欧文名: Blaues Pferd I | Blue Horse I | Caballo azul I （候補3）
+CN-fc62e685	Q2432407	動物の運命	フランツ・マルク	欧文名: Tierschicksale | The fate of the animals | El destino de los animales
+CN-4bbbaedb	Q60497141	セネキオ	パウル・クレー	欧文名: Senecio
+CN-4d1b4788	Q16487556	パルナッソス山へ	パウル・クレー	欧文名: Ad Parnassum
+CN-a0164c77	Q111479582	黄金の魚	パウル・クレー	欧文名: der Goldfisch | The Goldfish （候補2）
+CN-29dac798	Q537640	新しい天使	パウル・クレー	欧文名: Angelus Novus
+CN-83108121	Q7720035	風の花嫁	オスカー・ココシュカ	欧文名: Die Windsbraut | La novia del viento | The Bride of the Wind ［画像なし］
+CN-1f81392d	Q7754055	夜	マックス・ベックマン	欧文名: The Night | La Nuit | La noche （候補22）
+CN-df19b554	Q662329	戦争	オットー・ディクス	欧文名: The War | Der Krieg | La Guerre （候補3） ［画像なし］
 CN-b1d6caa8	Q933665	空間における連続性の唯一の形態	ウンベルト・ボッチョーニ	空間における連続性の唯一の形態 （候補2）
-CN-4949ed16		都市は立ち上がる	ウンベルト・ボッチョーニ	
-CN-114b2d91		鎖につながれた犬のダイナミズム	ジャコモ・バッラ	
-CN-860314cd		大きな帽子を被ったジャンヌ・エビュテルヌ	アメデオ・モディリアーニ	
+CN-4949ed16	Q587514	都市は立ち上がる	ウンベルト・ボッチョーニ	欧文名: Die Stadt erhebt sich | The City Rises | La ciudad se levanta （候補2）
+CN-114b2d91	Q2902629	鎖につながれた犬のダイナミズム	ジャコモ・バッラ	欧文名: Dynamism of a Dog on a Leash | Dynamisme d'un chien en laisse | Dinamismo di un cane al guinzaglio （候補2） ［画像なし］
+CN-860314cd	Q3807735	大きな帽子を被ったジャンヌ・エビュテルヌ	アメデオ・モディリアーニ	欧文名: Jeanne Hébuterne mit großem Hut | Jeanne Hébuterne au grand chapeau | Jeanne Hébuterne con cappello
 CN-381ed53b		私と村	マルク・シャガール	
 CN-3bc6a666		誕生日	マルク・シャガール	
 CN-d33ea52b		白い磔刑	マルク・シャガール	
 CN-7773a606		街の上で	マルク・シャガール	
 CN-2f974c6a		寝室の裸婦キキ	藤田嗣治	
 CN-f37250f3		五人の裸婦	藤田嗣治	
-CN-7c2a80c7		皮を剥がれた牛	シャイム・スーティン	
+CN-7c2a80c7	Q56883666	皮を剥がれた牛	シャイム・スーティン	欧文名: Le Bœuf écorché | Carcass of Beef （候補5）
 CN-14feb823		コタン小路	モーリス・ユトリロ	
 CN-cad95d84		アポリネールとその友人たち	マリー・ローランサン	
 CN-dce7bcc6	Q19609193	赤・青・黄のコンポジション	ピエト・モンドリアン	赤・青・黄のコンポジション
 CN-d384eee4	Q2915406	ブロードウェイ・ブギウギ	ピエト・モンドリアン	ブロードウェイ・ブギウギ
-CN-2d2adf77		灰色の木	ピエト・モンドリアン	
-CN-a54c87e0		白の上の白	カジミール・マレーヴィチ	
-CN-443a9556		第三インターナショナル記念塔	ウラジーミル・タトリン	
+CN-2d2adf77	Q5598238	灰色の木	ピエト・モンドリアン	欧文名: Arbre argenté | Der graue Baum | Gray Tree （候補2）
+CN-a54c87e0	Q579455	白の上の白	カジミール・マレーヴィチ	欧文名: Weiß auf Weiß | Suprematist Composition: White on White | Blanco sobre blanco
+CN-443a9556	Q42193104	第三インターナショナル記念塔	ウラジーミル・タトリン	欧文名: Monument to the Third International ［画像なし］
 CN-724163a9	Q2381632	空間の鳥	コンスタンティン・ブランクーシ	空間の鳥
 CN-f5823617	Q3220192	接吻	コンスタンティン・ブランクーシ	接吻（彫刻）
 CN-e143512d	Q2628659	無限柱	コンスタンティン・ブランクーシ	無限柱 | 無限の柱 （候補2）
-CN-30d256ca		眠れるミューズ	コンスタンティン・ブランクーシ	
-CN-c1963f26		赤い楔で白を撃て	エル・リシツキー	
+CN-30d256ca	Q17035475	眠れるミューズ	コンスタンティン・ブランクーシ	欧文名: Sleeping Muse | Muse endormie
+CN-c1963f26	Q4279895	赤い楔で白を撃て	エル・リシツキー	欧文名: Schlag die Weißen mit dem Roten Keil | Beat the Whites with the Red Wedge | Vence a los Blancos con la Cuña Roja!
 CN-fd843db7	Q2915336	彼女の独身者たちによって裸にされた花嫁、さえも	マルセル・デュシャン	彼女の独身者たちによって裸にされた花嫁、さえも
 CN-4451954c	Q2720294	L.H.O.O.Q.	マルセル・デュシャン	L.H.O.O.Q.
 CN-11e65a6f	Q164918	自転車の車輪	マルセル・デュシャン	自転車の車輪
-CN-050c5c11		通りの神秘と憂愁	ジョルジョ・デ・キリコ	
+CN-050c5c11	Q4289293	通りの神秘と憂愁	ジョルジョ・デ・キリコ	欧文名: Mystery and Melancholy of a Street | Misterio y melancolía de una calle | Mystère et mélancolie d'une rue ［画像なし］
 CN-77fe3728	Q1154410	愛の歌	ジョルジョ・デ・キリコ	愛の歌
 CN-8a6fd3b6	Q7730357	不安を与えるミューズたち	ジョルジョ・デ・キリコ	不安を与えるミューズたち （候補3）
-CN-a02040d4		茹でた隠元豆のある柔らかい構造（内乱の予感）	サルバドール・ダリ	
+CN-a02040d4	Q63844	茹でた隠元豆のある柔らかい構造（内乱の予感）	サルバドール・ダリ	欧文名: Soft Construction with Boiled Beans | Construcción blanda con judías hervidas | Construction molle aux haricots bouillis ［画像なし］
 CN-db9c297f	Q25749	十字架の聖ヨハネのキリスト	サルバドール・ダリ	十字架の聖ヨハネのキリスト | サン・ファン・デ・ラ・クルスのキリスト
-CN-fc60c069		ナルシスの変貌	サルバドール・ダリ	
-CN-534b8a31		聖アントワーヌの誘惑	サルバドール・ダリ	
+CN-fc60c069	Q2464824	ナルシスの変貌	サルバドール・ダリ	欧文名: Metamorphosis of Narcissus | La metamorfosis de Narciso | Métamorphose de Narcisse ［画像なし］
+CN-534b8a31	Q94845	聖アントワーヌの誘惑	サルバドール・ダリ	欧文名: La Tentation de saint Antoine | The Temptation of St. Anthony | Tentazioni di sant'Antonio ［画像なし］
 CN-6f5c33f1		光の帝国	ルネ・マグリット	
 CN-a26ee6a5		ゴルコンダ	ルネ・マグリット	
-CN-f5ab2d42		大家族	ルネ・マグリット	
+CN-f5ab2d42	Q11434491	大家族	ルネ・マグリット	jawiki: 大家族（一致）
 CN-fb9ddfdb		ピレネーの城	ルネ・マグリット	
 CN-4c2e8843		恋人たち	ルネ・マグリット	
-CN-b92ca38b		アルルカンの謝肉祭	ジョアン・ミロ	
+CN-b92ca38b	Q782079	アルルカンの謝肉祭	ジョアン・ミロ	欧文名: Karneval des Harlekins | The Harlequin's Carnival | El Carnaval de Arlequín （候補2） ［画像なし］
 CN-0280fcd6	Q1192436	農園	ジョアン・ミロ	農園 (絵画)
 CN-2f34d998		雨後のヨーロッパ	マックス・エルンスト	
 CN-465e75fb		セレベスの象	マックス・エルンスト	
@@ -366,18 +366,18 @@ CN-1a515e41		眠れるヴィーナス	ポール・デルヴォー
 CN-c89a210c		折れた背骨	フリーダ・カーロ	
 CN-e4c9a5b3		メキシコの歴史	ディエゴ・リベラ	
 CN-52a012c3	Q706964	歩く男	アルベルト・ジャコメッティ	歩く男 Ⅰ
-CN-4688c180		指差す男	アルベルト・ジャコメッティ	
+CN-4688c180	Q19904229	指差す男	アルベルト・ジャコメッティ	欧文名: L'Homme au doigt | El hombre que señala ［画像なし］
 CN-0120e244		横たわる像	ヘンリー・ムーア	（外した: Q19760202 2つにわかれた横たわる像）
-CN-7846f821		ロブスターの罠と魚の尾	アレクサンダー・カルダー	
-CN-aa7b1671		オックスボウ	トマス・コール	
+CN-7846f821	Q6663853	ロブスターの罠と魚の尾	アレクサンダー・カルダー	欧文名: Lobster Trap and Fish Tail | Lobster Trap and Fish Tai ［画像なし］
+CN-aa7b1671	Q3172259	オックスボウ	トマス・コール	jawiki: オックスボウ（一致）
 CN-55c4bb4f	Q7738501	メキシコ湾流	ウィンスロー・ホーマー	メキシコ湾流 (美術)
 CN-04a90da8	Q1213936	グロス・クリニック	トマス・エイキンズ	グロス・クリニック | グロスクリニック | ザ・グロス・クリニック
-CN-4464415b		日曜日の早朝	エドワード・ホッパー	
+CN-4464415b	Q3547037	日曜日の早朝	エドワード・ホッパー	欧文名: Early Sunday Morning | Domingo por la mañana | Tôt un dimanche matin
 CN-b2bc58c5	Q5179376	牛の頭蓋骨：赤、白、青	ジョージア・オキーフ	牛の頭蓋骨: 赤、白、青
 CN-06c574f7	Q2873092	秋のリズム	ジャクソン・ポロック	秋のリズム (ナンバー30) | 秋のリズム:ナンバー30
-CN-c581cc30		ラヴェンダー・ミスト	ジャクソン・ポロック	
+CN-c581cc30	Q3828038	ラヴェンダー・ミスト	ジャクソン・ポロック	欧文名: Number 1, 1950 (Lavender Mist) | Lavender Mist Number 1 ［画像なし］
 CN-215d843a		シーグラム壁画	マーク・ロスコ	
-CN-2f30d85c		ロスコ・チャペル	マーク・ロスコ	
+CN-2f30d85c	Q11350345	ロスコ・チャペル	マーク・ロスコ	jawiki: ロスコ・チャペル (フェルドマン)（一致）
 CN-efb06aba		女 I	ウィレム・デ・クーニング	
 CN-1fd33de1		英雄にして崇高なる人	バーネット・ニューマン	
 CN-2e3acd6c		誰が赤、黄、青を恐れるのか	バーネット・ニューマン	
@@ -401,31 +401,31 @@ CN-434b95bb		ベティ	ゲルハルト・リヒター
 CN-73c20ae9		無題	ジャン＝ミシェル・バスキア	
 CN-aacdab06	Q38973	生者の心における死の物理的不可能性	ダミアン・ハースト	生者の心における死の物理的不可能性
 CN-7bd251e0		バルーン・ドッグ	ジェフ・クーンズ	
-CN-feb4b475		遮光器土偶		
+CN-feb4b475	Q11642523	遮光器土偶		jawiki: 遮光器土偶（一致）
 CN-cc7ced4e		キトラ古墳壁画		
 CN-2a5b2724		飛鳥大仏	鞍作止利	
-CN-e51218d3		百済観音		
-CN-c2e11732		救世観音		
-CN-246b24dc		弥勒菩薩半跏思惟像		
-CN-c472e78f		玉虫厨子		
-CN-e5546647		法隆寺金堂壁画		
+CN-e51218d3	Q11244181	百済観音		jawiki: 百済観音（一致）
+CN-c2e11732	Q17990562	救世観音		検索: Guze Kanzeon Bosatsu / 
+CN-246b24dc	Q13496663	弥勒菩薩半跏思惟像		jawiki: 弥勒菩薩半跏思惟像（一致）
+CN-c472e78f	Q7680611	玉虫厨子		jawiki: 玉虫厨子（一致）
+CN-e5546647	Q3616004	法隆寺金堂壁画		jawiki: 法隆寺金堂壁画（一致）
 CN-a06d1e34		薬師三尊像		
 CN-37e8537c		聖観音立像		
 CN-4f2497e7		興福寺仏頭		
-CN-f9dbef3c		夢違観音		
-CN-b96cc61b		阿修羅像		
+CN-f9dbef3c	Q107045991	夢違観音		検索: Yumechigai Kannon / 
+CN-b96cc61b	Q1637262	阿修羅像		jawiki: 阿修羅（一致）
 CN-26a435e9		日光菩薩・月光菩薩立像		
-CN-9d06d5ac		鳥毛立女屏風		
+CN-9d06d5ac	Q129801056	鳥毛立女屏風		検索: Torige Ritsujo no Byōbu / 
 CN-7e3784d7		東寺講堂の立体曼荼羅		
-CN-fae647a1		不動明王像		
+CN-fae647a1		不動明王像		（外した: Q337624 は不動明王一般の項目）
 CN-5ffff4f6		不動明王像		
 CN-b34b8180	Q107046710	阿弥陀如来坐像	定朝	平等院鳳凰堂阿弥陀如来像 | 平等院阿弥陀如来像 | 木造阿弥陀如来坐像〈定朝作／（鳳凰堂安置）〉 | 阿弥陀如来像 | 阿弥陀如来坐像
 CN-cda2ddef		中尊寺金色堂の諸仏		
 CN-94ab33b6		九体阿弥陀如来像		
-CN-0facbd95		伴大納言絵巻		
-CN-60ceb962		阿弥陀聖衆来迎図		
+CN-0facbd95	Q952153	伴大納言絵巻		検索: Ban Dainagon Ekotoba / emakimono
+CN-60ceb962	Q109362765	阿弥陀聖衆来迎図		jawiki: 阿弥陀聖衆来迎図（一致）
 CN-f4eac41a		仏涅槃図		
-CN-a3640846		病草紙		
+CN-a3640846	Q3443326	病草紙		jawiki: 病草紙（一致）
 CN-b5c85ede		平等院鳳凰堂扉絵		
 CN-5246d03e	Q17635755	金剛力士立像	運慶	東大寺南大門仁王像 | 木造金剛力士立像（所在南大門） | 東大寺南大門金剛力士像
 CN-d0f2f074	Q5209488	大日如来坐像	運慶	円成寺大日如来坐像 | 円成寺木造大日如来坐像 | 木造大日如来坐像〈運慶作〉
@@ -442,14 +442,14 @@ CN-9cb47aff		金剛力士立像	定慶
 CN-901d80ec		重源上人坐像		
 CN-92d6bf88		上杉重房坐像		
 CN-9b138921		婆藪仙人像		
-CN-cc04f026		春日権現験記絵	高階隆兼	
+CN-cc04f026	Q6374869	春日権現験記絵	高階隆兼	jawiki: 春日権現験記（手で選んだ）
 CN-89b85301		親鸞聖人像		
 CN-abba5f74		五百羅漢図	明兆	
 CN-0925b61b		四季花鳥図屏風	雪舟	
-CN-7c483b0c		呂洞賓図	雪村	
+CN-7c483b0c	Q698314	呂洞賓図	雪村	jawiki: 呂洞賓（一致）
 CN-8152b1a9		風濤図	雪村	
 CN-800e3c03		大仙院花鳥図	狩野元信	
-CN-1aeaa8bb		寒山図	可翁	
+CN-1aeaa8bb	Q930333	寒山図	可翁	jawiki: 寒山（一致）
 CN-a9cebe4b		日月山水図屏風		
 CN-76133673	Q20982926	檜図屏風	狩野永徳	檜図屏風 | 紙本金地著色桧図〈／八曲屏風〉
 CN-7baa0f72	Q107046889	聚光院障壁画	狩野永徳	聚光院方丈障壁画 | 方丈障壁画 | 聚光院方丈襖絵 | 聚光院本堂障壁画 | 聚光院障壁画
@@ -470,7 +470,7 @@ CN-f1f48ce1		雪汀水禽図屏風	狩野山雪
 CN-aa610afe	Q107045368	納涼図屏風	久隅守景	納涼図屏風 | 夕顔棚納涼図屏風 | 紙本淡彩納涼図〈久隅守景筆／二曲屏風〉
 CN-246f1a1d	Q107045089	洛中洛外図屏風	岩佐又兵衛	舟木本洛中洛外図屏風 | 洛中洛外図屏風（舟木本） | 紙本金地著色洛中洛外図（岩佐勝以筆／六曲屏風）
 CN-dcae5d97		山中常盤物語絵巻	岩佐又兵衛	
-CN-4ab713fe		湯女図		
+CN-4ab713fe	Q11563501	湯女図		jawiki: 湯女（一致）
 CN-6bab13a7	Q107045339	源氏物語関屋澪標図屏風	俵屋宗達	源氏物語関屋澪標図屏風 | 源氏物語関屋・澪標図屏風 | 源氏物語関屋及び澪標図 | 源氏物語関屋及澪標図 | 紙本金地著色源氏物語関屋及澪標図〈宗達筆／六曲屏風〉 | 関屋・澪標図屏風 | 関屋及び澪標図 | 関屋及澪標図 | 関屋澪標図屏風
 CN-f93e21b9	Q112110803	舞楽図屏風	俵屋宗達	舞楽図屏風 | 金地著色舞楽図〈宗達筆／二曲屏風〉
 CN-989ac491		鶴下絵三十六歌仙和歌巻	俵屋宗達	
@@ -486,18 +486,18 @@ CN-2c96c51f		鳥獣花木図屏風	伊藤若冲
 CN-8a944ae6		樹花鳥獣図屏風	伊藤若冲	
 CN-517a1851		群仙図屏風	曾我蕭白	
 CN-4fa13483		雲龍図	曾我蕭白	
-CN-0d74c250		達磨図	白隠	
+CN-0d74c250	Q187172	達磨図	白隠	jawiki: 達磨（一致）
 CN-b6851673		両面宿儺坐像	円空	
 CN-576a87a8		地蔵菩薩像	木喰	
 CN-e59c163b		楼閣山水図屏風	池大雅	
-CN-684819f3		十便十宜図	池大雅	
+CN-684819f3	Q11404841	十便十宜図	池大雅	jawiki: 十便十宜（一致）
 CN-2ecebce9		鳶鴉図	与謝蕪村	
 CN-9ee262ac		公余探勝図	谷文晁	
 CN-7bb35d0c		一掃百態	渡辺崋山	
 CN-99465f21		三囲景図	司馬江漢	
 CN-35de5009		相州鎌倉七里浜図	司馬江漢	
 CN-85e5be9c		不忍池図	小田野直武	
-CN-e98236bc		西洋婦人図	平賀源内	
+CN-e98236bc	Q141991899	西洋婦人図	平賀源内	jawiki: 西洋婦人図（一致）
 CN-cc832e29	Q60441248	雪中相合傘	鈴木春信	雪中相合傘 （候補2）
 CN-cc47e91d	Q60439621	夕立	鈴木春信	夕立ち | 夕立
 CN-68e4bed5		美南見十二候	鳥居清長	
@@ -520,20 +520,20 @@ CN-5c54181c	Q3235562	木曽海道六十九次	歌川広重	木曽海道六十九
 CN-52b69d32		みかけハこハゐがとんだいゝ人だ	歌川国芳	
 CN-3034ecd8	Q3541645	月百姿	月岡芳年	月百姿
 CN-82a2c73a		収穫	浅井忠	
-CN-b69c6e3b		春畝	浅井忠	
+CN-b69c6e3b	Q131752545	春畝	浅井忠	欧文名: Spring Ridge
 CN-e7d9205e	Q20643510	舞妓	黒田清輝	舞妓
 CN-6cb31db1	Q112224820	昔語り	黒田清輝	昔語り
 CN-d6dca8c1		海の幸	青木繁	
 CN-ebc7baf9	Q111941451	わだつみのいろこの宮	青木繁	わだつみいろこの宮 | わだつみのいろこの宮 （候補2）
 CN-0e0234dc	Q18685577	黒扇	藤島武二	黒扇
 CN-b62cb691		蝶	藤島武二	
-CN-93e90a18		東海旭光	藤島武二	
+CN-93e90a18	Q18685573	東海旭光	藤島武二	欧文名: Sunrise over the Eastern Sea （候補3）
 CN-d73c1952		渡頭の夕暮	和田英作	
 CN-3f77c109	Q112034406	南風	和田三造	南風
-CN-b2bd7199		靴屋の親父	原田直次郎	
+CN-b2bd7199	Q123376637	靴屋の親父	原田直次郎	欧文名: Shoemaker
 CN-0f930489	Q15910626	騎龍観音	原田直次郎	騎竜観音 | 騎龍観音 | 騎竜観音〈原田直次郎筆　一八九〇年／油絵　麻布〉
 CN-c6053f0c		裸婦	山本芳翠	
-CN-41fdd595		浦島図	山本芳翠	
+CN-41fdd595	Q113758702	浦島図	山本芳翠	欧文名: Urashima-zu
 CN-a2dc2841	Q136479825	エロシェンコ氏の像	中村彝	エロシェンコ像 | エロシェンコ氏の像 | エロシェンコの肖像
 CN-5c6c8b55	Q130638134	麗子微笑	岸田劉生	麗子微笑
 CN-be71efbe		道路と土手と塀（切通之写生）	岸田劉生	
@@ -552,7 +552,7 @@ CN-5272fbfa	Q112034088	海	古賀春江	海
 CN-97c323ff		水より上る馬	坂本繁二郎	
 CN-2f83724f		放牧三馬	坂本繁二郎	
 CN-0d91dd09		あやめの衣	岡田三郎助	
-CN-5ad36a63		眼のある風景	靉光	
+CN-5ad36a63	Q111295461	眼のある風景	靉光	欧文名: Landschaft mit Auge | Landscape with eye （候補2）
 CN-d3924923		立てる像	松本竣介	
 CN-b743de7f		斉唱	小磯良平	
 CN-4f0caa18	Q111974511	仁王捉鬼図	狩野芳崖	仁王捉鬼図
@@ -560,16 +560,16 @@ CN-69de89f1		白雲紅樹	橋本雅邦
 CN-9254475d		龍虎図屏風	橋本雅邦	
 CN-1c507c42		落葉	菱田春草	
 CN-069d1eb9		黒き猫	菱田春草	
-CN-b2da0dac		王昭君	菱田春草	
+CN-b2da0dac	Q701037	王昭君	菱田春草	jawiki: 王昭君（一致）
 CN-880ce2f5	Q25217972	生々流転	横山大観	生々流転 | 絹本墨画生々流転図〈横山大観筆／〉
 CN-e217c2ea	Q110301334	無我	横山大観	無我
-CN-ad3e953a		屈原	横山大観	
+CN-ad3e953a	Q313330	屈原	横山大観	jawiki: 屈原（一致）
 CN-0e1f9309		夜桜	横山大観	
-CN-32c5740f		瀟湘八景	横山大観	
+CN-32c5740f	Q841721	瀟湘八景	横山大観	jawiki: 瀟湘八景（一致）
 CN-2aa2b747	Q112071118	木の間の秋	下村観山	木の間の秋
 CN-de278626		弱法師	下村観山	
 CN-f58c3061		アレ夕立に	竹内栖鳳	
-CN-f42b69a9		序の舞	上村松園	
+CN-f42b69a9	Q11485966	序の舞	上村松園	jawiki: 序の舞 (映画)（一致）
 CN-72f4c96e		母子	上村松園	
 CN-379c31a6		築地明石町	鏑木清方	
 CN-d8c5d72b		一葉	鏑木清方	
@@ -607,20 +607,20 @@ CN-788d831e		黒船屋	竹久夢二
 CN-5b0a8cd0		芝増上寺	川瀬巴水	
 CN-e629901e	Q133844577	髪梳ける女	橋口五葉	髪梳ける女
 CN-a87ed431		二菩薩釈迦十大弟子	棟方志功	
-CN-31b68868		老猿	高村光雲	
+CN-31b68868	Q142071982	老猿	高村光雲	jawiki: 老猿（一致）
 CN-b33c7b5f	Q106062650	西郷隆盛像	高村光雲	西郷隆盛像 | 西郷隆盛銅像 | 上野の西郷さん
 CN-93c07876		女	荻原守衛	
 CN-61516f76		坑夫	荻原守衛	
 CN-27800a29		手	高村光太郎	
 CN-1e88ef15		乙女の像	高村光太郎	
 CN-4dcf6c55		墓守	朝倉文夫	
-CN-6ca05125		鏡獅子	平櫛田中	
+CN-6ca05125	Q11651294	鏡獅子	平櫛田中	jawiki: 鏡獅子（一致）
 CN-6dcba5b5		伎芸天	竹内久一	
 CN-6dd3bd02		若きカフカス人	中原悌二郎	
 CN-238aa3fa		花園に遊ぶ天女	橋本平八	
 CN-06c8e651		日本婦人	ヴィンチェンツォ・ラグーザ	
 CN-90534c2e		ゆあみ	新海竹太郎	
-CN-78e78340		太陽の塔	岡本太郎	（外した: Q113652888 若い太陽の塔）
+CN-78e78340	Q3275446	太陽の塔	岡本太郎	jawiki: 太陽の塔（一致）
 CN-7f1a1b2a		傷ましき腕	岡本太郎	
 CN-f5606b5f		無限の網	草間彌生	
 CN-0cb638fd		原爆の図	丸木位里・丸木俊	
@@ -632,27 +632,27 @@ CN-b6774082		エナジー・ヴォイド	イサム・ノグチ
 CN-f37e4e0c		五百羅漢図	村上隆	
 CN-ef09d862	Q921351	女史箴図	顧愷之	女史箴図 | 女史箴図 (じょししんず)
 CN-2e60e264	Q22079066	洛神賦図	顧愷之	洛神賦図
-CN-95493ff3		歴代帝王図巻	閻立本	
+CN-95493ff3	Q838214	歴代帝王図巻	閻立本	欧文名: Dreizehn-Kaiser-Rolle | Thirteen Emperors Scroll | Rollo de los trece emperadores
 CN-a33e88a5	Q15907822	谿山行旅図	范寛	谿山行旅
 CN-70d33187	Q5136665	早春図	郭熙	早春図
 CN-623aadfe	Q18002387	李白吟行図	梁楷	李白吟行図
 CN-2a2aad62		山市晴嵐図	玉澗	
 CN-338f1144	Q706846	富春山居図	黄公望	富春山居図
-CN-8fe305b3		鵲華秋色図	趙孟頫	
-CN-3c830e0c		容膝斎図	倪瓚	
-CN-cc1875a3		廬山高図	沈周	
+CN-8fe305b3	Q59168132	鵲華秋色図	趙孟頫	欧文名: Autumn Colors on the Ch'iao and Hua Mountains | Autumn colors on the Qiao and Hua mountains | Couleurs d'automne sur les monts Qiao et Hua
+CN-3c830e0c	Q97378788	容膝斎図	倪瓚	欧文名: The Rongxi Studio ［画像なし］
+CN-cc1875a3	Q121366791	廬山高図	沈周	欧文名: Lofty Mount Lu （候補2）
 CN-703bc7a6		安晩帖	八大山人	
 CN-f9843dd6		敦煌莫高窟の壁画		
-CN-8e8a6e14		兵馬俑		
-CN-35c36d07		龍門石窟の盧舎那仏		
-CN-ff89ad7a		雲崗石窟の大仏		
-CN-c56c75ea		夢遊桃源図	安堅	
-CN-35eec337		石窟庵の釈迦如来像		
-CN-bf6790cb		サールナートの獅子柱頭		
+CN-8e8a6e14	Q47672	兵馬俑		jawiki: 兵馬俑（一致）
+CN-35c36d07	Q273834	龍門石窟の盧舎那仏		jawiki: 龍門石窟（手で選んだ）
+CN-ff89ad7a	Q308805	雲崗石窟の大仏		検索: Yungang Grottoes / ancient Chinese Buddhist temple grottoes in Shanxi
+CN-c56c75ea	Q12595455	夢遊桃源図	安堅	欧文名: Dream Journey to the Peach Blossom Land
+CN-35eec337		石窟庵の釈迦如来像		（外した: Q489820 は外の風景）
+CN-bf6790cb	Q3595955	サールナートの獅子柱頭		検索: Lion Capital of Asoka / capital of a column of Mauryan emperor Ashoka in Sarnath, Uttar Pradesh, India
 CN-916c5ef9		ガンダーラの仏立像		
 CN-37c7805b		踊るシヴァ神像		
-CN-bc8e3835		バーミヤンの大仏		
+CN-bc8e3835	Q484458	バーミヤンの大仏		検索: Buddhas of Bamiyan / sculptures in Afghanistan before 2001
 CN-65c6ad33		アジャンター石窟の壁画		
 CN-fddf30cd		ボロブドゥールの浮彫		
 CN-fcb995c5		アンコール・ワットの浮彫		
-CN-53be6191		モアイ		
+CN-53be6191	Q20350	モアイ		jawiki: モアイ（一致）
