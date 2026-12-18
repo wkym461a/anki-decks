@@ -1,5 +1,5 @@
 # 画像の出どころ（自動で書かれる。手で直さない）。
-# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名
+# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
 file	commons_title	author	license	license_url	source_url
 art_NT-0202df5d.jpg	Statue of shinra myojin, Mii-dera.jpg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Statue_of_shinra_myojin,_Mii-dera.jpg
 art_NT-046a452f.jpg	Gaki-Zoushi.jpg	http://www.tnm.jp/jp/servlet/Con?processId=00&ref=2&Q1=&Q2=&Q3=&Q4=11______4171_&Q5=&F1=&F2=&pageId=E15&colid=A10476	Public domain		https://commons.wikimedia.org/wiki/File:Gaki-Zoushi.jpg

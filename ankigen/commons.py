@@ -21,7 +21,7 @@ USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"
 CREDIT_COLUMNS = ["file", "commons_title", "author", "license", "license_url", "source_url"]
 CREDIT_COMMENT = (
     "画像の出どころ（自動で書かれる。手で直さない）。\n"
-    "file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名"
+    "file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）"
 )
 
 
@@ -175,6 +175,31 @@ class Media:
         if self.fetched % 25 == 0 or not self.known:
             self.save()  # 件数が多いときは、毎回は書かない（最後に save() を呼ぶ）
         time.sleep(1.0)  # 相手のサーバーに続けて負荷をかけない
+        return name
+
+    def ensure_url(self, stem, url, credit):
+        """Commons 以外（所蔵館などが自由に使えるとしている画像）を media/<stem>.<拡張子> に用意する。
+
+        credit は {"author", "license", "license_url", "source_url"}。credits.tsv の commons_title には URL を書く。
+        """
+        for name, c in self.credits.items():
+            if name.rsplit(".", 1)[0] == stem and c["commons_title"] == url and (self.dir / name).exists():
+                return name
+        body = _get(url)
+        ext = {b"\xff\xd8": "jpg", b"\x89P": "png", b"GI": "gif", b"RI": "webp"}.get(body[:2])
+        if not ext:
+            print(f"[warn] 画像ではない: {url}")
+            return None
+        name = f"{stem}.{ext}"
+        for old in [n for n in self.credits if n.rsplit(".", 1)[0] == stem]:
+            (self.dir / old).unlink(missing_ok=True)
+            del self.credits[old]
+        (self.dir / name).write_bytes(body)
+        self.credits[name] = {"file": name, "commons_title": url, "author": credit.get("author", ""),
+                              "license": credit.get("license", ""), "license_url": credit.get("license_url", ""),
+                              "source_url": credit.get("source_url", "")}
+        self.save()
+        time.sleep(1.0)
         return name
 
     def credit_line(self, name):

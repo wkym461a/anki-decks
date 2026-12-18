@@ -2,7 +2,7 @@
   <div class="s-title a-name">{{Name}}</div>
   <div class="s-en">{{#Reading}}{{#NameEn}}<span class="s-native">{{Reading}}</span>{{/NameEn}}{{^NameEn}}{{Reading}}{{/NameEn}}{{/Reading}}{{NameEn}}</div>
   <div class="s-sub">{{#Type}}<span class="tag">{{Type}}</span>{{/Type}}{{#Designation}}<span class="tag">{{Designation}}</span>{{/Designation}}</div>
-  {{#Image}}<div class="s-figs"><div class="s-fig art">{{Image}}</div></div>{{/Image}}
+  {{#Image}}<div class="s-figs"><div class="s-fig art">{{Image}}</div></div>{{#ImageNote}}<div class="s-imgnote">※ 画像は{{ImageNote}}</div>{{/ImageNote}}{{/Image}}
   <dl class="s-facts">
     {{#Creator}}<div class="s-row a-creator"><dt>作者</dt><dd><span class="s-big">{{Creator}}</span>{{#CreatorEn}}<div class="s-small">{{CreatorEn}}</div>{{/CreatorEn}}</dd></div>{{/Creator}}
     {{^Creator}}<div class="s-row"><dt>作者</dt><dd>記載なし（作者不詳の作品を含む）</dd></div>{{/Creator}}
@@ -14,5 +14,5 @@
     {{#Location}}<div class="s-row"><dt>場所</dt><dd>{{Location}}{{#Country}}（{{Country}}）{{/Country}}</dd></div>{{/Location}}
     {{^Location}}{{#Country}}<div class="s-row"><dt>国</dt><dd>{{Country}}</dd></div>{{/Country}}{{/Location}}
   </dl>
-  <div class="s-foot">{{#ImageCredit}}画像: {{ImageCredit}}（Wikimedia Commons）　{{/ImageCredit}}{{Source}}</div>
+  <div class="s-foot">{{#ImageCredit}}画像: {{ImageCredit}}　{{/ImageCredit}}{{Source}}</div>
 </div>

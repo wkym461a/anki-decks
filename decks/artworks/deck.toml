@@ -14,6 +14,7 @@ fields = [
   "ImageCredit", "Source",
   "Period", "Technique", "Designation", "Reading",
   "AskCreator", "AskCollection",   # 画像が無い作品だけ値が入る（作品名から作者・所蔵を答えるカードを作るため）
+  "ImageNote",   # 画像が本物そのものでないときの断り書き（「複製」「部分」など）
 ]
 
 [[templates]]

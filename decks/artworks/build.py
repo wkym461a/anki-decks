@@ -43,12 +43,20 @@ def main():
     rows = [r for r in data.read_tsv(DECK_DIR / "artworks.tsv")
             if not r["skip"] and r.get("canon") and (not only or r["id"] in only)]   # canon.txt にある作品だけ
     media = commons.Media(DECK_DIR)
-    media.prefetch([(f'art_{r["id"]}', r["image_fix"] or r["image"]) for r in rows], IMAGE_WIDTH)
+    extra = {r["id"]: r for r in data.read_tsv(DECK_DIR / "images.tsv")}   # Commons 以外の画像
+    media.prefetch([(f'art_{r["id"]}', r["image_fix"] or r["image"]) for r in rows if r["id"] not in extra],
+                   IMAGE_WIDTH)
     notes, missing = [], 0
     for r in rows:
         title = r["image_fix"] or r["image"]
         try:  # image_fix は、Wikidata の画像が使えないときに手で指定した Commons のファイル名
-            image = media.ensure(f'art_{r["id"]}', title, IMAGE_WIDTH) if title else None
+            if r["id"] in extra:
+                x = extra[r["id"]]
+                image = media.ensure_url(f'art_{r["id"]}', x["url"], {
+                    "author": x["credit"], "license": x["license"], "license_url": x["license_url"],
+                    "source_url": x["page"]})
+            else:
+                image = media.ensure(f'art_{r["id"]}', title, IMAGE_WIDTH) if title else None
         except urllib.error.HTTPError as e:  # 大きすぎる画像は、Commons が縮小版を作れない（HTTP 422）
             if e.code == 429:   # 取りすぎと言われたら、画像なしの扱いにせず、止める（時間をおいてやり直す）
                 media.save()
@@ -77,7 +85,9 @@ def main():
                 "Collection": r["collection"], "Location": r["location"] if r["location"] != r["collection"] else "",
                 "Country": r["country"], "Movement": movement,
                 "Image": deck.img(image) if image else "", "Fame": "",
-                "ImageCredit": media.credit_line(image) if image else "",
+                "ImageCredit": (media.credit_line(image) + ("" if r["id"] in extra else "（Wikimedia Commons）"))
+                               if image else "",
+                "ImageNote": r.get("image_note", "") if image else "",
                 "Source": SOURCES.get(r["source"], SOURCES["wikidata"]),
                 "Period": period, "Technique": technique, "Designation": r["designation"], "Reading": "",
                 "AskCreator": name if not image and creator else "",

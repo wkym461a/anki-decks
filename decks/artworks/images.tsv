@@ -1,0 +1,3 @@
+# Wikimedia Commons に無く、所蔵館などが「自由に使える」としている画像（手で書く）。image・image_fix より先に使う。
+# id=artworks.tsv の id、url=画像そのものの URL、page=その作品のページ、credit=カードに出す出どころ、license=利用条件の名前
+id	url	page	credit	license	license_url

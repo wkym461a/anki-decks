@@ -19,7 +19,7 @@
 - 時代: Wikidata の「時代」が無ければ、日本の作品は制作年から時代区分（平安時代など）、ほかは世紀
 - 流派・様式: 作品に無ければ、作者の流派
 
-artworks.tsv は、機械的に取れる欄を毎回書き直す。前の表の値を残すのは name_ja・image_fix・skip・memo と、
+artworks.tsv は、機械的に取れる欄を毎回書き直す。前の表の値を残すのは name_ja・image_fix・image_note・skip・memo と、
 *_fix の欄（period_fix・movement_fix・technique_fix。値があれば、機械的な値の代わりに使う）。
 """
 import argparse
@@ -77,13 +77,15 @@ ERAS = [(-99999, "縄文時代"), (-300, "弥生時代"), (250, "古墳時代"),
 COLUMNS = ["id", "kind", "links", "name_ja", "name_en", "reading", "creator", "creator_en", "year", "period",
            "movement", "technique", "type", "collection", "location", "country", "designation", "image",
            "image_fix", "period_fix", "movement_fix", "technique_fix", "jawiki", "source", "skip", "note", "memo",
-           "canon", "order", "area", "era", "school", "canon_name", "canon_artist"]
+           "canon", "order", "area", "era", "school", "canon_name", "canon_artist", "image_note"]
 COMMENT = (
     "美術作品（絵画と彫刻）。sync.py が作る。機械的に取れる欄は毎回書き直される。\n"
     "id=Wikidata の番号か、国宝の一覧から作った番号（NT-…）。変えない（カードの ID）。links=記事がある言語版の数。\n"
     "手で直してよい欄: name_ja、image_fix（image の代わりに使う Commons のファイル名）、\n"
     "period_fix・movement_fix・technique_fix（値があれば period・movement・technique の代わりに使う）、\n"
-    "skip（1 でデッキに入れない）、memo（覚え書き。カードには出ない）。\n"
+    "skip（1 でデッキに入れない）、memo（覚え書き。カードには出ない）、\n"
+    "image_note（画像が本物そのものでないときの断り書き。「複製」「模写」「部分」など。カードの裏に出る）。\n"
+    "Commons に無く、所蔵館などが自由に使えるとしている画像は images.tsv に書く（image・image_fix より先に使う）。\n"
     "note は sync.py が書く（どの欄を機械的に埋めたか）。source は出どころ（wikidata / 国宝一覧 / canon）。\n"
     "canon 以降は canon.txt（時代・流派ごとの定番の作品）と照らした結果。canon が空の行はデッキに入らない。\n"
     "canon_name・canon_artist・era・school が、カードに出す作品名・作者・時代・流派。order は並び順。"
@@ -328,7 +330,7 @@ def main():
 
     def carry(row):
         before = old.get(row["id"], {})
-        for key in ("image_fix", "period_fix", "movement_fix", "technique_fix", "skip", "memo"):
+        for key in ("image_fix", "image_note", "period_fix", "movement_fix", "technique_fix", "skip", "memo"):
             row[key] = before.get(key, "")
         if before.get("name_ja"):
             row["name_ja"] = before["name_ja"]
