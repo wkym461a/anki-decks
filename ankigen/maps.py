@@ -590,7 +590,11 @@ def _annotate(fig, ax, plot_gdf, code, names_ja, extent, target, ref_x, detail, 
         marine = _in_view(layer("ne_50m_geography_marine_polys"), view, ref_x)
         marine = marine[marine["name_ja"].notna() & ~marine["featurecla"].isin(["river", "reef"])]
         items = []
+        # 問いの面では、答えの国名が入った海の名前（日本海、メキシコ湾、モザンビーク海峡など）を出さない
+        answer = "" if names else names_ja.get(code.lower(), names_ja.get(code, ""))
         for name, rank, clip in zip(marine["name_ja"], marine["scalerank"], marine["clip"]):
+            if answer and answer in name:
+                continue
             touch = clip.intersects(near)
             ok = rank <= (4 if detail else 2) or (touch and rank <= (5 if detail else 3))
             if not ok or clip.area < view_area * 0.004:
