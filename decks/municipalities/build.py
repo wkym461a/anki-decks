@@ -182,7 +182,8 @@ def main():
         tags += ["難読"] if r["hard"] == "1" else []
         short = pref if pref == "北海道" else pref[:-1]   # デッキの名前は「東京」「大阪」（都・府・県を付けない）
         notes.append({
-            "subdeck": {"地図→名前": f"{region(code)}::{short}"},   # 「日本の市町村::地図::関東::東京」
+            # 「日本の市町村::地図::関東::東京」。北海道だけは地方と同じ名前なので「地図::北海道」の1段
+            "subdeck": {"地図→名前": short if short == region(code) else f"{region(code)}::{short}"},
             "id": code,
             "fields": {
                 "Code": code,
