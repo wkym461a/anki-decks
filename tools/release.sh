@@ -41,6 +41,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/anatomy/build.py
 .venv/bin/python decks/geography/build.py
 .venv/bin/python decks/music/build.py
+.venv/bin/python decks/nikkei225/build.py
 .venv/bin/python decks/sp500/build.py
 
 caution=""
@@ -63,12 +64,14 @@ Anki で開くと取り込めます（画像も入っています）。
 - anatomy.apkg: 人体（骨・筋肉・臓器・血管・脳と神経の280件。図→名称）
 - geography.apkg: 世界の自然地理（山脈・川・湖・島・海など534件。地図→名称、名称→所在国）
 - music-theory.apkg: 音楽理論（五線譜→和音名（転回形と、通称のある変わった和音を含む）、調号→主音、音の並び→音階名、和音の並び→コード進行名）
+- nikkei225.apkg: 日経225（入ったことのある421社。企業名→業種、ロゴ→企業名）
 - sp500.apkg: S&P500（入ったことのある863社。企業名→分野、ロゴ→企業名）
 
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
 ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
 地図は Natural Earth、世界の自然地理の衛星画像は NASA の Blue Marble Next Generation、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
+日経225 の構成銘柄と入れ替え・各社の情報は日本語版ウィキペディア、解散日・概要は Wikidata、ロゴは Wikimedia Commons によります。
 S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア、設立日・解散日・ロゴは Wikidata と Wikimedia Commons によります。
 音楽理論の五線譜の図は自作で、記号は Bravura フォント（SIL Open Font License）です。
 元素の数値と分類は PubChem の周期表データによります。
@@ -80,7 +83,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/sp500.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

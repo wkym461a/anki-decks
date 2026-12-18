@@ -1,0 +1,5 @@
+/* 株価指数のデッキだけの見た目。ロゴは背景が透明なものが多いので、夜間モードでも白地に出す */
+.q-logo img, .s-fig.logo img { max-width: 70%; max-height: 180px; height: auto !important; width: auto;
+  object-fit: contain !important; background: #fff; border-radius: 6px; padding: 14px 18px; box-sizing: border-box; }
+.q-logo { padding: 20px 0; }
+.ans-sector .a-sector { color: var(--ans); background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
