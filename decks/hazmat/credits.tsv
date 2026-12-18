@@ -1,5 +1,5 @@
 # 画像の出どころ（自動で書かれる。手で直さない）。
-# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名
+# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
 file	commons_title	author	license	license_url	source_url
 hz_c4-acetaldehyde.jpg	Acetaldehyde.jpg	Keresluna	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Acetaldehyde.jpg
 hz_c4-acetic-acid.jpg	Acetic acid.jpg	W. Oelen	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://commons.wikimedia.org/wiki/File:Acetic_acid.jpg

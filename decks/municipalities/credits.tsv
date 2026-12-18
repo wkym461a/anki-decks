@@ -1,5 +1,5 @@
 # 画像の出どころ（自動で書かれる。手で直さない）。
-# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名
+# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
 file	commons_title	author	license	license_url	source_url
 muni_011002_emblem.png	Symbol of Sapporo, Hokkaido.svg	Lexicon	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Sapporo,_Hokkaido.svg
 muni_012025_emblem.png	Emblem of Hakodate, Hokkaido.svg	Fred the Oyster	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Hakodate,_Hokkaido.svg
