@@ -14,6 +14,8 @@ import struct
 import tomllib
 from pathlib import Path
 
+import hashlib
+
 import genanki
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,6 +142,7 @@ def _add_notes(config, notes, deck, deck_name, subdecks, media, count, per_deck)
             subdecks.append(genanki.Deck(t["deck_id"], names[i]))
             card_decks[i] = t["deck_id"]
         per_deck.setdefault(names[i], 0)
+    deeper = {}  # {サブデッキの下のデッキの名前: ID}
     for n in notes:
         unknown = set(n["fields"]) - set(config["fields"])
         if unknown:
@@ -150,13 +153,26 @@ def _add_notes(config, notes, deck, deck_name, subdecks, media, count, per_deck)
             fields=[str(n["fields"].get(f, "") or "") for f in config["fields"]],
             tags=n.get("tags", []),
         )
-        note.card_decks = card_decks
+        # ノートに "subdeck": {問い方の名前: "関東::東京"} があれば、その問い方のカードを、サブデッキのさらに下に入れる
+        # （「親::地図::関東::東京」）。デッキの ID は、問い方の deck_id と下の名前から決まる（作り直しても変わらない）
+        own, own_names = dict(card_decks), dict(names)
+        for i, t in enumerate(config["templates"]):
+            under = (n.get("subdeck") or {}).get(t["name"])
+            if under and t.get("deck"):
+                own_names[i] = f"{names[i]}::{under}"
+                if own_names[i] not in deeper:
+                    digest = hashlib.sha1(f'{t["deck_id"]}:{under}'.encode()).hexdigest()
+                    deeper[own_names[i]] = 1 << 30 | int(digest[:7], 16)
+                    subdecks.append(genanki.Deck(deeper[own_names[i]], own_names[i]))
+                    per_deck.setdefault(own_names[i], 0)
+                own[i] = deeper[own_names[i]]
+        note.card_decks = own
         deck.add_note(note)
         media += [str(p) for p in n.get("media", [])]
         count[0] += 1
         count[1] += len(note.cards)
         for card in note.cards:
-            per_deck[names[card.ord]] += 1
+            per_deck[own_names[card.ord]] += 1
 
 
 # ---- 確認用ページ（Anki に入れる前に、表と裏の見た目と中身を一覧で確かめる） ----

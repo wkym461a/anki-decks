@@ -180,7 +180,9 @@ def main():
         tags += ["政令指定都市"] if r["designated"] else []
         tags += ["都道府県庁の所在地"] if r["capital"] else []
         tags += ["難読"] if r["hard"] == "1" else []
+        short = pref if pref == "北海道" else pref[:-1]   # デッキの名前は「東京」「大阪」（都・府・県を付けない）
         notes.append({
+            "subdeck": {"地図→名前": f"{region(code)}::{short}"},   # 「日本の市町村::地図::関東::東京」
             "id": code,
             "fields": {
                 "Code": code,

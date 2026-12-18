@@ -19,7 +19,7 @@ fields = [
 [[templates]]
 name = "地図→名前"
 front = "front_map.html"
-deck = "地図"            # カードは「日本の市町村::地図」に入る
+deck = "地図"            # カードは「日本の市町村::地図::関東::東京」のように、地方＞都道府県の下に入る（build.py の subdeck）
 answer = ["name"]        # 裏面で強調する欄（back.html の a-name）
 deck_id = 1765440011
 
