@@ -81,7 +81,7 @@ def main():
                 "Source": SOURCES.get(r["source"], SOURCES["wikidata"]),
                 "Period": period, "Technique": technique, "Designation": r["designation"], "Reading": "",
                 "AskCreator": name if not image and creator else "",
-                "AskCollection": name if not image and not creator and r["collection"] else "",
+                "AskCollection": "",   # 2026-12-18 から使わない（作品名→所蔵の問いをやめた）
             },
             "media": [media.dir / image] if image else [],
             "tags": tags,

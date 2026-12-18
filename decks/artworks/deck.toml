@@ -31,19 +31,21 @@ deck = "作者"
 answer = ["creator"]
 deck_id = 1765930012
 
-# 画像が無い（使える画像が見つからない）作品は、作品名から答える。作者が分かっていれば作者、無ければ所蔵
+# 画像が無い（使える画像が見つからない）作品は、作品名から作者を答える。
+# 2026-12-18 にサブデッキ「画像なし」をやめ、「作者」に入れた（deck_id は「画像→作者」と同じ。1765930013 は使い回さない）
 [[templates]]
 name = "作品名→作者（画像なし）"
 front = "front_noimage_creator.html"
-deck = "画像なし::作者"
+deck = "作者"
 answer = ["creator"]
-deck_id = 1765930013
+deck_id = 1765930012
 
+# 「作品名→所蔵（画像なし）」は 2026-12-18 にやめた。型の中の順番を変えないために場所だけ残す
+# （表面が空になるので、カードは作られない）。表面は git の履歴の front_noimage_collection.html。1765930014 は使い回さない
 [[templates]]
 name = "作品名→所蔵（画像なし）"
-front = "front_noimage_collection.html"
-deck = "画像なし::所蔵"
-answer = ["collection"]
+front = "front_retired.html"
+retired = true
 deck_id = 1765930014
 
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
