@@ -22,6 +22,7 @@ IMAGE_WIDTH = 960
 SOURCES = {
     "wikidata": "作品名・作者・年・所蔵・様式・技法: Wikidata（未確認）",
     "国宝一覧": "名称・作者・時代・技法・所蔵: ウィキペディア日本語版「国宝絵画の一覧」「国宝彫刻の一覧」（未確認）",
+    "canon": "作品名・作者・時代・流派: AI が選んで書いたもの（未確認）",
     "wikidata＋国宝一覧": "作品名・作者・年・所蔵・様式: Wikidata、時代・技法: ウィキペディア日本語版の国宝の一覧（未確認）",
 }
 
@@ -39,7 +40,8 @@ def main():
     config = deck.load_config(DECK_DIR)
     if only:
         config["output"] = "sample-" + config["output"]
-    rows = [r for r in data.read_tsv(DECK_DIR / "artworks.tsv") if not r["skip"] and (not only or r["id"] in only)]
+    rows = [r for r in data.read_tsv(DECK_DIR / "artworks.tsv")
+            if not r["skip"] and r.get("canon") and (not only or r["id"] in only)]   # canon.txt にある作品だけ
     media = commons.Media(DECK_DIR)
     media.prefetch([(f'art_{r["id"]}', r["image_fix"] or r["image"]) for r in rows], IMAGE_WIDTH)
     notes, missing = [], 0
@@ -55,12 +57,13 @@ def main():
             image = None
         if not image:   # 画像が無い作品は、作品名から答えるカードにする
             missing += 1
-        name = r["name_ja"] or r["name_en"]
-        period = r["period_fix"] or r["period"]
-        movement = r["movement_fix"] or r["movement"]
+        name = r["canon_name"]
+        creator = r["canon_artist"] or r["creator"]
+        period = r["period_fix"] or r["period"] or r["era"]
+        movement = r["movement_fix"] or r["school"]   # 流派・様式は canon.txt の区分（Wikidata の値は使わない）
         technique = r["technique_fix"] or r["technique"]
         tags = [f'種類::{r["kind"]}']
-        tags += [f"作者::{tag(c)}" for c in r["creator"].split("、") if c]
+        tags += [f"作者::{tag(c)}" for c in creator.split("、") if c]
         tags += [f"所蔵::{tag(c)}" for c in r["collection"].split("、") if c]
         tags += [f"時代::{tag(p)}" for p in period.split("、") if p]
         tags += [f"様式::{tag(m)}" for m in movement.split("、") if m]
@@ -68,21 +71,21 @@ def main():
         notes.append({
             "id": r["id"],
             "fields": {
-                "ID": r["id"], "Name": name, "NameEn": r["name_en"] if r["name_ja"] else "",
-                "Creator": r["creator"], "CreatorEn": r["creator_en"] if r["creator_en"] != r["creator"] else "",
+                "ID": r["id"], "Name": name, "NameEn": r["name_en"],
+                "Creator": creator, "CreatorEn": r["creator_en"] if r["creator_en"] != creator else "",
                 "Year": r["year"], "Type": r["kind"],
                 "Collection": r["collection"], "Location": r["location"] if r["location"] != r["collection"] else "",
                 "Country": r["country"], "Movement": movement,
                 "Image": deck.img(image) if image else "", "Fame": "",
                 "ImageCredit": media.credit_line(image) if image else "",
                 "Source": SOURCES.get(r["source"], SOURCES["wikidata"]),
-                "Period": period, "Technique": technique, "Designation": r["designation"], "Reading": r["reading"],
-                "AskCreator": name if not image and r["creator"] else "",
-                "AskCollection": name if not image and not r["creator"] and r["collection"] else "",
+                "Period": period, "Technique": technique, "Designation": r["designation"], "Reading": "",
+                "AskCreator": name if not image and creator else "",
+                "AskCollection": name if not image and not creator and r["collection"] else "",
             },
             "media": [media.dir / image] if image else [],
             "tags": tags,
-            "warn": "" if r["name_ja"] else "日本語名なし",
+            "warn": "",
         })
     print(f"画像なし {missing} 件")
     media.save()

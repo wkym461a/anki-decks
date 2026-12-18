@@ -37,6 +37,8 @@ DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
 from ankigen import data  # noqa: E402
+sys.path.insert(0, str(DECK_DIR))
+import canon  # noqa: E402
 
 CACHE = ROOT / "cache" / "artworks"
 USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"  # 個人を特定する情報は入れない
@@ -74,14 +76,17 @@ ERAS = [(-99999, "縄文時代"), (-300, "弥生時代"), (250, "古墳時代"),
         (2019, "令和時代")]
 COLUMNS = ["id", "kind", "links", "name_ja", "name_en", "reading", "creator", "creator_en", "year", "period",
            "movement", "technique", "type", "collection", "location", "country", "designation", "image",
-           "image_fix", "period_fix", "movement_fix", "technique_fix", "jawiki", "source", "skip", "note", "memo"]
+           "image_fix", "period_fix", "movement_fix", "technique_fix", "jawiki", "source", "skip", "note", "memo",
+           "canon", "order", "area", "era", "school", "canon_name", "canon_artist"]
 COMMENT = (
     "美術作品（絵画と彫刻）。sync.py が作る。機械的に取れる欄は毎回書き直される。\n"
     "id=Wikidata の番号か、国宝の一覧から作った番号（NT-…）。変えない（カードの ID）。links=記事がある言語版の数。\n"
     "手で直してよい欄: name_ja、image_fix（image の代わりに使う Commons のファイル名）、\n"
     "period_fix・movement_fix・technique_fix（値があれば period・movement・technique の代わりに使う）、\n"
     "skip（1 でデッキに入れない）、memo（覚え書き。カードには出ない）。\n"
-    "note は sync.py が書く（どの欄を機械的に埋めたか）。source は出どころ（wikidata / 国宝一覧）。"
+    "note は sync.py が書く（どの欄を機械的に埋めたか）。source は出どころ（wikidata / 国宝一覧 / canon）。\n"
+    "canon 以降は canon.txt（時代・流派ごとの定番の作品）と照らした結果。canon が空の行はデッキに入らない。\n"
+    "canon_name・canon_artist・era・school が、カードに出す作品名・作者・時代・流派。order は並び順。"
 )
 
 
@@ -280,12 +285,28 @@ def main():
     args = ap.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
     cands = {r["id"]: r for r in data.read_tsv(DECK_DIR / "candidates.tsv")}
+    works = canon.load()
+    canon_q = {r["id"]: r["qid"] for r in data.read_tsv(DECK_DIR / "canon_ids.tsv") if r["qid"]}
+    forced = set()
+    for c in works:   # canon.txt の作品に当たる項目は、候補に無くても取り、種類の言葉でふるい落とさない
+        q = canon_q.get(c["id"])
+        if q:
+            forced.add(q)
+            cands.setdefault(q, {"id": q, "kind": c["kind"], "source": "canon"})
     cache = CACHE / "wikidata2.json"
     if args.fresh or not cache.exists():
         got = fetch(cands)
         got["links"] = link_counts(got["items"])
         cache.write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
     got = json.loads(cache.read_text(encoding="utf-8"))
+    new = [q for q in cands if q not in got["items"] and q not in got.get("missing", [])]
+    if new:   # 足りない分だけ取り足す
+        more = fetch(new)
+        for key in ("items", "people", "labels"):
+            got[key].update(more[key])
+        got["links"].update(link_counts(more["items"]))
+        got["missing"] = got.get("missing", []) + [q for q in new if q not in more["items"]]
+        cache.write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
     items, people, labels, links = got["items"], got["people"], got["labels"], got["links"]
     lists = {}
     for kind, title in LISTS.items():
@@ -318,7 +339,7 @@ def main():
         type_names = names(d["types"])
         hint = cands[q]["kind"]
         ok = [k for k in ("絵画", "彫刻") if (not hint or hint == k) and any(w in type_names for w in GOOD[k])]
-        if (not ok or any(w in type_names for w in BAD)) and (d["ja"] or d["en"]) not in FORCE:
+        if (not ok or any(w in type_names for w in BAD)) and (d["ja"] or d["en"]) not in FORCE and q not in forced:
             dropped.append(d["ja"] or d["en"])
             continue
         kind = hint or ("彫刻" if any(w in type_names for w in SCULPTURE_WORDS) else "絵画")
@@ -376,8 +397,35 @@ def main():
                 "country": "日本", "designation": "国宝", "image": t["image"], "jawiki": t["link"],
                 "source": "国宝一覧", "note": "",
             }))
+    # canon.txt と照らす。先に canon_ids.tsv の対応、残りは名前と作者で探す。どちらにも無い作品は、一覧だけから行を作る
+    by_id = {r["id"]: r for r in rows}
+    taken = {}
+    for c in works:
+        row = by_id.get(canon_q.get(c["id"], ""))
+        if row is not None and row["id"] not in taken:
+            taken[row["id"]] = c
+    found = canon.match([c for c in works if c["id"] not in {v["id"] for v in taken.values()}],
+                        [r for r in rows if r["id"] not in taken])
+    for c in works:
+        if c["id"] in found:
+            taken[found[c["id"]]["id"]] = c
+    placed = {c["id"]: by_id[rid] for rid, c in taken.items()}
+    only_canon = 0
+    for c in works:
+        row = placed.get(c["id"])
+        if row is None:
+            only_canon += 1
+            row = carry({"id": c["id"], "kind": c["kind"], "links": 0, "name_ja": c["work"], "name_en": "",
+                         "reading": "", "creator": c["artist"], "creator_en": "", "year": "", "period": "",
+                         "movement": "", "technique": "", "type": "", "collection": "", "location": "",
+                         "country": "", "designation": "", "image": "", "jawiki": "", "source": "canon", "note": ""})
+            rows.append(row)
+        row.update(canon=c["id"], order=c["order"], area=c["area"], era=c["era"], school=c["movement"],
+                   canon_name=c["work"] + (f'（{c["place"]}）' if c["place"] else ""), canon_artist=c["artist"])
+    rows.sort(key=lambda r: (0, int(r["order"])) if r.get("canon") else (1, 0))
     data.write_tsv(DECK_DIR / "artworks.tsv", rows, COLUMNS, COMMENT)
-    live = [r for r in rows if not r["skip"]]
+    print(f"canon.txt の {len(works)} 作品: 表にあった {len(works) - only_canon}、一覧だけ（データなし）{only_canon}")
+    live = [r for r in rows if not r["skip"] and r.get("canon")]
     print(f"{len(live)} 件 → artworks.tsv（Wikidata {len(items)}、国宝の一覧から足した {added}、まとめた {merged}）")
     for key, what in [("name_ja", "日本語名"), ("creator", "作者"), ("year", "年"), ("period", "時代"),
                       ("movement", "様式"), ("technique", "技法"), ("collection", "所蔵"), ("image", "画像")]:
