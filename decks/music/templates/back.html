@@ -4,9 +4,11 @@
   <div class="s-sub"><span class="tag">{{Kind}}</span></div>
   <div class="s-figs"><div class="s-fig score">{{Score}}</div></div>
   <dl class="s-facts">
-    {{#Notes}}<div class="s-row"><dt>{{#IsChord}}構成音{{/IsChord}}{{#IsKey}}調号{{/IsKey}}{{#IsScale}}構成音{{/IsScale}}{{#IsProg}}度数{{/IsProg}}</dt><dd class="s-big">{{Notes}}</dd></div>{{/Notes}}
-    {{#Formula}}<div class="s-row"><dt>{{#IsChord}}成り立ち{{/IsChord}}{{#IsKey}}調{{/IsKey}}{{#IsScale}}音の間隔{{/IsScale}}{{#IsProg}}ハ長調では{{/IsProg}}</dt><dd>{{Formula}}</dd></div>{{/Formula}}
-    {{#Related}}<div class="s-row"><dt>{{#IsChord}}日本語名{{/IsChord}}{{#IsKey}}平行調{{/IsKey}}{{#IsScale}}別名{{/IsScale}}{{#IsProg}}別名{{/IsProg}}</dt><dd>{{Related}}</dd></div>{{/Related}}
+    {{#Notes}}<div class="s-row"><dt>{{#IsChord}}構成音{{/IsChord}}{{#IsInv}}構成音{{/IsInv}}{{#IsKey}}調号{{/IsKey}}{{#IsScale}}構成音{{/IsScale}}{{#IsProg}}度数{{/IsProg}}</dt><dd class="s-big">{{Notes}}</dd></div>{{/Notes}}
+    {{#Formula}}<div class="s-row"><dt>{{#IsChord}}成り立ち{{/IsChord}}{{#IsInv}}形{{/IsInv}}{{#IsKey}}調{{/IsKey}}{{#IsScale}}音の間隔{{/IsScale}}{{#IsProg}}ハ長調では{{/IsProg}}</dt><dd>{{Formula}}</dd></div>{{/Formula}}
+    {{#Related}}<div class="s-row"><dt>{{#IsChord}}日本語名{{/IsChord}}{{#IsInv}}もとの和音{{/IsInv}}{{#IsKey}}平行調{{/IsKey}}{{#IsScale}}別名{{/IsScale}}{{#IsProg}}別名{{/IsProg}}</dt><dd>{{Related}}</dd></div>{{/Related}}
+    {{#Feel}}<div class="s-row"><dt>印象</dt><dd>{{Feel}}</dd></div>{{/Feel}}
+    {{#Songs}}<div class="s-row"><dt>曲の例</dt><dd>{{Songs}}</dd></div>{{/Songs}}
     {{#Memo}}<div class="s-row"><dt>補足</dt><dd>{{Memo}}</dd></div>{{/Memo}}
   </dl>
   <div class="s-foot">{{Source}}</div>

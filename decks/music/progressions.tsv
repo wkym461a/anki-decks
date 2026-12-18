@@ -1,21 +1,21 @@
 # コード進行。degrees=度数の並び（長調の主音を I として数える。b=半音下げ、#=半音上げ。後ろに m・7・M7・m7・dim・6 など）。
-# name=答えにする名前、alias=別の呼び方、note=覚え書き。名前と度数は AI の下書き（通称は人によって指す形が少し違う）。
-id	name	alias	degrees	note
-oudou	王道進行	4536進行	IV V IIIm VIm	J-POP で定番の進行
-canon	カノン進行	大逆循環	I V VIm IIIm IV I IV V	パッヘルベルのカノンの進行
-komuro	小室進行	6451進行	VIm IV V I	
-marusa	丸サ進行	Just the Two of Us 進行	IVM7 III7 VIm7 Vm7 I7	終わりの Vm7–I7 は、次の IVM7 へ進むツーファイブ
-poppunk	ポップパンク進行	1564進行、Let It Be 進行	I V VIm IV	
-junkan	循環コード	イチロクニーゴー、1625進行	I VIm IIm V	
-gyaku	逆循環コード	2516進行	IIm V I VIm	循環コードを IIm から始めた形
-twofive	ツーファイブワン	II–V–I	IIm7 V7 IM7	
-fifties	1950年代進行	ドゥーワップ進行、1645進行	I VIm IV V	
-andalusia	アンダルシア進行	アンダルシア終止	VIm V IV III	短調で見ると Im–♭VII–♭VI–V
-blues	ブルース進行	12小節ブルース	I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 I7	12小節でひと回り
-cliche	クリシェ	ライン・クリシェ	I IM7 I7 I6	和音の中の1音だけが半音ずつ下がる
-passing_dim	パッシング・ディミニッシュ	経過的な減七の和音	I #Idim7 IIm7	2つの和音の間を、半音でつなぐディミニッシュ
-uracode	裏コード	トライトーン代理、置換ドミナント	IIm7 bII7 IM7	V7 の代わりに ♭II7 を使う
-sdm	サブドミナント・マイナー終止		IV IVm I	IV を短三和音に変えてから I へ
-perfect	完全終止	ドミナント終止	V7 I	
-plagal	変終止	アーメン終止、変格終止	IV I	
-deceptive	偽終止		V7 VIm	I へ行くと見せて VIm へ
+# name=答えにする名前、alias=別の呼び方、note=覚え書き、feel=与える印象・特徴、songs=使われている曲の例（feel と songs も AI の下書きで、楽譜とは照らしていない）。名前と度数は AI の下書き（通称は人によって指す形が少し違う）。
+id	name	alias	degrees	note	feel	songs
+oudou	王道進行	4536進行	IV V IIIm VIm	J-POP で定番の進行	切なく盛り上がる。明るさと哀しさが混ざり、サビの定番	Official髭男dism「Pretender」、YOASOBI「夜に駆ける」、スピッツ「ロビンソン」（いずれもサビ）
+canon	カノン進行	大逆循環	I V VIm IIIm IV I IV V	パッヘルベルのカノンの進行	安心感があり、感動的。低音が順に下がっていく	あいみょん「マリーゴールド」、スピッツ「チェリー」、ZARD「負けないで」
+komuro	小室進行	6451進行	VIm IV V I		疾走感があり、短調の切なさから明るく開ける。1990年代の J-POP とアニメソングの定番	TM NETWORK「Get Wild」、LiSA「紅蓮華」、黒うさP「千本桜」、高橋洋子「残酷な天使のテーゼ」
+marusa	丸サ進行	Just the Two of Us 進行	IVM7 III7 VIm7 Vm7 I7	終わりの Vm7–I7 は、次の IVM7 へ進むツーファイブ	おしゃれで都会的。少しけだるい。2010年代後半からの J-POP に多い	椎名林檎「丸の内サディスティック」、グローヴァー・ワシントン・ジュニア「Just the Two of Us」、YOASOBI「夜に駆ける」（Aメロ）、ずっと真夜中でいいのに。「秒針を噛む」
+poppunk	ポップパンク進行	1564進行、Let It Be 進行	I V VIm IV		明るく前向きで、力強い。洋楽のヒット曲の定番	ビートルズ「Let It Be」、ジャーニー「Don't Stop Believin'」、「レット・イット・ゴー」（サビ）
+junkan	循環コード	イチロクニーゴー、1625進行	I VIm IIm V		軽やかで、何度でも繰り返せる。ジャズやオールディーズ	ガーシュウィン「I Got Rhythm」
+gyaku	逆循環コード	2516進行	IIm V I VIm	循環コードを IIm から始めた形	循環コードより落ち着いた始まりで、なめらかに回る	
+twofive	ツーファイブワン	II–V–I	IIm7 V7 IM7		ジャズの基本の解決。落ち着くところへ着く感じ	「枯葉」
+fifties	1950年代進行	ドゥーワップ進行、1645進行	I VIm IV V		なつかしく甘い。オールディーズの定番	ベン・E・キング「Stand by Me」
+andalusia	アンダルシア進行	アンダルシア終止	VIm V IV III	短調で見ると Im–♭VII–♭VI–V	情熱的で哀愁がある。フラメンコ風。低音が順に下がる	レイ・チャールズ「Hit the Road Jack」、ベンチャーズ「Walk, Don't Run」
+blues	ブルース進行	12小節ブルース	I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 I7	12小節でひと回り	渋くて泥くさい。ブルース、ロックンロールの土台	チャック・ベリー「Johnny B. Goode」、エルヴィス・プレスリー「Hound Dog」
+cliche	クリシェ	ライン・クリシェ	I IM7 I7 I6	和音の中の1音だけが半音ずつ下がる	同じ和音のまま、少しずつ色が変わる。切なさやなつかしさ	ビートルズ「Something」
+passing_dim	パッシング・ディミニッシュ	経過的な減七の和音	I #Idim7 IIm7	2つの和音の間を、半音でつなぐディミニッシュ	なめらかで、少しおしゃれ。半音で上がる低音が次の和音へ引っぱる	
+uracode	裏コード	トライトーン代理、置換ドミナント	IIm7 bII7 IM7	V7 の代わりに ♭II7 を使う	おしゃれで大人っぽい。低音が半音で下がって着地する	アントニオ・カルロス・ジョビン「イパネマの娘」
+sdm	サブドミナント・マイナー終止		IV IVm I	IV を短三和音に変えてから I へ	ふっと陰る切なさ。明るい曲の中の、なつかしい感じ	レディオヘッド「Creep」（I–III–IV–IVm）
+perfect	完全終止	ドミナント終止	V7 I		はっきり終わった感じ。いちばん強い終止	
+plagal	変終止	アーメン終止、変格終止	IV I		おだやかに終わる。賛美歌の終わりの「アーメン」	賛美歌の「アーメン」
+deceptive	偽終止		V7 VIm	I へ行くと見せて VIm へ	終わると思わせて続く。肩すかし	

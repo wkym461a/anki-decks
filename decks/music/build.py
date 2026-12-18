@@ -5,6 +5,7 @@
 
 サブデッキは4つ。どれも五線譜の図を見て、名前を答える:
     和音        重ねた音符 → 和音名（chords.tsv の種類 × 12の根音。いちばん下の音が根音）
+    和音::転回形  転回形 → C/E の形の和音名（長三和音・短三和音・7・M7 だけ）
     主音        調号（♯・♭の並び）→ 長調・短調の主音
     音階        ドから並べた音 → 音階名（scales.tsv）
     コード進行  ハ長調で書いた和音の並びと度数 → 進行名（progressions.tsv）
@@ -33,6 +34,7 @@ LETTER_READING = {"C": "シー", "D": "ディー", "E": "イー", "F": "エフ",
 JA_LETTER = {"C": "ハ", "D": "ニ", "E": "ホ", "F": "ヘ", "G": "ト", "A": "イ", "B": "ロ"}
 FIFTHS = ["F", "C", "G", "D", "A", "E", "B"]   # 五度圏の順（♭ 側は同じ並びに ♭ を付けたもの）
 MARK = {-2: "♭♭", -1: "♭", 0: "", 1: "♯", 2: "♯♯"}
+INVERTIBLE = ("maj", "m", "7", "M7")   # 転回形のカードを作る和音の種類
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7}
 
 
@@ -83,7 +85,7 @@ def main():
             draw(out)
         base = {"ID": nid, "Kind": kind, "Score": deck.img(image), "Source": SOURCE, "Ask": "", "Notes": "",
                 "Formula": "", "Related": "", "Memo": "", "Sub": "",
-                "IsChord": "", "IsKey": "", "IsScale": "", "IsProg": ""}
+                "IsChord": "", "IsKey": "", "IsScale": "", "IsProg": "", "Feel": "", "Songs": "", "IsInv": ""}
         base.update(fields)
         base[flag] = "1"
         notes.append({"id": nid, "fields": base, "media": [out], "tags": [f"種類::{kind}"] + tags})
@@ -100,6 +102,26 @@ def main():
                 {"Name": root.name() + k["suffix"], "Sub": f"{reading(letter, acc)}・{k['reading']}",
                  "Notes": both(tones), "Formula": k["formula"], "Related": k["name_ja"]},
                 [f"和音::{k['reading'].replace('・', '')}", f"根音::{root.name()}"])
+
+    # 和音の転回形。転回しても名前が1つに決まる種類だけ（6 や m7 は、転回すると別の和音と同じ音になる）
+    for letter, acc in ROOTS:
+        root = Note(letter, acc)
+        slug = letter + {0: "", 1: "s", -1: "b"}[acc]
+        for k in [k for k in kinds if k["id"] in INVERTIBLE]:
+            tones = spell(root, k["degrees"])
+            for i in range(1, len(tones)):
+                turned = [Note(n.letter, n.acc, n.octave + (1 if j < i else 0)) for j, n in enumerate(tones)]
+                if min(n.midi for n in turned) >= 72:   # 高くなりすぎたら1オクターブ下げる
+                    turned = [Note(n.letter, n.acc, n.octave - 1) for n in turned]
+                turned.sort(key=lambda n: n.midi)
+                name = root.name() + k["suffix"]
+                add(f"chord-{slug}-{k['id']}-inv{i}", "和音（転回形）", "IsInv",
+                    f"music_chord_{slug}_{k['id']}_inv{i}.png",
+                    lambda out, turned=turned: score.chord_image(turned, out),
+                    {"Name": f"{name}/{tones[i].name()}", "Sub": f"{reading(letter, acc)}・{k['reading']}の第{i}転回形",
+                     "Notes": both(turned), "Related": f"{name}（{both(tones)}）",
+                     "Formula": f"第{i}転回形（{['', '第3音', '第5音', '第7音'][i]}がいちばん下）"},
+                    [f"和音::{k['reading'].replace('・', '')}", f"根音::{root.name()}", f"転回::第{i}転回形"])
 
     # 主音: 調号 × 長調・短調
     for count in range(-7, 8):
@@ -125,7 +147,7 @@ def main():
             lambda out, tones=tones: score.scale_image(tones, out),
             {"Name": r["name"], "Sub": r["alias"], "Notes": both(tones[:-1]),
              "Formula": "半音の数で " + "–".join(str(g) for g in gaps) + "（2 が全音、1 が半音）",
-             "Memo": r["note"]},
+             "Memo": r["note"], "Feel": r["feel"], "Songs": r["songs"]},
             [f"音階::{r['group'].replace('・', '_')}"])
 
     # コード進行: ハ長調で書く
@@ -135,7 +157,7 @@ def main():
         add(f"prog-{r['id']}", "コード進行", "IsProg", f"music_prog_{r['id']}.png",
             lambda out, parts=parts: score.progression_image([p[0] for p in parts], [p[2] for p in parts], out),
             {"Name": r["name"], "Sub": r["alias"], "Notes": " – ".join(p[2] for p in parts),
-             "Formula": " – ".join(p[1] for p in parts), "Memo": r["note"]},
+             "Formula": " – ".join(p[1] for p in parts), "Memo": r["note"], "Feel": r["feel"], "Songs": r["songs"]},
             [])
     deck.build(config, notes)
 
