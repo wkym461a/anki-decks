@@ -1,0 +1,50 @@
+# S&P 500 デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "sp500"
+deck_id = 1766500001
+model_id = 1766500002
+deck_name = "S&P500"
+model_name = "S&P500（スライド）"
+output = "sp500.apkg"
+back = "back.html"
+fields = [
+  "ID", "Name",
+  "NameSub",    # 日本語の名前（S&P500）／当時の社名（日経225）
+  "Code",       # ティッカー／証券コード
+  "Sector",     # 分野
+  "SubSector",  # 細かい業種
+  "Logo", "LogoCredit",
+  "Summary",    # 概要
+  "Founded", "Dissolved",
+  "Listed",     # 上場期間
+  "Periods",    # 指数に入っていた期間
+  "Status",     # 現在の構成銘柄／過去の構成銘柄
+  "HQ",
+  "Source",
+  "AskSector",  # 分野を問うカードを作るか（1）
+]
+
+[[templates]]
+name = "企業名→分野"
+front = "front_sector.html"
+deck = "分野"
+answer = ["sector"]
+deck_id = 1766500011
+
+[[templates]]
+name = "ロゴ→企業名"
+front = "front_logo.html"
+deck = "ロゴ"
+answer = ["name"]
+deck_id = 1766500012
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "sp500"
+order = 11
+lead = "アメリカの株価指数 S&P 500 に入ったことのある会社（いまの構成銘柄と、入れ替えの履歴に出てくる会社）。企業名から GICS の分野を答えるカードと、ロゴから企業名を答えるカード。裏面にティッカー・概要・設立・解散・指数に入っていた期間。"
+status = "一覧と入れ替えの日付は英語版ウィキペディア、設立日・解散日・ロゴは Wikidata によります（未確認）。2000年ごろより前の入れ替えは抜けが多く、採用の日付が分からない会社は「?」です。概要の多くと、指数から外れた会社の分野は AI が書いたものです。上場期間は、出どころが無いので入っていません。"
+mode = "slide"
+group = "Sector"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "NameSub", "Code", "Sector", "Summary"]

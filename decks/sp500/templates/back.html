@@ -1,0 +1,16 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en">{{NameSub}}</div>
+  <div class="s-sub">{{#Code}}<span class="tag">{{Code}}</span>{{/Code}}<span class="tag">{{Status}}</span></div>
+  {{#Logo}}<div class="s-figs"><div class="s-fig logo">{{Logo}}</div></div>{{/Logo}}
+  <dl class="s-facts">
+    {{#Sector}}<div class="s-row"><dt>分野</dt><dd><span class="s-big a-sector">{{Sector}}</span>{{#SubSector}}<div class="s-small">{{SubSector}}</div>{{/SubSector}}</dd></div>{{/Sector}}
+    {{#Summary}}<div class="s-row"><dt>概要</dt><dd>{{Summary}}</dd></div>{{/Summary}}
+    {{#HQ}}<div class="s-row"><dt>本社</dt><dd>{{HQ}}</dd></div>{{/HQ}}
+    {{#Founded}}<div class="s-row"><dt>設立</dt><dd>{{Founded}}</dd></div>{{/Founded}}
+    {{#Dissolved}}<div class="s-row"><dt>解散</dt><dd>{{Dissolved}}</dd></div>{{/Dissolved}}
+    {{#Listed}}<div class="s-row"><dt>上場期間</dt><dd>{{Listed}}</dd></div>{{/Listed}}
+    {{#Periods}}<div class="s-row"><dt>対象期間</dt><dd>{{Periods}}</dd></div>{{/Periods}}
+  </dl>
+  <div class="s-foot">{{#LogoCredit}}ロゴ: {{LogoCredit}}（Wikimedia Commons）　{{/LogoCredit}}{{Source}}</div>
+</div>
