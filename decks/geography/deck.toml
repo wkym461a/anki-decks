@@ -16,6 +16,7 @@ fields = [
   "Size",        # 標高・長さ・面積
   "Source",
   "AskCountry",  # 所在国を問うカードを作るか（1 なら作る）
+  "CountryFlags",  # 所在国（国旗＋国名。2か国以上は箇条書き）。裏面に出すのはこちら
 ]
 
 [[templates]]

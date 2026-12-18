@@ -220,3 +220,13 @@ mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
 .flag-item { white-space: nowrap; }
 img.flag-ico { height: 1em; width: auto; max-width: none; vertical-align: -0.12em; margin-right: 0.3em;
                border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 2px; display: inline-block; }
+/* 国が2つ以上のときの箇条書き。答えの強調は1行ずつ付ける */
+ul.flag-list { margin: 0; padding-left: 1.2em; }
+ul.flag-list li { margin: 2px 0; }
+.ans-location .a-location .flag-list .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+/* 画像が本物そのものでないとき（複製・部分など）の断り書き */
+.s-imgnote { font-size: 0.8em; color: #7b7f86; text-align: center; margin-top: 4px; }
+/* 箇条書きを包む外側には下地を付けない（付けると、箇条書きの前後に空の下地だけが出る） */
+.a-location:has(.flag-list), .a-countries:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }

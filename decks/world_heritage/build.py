@@ -18,7 +18,7 @@ DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(DECK_DIR))
-from ankigen import commons, data, deck, maps  # noqa: E402
+from ankigen import commons, data, deck, flags, maps  # noqa: E402
 import sync  # noqa: E402
 
 PHOTO_WIDTH = 960
@@ -61,23 +61,6 @@ def components_html(note, rows, hit=None):
         out.append("</ul>")
     out.append("</div></details>")
     return "".join(out)
-
-
-FLAG_DIR = ROOT / "decks" / "countries" / "media"   # 国旗は、世界の国デッキが取ってきたものを使う
-
-
-def flag_icon(media_dir, code):
-    """国名の前に置く小さい国旗（文字と同じ高さで出す）。media/ に用意して、ファイル名を返す。無ければ ""。"""
-    from PIL import Image
-    src = FLAG_DIR / f"country_{code}_flag.png"
-    if not src.exists():
-        return ""
-    name = f"wh_flag_{code}.png"
-    if not (media_dir / name).exists():
-        im = Image.open(src).convert("RGBA")
-        im.thumbnail((120, 48))
-        im.save(media_dir / name)
-    return name
 
 
 def figure(name, caption, credit):
@@ -221,11 +204,10 @@ def main():
             warn.append("写真なし")
         flagged = []   # 国旗の小さい絵＋国名（裏面の「所在地」用）
         for c in codes:
-            icon = flag_icon(media.dir, c)
+            icon = flags.icon(media.dir, c, "wh_flag_")
             if icon:
                 files.append(media.dir / icon)
-            flagged.append((f'<img class="flag-ico" src="{icon}" alt="">' if icon else "")
-                           + html.escape(names_ja.get(c, c.upper())))
+            flagged.append(flags.item(names_ja.get(c, c.upper()), icon))
         fields = {
             "ID": sid,
             "Name": r["name_ja"],
@@ -249,7 +231,8 @@ def main():
             "Places": places,
             "Traits": "".join(f'<span class="tag">{html.escape(label)}</span>' for t, label in marks if t != "拡大登録"),
             "Extended": "".join(label for t, label in marks if t == "拡大登録"),
-            "CountryFlags": "・".join(f'<span class="flag-item">{f}</span>' for f in flagged) or html.escape(r.get("location", "")),
+            # 国旗＋国名。2か国以上なら箇条書き
+            "CountryFlags": flags.listing(flagged) or html.escape(r.get("location", "")),
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
         tags += [t for t, _ in marks] + ["危機遺産"] * bool(r["danger"]) + [f'{r["year"]}年登録']

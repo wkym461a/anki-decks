@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(DECK_DIR))
 
-from ankigen import data, deck  # noqa: E402
+from ankigen import data, deck, flags  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 SOURCE = "衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　所在国: 国境データと重ねて機械的に出したもの"
@@ -53,6 +53,7 @@ def main():
     rows = [r for r in data.read_tsv(DECK_DIR / "features.tsv") if not r["skip"]]
     _names = {r["code"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     _names["aq"] = "南極"
+    codes = {name: code for code, name in _names.items()}
     MEDIA.mkdir(exist_ok=True)
     todo = [r for r in rows if (r["id"] in only if only else
                                 args.maps or not all((MEDIA / f).exists() for f in files(r)))]
@@ -66,6 +67,12 @@ def main():
     for r in rows:
         q, a = files(r)
         countries = r["countries_fix"] or r["countries"]
+        flagged, icons = [], []   # 国旗＋国名（裏面の「所在国」用）。「フランス（仏領ギアナ）」はフランスの国旗
+        for c in [c for c in countries.split("、") if c]:
+            icon = flags.icon(MEDIA, codes.get(c.split("（")[0], ""), "geo_flag_")
+            if icon:
+                icons.append(MEDIA / icon)
+            flagged.append(flags.item(c, icon))
         notes.append({
             "id": r["id"],
             "fields": {
@@ -73,8 +80,9 @@ def main():
                 "MapQuiz": deck.img(q), "MapAnswer": deck.img(a),
                 "Countries": countries, "Size": r["size"], "Source": SOURCE,
                 "AskCountry": "1" if countries else "",
+                "CountryFlags": flags.listing(flagged),
             },
-            "media": [MEDIA / q, MEDIA / a],
+            "media": [MEDIA / q, MEDIA / a] + icons,
             "tags": ["分類::" + r["kind"].replace("・", "_")],
         })
     deck.build(config, notes)
