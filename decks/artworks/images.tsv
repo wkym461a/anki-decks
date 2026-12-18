@@ -1,3 +1,12 @@
 # Wikimedia Commons に無く、所蔵館などが「自由に使える」としている画像（手で書く）。image・image_fix より先に使う。
 # id=artworks.tsv の id、url=画像そのものの URL、page=その作品のページ、credit=カードに出す出どころ、license=利用条件の名前
 id	url	page	credit	license	license_url
+CN-0925b61b	https://colbase.nich.go.jp/media/kyohaku/A%E7%94%B2815/image/slideshow/80258_difile2-M.jpg	https://colbase.nich.go.jp/collection_items/kyohaku/A%E7%94%B2815	出典: ColBase（京都国立博物館） https://colbase.nich.go.jp/	ColBase 利用規約	
+CN-ed7034ac	https://images.metmuseum.org/CRDImages/as/web-large/DP135591.jpg	https://www.metmuseum.org/art/collection/search/45017	メトロポリタン美術館（Open Access）	CC0	
+CN-b038b283	https://colbase.nich.go.jp/media/tnm/A-10569-7342/image/slideshow/A-10569-7342_E0132979.jpg	https://colbase.nich.go.jp/collection_items/tnm/A-10569-7342	出典: ColBase（東京国立博物館所蔵） https://colbase.nich.go.jp/	ColBase 利用規約	
+CN-52b69d32	https://colbase.nich.go.jp/media/tnm/A-10569-5459/image/slideshow/A-10569-5459_E0197587.jpg	https://colbase.nich.go.jp/collection_items/tnm/A-10569-5459	出典: ColBase（東京国立博物館所蔵） https://colbase.nich.go.jp/	ColBase 利用規約	
+Q142071982	https://colbase.nich.go.jp/media/tnm/C-232/image/slideshow/C-232_E0169265.jpg	https://colbase.nich.go.jp/collection_items/tnm/C-232	出典: ColBase（東京国立博物館所蔵） https://colbase.nich.go.jp/	ColBase 利用規約	
+CN-93c07876	https://colbase.nich.go.jp/media/tnm/C-1593/image/slideshow/C-1593_E0169252.jpg	https://colbase.nich.go.jp/collection_items/tnm/C-1593	出典: ColBase（東京国立博物館所蔵） https://colbase.nich.go.jp/	ColBase 利用規約	
+CN-06c8e651	https://colbase.nich.go.jp/media/tnm/C-1633/image/slideshow/C-1633_E0239060.jpg	https://colbase.nich.go.jp/collection_items/tnm/C-1633	出典: ColBase（東京国立博物館所蔵） https://colbase.nich.go.jp/	ColBase 利用規約	
+CN-916c5ef9	https://colbase.nich.go.jp/media/tnm/TC-733/image/slideshow/TC-733_E0162726.jpg	https://colbase.nich.go.jp/collection_items/tnm/TC-733	出典: ColBase（東京国立博物館） https://colbase.nich.go.jp/	ColBase 利用規約	
+CN-37c7805b	https://images.metmuseum.org/CRDImages/as/web-large/DT240.jpg	https://www.metmuseum.org/art/collection/search/39328	メトロポリタン美術館（Open Access）	CC0	
