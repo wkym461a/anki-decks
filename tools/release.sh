@@ -34,7 +34,6 @@ fi
 export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク先を、これから作るリリースにする
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
-.venv/bin/python decks/us_states/build.py
 .venv/bin/python decks/elements/build.py
 .venv/bin/python decks/municipalities/build.py
 .venv/bin/python decks/artworks/build.py
@@ -53,7 +52,6 @@ Anki で開くと取り込めます（画像も入っています）。
 
 - world-heritage.apkg: 世界遺産（所在地: 登録名→所在国。日本の遺産は都道府県。登録基準: 登録名→登録基準のすべて）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
-- us-states.apkg: アメリカの州（50州。地図→州名、主要都市→州名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 日本の市町村（地図→名前、市町村名→都道府県）
 - hazmat-c4.apkg: 消防法危険物::第4類（52物質の品名と指定数量、7つの品名）
@@ -76,7 +74,7 @@ Anki で開くと取り込めます（画像も入っています）。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

@@ -13,7 +13,6 @@ cd "$(dirname "$0")/.."
 if [ "${1:-}" != "--no-build" ]; then
   .venv/bin/python decks/world_heritage/build.py
   .venv/bin/python decks/countries/build.py
-  .venv/bin/python decks/us_states/build.py
   .venv/bin/python decks/elements/build.py
   .venv/bin/python decks/municipalities/build.py
   .venv/bin/python decks/artworks/build.py
