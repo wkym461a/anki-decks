@@ -1,0 +1,2 @@
+/* 人体デッキだけの見た目 */
+.an-fig img { background: #faf9f6; max-width: 100%; height: auto !important; max-height: 78vh; object-fit: contain !important; border-radius: 6px; }

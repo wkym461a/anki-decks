@@ -39,6 +39,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/municipalities/build.py
 .venv/bin/python decks/artworks/build.py
 .venv/bin/python decks/hazmat/build.py
+.venv/bin/python decks/anatomy/build.py
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -56,6 +57,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - municipalities.apkg: 日本の市町村（地図→名前、市町村名→都道府県）
 - hazmat.apkg: 消防法危険物（第4類の52物質。物質名→品名）
 - artworks.apkg: 美術作品（有名な300件。画像→作品名、画像→作者）
+- anatomy.apkg: 人体（骨・筋肉・臓器・血管・脳と神経の274件。図→名称）
 
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
@@ -63,12 +65,13 @@ Anki で開くと取り込めます（画像も入っています）。
 地図は Natural Earth、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
 元素の数値と分類は PubChem の周期表データによります。
 美術作品の一覧と作品名・作者・年・所蔵先は Wikidata によります。
+人体の図は BodyParts3D（© ライフサイエンス統合データベースセンター、CC 表示 4.0 国際）の 3D データから描いたものです。
 市町村の名前・読み・人口は総務省、面積は国土地理院の表、市町村章と制定の日付はウィキペディア日本語版と Wikidata によります。市町村の地図は「国土数値情報（行政区域データ）」
 （国土交通省）をスマートニュース メディア研究所が加工したものを使って作成しました。
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/us-states.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg build/anatomy.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

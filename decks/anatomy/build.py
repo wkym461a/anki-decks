@@ -1,0 +1,104 @@
+"""人体デッキを作る。
+
+    .venv/bin/python decks/anatomy/build.py             # デッキを作る（無い図だけ描く）
+    .venv/bin/python decks/anatomy/build.py --figures   # 図をすべて描き直す（約10分）
+    .venv/bin/python decks/anatomy/build.py --only femur,liver   # その ID の図だけ描き直す
+
+1つの部位が1ノート（parts.tsv の1行）で、問いは「図→名称」。
+図は BodyParts3D の 3D データから描く（meshes.py が読み、render.py が描く。データは初回に cache/anatomy/ へ取ってくる）。
+
+parts.tsv の列:
+    parts  3D データの部品の英語名。「|」で区切ると合わせて赤く塗る（左右や、筋肉の頭ごとに分かれているもの）。
+           頭に「-」を付けた部品は除く
+    view   図の向き（front / back / left / right）
+    ctx    まわりの器官に足す部品（腎動脈なら kidney）。無くてよい。種類ごとのまわりの器官は render.py の AROUND
+    en     英語名（空なら parts の1つ目）
+"""
+import argparse
+import sys
+import multiprocessing
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT))
+DECK_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(DECK_DIR))
+
+from ankigen import data, deck  # noqa: E402
+
+FLAGS = {"骨": "IsBone", "筋肉": "IsMuscle", "臓器": "IsOrgan", "血管": "IsVessel", "脳・神経": "IsNerve"}
+VESSEL = {"動脈": (204, 44, 40), "静脈": (58, 84, 170)}   # 血管は、臓器の部品に含まれるものも血管の色で描く
+MEDIA = DECK_DIR / "media"
+_body = None
+
+
+def split(text):
+    return [p for p in (text or "").split("|") if p]
+
+
+def reopen():
+    """子のプロセスごとに、3D データのファイルを開き直す（同じファイルの読み位置を取り合わないように）。"""
+    import numpy as np
+    import meshes
+    _body.data = np.load(meshes.build_cache())
+
+
+def draw(row):
+    """1つの部位の図を描く（別のプロセスで動く）。"""
+    import render
+    render.figure(_body, split(row["parts"]), row["group"], row["view"] or "front", extra=split(row.get("ctx")),
+                  related=render.RELATED.get(row["system"], ()),
+                  color=VESSEL.get(row["system"]) if row["group"] == "血管" else None,
+                  out=MEDIA / f'anat_{row["id"]}.jpg')
+    return row["id"]
+
+
+def main():
+    global _body
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--figures", action="store_true", help="図をすべて描き直す")
+    ap.add_argument("--only", default="", help="この ID（カンマ区切り）の図だけ描き直す")
+    args = ap.parse_args()
+
+    config = deck.load_config(DECK_DIR)
+    rows = data.read_tsv(DECK_DIR / "parts.tsv")
+    only = set(split(args.only.replace(",", "|")))
+    MEDIA.mkdir(exist_ok=True)
+    todo = [r for r in rows if args.figures or r["id"] in only
+            or (not only and not (MEDIA / f'anat_{r["id"]}.jpg').exists())]
+    if todo:
+        import meshes
+        import render
+        _body = meshes.Body()
+        missing = [(r["id"], p) for r in rows for p in split(r["parts"]) + split(r.get("ctx")) if p.lstrip("-").lower() not in _body.by_name]
+        if missing:
+            raise ValueError(f"3D データに無い部品: {missing}")
+        for layers in render.AROUND.values():   # 子のプロセスと共有するため、先に読んでおく
+            for names, _ in layers:
+                render.gather(_body, _body.fids(names))
+        _body.triangles("skin")
+        with multiprocessing.get_context("fork").Pool(4, initializer=reopen) as pool:   # fork: 読んだ 3D データを子と共有する
+            for i, rid in enumerate(pool.imap_unordered(draw, todo), 1):
+                print(f"図 {i}/{len(todo)}: {rid}", flush=True)
+        credit = meshes.CREDIT
+    else:
+        credit = "BodyParts3D © ライフサイエンス統合データベースセンター licensed under CC表示 4.0 国際"
+
+    view_ja = {"front": "前から見た図", "back": "後ろから見た図", "left": "左から見た図", "right": "右から見た図"}
+    notes = []
+    for r in rows:
+        name = f'anat_{r["id"]}.jpg'
+        fields = {
+            "ID": r["id"], "Name": r["name"], "Kana": r["kana"],
+            "NameEn": r.get("en") or split(r["parts"])[0].removeprefix("left "),
+            "Group": r["group"], "System": r["system"], "Figure": deck.img(name),
+            "View": view_ja[r["view"] or "front"], "Credit": credit,
+        }
+        fields.update({f: "1" if FLAGS[r["group"]] == f else "" for f in FLAGS.values()})
+        notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["group"]}::{r["system"]}'],
+                      "media": [MEDIA / name], "warn": "名称と読みが未確認"})
+    deck.build(config, notes)
+
+
+if __name__ == "__main__":
+    main()
