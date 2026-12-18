@@ -34,9 +34,8 @@ DEFAULT = (205, 150, 135)
 # 部品の色。上から順に当てはめ、下の行が上書きする（大きなまとまり → 個々の器官）。
 # 血管を臓器より先に書くのは、肝臓や腎臓の部品に、中を通る血管が含まれているため（臓器の色にする）
 COLORS = [
+    ("cartilage organ", (196, 212, 220)),
     ("muscle organ", (168, 72, 62)), ("tendon", (225, 215, 200)), ("ligament organ", (225, 215, 200)),
-    ("bone organ", (226, 214, 188)),   # 筋肉より後に書く（下顎骨が筋肉のまとまりにも入っているため）
-    ("cartilage organ", (196, 212, 220)), ("intervertebral disk", (196, 212, 220)), ("tooth", (245, 242, 232)),
     ("iliotibial tract", (225, 215, 200)), ("calcaneal tendon", (225, 215, 200)),
     ("artery", (204, 44, 40)), ("systemic arterial system", (204, 44, 40)),
     ("systemic venous system", (58, 84, 170)), ("portal venous system", (88, 70, 160)),
@@ -62,6 +61,8 @@ COLORS = [
     ("superior vena cava", (58, 84, 170)), ("inferior vena cava", (58, 84, 170)), ("coronary sinus tree", (58, 84, 170)),
     ("aortic valve", (236, 222, 200)), ("mitral valve", (236, 222, 200)),
     ("tricuspid valve", (236, 222, 200)), ("pulmonary valve", (236, 222, 200)),
+    # 骨と歯は最後に書く（顎の骨や歯が、消化器のまとまりにも入っているため）
+    ("bone organ", (226, 214, 188)), ("intervertebral disk", (196, 212, 220)), ("tooth", (245, 242, 232)),
 ]
 BONES = ["bone organ", "skeletal system", "cartilage organ", "intervertebral disk", "tooth"]
 ORGANS = ["alimentary system", "liver", "gallbladder", "pancreas", "spleen", "thymus", "heart", "kidney", "ureter",
