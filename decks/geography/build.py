@@ -21,16 +21,16 @@ sys.path.insert(0, str(DECK_DIR))
 from ankigen import data, deck  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
-SOURCE = "地図: Natural Earth　所在国: 国境データと重ねて機械的に出したもの"
+SOURCE = "衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　所在国: 国境データと重ねて機械的に出したもの"
 _names = None
 
 
 def files(row):
-    return f'geo_{row["id"]}_q.png', f'geo_{row["id"]}_a.png'
+    return f'geo_{row["id"]}_q.jpg', f'geo_{row["id"]}_a.jpg'
 
 
 def draw(row):
-    import render
+    import globe
     import sync
     from shapely.geometry import Point
     if row["shape"] == "point":
@@ -38,7 +38,7 @@ def draw(row):
     else:
         geom, _ = sync.geometry(row["layer"], row["ne"].split("|"))
     q, a = files(row)
-    render.draw(geom, row["shape"], row["kind"], MEDIA / q, MEDIA / a, _names)
+    globe.draw(geom, row["shape"], row["kind"], MEDIA / q, MEDIA / a, _names)
     return row["id"]
 
 
