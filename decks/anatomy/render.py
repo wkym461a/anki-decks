@@ -1,4 +1,4 @@
-"""人体の部品を、体の中での位置が分かる図にする（左に全身、右に拡大）。
+"""人体の部品を、体の中での位置が分かる図にする（左に全身、中央に拡大、右に別の2つの向きからの拡大＝三面図）。
 
     .venv/bin/python decks/anatomy/render.py femur liver:front:臓器   # build/anatomy/ に試しの図を書く
 
@@ -12,18 +12,22 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import meshes  # noqa: E402
 
 # 見る向きごとの、画面の横・奥行きの取り方（x=左右で体の左が＋、y=前後で前が−、z=高さ）
+# （横, 縦, 奥行き）。奥行きは小さいほど手前
 VIEWS = {
-    "front": (lambda p: p[..., 0], lambda p: p[..., 1]),     # 前から（体の左が画面の右）
-    "back": (lambda p: -p[..., 0], lambda p: -p[..., 1]),    # 後ろから
-    "left": (lambda p: p[..., 1], lambda p: -p[..., 0]),     # 体の左側から（顔は画面の左を向く）
-    "right": (lambda p: -p[..., 1], lambda p: p[..., 0]),    # 体の右側から
+    "front": (lambda p: p[..., 0], lambda p: p[..., 2], lambda p: p[..., 1]),     # 前から（体の左が画面の右）
+    "back": (lambda p: -p[..., 0], lambda p: p[..., 2], lambda p: -p[..., 1]),    # 後ろから
+    "left": (lambda p: p[..., 1], lambda p: p[..., 2], lambda p: -p[..., 0]),     # 体の左側から（顔は画面の左を向く）
+    "right": (lambda p: -p[..., 1], lambda p: p[..., 2], lambda p: p[..., 0]),    # 体の右側から
+    "top": (lambda p: p[..., 0], lambda p: p[..., 1], lambda p: -p[..., 2]),      # 上から（体の前が画面の下、体の左が画面の右）
 }
+VIEW_JA = {"front": "前から", "back": "後ろから", "left": "左から", "right": "右から", "top": "上から"}
+FONT = Path(__file__).resolve().parent.parent.parent / "assets" / "fonts" / "NotoSansCJK-Regular.ttc"
 LIGHT = np.array([0.35, -0.45, 0.82])
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
 BG = np.array([250, 249, 246], np.float32)
@@ -97,13 +101,44 @@ _colors = {}
 
 
 def colors(body):
-    """{要素の番号: 色}。"""
-    if not _colors:
-        for name, rgb in COLORS:
+    """{要素の番号: 色}。体ごと（男性の体・女性の体）に作る。色の表は、体が COLORS を持っていればそれを使う。"""
+    if id(body) not in _colors:
+        table = _colors[id(body)] = {}
+        for name, rgb in getattr(body, "COLORS", COLORS):
             if name.lower() in body.by_name:
                 for f in body.fids(name):
-                    _colors[f] = rgb
-    return _colors
+                    table[f] = rgb
+    return _colors[id(body)]
+
+
+MALE_MARK, FEMALE_MARK, OFF_MARK = (42, 110, 200), (214, 62, 122), (205, 205, 205)
+
+
+def sex_mark(img, sex, at=(8, 8), r=11):
+    """図の隅に、男女の記号（♂♀の形の絵）を描く。その器官がある性は色つき、無い性は薄い灰色。
+
+    sex は "m"（男性だけ）・"f"（女性だけ）・""（男女とも）。
+    """
+    d = ImageDraw.Draw(img)
+    x, y = at
+    d.rounded_rectangle([x - 4, y - 4, x + 4 * r + 34, y + 2 * r + 22], radius=6, fill=(255, 255, 255),
+                        outline=(200, 200, 200))
+    male = MALE_MARK if sex in ("", "m") else OFF_MARK
+    female = FEMALE_MARK if sex in ("", "f") else OFF_MARK
+    w = 4
+    # ♂: 丸と、右上への矢印
+    cx, cy = x + r + 2, y + r + 14
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=male, width=w)
+    tip = (cx + r + 9, cy - r - 9)
+    d.line([cx + r * 0.7, cy - r * 0.7, tip[0], tip[1]], fill=male, width=w)
+    d.line([tip[0] - 10, tip[1], tip[0], tip[1]], fill=male, width=w)
+    d.line([tip[0], tip[1], tip[0], tip[1] + 10], fill=male, width=w)
+    # ♀: 丸と、下への十字
+    cx, cy = x + 3 * r + 26, y + r + 1
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=female, width=w)
+    d.line([cx, cy + r, cx, cy + r + 17], fill=female, width=w)
+    d.line([cx - 8, cy + r + 9, cx + 8, cy + r + 9], fill=female, width=w)
+    return img
 
 
 def gather(body, fids):
@@ -122,8 +157,8 @@ def gather(body, fids):
 
 def project(tri, view):
     """三角形 (n,3,3) を、画面の (横, 縦, 奥行き) にする。縦は上が＋。"""
-    fx, fd = VIEWS[view]
-    return np.stack([fx(tri), tri[..., 2], fd(tri)], axis=-1)
+    fx, fy, fd = VIEWS[view]
+    return np.stack([fx(tri), fy(tri), fd(tri)], axis=-1)
 
 
 def splat(tri, col, view, box, size, density=2.5, seed=0):
@@ -184,9 +219,19 @@ def ring(mask, width):
     return (np.asarray(m.filter(ImageFilter.MaxFilter(2 * width + 1))) > 0) & ~mask
 
 
-def panel(scene, view, box, size):
-    """1枚の図。scene = (皮膚, まわりの器官の層 [(三角形, 色, 濃さ, 色を抜く割合)], 目当ての部品 (三角形, 色))。"""
+def panel(scene, view, box, size, slab=None, label=True):
+    """1枚の図。scene = (皮膚, まわりの器官の層 [(三角形, 色, 濃さ, 色を抜く割合)], 目当ての部品 (三角形, 色))。
+
+    slab=(下, 上) を渡すと、皮膚とまわりの器官を、その高さの範囲にあるものだけにする（上から見た図で、
+    頭や肩が重ならないように、目当ての部品の高さで輪切りにする）。
+    """
     skin, around, part = scene
+    if slab:
+        def cut(tri, *rest):
+            z = tri[..., 2].mean(axis=1)
+            keep = (z >= slab[0]) & (z <= slab[1])
+            return (tri[keep],) + tuple(r[keep] if isinstance(r, np.ndarray) else r for r in rest)
+        skin, around = cut(skin)[0], [cut(*layer) for layer in around]
     canvas = np.tile(BG, (size[1], size[0], 1))
     _, m = splat(skin, np.zeros((len(skin), 3), np.float32), view, box, size)
     canvas[m] = canvas[m] * 0.45 + np.asarray(SKIN, np.float32) * 0.55
@@ -200,6 +245,15 @@ def panel(scene, view, box, size):
     canvas[m] = img[m]
     canvas[ring(m, 3)] = MARK                                   # 目当ての部品を、水色の線で囲む
     canvas[ring(m, 1)] = (0, 70, 130)
+    if label:
+        im = Image.fromarray(canvas.astype(np.uint8))
+        d = ImageDraw.Draw(im)
+        font = ImageFont.truetype(str(FONT), 17)
+        text = VIEW_JA[view]
+        w = d.textlength(text, font=font)
+        d.rectangle([0, 0, w + 12, 26], fill=(255, 255, 255))
+        d.text((6, 1), text, fill=(70, 70, 70), font=font)
+        canvas = np.asarray(im).astype(np.float32)
     return canvas
 
 
@@ -216,17 +270,19 @@ def fit(box, ratio):
     return x0, y0, x1, y1
 
 
-def figure(body, parts, group="骨", view="front", extra=(), related=(), color=None, margin=1.0, out=None):
+def figure(body, parts, group="骨", view="front", extra=(), related=(), color=None, margin=1.0, out=None,
+           layers=None, sex=""):
     """部品の図を作る。左に全身（部品の場所）、右に拡大。
 
     parts は目当ての部品の名前（複数可）、group は種類（まわりに描く器官を決める）、
     extra はまわりに足す部品の名前。related は、まわりの器官の上に濃いめに重ねる「つながる器官」の名前。
     color は目当ての部品の色（無ければ COLORS の色）。margin は、拡大の枠を部品の大きさの何倍ぶん広げるか。
     """
-    H, W1, W2 = 640, 250, 550
+    H, W1, W2, W3 = 640, 250, 430, 300
+    H3 = (H - 6) // 2
     skin = body.triangles("skin")
     target = body.fids(parts)
-    layers = [(list(names), alpha) for names, alpha in AROUND[group]]
+    layers = [(list(names), alpha) for names, alpha in (layers or AROUND[group])]   # layers: 体ごとの「まわりの器官」
     layers[-1][0].extend(extra)
     near = body.fids([n for n in related if n.lower() in body.by_name]) - target
     around = [gather(body, body.fids(names) - target - near) + (alpha, 0.4) for names, alpha in layers]
@@ -239,34 +295,60 @@ def figure(body, parts, group="骨", view="front", extra=(), related=(), color=N
     wp = project(skin, view)
     wbox = fit((wp[..., 0].min() - 20, wp[..., 1].min() - 20, wp[..., 0].max() + 20, wp[..., 1].max() + 20), W1 / H)
 
-    def zoom_box(tri):
-        pp = project(tri, view)
+    def zoom_box(tri, v, ratio):
+        pp = project(tri, v)
         x0, y0, x1, y1 = pp[..., 0].min(), pp[..., 1].min(), pp[..., 0].max(), pp[..., 1].max()
         pad = max(x1 - x0, y1 - y0) * margin * 0.5 + 25
         pad = max(pad, 75 - (y1 - y0) / 2)   # 小さい部品でも、まわりが分かる広さ（縦 150 mm 以上）を写す
-        return fit((x0 - pad, y0 - pad, x1 + pad, y1 + pad), W2 / H)
+        return fit((x0 - pad, y0 - pad, x1 + pad, y1 + pad), ratio)
 
-    zbox = zoom_box(part)
+    zbox = zoom_box(part, view, W2 / H)
+    focus = part
     # 左右に遠く分かれた部品（両腕の骨など）は、両方を写すと全身の図と変わらなくなるので、体の左側だけを拡大する
     # （腎臓のように左右が近いものは、両方を写す）
     side = part[part[..., 0].mean(axis=1) > 0]
     if 0 < len(side) < len(part):
-        sbox = zoom_box(side)
+        sbox = zoom_box(side, view, W2 / H)
         if (sbox[3] - sbox[1]) < 0.6 * (zbox[3] - zbox[1]) and (zbox[3] - zbox[1]) > 0.4 * (wbox[3] - wbox[1]):
-            zbox = sbox
-    if (zbox[3] - zbox[1]) > 0.8 * (wbox[3] - wbox[1]):   # 部品が全身に近い大きさなら、全身の図だけを大きく描く
-        img = Image.fromarray(panel(scene, view, wbox, (W1 * 3 // 2, H * 3 // 2)).astype(np.uint8))
+            zbox, focus = sbox, side
+    # 三面図: 指定の向き・それと直角の横（か前）からの向き・上から
+    if view in ("front", "back"):
+        second = "left" if focus[..., 0].mean() >= -5 else "right"   # 部品がある側から見る（正中のものは左から）
     else:
-        left = panel(scene, view, wbox, (W1, H))
-        right = panel(scene, view, zbox, (W2, H))
-        img = Image.new("RGB", (W1 + W2 + 6, H), (255, 255, 255))
-        img.paste(Image.fromarray(left.astype(np.uint8)), (0, 0))
-        img.paste(Image.fromarray(right.astype(np.uint8)), (W1 + 6, 0))
+        second = "front"
+    z0, z1 = focus[..., 2].min(), focus[..., 2].max()
+    zpad = max(30.0, (z1 - z0) * 0.15)
+    slab = (z0 - zpad, z1 + zpad)
+    whole = (zbox[3] - zbox[1]) > 0.8 * (wbox[3] - wbox[1])
+    gap = 6
+    if whole:   # 部品が全身に近い大きさなら、拡大はせず、全身を2つの向きから描く
+        wp2 = project(skin, second)
+        wbox2 = fit((wp2[..., 0].min() - 20, wp2[..., 1].min() - 20, wp2[..., 0].max() + 20, wp2[..., 1].max() + 20),
+                    W3 / H)
+        wide = fit(wbox, W3 / H)
+        cells = [(panel(scene, view, wide, (W3, H)), (0, 0)),
+                 (panel(scene, second, wbox2, (W3, H)), (W3 + gap, 0)),
+                 (panel(scene, "top", zoom_box(focus, "top", W3 / H3), (W3, H3), slab=slab), (2 * (W3 + gap), 0))]
+        img = Image.new("RGB", (3 * W3 + 2 * gap, H), (255, 255, 255))
+        for cell, pos in cells:
+            img.paste(Image.fromarray(cell.astype(np.uint8)), pos)
+    else:
+        x2, x3 = W1 + gap, W1 + gap + W2 + gap
+        cells = [(panel(scene, view, wbox, (W1, H), label=False), (0, 0)),
+                 (panel(scene, view, zbox, (W2, H)), (x2, 0)),
+                 (panel(scene, second, zoom_box(focus, second, W3 / H3), (W3, H3)), (x3, 0)),
+                 (panel(scene, "top", zoom_box(focus, "top", W3 / H3), (W3, H3), slab=slab), (x3, H3 + gap))]
+        img = Image.new("RGB", (x3 + W3, H), (255, 255, 255))
+        for cell, pos in cells:
+            img.paste(Image.fromarray(cell.astype(np.uint8)), pos)
         s = W1 / (wbox[2] - wbox[0])                                 # 全身の図に、拡大した範囲の枠を描く
         d = ImageDraw.Draw(img)
         d.rectangle([(zbox[0] - wbox[0]) * s, (wbox[3] - zbox[3]) * s, (zbox[2] - wbox[0]) * s, (wbox[3] - zbox[1]) * s],
                     outline=(90, 90, 90), width=2)
-        d.rectangle([W1 + 6, 0, W1 + W2 + 5, H - 1], outline=(90, 90, 90), width=2)
+        d.rectangle([x2, 0, x2 + W2 - 1, H - 1], outline=(90, 90, 90), width=2)
+        d.rectangle([x3, 0, x3 + W3 - 1, H3 - 1], outline=(150, 150, 150), width=1)
+        d.rectangle([x3, H3 + gap, x3 + W3 - 1, H - 1], outline=(150, 150, 150), width=1)
+    sex_mark(img, sex, at=(8, img.size[1] - 52))   # 左下の隅（全身の図の足もとの横。頭や部品に重ならない）
     if out:
         img.save(out, quality=88)
     return img

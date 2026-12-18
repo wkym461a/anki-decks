@@ -30,6 +30,7 @@ FLAGS = {"骨": "IsBone", "筋肉": "IsMuscle", "臓器": "IsOrgan", "血管": "
 VESSEL = {"動脈": (204, 44, 40), "静脈": (58, 84, 170)}   # 血管は、臓器の部品に含まれるものも血管の色で描く
 MEDIA = DECK_DIR / "media"
 _body = None
+_female = None
 
 
 def split(text):
@@ -39,22 +40,31 @@ def split(text):
 def reopen():
     """子のプロセスごとに、3D データのファイルを開き直す（同じファイルの読み位置を取り合わないように）。"""
     import numpy as np
+    import female
     import meshes
     _body.data = np.load(meshes.build_cache())
+    if _female is not None:
+        _female.data = np.load(female.build_cache())
 
 
 def draw(row):
     """1つの部位の図を描く（別のプロセスで動く）。"""
     import render
+    out = MEDIA / f'anat_{row["id"]}.jpg'
+    if row.get("sex") == "f":   # 女性にしかない器官は、女性の体の上に描く
+        import female
+        render.figure(_female, split(row["parts"]), row["group"], row["view"] or "front", layers=female.AROUND,
+                      related=female.RELATED, out=out, sex="f")
+        return row["id"]
     render.figure(_body, split(row["parts"]), row["group"], row["view"] or "front", extra=split(row.get("ctx")),
                   related=render.RELATED.get(row["system"], ()),
                   color=VESSEL.get(row["system"]) if row["group"] == "血管" else None,
-                  out=MEDIA / f'anat_{row["id"]}.jpg')
+                  out=out, sex=row.get("sex", ""))
     return row["id"]
 
 
 def main():
-    global _body
+    global _body, _female
     ap = argparse.ArgumentParser()
     ap.add_argument("--figures", action="store_true", help="図をすべて描き直す")
     ap.add_argument("--only", default="", help="この ID（カンマ区切り）の図だけ描き直す")
@@ -70,7 +80,15 @@ def main():
         import meshes
         import render
         _body = meshes.Body()
-        missing = [(r["id"], p) for r in rows for p in split(r["parts"]) + split(r.get("ctx")) if p.lstrip("-").lower() not in _body.by_name]
+        if any(r.get("sex") == "f" for r in todo):
+            import female
+            _female = female.Body()
+            for names, _ in female.AROUND:
+                render.gather(_female, _female.fids(names))
+            _female.triangles("skin")
+        missing = [(r["id"], p) for r in rows for p in split(r["parts"]) + split(r.get("ctx"))
+                   if (r.get("sex") != "f" and p.lstrip("-").lower() not in _body.by_name)
+                   or (r.get("sex") == "f" and _female is not None and p.lower() not in _female.by_name)]
         if missing:
             raise ValueError(f"3D データに無い部品: {missing}")
         for layers in render.AROUND.values():   # 子のプロセスと共有するため、先に読んでおく
@@ -80,11 +98,11 @@ def main():
         with multiprocessing.get_context("fork").Pool(4, initializer=reopen) as pool:   # fork: 読んだ 3D データを子と共有する
             for i, rid in enumerate(pool.imap_unordered(draw, todo), 1):
                 print(f"図 {i}/{len(todo)}: {rid}", flush=True)
-        credit = meshes.CREDIT
-    else:
-        credit = "BodyParts3D © ライフサイエンス統合データベースセンター licensed under CC表示 4.0 国際"
+    credit = "BodyParts3D © ライフサイエンス統合データベースセンター licensed under CC表示 4.0 国際"
+    credit_f = "HuBMAP Human Reference Atlas 3D Reference Organs（CC BY 4.0）"
 
-    view_ja = {"front": "前から見た図", "back": "後ろから見た図", "left": "左から見た図", "right": "右から見た図"}
+    view_ja = {"front": "前・横・上から見た図", "back": "後ろ・横・上から見た図", "left": "左・前・上から見た図",
+               "right": "右・前・上から見た図"}
     notes = []
     for r in rows:
         name = f'anat_{r["id"]}.jpg'
@@ -92,7 +110,7 @@ def main():
             "ID": r["id"], "Name": r["name"], "Kana": r["kana"],
             "NameEn": r.get("en") or split(r["parts"])[0].removeprefix("left "),
             "Group": r["group"], "System": r["system"], "Figure": deck.img(name),
-            "View": view_ja[r["view"] or "front"], "Credit": credit,
+            "View": view_ja[r["view"] or "front"], "Credit": credit_f if r.get("sex") == "f" else credit,
         }
         fields.update({f: "1" if FLAGS[r["group"]] == f else "" for f in FLAGS.values()})
         notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["group"]}::{r["system"]}'],

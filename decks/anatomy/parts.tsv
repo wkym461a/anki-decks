@@ -1,275 +1,280 @@
-id	group	system	name	kana	parts	view	ctx	en
-skull	骨	頭部	頭蓋骨	とうがいこつ	skull	left		
-frontal	骨	頭部	前頭骨	ぜんとうこつ	frontal bone	front		
-parietal	骨	頭部	頭頂骨	とうちょうこつ	parietal bone	left		
-occipital	骨	頭部	後頭骨	こうとうこつ	occipital bone	back		
-temporal	骨	頭部	側頭骨	そくとうこつ	temporal bone	left		
-sphenoid	骨	頭部	蝶形骨	ちょうけいこつ	sphenoid bone	left		
-ethmoid	骨	頭部	篩骨	しこつ	ethmoid	front		ethmoid bone
-nasal	骨	頭部	鼻骨	びこつ	nasal bone	front		
-lacrimal	骨	頭部	涙骨	るいこつ	lacrimal bone	front		
-zygomatic	骨	頭部	頬骨	きょうこつ	zygomatic bone	front		
-maxilla	骨	頭部	上顎骨	じょうがくこつ	maxilla	front		
-mandible	骨	頭部	下顎骨	かがくこつ	mandible	left		
-palatine	骨	頭部	口蓋骨	こうがいこつ	palatine bone	left		
-vomer	骨	頭部	鋤骨	じょこつ	vomer	left		
-concha	骨	頭部	下鼻甲介	かびこうかい	inferior nasal concha	front		
-hyoid	骨	頭部	舌骨	ぜっこつ	hyoid bone	left		
-spine	骨	体幹	脊柱	せきちゅう	vertebral column	left		
-cervical	骨	体幹	頸椎	けいつい	cervical vertebra	left		cervical vertebrae
-atlas	骨	体幹	環椎（第1頸椎）	かんつい	atlas	left		
-axis	骨	体幹	軸椎（第2頸椎）	じくつい	axis	left		
-thoracic	骨	体幹	胸椎	きょうつい	thoracic vertebra	left		thoracic vertebrae
-lumbar	骨	体幹	腰椎	ようつい	lumbar vertebra	left		lumbar vertebrae
-sacrum	骨	体幹	仙骨	せんこつ	sacrum	back		
-sternum	骨	体幹	胸骨	きょうこつ	sternum	front		
-manubrium	骨	体幹	胸骨柄	きょうこつへい	manubrium	front		manubrium of sternum
-xiphoid	骨	体幹	剣状突起	けんじょうとっき	xiphoid process	front		
-rib	骨	体幹	肋骨	ろっこつ	rib	front		ribs
-floating-rib	骨	体幹	浮遊肋（第11・12肋骨）	ふゆうろく	floating rib	back		floating ribs
-costal-cartilage	骨	体幹	肋軟骨	ろくなんこつ	costal cartilage	front		
-clavicle	骨	上肢	鎖骨	さこつ	clavicle	front		
-scapula	骨	上肢	肩甲骨	けんこうこつ	scapula	back		
-humerus	骨	上肢	上腕骨	じょうわんこつ	humerus	front		
-radius	骨	上肢	橈骨	とうこつ	radius	front		
-ulna	骨	上肢	尺骨	しゃっこつ	ulna	front		
-carpal	骨	上肢	手根骨	しゅこんこつ	carpal bone	front		carpal bones
-scaphoid	骨	上肢	舟状骨（手）	しゅうじょうこつ	left scaphoid	front		scaphoid
-lunate	骨	上肢	月状骨	げつじょうこつ	left lunate	front		lunate
-triquetral	骨	上肢	三角骨	さんかくこつ	left triquetral	front		triquetrum
-pisiform	骨	上肢	豆状骨	とうじょうこつ	left pisiform	front		pisiform
-trapezium	骨	上肢	大菱形骨	だいりょうけいこつ	left trapezium	front		trapezium
-trapezoid	骨	上肢	小菱形骨	しょうりょうけいこつ	left trapezoid	front		trapezoid
-capitate	骨	上肢	有頭骨	ゆうとうこつ	left capitate	front		capitate
-hamate	骨	上肢	有鈎骨	ゆうこうこつ	left hamate	front		hamate
-metacarpal	骨	上肢	中手骨	ちゅうしゅこつ	metacarpal bone	front		metacarpal bones
-finger-phalanx	骨	上肢	指骨（手）	しこつ	phalanx of finger	front		phalanges of hand
-pelvis	骨	下肢	骨盤	こつばん	bony pelvis	front		
-hip	骨	下肢	寛骨	かんこつ	hip bone	front		
-femur	骨	下肢	大腿骨	だいたいこつ	femur	front		
-patella	骨	下肢	膝蓋骨	しつがいこつ	patella	front		
-tibia	骨	下肢	脛骨	けいこつ	tibia	front		
-fibula	骨	下肢	腓骨	ひこつ	fibula	front		
-tarsal	骨	下肢	足根骨	そっこんこつ	tarsal bone	front		tarsal bones
-talus	骨	下肢	距骨	きょこつ	left talus	left		talus
-calcaneus	骨	下肢	踵骨	しょうこつ	left calcaneus	left		calcaneus
-navicular	骨	下肢	舟状骨（足）	しゅうじょうこつ	navicular bone of left foot	left		navicular
-cuboid	骨	下肢	立方骨	りっぽうこつ	left cuboid bone	left		cuboid
-cuneiform	骨	下肢	楔状骨	けつじょうこつ	left medial cuneiform bone|left intermediate cuneiform bone|left lateral cuneiform bone	front		cuneiform bones
-metatarsal	骨	下肢	中足骨	ちゅうそくこつ	metatarsal bone	front		metatarsal bones
-toe-phalanx	骨	下肢	趾骨（足の指骨）	しこつ	phalanx of toe	front		phalanges of foot
-tongue	臓器	消化器	舌	した	tongue	left		
-submandibular	臓器	消化器	顎下腺	がっかせん	submandibular gland	left		
-sublingual	臓器	消化器	舌下腺	ぜっかせん	sublingual gland	left		
-esophagus	臓器	消化器	食道	しょくどう	esophagus	front		
-stomach	臓器	消化器	胃	い	stomach	front		
-small-intestine	臓器	消化器	小腸	しょうちょう	small intestine	front		
-duodenum	臓器	消化器	十二指腸	じゅうにしちょう	duodenum	front		
-jejunum	臓器	消化器	空腸	くうちょう	jejunum	front		
-ileum	臓器	消化器	回腸	かいちょう	ileum	front		
-large-intestine	臓器	消化器	大腸	だいちょう	large intestine	front		
-cecum	臓器	消化器	盲腸	もうちょう	cecum	front		
-appendix	臓器	消化器	虫垂	ちゅうすい	appendix	front		
-ascending-colon	臓器	消化器	上行結腸	じょうこうけっちょう	ascending colon	front		
-transverse-colon	臓器	消化器	横行結腸	おうこうけっちょう	transverse colon	front		
-descending-colon	臓器	消化器	下行結腸	かこうけっちょう	descending colon	front		
-rectum	臓器	消化器	直腸	ちょくちょう	rectum	front		
-liver	臓器	消化器	肝臓	かんぞう	liver	front		
-gallbladder	臓器	消化器	胆嚢	たんのう	gallbladder	front		
-bile-duct	臓器	消化器	総胆管	そうたんかん	bile duct	front		common bile duct
-pancreas	臓器	消化器	膵臓	すいぞう	pancreas	front		
-thyroid-cartilage	臓器	呼吸器	甲状軟骨	こうじょうなんこつ	thyroid cartilage	front		
-cricoid	臓器	呼吸器	輪状軟骨	りんじょうなんこつ	cricoid cartilage	left		
-epiglottis	臓器	呼吸器	喉頭蓋	こうとうがい	epiglottis	left		
-trachea	臓器	呼吸器	気管	きかん	trachea	front		
-bronchus	臓器	呼吸器	気管支	きかんし	tracheobronchial tree	front		bronchi
-diaphragm	臓器	呼吸器	横隔膜	おうかくまく	diaphragm	front		
-heart	臓器	循環器	心臓	しんぞう	heart	front		
-right-atrium	臓器	循環器	右心房	うしんぼう	right atrium	front	heart	
-right-ventricle	臓器	循環器	右心室	うしんしつ	right ventricle	front	heart	
-left-atrium	臓器	循環器	左心房	さしんぼう	left atrium	back	heart	
-left-ventricle	臓器	循環器	左心室	さしんしつ	left ventricle	front	heart	
-aortic-valve	臓器	循環器	大動脈弁	だいどうみゃくべん	aortic valve	front	heart	
-mitral-valve	臓器	循環器	僧帽弁	そうぼうべん	mitral valve	front	heart	
-tricuspid-valve	臓器	循環器	三尖弁	さんせんべん	tricuspid valve	front	heart	
-pulmonary-valve	臓器	循環器	肺動脈弁	はいどうみゃくべん	pulmonary valve	front	heart	
-spleen	臓器	リンパ系	脾臓	ひぞう	spleen	front		
-thymus	臓器	リンパ系	胸腺	きょうせん	thymus	front		
-kidney	臓器	泌尿器	腎臓	じんぞう	kidney	front		
-ureter	臓器	泌尿器	尿管	にょうかん	ureter	front		
-bladder	臓器	泌尿器	膀胱	ぼうこう	urinary bladder	front		
-urethra	臓器	泌尿器	尿道	にょうどう	urethra	left		
-testis	臓器	生殖器	精巣	せいそう	testis	front		
-epididymis	臓器	生殖器	精巣上体	せいそうじょうたい	epididymis	front		
-deferent-duct	臓器	生殖器	精管	せいかん	deferent duct	front		ductus deferens
-seminal-vesicle	臓器	生殖器	精嚢	せいのう	seminal vesicle	back		
-prostate	臓器	生殖器	前立腺	ぜんりつせん	prostate	front		
-pituitary	臓器	内分泌	下垂体	かすいたい	pituitary gland	left	brain	
-pineal	臓器	内分泌	松果体	しょうかたい	pineal body	left	brain	pineal gland
-adrenal	臓器	内分泌	副腎	ふくじん	adrenal gland	front	kidney	
-eyeball	臓器	感覚器	眼球	がんきゅう	left eyeball|right eyeball	front		eyeball
-cornea	臓器	感覚器	角膜	かくまく	cornea	left	left eyeball|right eyeball	
-lens	臓器	感覚器	水晶体	すいしょうたい	lens	left	left eyeball|right eyeball	
-iris	臓器	感覚器	虹彩	こうさい	iris	front	left eyeball|right eyeball	
-vitreous	臓器	感覚器	硝子体	しょうしたい	vitreous body	left	left eyeball|right eyeball	
-lacrimal-gland	臓器	感覚器	涙腺	るいせん	lacrimal gland	front	left eyeball|right eyeball	
-scm	筋肉	頭頸部	胸鎖乳突筋	きょうさにゅうとつきん	sternocleidomastoid	front		
-platysma	筋肉	頭頸部	広頸筋	こうけいきん	platysma	front		
-scalene	筋肉	頭頸部	斜角筋	しゃかくきん	scalenus anterior|scalenus medius|scalenus posterior	front		scalene muscles
-digastric	筋肉	頭頸部	顎二腹筋	がくにふくきん	digastric	left		
-splenius-capitis	筋肉	頭頸部	頭板状筋	とうばんじょうきん	splenius capitis	back		
-pec-major	筋肉	胸・肩	大胸筋	だいきょうきん	left pectoralis major|right pectoralis major	front		pectoralis major
-pec-minor	筋肉	胸・肩	小胸筋	しょうきょうきん	pectoralis minor	front		
-serratus-anterior	筋肉	胸・肩	前鋸筋	ぜんきょきん	serratus anterior	left		
-subclavius	筋肉	胸・肩	鎖骨下筋	さこつかきん	subclavius	front		
-ext-intercostal	筋肉	胸・肩	外肋間筋	がいろっかんきん	external intercostal muscle	front		external intercostal muscles
-int-intercostal	筋肉	胸・肩	内肋間筋	ないろっかんきん	internal intercostal muscle	front		internal intercostal muscles
-deltoid	筋肉	胸・肩	三角筋	さんかくきん	clavicular part of deltoid|acromial part of deltoid|spinal part of deltoid	left		deltoid
-trapezius	筋肉	背中	僧帽筋	そうぼうきん	descending part of trapezius|transverse part of trapezius|ascending part of trapezius	back		trapezius
-levator-scapulae	筋肉	背中	肩甲挙筋	けんこうきょきん	levator scapulae	back		
-rhomboid-major	筋肉	背中	大菱形筋	だいりょうけいきん	rhomboid major	back		
-rhomboid-minor	筋肉	背中	小菱形筋	しょうりょうけいきん	rhomboid minor	back		
-supraspinatus	筋肉	背中	棘上筋	きょくじょうきん	supraspinatus	back		
-infraspinatus	筋肉	背中	棘下筋	きょくかきん	infraspinatus	back		
-teres-minor	筋肉	背中	小円筋	しょうえんきん	teres minor	back		
-teres-major	筋肉	背中	大円筋	だいえんきん	teres major	back		
-subscapularis	筋肉	背中	肩甲下筋	けんこうかきん	subscapularis	front		
-iliocostalis	筋肉	背中	腸肋筋	ちょうろくきん	iliocostalis	back		
-longissimus	筋肉	背中	最長筋	さいちょうきん	longissimus	back		
-spinalis	筋肉	背中	棘筋	きょくきん	spinalis	back		
-semispinalis	筋肉	背中	半棘筋	はんきょくきん	semispinalis	back		
-ext-oblique	筋肉	腹・腰	外腹斜筋	がいふくしゃきん	external oblique	front		
-psoas	筋肉	腹・腰	大腰筋	だいようきん	psoas major	front		
-iliacus	筋肉	腹・腰	腸骨筋	ちょうこつきん	iliacus	front		
-biceps	筋肉	上腕	上腕二頭筋	じょうわんにとうきん	long head of biceps brachii|short head of biceps brachii	front		biceps brachii
-triceps	筋肉	上腕	上腕三頭筋	じょうわんさんとうきん	long head of triceps brachii|lateral head of triceps brachii|medial head of triceps brachii	back		triceps brachii
-brachialis	筋肉	上腕	上腕筋	じょうわんきん	brachialis	front		
-coracobrachialis	筋肉	上腕	烏口腕筋	うこうわんきん	coracobrachialis	front		
-anconeus	筋肉	上腕	肘筋	ちゅうきん	anconeus	back		
-brachioradialis	筋肉	前腕	腕橈骨筋	わんとうこつきん	brachioradialis	front		
-pronator-teres	筋肉	前腕	円回内筋	えんかいないきん	humeral head of pronator teres|ulnar head of pronator teres	front		pronator teres
-fcr	筋肉	前腕	橈側手根屈筋	とうそくしゅこんくっきん	flexor carpi radialis	front		
-palmaris-longus	筋肉	前腕	長掌筋	ちょうしょうきん	palmaris longus	front		
-fcu	筋肉	前腕	尺側手根屈筋	しゃくそくしゅこんくっきん	humeral head of flexor carpi ulnaris|ulnar head of flexor carpi ulnaris	front		flexor carpi ulnaris
-fds	筋肉	前腕	浅指屈筋	せんしくっきん	flexor digitorum superficialis	front		
-fdp	筋肉	前腕	深指屈筋	しんしくっきん	flexor digitorum profundus	front		
-fpl	筋肉	前腕	長母指屈筋	ちょうぼしくっきん	flexor pollicis longus	front		
-pronator-quadratus	筋肉	前腕	方形回内筋	ほうけいかいないきん	pronator quadratus	front		
-ecrl	筋肉	前腕	長橈側手根伸筋	ちょうとうそくしゅこんしんきん	extensor carpi radialis longus	back		
-ecrb	筋肉	前腕	短橈側手根伸筋	たんとうそくしゅこんしんきん	extensor carpi radialis brevis	back		
-ext-digitorum	筋肉	前腕	総指伸筋	そうししんきん	extensor digitorum	back		
-ecu	筋肉	前腕	尺側手根伸筋	しゃくそくしゅこんしんきん	extensor carpi ulnaris	back		
-supinator	筋肉	前腕	回外筋	かいがいきん	supinator	back		
-glut-max	筋肉	殿部	大殿筋	だいでんきん	gluteus maximus	back		
-glut-med	筋肉	殿部	中殿筋	ちゅうでんきん	gluteus medius	back		
-glut-min	筋肉	殿部	小殿筋	しょうでんきん	gluteus minimus	back		
-piriformis	筋肉	殿部	梨状筋	りじょうきん	piriformis	back		
-tfl	筋肉	殿部	大腿筋膜張筋	だいたいきんまくちょうきん	tensor fasciae latae	left		
-it-tract	筋肉	殿部	腸脛靱帯	ちょうけいじんたい	iliotibial tract	left		
-rectus-femoris	筋肉	大腿	大腿直筋	だいたいちょっきん	rectus femoris	front		
-vastus-lateralis	筋肉	大腿	外側広筋	がいそくこうきん	vastus lateralis	front		
-vastus-medialis	筋肉	大腿	内側広筋	ないそくこうきん	vastus medialis	front		
-vastus-intermedius	筋肉	大腿	中間広筋	ちゅうかんこうきん	vastus intermedius	front		
-quadriceps	筋肉	大腿	大腿四頭筋	だいたいしとうきん	rectus femoris|vastus lateralis|vastus medialis|vastus intermedius	front		quadriceps femoris
-sartorius	筋肉	大腿	縫工筋	ほうこうきん	sartorius	front		
-gracilis	筋肉	大腿	薄筋	はっきん	gracilis	front		
-pectineus	筋肉	大腿	恥骨筋	ちこつきん	pectineus	front		
-adductor-longus	筋肉	大腿	長内転筋	ちょうないてんきん	adductor longus	front		
-adductor-brevis	筋肉	大腿	短内転筋	たんないてんきん	adductor brevis	front		
-adductor-magnus	筋肉	大腿	大内転筋	だいないてんきん	adductor magnus	back		
-biceps-femoris	筋肉	大腿	大腿二頭筋	だいたいにとうきん	long head of biceps femoris|short head of biceps femoris	back		biceps femoris
-semitendinosus	筋肉	大腿	半腱様筋	はんけんようきん	semitendinosus	back		
-semimembranosus	筋肉	大腿	半膜様筋	はんまくようきん	semimembranosus	back		
-hamstrings	筋肉	大腿	ハムストリングス	ハムストリングス	long head of biceps femoris|short head of biceps femoris|semitendinosus|semimembranosus	back		hamstrings
-tibialis-anterior	筋肉	下腿	前脛骨筋	ぜんけいこつきん	tibialis anterior	front		
-edl	筋肉	下腿	長趾伸筋	ちょうししんきん	extensor digitorum longus	front		
-ehl	筋肉	下腿	長母趾伸筋	ちょうぼししんきん	extensor hallucis longus	front		
-fibularis-longus	筋肉	下腿	長腓骨筋	ちょうひこつきん	fibularis longus	left		
-fibularis-brevis	筋肉	下腿	短腓骨筋	たんひこつきん	fibularis brevis	left		
-gastrocnemius	筋肉	下腿	腓腹筋	ひふくきん	medial head of gastrocnemius|lateral head of gastrocnemius	back		gastrocnemius
-soleus	筋肉	下腿	ヒラメ筋	ヒラメきん	soleus	back		
-plantaris	筋肉	下腿	足底筋	そくていきん	plantaris	back		
-popliteus	筋肉	下腿	膝窩筋	しっかきん	popliteus	back		
-tibialis-posterior	筋肉	下腿	後脛骨筋	こうけいこつきん	tibialis posterior	back		
-fdl	筋肉	下腿	長趾屈筋	ちょうしくっきん	flexor digitorum longus	back		
-fhl	筋肉	下腿	長母趾屈筋	ちょうぼしくっきん	flexor hallucis longus	back		
-achilles	筋肉	下腿	アキレス腱（踵骨腱）	アキレスけん	calcaneal tendon	back		calcaneal tendon
-aorta	血管	動脈	大動脈	だいどうみゃく	aorta	front		
-ascending-aorta	血管	動脈	上行大動脈	じょうこうだいどうみゃく	ascending aorta	front	aorta	
-aortic-arch	血管	動脈	大動脈弓	だいどうみゃくきゅう	arch of aorta	front	aorta	
-thoracic-aorta	血管	動脈	胸大動脈	きょうだいどうみゃく	descending thoracic aorta	front	aorta	
-abdominal-aorta	血管	動脈	腹大動脈	ふくだいどうみゃく	abdominal aorta	front	aorta	
-pulmonary-trunk	血管	動脈	肺動脈幹	はいどうみゃくかん	pulmonary trunk	front	heart	
-coronary	血管	動脈	冠状動脈	かんじょうどうみゃく	coronary artery	front	heart	coronary arteries
-common-carotid	血管	動脈	総頸動脈	そうけいどうみゃく	common carotid artery	front	aorta	
-internal-carotid	血管	動脈	内頸動脈	ないけいどうみゃく	internal carotid artery	front	aorta	
-vertebral-a	血管	動脈	椎骨動脈	ついこつどうみゃく	vertebral artery	front	aorta	
-basilar-a	血管	動脈	脳底動脈	のうていどうみゃく	basilar artery	left	brain	
-willis	血管	動脈	大脳動脈輪（ウィリス動脈輪）	だいのうどうみゃくりん	cerebral arterial circle	left	brain	circle of Willis
-subclavian-a	血管	動脈	鎖骨下動脈	さこつかどうみゃく	subclavian artery	front	aorta	
-axillary-a	血管	動脈	腋窩動脈	えきかどうみゃく	axillary artery	front	aorta	
-brachial-a	血管	動脈	上腕動脈	じょうわんどうみゃく	brachial artery	front	aorta	
-radial-a	血管	動脈	橈骨動脈	とうこつどうみゃく	radial artery	front		
-ulnar-a	血管	動脈	尺骨動脈	しゃっこつどうみゃく	ulnar artery	front		
-celiac	血管	動脈	腹腔動脈	ふくくうどうみゃく	celiac trunk	front	aorta	
-sma	血管	動脈	上腸間膜動脈	じょうちょうかんまくどうみゃく	superior mesenteric artery	front	aorta	
-ima	血管	動脈	下腸間膜動脈	かちょうかんまくどうみゃく	inferior mesenteric artery	front	aorta	
-renal-a	血管	動脈	腎動脈	じんどうみゃく	renal artery	front	aorta|kidney	
-common-iliac-a	血管	動脈	総腸骨動脈	そうちょうこつどうみゃく	common iliac artery|-external iliac artery	front	aorta	
-internal-iliac-a	血管	動脈	内腸骨動脈	ないちょうこつどうみゃく	internal iliac artery	front	aorta	
-external-iliac-a	血管	動脈	外腸骨動脈	がいちょうこつどうみゃく	external iliac artery|-common iliac artery	front	aorta	
-femoral-a	血管	動脈	大腿動脈	だいたいどうみゃく	femoral artery	front		
-popliteal-a	血管	動脈	膝窩動脈	しっかどうみゃく	popliteal artery	back		
-anterior-tibial-a	血管	動脈	前脛骨動脈	ぜんけいこつどうみゃく	anterior tibial artery	front		
-posterior-tibial-a	血管	動脈	後脛骨動脈	こうけいこつどうみゃく	posterior tibial artery	back		
-dorsalis-pedis	血管	動脈	足背動脈	そくはいどうみゃく	dorsalis pedis artery	front		
-svc	血管	静脈	上大静脈	じょうだいじょうみゃく	superior vena cava	front	heart	
-ivc	血管	静脈	下大静脈	かだいじょうみゃく	inferior vena cava	front	heart	
-brachiocephalic-v	血管	静脈	腕頭静脈	わんとうじょうみゃく	brachiocephalic vein	front	heart	
-internal-jugular	血管	静脈	内頸静脈	ないけいじょうみゃく	internal jugular vein	front		
-subclavian-v	血管	静脈	鎖骨下静脈	さこつかじょうみゃく	subclavian vein	front		
-axillary-v	血管	静脈	腋窩静脈	えきかじょうみゃく	axillary vein	front		
-cephalic-v	血管	静脈	橈側皮静脈	とうそくひじょうみゃく	cephalic vein	front		
-basilic-v	血管	静脈	尺側皮静脈	しゃくそくひじょうみゃく	basilic vein	front		
-azygos	血管	静脈	奇静脈	きじょうみゃく	azygos vein	front		
-pulmonary-v	血管	静脈	肺静脈	はいじょうみゃく	superior pulmonary vein|inferior pulmonary vein	back	heart	pulmonary veins
-portal	血管	静脈	門脈	もんみゃく	hepatic portal vein	front	liver	
-hepatic-v	血管	静脈	肝静脈	かんじょうみゃく	hepatic vein	front	liver	hepatic veins
-renal-v	血管	静脈	腎静脈	じんじょうみゃく	renal vein	front	kidney	
-common-iliac-v	血管	静脈	総腸骨静脈	そうちょうこつじょうみゃく	common iliac vein	front		
-femoral-v	血管	静脈	大腿静脈	だいたいじょうみゃく	femoral vein	front		
-great-saphenous	血管	静脈	大伏在静脈	だいふくざいじょうみゃく	great saphenous vein	front		
-small-saphenous	血管	静脈	小伏在静脈	しょうふくざいじょうみゃく	small saphenous vein	back		
-brain	脳・神経	脳	脳	のう	brain	left		
-cerebrum	脳・神経	脳	大脳（終脳）	だいのう	telencephalon	left	brain	cerebrum
-frontal-lobe	脳・神経	脳	前頭葉	ぜんとうよう	left frontal lobe|right frontal lobe	left	brain	frontal lobe
-parietal-lobe	脳・神経	脳	頭頂葉	とうちょうよう	left parietal lobe|right parietal lobe	left	brain	parietal lobe
-temporal-lobe	脳・神経	脳	側頭葉	そくとうよう	left temporal lobe|right temporal lobe	left	brain	temporal lobe
-occipital-lobe	脳・神経	脳	後頭葉	こうとうよう	occipital lobe	left	brain	
-insula	脳・神経	脳	島（島皮質）	とう	insula	left	brain	
-corpus-callosum	脳・神経	脳	脳梁	のうりょう	corpus callosum	left	brain	
-hippocampus	脳・神経	脳	海馬	かいば	hippocampus	left	brain	
-amygdala	脳・神経	脳	扁桃体	へんとうたい	amygdala	left	brain	
-caudate	脳・神経	脳	尾状核	びじょうかく	caudate nucleus	left	brain	
-putamen	脳・神経	脳	被殻	ひかく	putamen	left	brain	
-pallidus	脳・神経	脳	淡蒼球	たんそうきゅう	globus pallidus	left	brain	
-diencephalon	脳・神経	脳	間脳	かんのう	diencephalon	left	brain	
-thalamus	脳・神経	脳	視床	ししょう	thalamus	left	brain	
-hypothalamus	脳・神経	脳	視床下部	ししょうかぶ	hypothalamus	left	brain	
-mammillary	脳・神経	脳	乳頭体	にゅうとうたい	mammillary body	left	brain	
-brainstem	脳・神経	脳	脳幹	のうかん	brainstem	left	brain	
-midbrain	脳・神経	脳	中脳	ちゅうのう	midbrain	left	brain	
-sup-colliculus	脳・神経	脳	上丘	じょうきゅう	superior colliculus	left	brain	
-inf-colliculus	脳・神経	脳	下丘	かきゅう	inferior colliculus	left	brain	
-pons	脳・神経	脳	橋	きょう	pons	left	brain	
-medulla	脳・神経	脳	延髄	えんずい	medulla oblongata	left	brain	
-cerebellum	脳・神経	脳	小脳	しょうのう	cerebellum	left	brain	
-lateral-ventricle	脳・神経	脳室	側脳室	そくのうしつ	lateral ventricle	left	brain	
-third-ventricle	脳・神経	脳室	第三脳室	だいさんのうしつ	third ventricle	left	brain	
-aqueduct	脳・神経	脳室	中脳水道	ちゅうのうすいどう	cerebral aqueduct	left	brain	
-fourth-ventricle	脳・神経	脳室	第四脳室	だいよんのうしつ	fourth ventricle	left	brain	
-optic-nerve	脳・神経	神経	視神経（第II脳神経）	ししんけい	optic nerve	left	brain|left eyeball|right eyeball	optic nerve
-optic-chiasm	脳・神経	神経	視交叉	しこうさ	optic chiasm	left	brain	
-optic-tract	脳・神経	神経	視索	しさく	optic tract	left	brain	
-trochlear	脳・神経	神経	滑車神経（第IV脳神経）	かっしゃしんけい	trochlear nerve	left	brain|left eyeball|right eyeball	trochlear nerve
-ophthalmic	脳・神経	神経	眼神経（三叉神経の第1枝）	がんしんけい	ophthalmic nerve	left	brain|left eyeball|right eyeball	ophthalmic nerve
+id	group	system	name	kana	parts	view	ctx	en	sex
+skull	骨	頭部	頭蓋骨	とうがいこつ	skull	left			
+frontal	骨	頭部	前頭骨	ぜんとうこつ	frontal bone	front			
+parietal	骨	頭部	頭頂骨	とうちょうこつ	parietal bone	left			
+occipital	骨	頭部	後頭骨	こうとうこつ	occipital bone	back			
+temporal	骨	頭部	側頭骨	そくとうこつ	temporal bone	left			
+sphenoid	骨	頭部	蝶形骨	ちょうけいこつ	sphenoid bone	left			
+ethmoid	骨	頭部	篩骨	しこつ	ethmoid	front		ethmoid bone	
+nasal	骨	頭部	鼻骨	びこつ	nasal bone	front			
+lacrimal	骨	頭部	涙骨	るいこつ	lacrimal bone	front			
+zygomatic	骨	頭部	頬骨	きょうこつ	zygomatic bone	front			
+maxilla	骨	頭部	上顎骨	じょうがくこつ	maxilla	front			
+mandible	骨	頭部	下顎骨	かがくこつ	mandible	left			
+palatine	骨	頭部	口蓋骨	こうがいこつ	palatine bone	left			
+vomer	骨	頭部	鋤骨	じょこつ	vomer	left			
+concha	骨	頭部	下鼻甲介	かびこうかい	inferior nasal concha	front			
+hyoid	骨	頭部	舌骨	ぜっこつ	hyoid bone	left			
+spine	骨	体幹	脊柱	せきちゅう	vertebral column	left			
+cervical	骨	体幹	頸椎	けいつい	cervical vertebra	left		cervical vertebrae	
+atlas	骨	体幹	環椎（第1頸椎）	かんつい	atlas	left			
+axis	骨	体幹	軸椎（第2頸椎）	じくつい	axis	left			
+thoracic	骨	体幹	胸椎	きょうつい	thoracic vertebra	left		thoracic vertebrae	
+lumbar	骨	体幹	腰椎	ようつい	lumbar vertebra	left		lumbar vertebrae	
+sacrum	骨	体幹	仙骨	せんこつ	sacrum	back			
+sternum	骨	体幹	胸骨	きょうこつ	sternum	front			
+manubrium	骨	体幹	胸骨柄	きょうこつへい	manubrium	front		manubrium of sternum	
+xiphoid	骨	体幹	剣状突起	けんじょうとっき	xiphoid process	front			
+rib	骨	体幹	肋骨	ろっこつ	rib	front		ribs	
+floating-rib	骨	体幹	浮遊肋（第11・12肋骨）	ふゆうろく	floating rib	back		floating ribs	
+costal-cartilage	骨	体幹	肋軟骨	ろくなんこつ	costal cartilage	front			
+clavicle	骨	上肢	鎖骨	さこつ	clavicle	front			
+scapula	骨	上肢	肩甲骨	けんこうこつ	scapula	back			
+humerus	骨	上肢	上腕骨	じょうわんこつ	humerus	front			
+radius	骨	上肢	橈骨	とうこつ	radius	front			
+ulna	骨	上肢	尺骨	しゃっこつ	ulna	front			
+carpal	骨	上肢	手根骨	しゅこんこつ	carpal bone	front		carpal bones	
+scaphoid	骨	上肢	舟状骨（手）	しゅうじょうこつ	left scaphoid	front		scaphoid	
+lunate	骨	上肢	月状骨	げつじょうこつ	left lunate	front		lunate	
+triquetral	骨	上肢	三角骨	さんかくこつ	left triquetral	front		triquetrum	
+pisiform	骨	上肢	豆状骨	とうじょうこつ	left pisiform	front		pisiform	
+trapezium	骨	上肢	大菱形骨	だいりょうけいこつ	left trapezium	front		trapezium	
+trapezoid	骨	上肢	小菱形骨	しょうりょうけいこつ	left trapezoid	front		trapezoid	
+capitate	骨	上肢	有頭骨	ゆうとうこつ	left capitate	front		capitate	
+hamate	骨	上肢	有鈎骨	ゆうこうこつ	left hamate	front		hamate	
+metacarpal	骨	上肢	中手骨	ちゅうしゅこつ	metacarpal bone	front		metacarpal bones	
+finger-phalanx	骨	上肢	指骨（手）	しこつ	phalanx of finger	front		phalanges of hand	
+pelvis	骨	下肢	骨盤	こつばん	bony pelvis	front			
+hip	骨	下肢	寛骨	かんこつ	hip bone	front			
+femur	骨	下肢	大腿骨	だいたいこつ	femur	front			
+patella	骨	下肢	膝蓋骨	しつがいこつ	patella	front			
+tibia	骨	下肢	脛骨	けいこつ	tibia	front			
+fibula	骨	下肢	腓骨	ひこつ	fibula	front			
+tarsal	骨	下肢	足根骨	そっこんこつ	tarsal bone	front		tarsal bones	
+talus	骨	下肢	距骨	きょこつ	left talus	left		talus	
+calcaneus	骨	下肢	踵骨	しょうこつ	left calcaneus	left		calcaneus	
+navicular	骨	下肢	舟状骨（足）	しゅうじょうこつ	navicular bone of left foot	left		navicular	
+cuboid	骨	下肢	立方骨	りっぽうこつ	left cuboid bone	left		cuboid	
+cuneiform	骨	下肢	楔状骨	けつじょうこつ	left medial cuneiform bone|left intermediate cuneiform bone|left lateral cuneiform bone	front		cuneiform bones	
+metatarsal	骨	下肢	中足骨	ちゅうそくこつ	metatarsal bone	front		metatarsal bones	
+toe-phalanx	骨	下肢	趾骨（足の指骨）	しこつ	phalanx of toe	front		phalanges of foot	
+tongue	臓器	消化器	舌	した	tongue	left			
+submandibular	臓器	消化器	顎下腺	がっかせん	submandibular gland	left			
+sublingual	臓器	消化器	舌下腺	ぜっかせん	sublingual gland	left			
+esophagus	臓器	消化器	食道	しょくどう	esophagus	front			
+stomach	臓器	消化器	胃	い	stomach	front			
+small-intestine	臓器	消化器	小腸	しょうちょう	small intestine	front			
+duodenum	臓器	消化器	十二指腸	じゅうにしちょう	duodenum	front			
+jejunum	臓器	消化器	空腸	くうちょう	jejunum	front			
+ileum	臓器	消化器	回腸	かいちょう	ileum	front			
+large-intestine	臓器	消化器	大腸	だいちょう	large intestine	front			
+cecum	臓器	消化器	盲腸	もうちょう	cecum	front			
+appendix	臓器	消化器	虫垂	ちゅうすい	appendix	front			
+ascending-colon	臓器	消化器	上行結腸	じょうこうけっちょう	ascending colon	front			
+transverse-colon	臓器	消化器	横行結腸	おうこうけっちょう	transverse colon	front			
+descending-colon	臓器	消化器	下行結腸	かこうけっちょう	descending colon	front			
+rectum	臓器	消化器	直腸	ちょくちょう	rectum	front			
+liver	臓器	消化器	肝臓	かんぞう	liver	front			
+gallbladder	臓器	消化器	胆嚢	たんのう	gallbladder	front			
+bile-duct	臓器	消化器	総胆管	そうたんかん	bile duct	front		common bile duct	
+pancreas	臓器	消化器	膵臓	すいぞう	pancreas	front			
+thyroid-cartilage	臓器	呼吸器	甲状軟骨	こうじょうなんこつ	thyroid cartilage	front			
+cricoid	臓器	呼吸器	輪状軟骨	りんじょうなんこつ	cricoid cartilage	left			
+epiglottis	臓器	呼吸器	喉頭蓋	こうとうがい	epiglottis	left			
+trachea	臓器	呼吸器	気管	きかん	trachea	front			
+bronchus	臓器	呼吸器	気管支	きかんし	tracheobronchial tree	front		bronchi	
+diaphragm	臓器	呼吸器	横隔膜	おうかくまく	diaphragm	front			
+heart	臓器	循環器	心臓	しんぞう	heart	front			
+right-atrium	臓器	循環器	右心房	うしんぼう	right atrium	front	heart		
+right-ventricle	臓器	循環器	右心室	うしんしつ	right ventricle	front	heart		
+left-atrium	臓器	循環器	左心房	さしんぼう	left atrium	back	heart		
+left-ventricle	臓器	循環器	左心室	さしんしつ	left ventricle	front	heart		
+aortic-valve	臓器	循環器	大動脈弁	だいどうみゃくべん	aortic valve	front	heart		
+mitral-valve	臓器	循環器	僧帽弁	そうぼうべん	mitral valve	front	heart		
+tricuspid-valve	臓器	循環器	三尖弁	さんせんべん	tricuspid valve	front	heart		
+pulmonary-valve	臓器	循環器	肺動脈弁	はいどうみゃくべん	pulmonary valve	front	heart		
+spleen	臓器	リンパ系	脾臓	ひぞう	spleen	front			
+thymus	臓器	リンパ系	胸腺	きょうせん	thymus	front			
+kidney	臓器	泌尿器	腎臓	じんぞう	kidney	front			
+ureter	臓器	泌尿器	尿管	にょうかん	ureter	front			
+bladder	臓器	泌尿器	膀胱	ぼうこう	urinary bladder	front			
+urethra	臓器	泌尿器	尿道	にょうどう	urethra	left			
+testis	臓器	生殖器	精巣	せいそう	testis	front			m
+epididymis	臓器	生殖器	精巣上体	せいそうじょうたい	epididymis	front			m
+deferent-duct	臓器	生殖器	精管	せいかん	deferent duct	front		ductus deferens	m
+seminal-vesicle	臓器	生殖器	精嚢	せいのう	seminal vesicle	back			m
+prostate	臓器	生殖器	前立腺	ぜんりつせん	prostate	front			m
+uterus	臓器	生殖器	子宮	しきゅう	uterus	front		uterus	f
+ovary	臓器	生殖器	卵巣	らんそう	ovary	front		ovary	f
+fallopian-tube	臓器	生殖器	卵管	らんかん	fallopian tube	front		fallopian tube	f
+vagina	臓器	生殖器	腟	ちつ	vagina	left		vagina	f
+mammary-gland	臓器	外皮	乳腺	にゅうせん	mammary gland	front		mammary gland	f
+pituitary	臓器	内分泌	下垂体	かすいたい	pituitary gland	left	brain		
+pineal	臓器	内分泌	松果体	しょうかたい	pineal body	left	brain	pineal gland	
+adrenal	臓器	内分泌	副腎	ふくじん	adrenal gland	front	kidney		
+eyeball	臓器	感覚器	眼球	がんきゅう	left eyeball|right eyeball	front		eyeball	
+cornea	臓器	感覚器	角膜	かくまく	cornea	left	left eyeball|right eyeball		
+lens	臓器	感覚器	水晶体	すいしょうたい	lens	left	left eyeball|right eyeball		
+iris	臓器	感覚器	虹彩	こうさい	iris	front	left eyeball|right eyeball		
+vitreous	臓器	感覚器	硝子体	しょうしたい	vitreous body	left	left eyeball|right eyeball		
+lacrimal-gland	臓器	感覚器	涙腺	るいせん	lacrimal gland	front	left eyeball|right eyeball		
+scm	筋肉	頭頸部	胸鎖乳突筋	きょうさにゅうとつきん	sternocleidomastoid	front			
+platysma	筋肉	頭頸部	広頸筋	こうけいきん	platysma	front			
+scalene	筋肉	頭頸部	斜角筋	しゃかくきん	scalenus anterior|scalenus medius|scalenus posterior	front		scalene muscles	
+digastric	筋肉	頭頸部	顎二腹筋	がくにふくきん	digastric	left			
+splenius-capitis	筋肉	頭頸部	頭板状筋	とうばんじょうきん	splenius capitis	back			
+pec-major	筋肉	胸・肩	大胸筋	だいきょうきん	left pectoralis major|right pectoralis major	front		pectoralis major	
+pec-minor	筋肉	胸・肩	小胸筋	しょうきょうきん	pectoralis minor	front			
+serratus-anterior	筋肉	胸・肩	前鋸筋	ぜんきょきん	serratus anterior	left			
+subclavius	筋肉	胸・肩	鎖骨下筋	さこつかきん	subclavius	front			
+ext-intercostal	筋肉	胸・肩	外肋間筋	がいろっかんきん	external intercostal muscle	front		external intercostal muscles	
+int-intercostal	筋肉	胸・肩	内肋間筋	ないろっかんきん	internal intercostal muscle	front		internal intercostal muscles	
+deltoid	筋肉	胸・肩	三角筋	さんかくきん	clavicular part of deltoid|acromial part of deltoid|spinal part of deltoid	left		deltoid	
+trapezius	筋肉	背中	僧帽筋	そうぼうきん	descending part of trapezius|transverse part of trapezius|ascending part of trapezius	back		trapezius	
+levator-scapulae	筋肉	背中	肩甲挙筋	けんこうきょきん	levator scapulae	back			
+rhomboid-major	筋肉	背中	大菱形筋	だいりょうけいきん	rhomboid major	back			
+rhomboid-minor	筋肉	背中	小菱形筋	しょうりょうけいきん	rhomboid minor	back			
+supraspinatus	筋肉	背中	棘上筋	きょくじょうきん	supraspinatus	back			
+infraspinatus	筋肉	背中	棘下筋	きょくかきん	infraspinatus	back			
+teres-minor	筋肉	背中	小円筋	しょうえんきん	teres minor	back			
+teres-major	筋肉	背中	大円筋	だいえんきん	teres major	back			
+subscapularis	筋肉	背中	肩甲下筋	けんこうかきん	subscapularis	front			
+iliocostalis	筋肉	背中	腸肋筋	ちょうろくきん	iliocostalis	back			
+longissimus	筋肉	背中	最長筋	さいちょうきん	longissimus	back			
+spinalis	筋肉	背中	棘筋	きょくきん	spinalis	back			
+semispinalis	筋肉	背中	半棘筋	はんきょくきん	semispinalis	back			
+ext-oblique	筋肉	腹・腰	外腹斜筋	がいふくしゃきん	external oblique	front			
+psoas	筋肉	腹・腰	大腰筋	だいようきん	psoas major	front			
+iliacus	筋肉	腹・腰	腸骨筋	ちょうこつきん	iliacus	front			
+biceps	筋肉	上腕	上腕二頭筋	じょうわんにとうきん	long head of biceps brachii|short head of biceps brachii	front		biceps brachii	
+triceps	筋肉	上腕	上腕三頭筋	じょうわんさんとうきん	long head of triceps brachii|lateral head of triceps brachii|medial head of triceps brachii	back		triceps brachii	
+brachialis	筋肉	上腕	上腕筋	じょうわんきん	brachialis	front			
+coracobrachialis	筋肉	上腕	烏口腕筋	うこうわんきん	coracobrachialis	front			
+anconeus	筋肉	上腕	肘筋	ちゅうきん	anconeus	back			
+brachioradialis	筋肉	前腕	腕橈骨筋	わんとうこつきん	brachioradialis	front			
+pronator-teres	筋肉	前腕	円回内筋	えんかいないきん	humeral head of pronator teres|ulnar head of pronator teres	front		pronator teres	
+fcr	筋肉	前腕	橈側手根屈筋	とうそくしゅこんくっきん	flexor carpi radialis	front			
+palmaris-longus	筋肉	前腕	長掌筋	ちょうしょうきん	palmaris longus	front			
+fcu	筋肉	前腕	尺側手根屈筋	しゃくそくしゅこんくっきん	humeral head of flexor carpi ulnaris|ulnar head of flexor carpi ulnaris	front		flexor carpi ulnaris	
+fds	筋肉	前腕	浅指屈筋	せんしくっきん	flexor digitorum superficialis	front			
+fdp	筋肉	前腕	深指屈筋	しんしくっきん	flexor digitorum profundus	front			
+fpl	筋肉	前腕	長母指屈筋	ちょうぼしくっきん	flexor pollicis longus	front			
+pronator-quadratus	筋肉	前腕	方形回内筋	ほうけいかいないきん	pronator quadratus	front			
+ecrl	筋肉	前腕	長橈側手根伸筋	ちょうとうそくしゅこんしんきん	extensor carpi radialis longus	back			
+ecrb	筋肉	前腕	短橈側手根伸筋	たんとうそくしゅこんしんきん	extensor carpi radialis brevis	back			
+ext-digitorum	筋肉	前腕	総指伸筋	そうししんきん	extensor digitorum	back			
+ecu	筋肉	前腕	尺側手根伸筋	しゃくそくしゅこんしんきん	extensor carpi ulnaris	back			
+supinator	筋肉	前腕	回外筋	かいがいきん	supinator	back			
+glut-max	筋肉	殿部	大殿筋	だいでんきん	gluteus maximus	back			
+glut-med	筋肉	殿部	中殿筋	ちゅうでんきん	gluteus medius	back			
+glut-min	筋肉	殿部	小殿筋	しょうでんきん	gluteus minimus	back			
+piriformis	筋肉	殿部	梨状筋	りじょうきん	piriformis	back			
+tfl	筋肉	殿部	大腿筋膜張筋	だいたいきんまくちょうきん	tensor fasciae latae	left			
+it-tract	筋肉	殿部	腸脛靱帯	ちょうけいじんたい	iliotibial tract	left			
+rectus-femoris	筋肉	大腿	大腿直筋	だいたいちょっきん	rectus femoris	front			
+vastus-lateralis	筋肉	大腿	外側広筋	がいそくこうきん	vastus lateralis	front			
+vastus-medialis	筋肉	大腿	内側広筋	ないそくこうきん	vastus medialis	front			
+vastus-intermedius	筋肉	大腿	中間広筋	ちゅうかんこうきん	vastus intermedius	front			
+quadriceps	筋肉	大腿	大腿四頭筋	だいたいしとうきん	rectus femoris|vastus lateralis|vastus medialis|vastus intermedius	front		quadriceps femoris	
+sartorius	筋肉	大腿	縫工筋	ほうこうきん	sartorius	front			
+gracilis	筋肉	大腿	薄筋	はっきん	gracilis	front			
+pectineus	筋肉	大腿	恥骨筋	ちこつきん	pectineus	front			
+adductor-longus	筋肉	大腿	長内転筋	ちょうないてんきん	adductor longus	front			
+adductor-brevis	筋肉	大腿	短内転筋	たんないてんきん	adductor brevis	front			
+adductor-magnus	筋肉	大腿	大内転筋	だいないてんきん	adductor magnus	back			
+biceps-femoris	筋肉	大腿	大腿二頭筋	だいたいにとうきん	long head of biceps femoris|short head of biceps femoris	back		biceps femoris	
+semitendinosus	筋肉	大腿	半腱様筋	はんけんようきん	semitendinosus	back			
+semimembranosus	筋肉	大腿	半膜様筋	はんまくようきん	semimembranosus	back			
+hamstrings	筋肉	大腿	ハムストリングス	ハムストリングス	long head of biceps femoris|short head of biceps femoris|semitendinosus|semimembranosus	back		hamstrings	
+tibialis-anterior	筋肉	下腿	前脛骨筋	ぜんけいこつきん	tibialis anterior	front			
+edl	筋肉	下腿	長趾伸筋	ちょうししんきん	extensor digitorum longus	front			
+ehl	筋肉	下腿	長母趾伸筋	ちょうぼししんきん	extensor hallucis longus	front			
+fibularis-longus	筋肉	下腿	長腓骨筋	ちょうひこつきん	fibularis longus	left			
+fibularis-brevis	筋肉	下腿	短腓骨筋	たんひこつきん	fibularis brevis	left			
+gastrocnemius	筋肉	下腿	腓腹筋	ひふくきん	medial head of gastrocnemius|lateral head of gastrocnemius	back		gastrocnemius	
+soleus	筋肉	下腿	ヒラメ筋	ヒラメきん	soleus	back			
+plantaris	筋肉	下腿	足底筋	そくていきん	plantaris	back			
+popliteus	筋肉	下腿	膝窩筋	しっかきん	popliteus	back			
+tibialis-posterior	筋肉	下腿	後脛骨筋	こうけいこつきん	tibialis posterior	back			
+fdl	筋肉	下腿	長趾屈筋	ちょうしくっきん	flexor digitorum longus	back			
+fhl	筋肉	下腿	長母趾屈筋	ちょうぼしくっきん	flexor hallucis longus	back			
+achilles	筋肉	下腿	アキレス腱（踵骨腱）	アキレスけん	calcaneal tendon	back		calcaneal tendon	
+aorta	血管	動脈	大動脈	だいどうみゃく	aorta	front			
+ascending-aorta	血管	動脈	上行大動脈	じょうこうだいどうみゃく	ascending aorta	front	aorta		
+aortic-arch	血管	動脈	大動脈弓	だいどうみゃくきゅう	arch of aorta	front	aorta		
+thoracic-aorta	血管	動脈	胸大動脈	きょうだいどうみゃく	descending thoracic aorta	front	aorta		
+abdominal-aorta	血管	動脈	腹大動脈	ふくだいどうみゃく	abdominal aorta	front	aorta		
+pulmonary-trunk	血管	動脈	肺動脈幹	はいどうみゃくかん	pulmonary trunk	front	heart		
+coronary	血管	動脈	冠状動脈	かんじょうどうみゃく	coronary artery	front	heart	coronary arteries	
+common-carotid	血管	動脈	総頸動脈	そうけいどうみゃく	common carotid artery	front	aorta		
+internal-carotid	血管	動脈	内頸動脈	ないけいどうみゃく	internal carotid artery	front	aorta		
+vertebral-a	血管	動脈	椎骨動脈	ついこつどうみゃく	vertebral artery	front	aorta		
+basilar-a	血管	動脈	脳底動脈	のうていどうみゃく	basilar artery	left	brain		
+willis	血管	動脈	大脳動脈輪（ウィリス動脈輪）	だいのうどうみゃくりん	cerebral arterial circle	left	brain	circle of Willis	
+subclavian-a	血管	動脈	鎖骨下動脈	さこつかどうみゃく	subclavian artery	front	aorta		
+axillary-a	血管	動脈	腋窩動脈	えきかどうみゃく	axillary artery	front	aorta		
+brachial-a	血管	動脈	上腕動脈	じょうわんどうみゃく	brachial artery	front	aorta		
+radial-a	血管	動脈	橈骨動脈	とうこつどうみゃく	radial artery	front			
+ulnar-a	血管	動脈	尺骨動脈	しゃっこつどうみゃく	ulnar artery	front			
+celiac	血管	動脈	腹腔動脈	ふくくうどうみゃく	celiac trunk	front	aorta		
+sma	血管	動脈	上腸間膜動脈	じょうちょうかんまくどうみゃく	superior mesenteric artery	front	aorta		
+ima	血管	動脈	下腸間膜動脈	かちょうかんまくどうみゃく	inferior mesenteric artery	front	aorta		
+renal-a	血管	動脈	腎動脈	じんどうみゃく	renal artery	front	aorta|kidney		
+common-iliac-a	血管	動脈	総腸骨動脈	そうちょうこつどうみゃく	common iliac artery|-external iliac artery	front	aorta		
+internal-iliac-a	血管	動脈	内腸骨動脈	ないちょうこつどうみゃく	internal iliac artery	front	aorta		
+external-iliac-a	血管	動脈	外腸骨動脈	がいちょうこつどうみゃく	external iliac artery|-common iliac artery	front	aorta		
+femoral-a	血管	動脈	大腿動脈	だいたいどうみゃく	femoral artery	front			
+popliteal-a	血管	動脈	膝窩動脈	しっかどうみゃく	popliteal artery	back			
+anterior-tibial-a	血管	動脈	前脛骨動脈	ぜんけいこつどうみゃく	anterior tibial artery	front			
+posterior-tibial-a	血管	動脈	後脛骨動脈	こうけいこつどうみゃく	posterior tibial artery	back			
+dorsalis-pedis	血管	動脈	足背動脈	そくはいどうみゃく	dorsalis pedis artery	front			
+svc	血管	静脈	上大静脈	じょうだいじょうみゃく	superior vena cava	front	heart		
+ivc	血管	静脈	下大静脈	かだいじょうみゃく	inferior vena cava	front	heart		
+brachiocephalic-v	血管	静脈	腕頭静脈	わんとうじょうみゃく	brachiocephalic vein	front	heart		
+internal-jugular	血管	静脈	内頸静脈	ないけいじょうみゃく	internal jugular vein	front			
+subclavian-v	血管	静脈	鎖骨下静脈	さこつかじょうみゃく	subclavian vein	front			
+axillary-v	血管	静脈	腋窩静脈	えきかじょうみゃく	axillary vein	front			
+cephalic-v	血管	静脈	橈側皮静脈	とうそくひじょうみゃく	cephalic vein	front			
+basilic-v	血管	静脈	尺側皮静脈	しゃくそくひじょうみゃく	basilic vein	front			
+azygos	血管	静脈	奇静脈	きじょうみゃく	azygos vein	front			
+pulmonary-v	血管	静脈	肺静脈	はいじょうみゃく	superior pulmonary vein|inferior pulmonary vein	back	heart	pulmonary veins	
+portal	血管	静脈	門脈	もんみゃく	hepatic portal vein	front	liver		
+hepatic-v	血管	静脈	肝静脈	かんじょうみゃく	hepatic vein	front	liver	hepatic veins	
+renal-v	血管	静脈	腎静脈	じんじょうみゃく	renal vein	front	kidney		
+common-iliac-v	血管	静脈	総腸骨静脈	そうちょうこつじょうみゃく	common iliac vein	front			
+femoral-v	血管	静脈	大腿静脈	だいたいじょうみゃく	femoral vein	front			
+great-saphenous	血管	静脈	大伏在静脈	だいふくざいじょうみゃく	great saphenous vein	front			
+small-saphenous	血管	静脈	小伏在静脈	しょうふくざいじょうみゃく	small saphenous vein	back			
+brain	脳・神経	脳	脳	のう	brain	left			
+cerebrum	脳・神経	脳	大脳（終脳）	だいのう	telencephalon	left	brain	cerebrum	
+frontal-lobe	脳・神経	脳	前頭葉	ぜんとうよう	left frontal lobe|right frontal lobe	left	brain	frontal lobe	
+parietal-lobe	脳・神経	脳	頭頂葉	とうちょうよう	left parietal lobe|right parietal lobe	left	brain	parietal lobe	
+temporal-lobe	脳・神経	脳	側頭葉	そくとうよう	left temporal lobe|right temporal lobe	left	brain	temporal lobe	
+occipital-lobe	脳・神経	脳	後頭葉	こうとうよう	occipital lobe	left	brain		
+insula	脳・神経	脳	島（島皮質）	とう	insula	left	brain		
+corpus-callosum	脳・神経	脳	脳梁	のうりょう	corpus callosum	left	brain		
+hippocampus	脳・神経	脳	海馬	かいば	hippocampus	left	brain		
+amygdala	脳・神経	脳	扁桃体	へんとうたい	amygdala	left	brain		
+caudate	脳・神経	脳	尾状核	びじょうかく	caudate nucleus	left	brain		
+putamen	脳・神経	脳	被殻	ひかく	putamen	left	brain		
+pallidus	脳・神経	脳	淡蒼球	たんそうきゅう	globus pallidus	left	brain		
+diencephalon	脳・神経	脳	間脳	かんのう	diencephalon	left	brain		
+thalamus	脳・神経	脳	視床	ししょう	thalamus	left	brain		
+hypothalamus	脳・神経	脳	視床下部	ししょうかぶ	hypothalamus	left	brain		
+mammillary	脳・神経	脳	乳頭体	にゅうとうたい	mammillary body	left	brain		
+brainstem	脳・神経	脳	脳幹	のうかん	brainstem	left	brain		
+midbrain	脳・神経	脳	中脳	ちゅうのう	midbrain	left	brain		
+sup-colliculus	脳・神経	脳	上丘	じょうきゅう	superior colliculus	left	brain		
+inf-colliculus	脳・神経	脳	下丘	かきゅう	inferior colliculus	left	brain		
+pons	脳・神経	脳	橋	きょう	pons	left	brain		
+medulla	脳・神経	脳	延髄	えんずい	medulla oblongata	left	brain		
+cerebellum	脳・神経	脳	小脳	しょうのう	cerebellum	left	brain		
+lateral-ventricle	脳・神経	脳室	側脳室	そくのうしつ	lateral ventricle	left	brain		
+third-ventricle	脳・神経	脳室	第三脳室	だいさんのうしつ	third ventricle	left	brain		
+aqueduct	脳・神経	脳室	中脳水道	ちゅうのうすいどう	cerebral aqueduct	left	brain		
+fourth-ventricle	脳・神経	脳室	第四脳室	だいよんのうしつ	fourth ventricle	left	brain		
+optic-nerve	脳・神経	神経	視神経（第II脳神経）	ししんけい	optic nerve	left	brain|left eyeball|right eyeball	optic nerve	
+optic-chiasm	脳・神経	神経	視交叉	しこうさ	optic chiasm	left	brain		
+optic-tract	脳・神経	神経	視索	しさく	optic tract	left	brain		
+trochlear	脳・神経	神経	滑車神経（第IV脳神経）	かっしゃしんけい	trochlear nerve	left	brain|left eyeball|right eyeball	trochlear nerve	
+ophthalmic	脳・神経	神経	眼神経（三叉神経の第1枝）	がんしんけい	ophthalmic nerve	left	brain|left eyeball|right eyeball	ophthalmic nerve	
