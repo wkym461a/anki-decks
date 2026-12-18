@@ -128,7 +128,9 @@ COLORS = [
 # まわりに淡く描く器官と、濃いめに描く「つながる器官」（胎盤は体の外に置かれているので入れない）
 AROUND = [(["skeletal system", "lower limb"], 0.3),
           (["liver", "small intestine", "colon", "urinary system", "heart", "lungs", "spleen"], 0.5)]
+AROUND_BONE = [(["skeletal system", "lower limb"], 0.5)]   # 骨の図は、骨だけをまわりに描く
 RELATED = ["uterus", "ovary", "fallopian tube", "vagina", "urinary bladder"]
+RELATED_BY = {"呼吸器": ["trachea", "bronchi", "heart"], "下肢": []}   # 系統ごとの「つながる器官」
 
 
 class Body:

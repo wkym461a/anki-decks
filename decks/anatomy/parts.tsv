@@ -1,4 +1,4 @@
-id	group	system	name	kana	parts	view	ctx	en	sex
+id	group	system	name	kana	parts	view	ctx	en	sex	body
 skull	骨	頭部	頭蓋骨	とうがいこつ	skull	left			
 frontal	骨	頭部	前頭骨	ぜんとうこつ	frontal bone	front			
 parietal	骨	頭部	頭頂骨	とうちょうこつ	parietal bone	left			
@@ -83,6 +83,7 @@ cricoid	臓器	呼吸器	輪状軟骨	りんじょうなんこつ	cricoid cartil
 epiglottis	臓器	呼吸器	喉頭蓋	こうとうがい	epiglottis	left			
 trachea	臓器	呼吸器	気管	きかん	trachea	front			
 bronchus	臓器	呼吸器	気管支	きかんし	tracheobronchial tree	front		bronchi	
+lung	臓器	呼吸器	肺	はい	lungs	front		lungs		f
 diaphragm	臓器	呼吸器	横隔膜	おうかくまく	diaphragm	front			
 heart	臓器	循環器	心臓	しんぞう	heart	front			
 right-atrium	臓器	循環器	右心房	うしんぼう	right atrium	front	heart		

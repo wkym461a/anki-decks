@@ -13,6 +13,8 @@ parts.tsv の列:
     view   図の向き（front / back / left / right）
     ctx    まわりの器官に足す部品（腎動脈なら kidney）。無くてよい。種類ごとのまわりの器官は render.py の AROUND
     en     英語名（空なら parts の1つ目）
+    sex    その器官がある性（m＝男性だけ、f＝女性だけ、空＝男女とも）。図の左下の記号になる
+    body   f なら女性の体のデータ（female.py）の上に描く。空なら sex が f の行だけ女性の体
 """
 import argparse
 import sys
@@ -37,6 +39,11 @@ def split(text):
     return [p for p in (text or "").split("|") if p]
 
 
+def on_female(row):
+    """女性の体の上に描く行か（body 列が f。無ければ、女性にしかない器官）。"""
+    return (row.get("body") or row.get("sex")) == "f"
+
+
 def reopen():
     """子のプロセスごとに、3D データのファイルを開き直す（同じファイルの読み位置を取り合わないように）。"""
     import numpy as np
@@ -51,10 +58,11 @@ def draw(row):
     """1つの部位の図を描く（別のプロセスで動く）。"""
     import render
     out = MEDIA / f'anat_{row["id"]}.jpg'
-    if row.get("sex") == "f":   # 女性にしかない器官は、女性の体の上に描く
+    if on_female(row):   # 女性にしかない器官と、女性の体のデータにしか無い器官は、女性の体の上に描く
         import female
-        render.figure(_female, split(row["parts"]), row["group"], row["view"] or "front", layers=female.AROUND,
-                      related=female.RELATED, out=out, sex="f")
+        render.figure(_female, split(row["parts"]), row["group"], row["view"] or "front",
+                      layers=female.AROUND_BONE if row["group"] == "骨" else female.AROUND,
+                      related=female.RELATED_BY.get(row["system"], female.RELATED), out=out, sex=row.get("sex", ""))
         return row["id"]
     render.figure(_body, split(row["parts"]), row["group"], row["view"] or "front", extra=split(row.get("ctx")),
                   related=render.RELATED.get(row["system"], ()),
@@ -80,15 +88,15 @@ def main():
         import meshes
         import render
         _body = meshes.Body()
-        if any(r.get("sex") == "f" for r in todo):
+        if any(on_female(r) for r in todo):
             import female
             _female = female.Body()
-            for names, _ in female.AROUND:
+            for names, _ in female.AROUND + female.AROUND_BONE:
                 render.gather(_female, _female.fids(names))
             _female.triangles("skin")
         missing = [(r["id"], p) for r in rows for p in split(r["parts"]) + split(r.get("ctx"))
-                   if (r.get("sex") != "f" and p.lstrip("-").lower() not in _body.by_name)
-                   or (r.get("sex") == "f" and _female is not None and p.lower() not in _female.by_name)]
+                   if (not on_female(r) and p.lstrip("-").lower() not in _body.by_name)
+                   or (on_female(r) and _female is not None and p.lower() not in _female.by_name)]
         if missing:
             raise ValueError(f"3D データに無い部品: {missing}")
         for layers in render.AROUND.values():   # 子のプロセスと共有するため、先に読んでおく
@@ -110,7 +118,7 @@ def main():
             "ID": r["id"], "Name": r["name"], "Kana": r["kana"],
             "NameEn": r.get("en") or split(r["parts"])[0].removeprefix("left "),
             "Group": r["group"], "System": r["system"], "Figure": deck.img(name),
-            "View": view_ja[r["view"] or "front"], "Credit": credit_f if r.get("sex") == "f" else credit,
+            "View": view_ja[r["view"] or "front"], "Credit": credit_f if on_female(r) else credit,
         }
         fields.update({f: "1" if FLAGS[r["group"]] == f else "" for f in FLAGS.values()})
         notes.append({"id": r["id"], "fields": fields, "tags": [f'{r["group"]}::{r["system"]}'],
