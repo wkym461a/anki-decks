@@ -9,7 +9,11 @@ output = "artworks.apkg"
 back = "back.html"
 fields = [
   "ID", "Name", "NameEn", "Creator", "CreatorEn", "Year", "Type", "Collection", "Location", "Country",
-  "Movement", "Image", "Fame", "ImageCredit", "Source",
+  "Movement", "Image",
+  "Fame",   # 2026-12-18 から使わない（いつも空。欄の順番を変えないために残す）
+  "ImageCredit", "Source",
+  "Period", "Technique", "Designation", "Reading",
+  "AskCreator", "AskCollection",   # 画像が無い作品だけ値が入る（作品名から作者・所蔵を答えるカードを作るため）
 ]
 
 [[templates]]
@@ -27,12 +31,28 @@ deck = "作者"
 answer = ["creator"]
 deck_id = 1765930012
 
+# 画像が無い（使える画像が見つからない）作品は、作品名から答える。作者が分かっていれば作者、無ければ所蔵
+[[templates]]
+name = "作品名→作者（画像なし）"
+front = "front_noimage_creator.html"
+deck = "画像なし::作者"
+answer = ["creator"]
+deck_id = 1765930013
+
+[[templates]]
+name = "作品名→所蔵（画像なし）"
+front = "front_noimage_collection.html"
+deck = "画像なし::所蔵"
+answer = ["collection"]
+deck_id = 1765930014
+
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
 [site]
 slug = "artworks"
 order = 5
-lead = "有名な絵300件（絵画・壁画・版画・素描）。ウィキペディアの記事がある言語版の数が多い順に、Wikidata から選んだもの。"
-status = "作品名・作者・年・所蔵先は Wikidata の値そのままで、確かめていません。訳語の揺れや、作品ではないものが混ざっていることがあります。"
+lead = "絵画と彫刻、約1,000件。世界の有名な絵と彫刻（Wikidata で記事のある言語版が多いもの）、日本の作者の作品、国宝の絵画と彫刻の全件。裏面に作者・制作年・時代・様式・技法・所蔵。"
+status = "作品名・作者・年・所蔵・様式・技法は Wikidata の値そのまま、国宝は日本語版ウィキペディアの一覧の値そのままで、確かめていません。時代は、Wikidata に無ければ制作年から機械的に決めています（日本の作品は時代区分、ほかは世紀）。様式は、作品に無ければ作者の流派です。訳語の揺れや、作品ではないものが混ざっていることがあります。空の欄も多く残っています。"
 mode = "slide"
 index = '{{Image}}<span class="ix-name">{{Name}}</span>'
-search = ["Name", "NameEn", "Creator", "CreatorEn", "Type", "Collection", "Location", "Country"]
+group = "Type"
+search = ["Name", "NameEn", "Reading", "Creator", "CreatorEn", "Type", "Period", "Movement", "Collection", "Location", "Country", "Designation"]

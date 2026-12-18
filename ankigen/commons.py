@@ -59,24 +59,35 @@ def _author(meta):
     return ""
 
 
+STANDARD_WIDTHS = [960, 500, 330, 250, 120]   # Commons が用意している標準の幅（大きい順）
+
+
 def file_infos(titles, width):
     """Commons のファイルをまとめて調べる（1回の問い合わせで50件まで）。{ファイル名: file_info と同じ dict}。
 
     無いファイルは結果に入らない。ファイル名は、空白区切り・先頭大文字にそろえたもので引く（normalize）。
     """
-    out = {}
+    out, small = {}, {}
     titles = sorted({normalize(t) for t in titles})
     for i in range(0, len(titles), 50):
         query = urllib.parse.urlencode({
             "action": "query", "format": "json", "formatversion": 2,
             "titles": "|".join(f"File:{t}" for t in titles[i:i + 50]),
-            "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": width,
+            "prop": "imageinfo", "iiprop": "url|extmetadata|mime|size", "iiurlwidth": width,
         })
         for page in json.loads(_get(f"{API}?{query}"))["query"]["pages"]:
             if "imageinfo" not in page:
                 continue
             info = page["imageinfo"][0]
             meta = {k: v.get("value", "") for k, v in info.get("extmetadata", {}).items()}
+            name = normalize(page["title"].split(":", 1)[1])
+            # 元の画像が頼んだ幅より小さいと、元のファイルそのものの URL が返る。元のファイルを続けて取ると
+            # 断られる（HTTP 429）ので、元より小さい標準の幅の縮小版を頼み直す
+            if "/thumb/" not in (info.get("thumburl") or "") and info.get("mime", "").startswith("image/"):
+                fits = [w for w in STANDARD_WIDTHS if w < width and w <= info.get("width", 0)]
+                if fits:
+                    small.setdefault(fits[0], []).append(name)
+                    continue
             out[normalize(page["title"].split(":", 1)[1])] = {
                 "thumb_url": info.get("thumburl") or info["url"],
                 "mime": info.get("mime", ""),
@@ -87,6 +98,9 @@ def file_infos(titles, width):
             }
         if i + 50 < len(titles):
             time.sleep(1.0)
+    for w, names in small.items():
+        time.sleep(1.0)
+        out.update(file_infos(names, w))
     return out
 
 

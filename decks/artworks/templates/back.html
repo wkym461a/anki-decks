@@ -1,17 +1,18 @@
 <div class="slide">
   <div class="s-title a-name">{{Name}}</div>
-  <div class="s-en">{{NameEn}}</div>
-  <div class="s-sub">{{#Type}}<span class="tag">{{Type}}</span>{{/Type}}</div>
-  <div class="s-figs"><div class="s-fig art">{{Image}}</div></div>
+  <div class="s-en">{{#Reading}}{{#NameEn}}<span class="s-native">{{Reading}}</span>{{/NameEn}}{{^NameEn}}{{Reading}}{{/NameEn}}{{/Reading}}{{NameEn}}</div>
+  <div class="s-sub">{{#Type}}<span class="tag">{{Type}}</span>{{/Type}}{{#Designation}}<span class="tag">{{Designation}}</span>{{/Designation}}</div>
+  {{#Image}}<div class="s-figs"><div class="s-fig art">{{Image}}</div></div>{{/Image}}
   <dl class="s-facts">
     {{#Creator}}<div class="s-row a-creator"><dt>作者</dt><dd><span class="s-big">{{Creator}}</span>{{#CreatorEn}}<div class="s-small">{{CreatorEn}}</div>{{/CreatorEn}}</dd></div>{{/Creator}}
-    {{^Creator}}<div class="s-row"><dt>作者</dt><dd>Wikidata に記載なし（作者不詳の作品を含む）</dd></div>{{/Creator}}
+    {{^Creator}}<div class="s-row"><dt>作者</dt><dd>記載なし（作者不詳の作品を含む）</dd></div>{{/Creator}}
     {{#Year}}<div class="s-row"><dt>制作</dt><dd>{{Year}}</dd></div>{{/Year}}
-    {{#Collection}}<div class="s-row"><dt>所蔵</dt><dd>{{Collection}}</dd></div>{{/Collection}}
+    {{#Period}}<div class="s-row"><dt>時代</dt><dd>{{Period}}</dd></div>{{/Period}}
+    {{#Movement}}<div class="s-row"><dt>様式</dt><dd>{{Movement}}</dd></div>{{/Movement}}
+    {{#Technique}}<div class="s-row"><dt>技法</dt><dd>{{Technique}}</dd></div>{{/Technique}}
+    {{#Collection}}<div class="s-row a-collection"><dt>所蔵</dt><dd>{{Collection}}</dd></div>{{/Collection}}
     {{#Location}}<div class="s-row"><dt>場所</dt><dd>{{Location}}{{#Country}}（{{Country}}）{{/Country}}</dd></div>{{/Location}}
     {{^Location}}{{#Country}}<div class="s-row"><dt>国</dt><dd>{{Country}}</dd></div>{{/Country}}{{/Location}}
-    {{#Movement}}<div class="s-row"><dt>様式</dt><dd>{{Movement}}</dd></div>{{/Movement}}
-    <div class="s-row"><dt>有名度</dt><dd>{{Fame}}</dd></div>
   </dl>
   <div class="s-foot">{{#ImageCredit}}画像: {{ImageCredit}}（Wikimedia Commons）　{{/ImageCredit}}{{Source}}</div>
 </div>

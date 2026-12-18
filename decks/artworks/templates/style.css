@@ -7,3 +7,5 @@
   border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
 }
 .ans-creator .s-row.a-creator dt, .ans-creator .s-row.a-creator .s-big { color: var(--ans); font-weight: 700; }
+
+.ans-collection .s-row.a-collection dt, .ans-collection .s-row.a-collection dd { color: var(--ans); font-weight: 700; }
