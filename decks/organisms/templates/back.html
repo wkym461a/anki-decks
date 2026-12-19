@@ -5,9 +5,16 @@
   <div class="s-figs"><div class="s-fig photo">{{Image}}</div></div>
   <dl class="s-facts">
     {{#Note}}<div class="s-row"><dt>特徴</dt><dd>{{Note}}</dd></div>{{/Note}}
+  </dl>
+  <dl class="s-facts taxo">
+    {{#Domain}}<div class="s-row"><dt>ドメイン</dt><dd>{{Domain}}</dd></div>{{/Domain}}
+    {{#Kingdom}}<div class="s-row"><dt>界</dt><dd>{{Kingdom}}</dd></div>{{/Kingdom}}
+    {{#Phylum}}<div class="s-row"><dt>門</dt><dd>{{Phylum}}</dd></div>{{/Phylum}}
     {{#Class}}<div class="s-row"><dt>綱</dt><dd>{{Class}}</dd></div>{{/Class}}
     {{#Order}}<div class="s-row"><dt>目</dt><dd>{{Order}}</dd></div>{{/Order}}
     {{#Family}}<div class="s-row"><dt>科</dt><dd>{{Family}}</dd></div>{{/Family}}
+    {{#Genus}}<div class="s-row"><dt>属</dt><dd>{{Genus}}</dd></div>{{/Genus}}
+    {{#Species}}<div class="s-row"><dt>種</dt><dd>{{Species}}</dd></div>{{/Species}}
   </dl>
   <div class="s-foot">写真: {{ImageCredit}}（Wikimedia Commons）　{{Source}}</div>
 </div>

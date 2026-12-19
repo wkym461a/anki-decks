@@ -1,10 +1,10 @@
-# 動植物デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# 生物デッキの設定（2026-12-19 に「動植物」から名前を変えた。key と ID はそのまま）。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
 # fields と templates は末尾にだけ足す（順番を変えない）。
 key = "organisms"
 deck_id = 1766600001
 model_id = 1766600002
-deck_name = "動植物"
-model_name = "動植物（スライド）"
+deck_name = "生物"
+model_name = "生物（スライド）"
 output = "organisms.apkg"
 back = "back.html"
 fields = [
@@ -17,30 +17,35 @@ fields = [
   "Image", "ImageCredit",
   "Note",       # 特徴
   "Source",
-  "IsAnimal", "IsPlant",
+  "IsAnimal", "IsPlant",   # 2026-12-19 から使わない（いつも空）
+  "Domain", "Kingdom", "Phylum", "Genus",   # ドメイン・界・門・属
+  "Species",    # 種（学名。属や科などをまとめて出す項目では空）
+  "Retired",    # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
 ]
 
+# サブデッキ「動物」（deck_id 1766600011）と「植物」（1766600012）は 2026-12-19 にやめた。deck_id は使い回さない
 [[templates]]
-name = "写真→名前（動物）"
-front = "front_animal.html"
-deck = "動物"
-answer = ["name"]
-deck_id = 1766600011
+name = "（廃止）写真→名前（動物）"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "写真→名前（植物）"
-front = "front_plant.html"
-deck = "植物"
+name = "（廃止）写真→名前（植物）"
+front = "front_retired.html"
+retired = true
+
+[[templates]]
+name = "写真→名前"
+front = "front_photo.html"
 answer = ["name"]
-deck_id = 1766600012
 
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
 [site]
 slug = "organisms"
 order = 12
-lead = "一般教養として知っておきたい動物と植物（きのこ・海藻を含む）。写真を見て名前を答える。裏面に学名・英名・分類（綱・目・科）・保全状況・特徴。"
+lead = "一般教養として知っておきたい生物。動物・植物・菌類のほか、原生生物・細菌・古細菌と、絶滅した生物も入っています。写真を見て名前を答える。裏面にドメイン・界・門・綱・目・科・属・種の分類と、英名・保全状況・特徴。"
 status = "入れる種類は AI が選んだもので、特徴の文も AI の下書きです（未確認）。分類・学名・写真は日本語版ウィキペディアと Wikidata によります。写真がその種かどうかは一覧で目で見ましたが、専門の資料とは照らしていません。"
 mode = "slide"
 group = "Group"
 index = '<span class="ix-name">{{Name}}</span>'
-search = ["Name", "Sci", "En", "Group", "Order", "Family", "Note"]
+search = ["Name", "Sci", "En", "Group", "Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Note"]

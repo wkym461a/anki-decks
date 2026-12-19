@@ -22,10 +22,13 @@ from ankigen import data  # noqa: E402
 
 CACHE = ROOT / "cache" / "organisms"
 USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"   # 個人を特定する情報は入れない
-COLUMNS = ["id", "kingdom", "group", "name", "article", "class", "order", "family", "sci", "en", "status",
+COLUMNS = ["id", "kingdom", "group", "name", "article", "t_domain", "t_kingdom", "t_phylum", "class", "order", "family",
+           "genus", "rank", "sci", "en", "status",
            "image", "wikidata", "note", "image_fix", "skip", "memo"]
 COMMENT = ["動植物の表。sync.py が作る。機械的に取れる欄は毎回書き直される。",
            "id=name から作った番号（変えない）。article=日本語版ウィキペディアの記事。class/order/family=綱・目・科。",
+           "t_domain/t_kingdom/t_phylum=ドメイン・界・門、genus=属、rank=その項目自体の階級（種、属、科 など。Wikidata）。",
+           "分類は記事の「生物分類表」を先に使い、無い階級は Wikidata の親の分類（P171）をたどって埋める。",
            "sci=学名、en=英名、status=IUCN レッドリストの区分、image=Commons のファイル名、note=特徴（species.tsv から）。",
            "手で直してよい欄: image_fix（代わりに使う Commons のファイル名。- で画像なし）、skip、memo。"]
 
@@ -99,6 +102,54 @@ def entities(qids):
         save("wikidata.json", known)
         print(f"Wikidata {min(i + 50, len(need))}/{len(need)}", flush=True)
     return known
+
+
+RANKS = {"Q146481": "domain", "Q3491997": "domain", "Q36732": "kingdom", "Q38348": "phylum", "Q334460": "phylum",
+         "Q37517": "class", "Q36602": "order", "Q35409": "family", "Q34740": "genus", "Q7432": "species",
+         "Q68947": "subspecies", "Q767728": "variety"}
+RANK_JA = {"domain": "ドメイン", "kingdom": "界", "phylum": "門", "class": "綱", "order": "目", "family": "科",
+           "genus": "属", "species": "種", "subspecies": "亜種", "variety": "変種"}
+
+
+def taxa(qids):
+    """Wikidata の番号 → {"parent", "rank", "ja", "la"}。親（P171）を根までたどって取る。"""
+    known = load("taxa.json")
+    todo = [q for q in dict.fromkeys(qids) if q and q not in known]
+    rounds = 0
+    while todo and rounds < 80:
+        rounds += 1
+        for i in range(0, len(todo), 50):
+            d = get("https://www.wikidata.org/w/api.php", action="wbgetentities", ids="|".join(todo[i:i + 50]),
+                    props="claims|labels", languages="ja")
+            for q, e in d.get("entities", {}).items():
+                def ids(p):
+                    out = []
+                    for c in sorted(e.get("claims", {}).get(p, []), key=lambda c: c.get("rank") != "preferred"):
+                        v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+                        if c.get("rank") != "deprecated" and isinstance(v, dict) and "id" in v:
+                            out.append(v["id"])
+                    return out
+                names = [c["mainsnak"]["datavalue"]["value"] for c in e.get("claims", {}).get("P225", [])
+                         if c.get("mainsnak", {}).get("datavalue")]
+                known[q] = {"parent": (ids("P171") or [""])[0], "rank": RANKS.get((ids("P105") or [""])[0], ""),
+                            "ja": e.get("labels", {}).get("ja", {}).get("value", ""), "la": names[0] if names else ""}
+        save("taxa.json", known)
+        todo = [p for p in dict.fromkeys(known[q]["parent"] for q in todo if q in known) if p and p not in known]
+        print(f"分類をたどる {rounds} 段め。残り {len(todo)}", flush=True)
+    return known
+
+
+def lineage(q, known):
+    out, seen = {}, set()
+    own = known.get(q, {}).get("rank", "")
+    cur = q
+    while cur and cur in known and cur not in seen:
+        seen.add(cur)
+        t = known[cur]
+        if t["rank"] and t["rank"] not in out:
+            out[t["rank"]] = t["ja"] if re.search(r"[ぁ-んァ-ヶ一-龥]", t["ja"]) else t["la"] or t["ja"]
+        cur = t["parent"]
+    return out, own
 
 
 def box(text):
@@ -179,6 +230,7 @@ def main():
     old = {r["id"]: r for r in data.read_tsv(DECK_DIR / "organisms.tsv")} if (DECK_DIR / "organisms.tsv").exists() else {}
     got = pages([r["title"] or r["name"] for r in rows])
     wd = entities([p["qid"] for p in got.values()])
+    tx = taxa([p["qid"] for p in got.values()])
     out, seen = [], set()
     for r in rows:
         assert r["name"] not in seen, r["name"]
@@ -186,10 +238,18 @@ def main():
         p = got[r["title"] or r["name"]]
         b = box(p["text"])
         w = wd.get(p["qid"], {})
+        line, own = lineage(p["qid"], tx)
+        top = {"細菌": "細菌", "古細菌": "古細菌"}.get(r["kingdom"], "真核生物")
         row = {
             "id": "OG-" + hashlib.sha1(r["name"].encode()).hexdigest()[:8],
             "kingdom": r["kingdom"], "group": r["group"], "name": r["name"], "article": p["title"],
-            "class": taxon(b.get("綱", "")), "order": taxon(b.get("目", "")), "family": taxon(b.get("科", "")),
+            "t_domain": taxon(b.get("ドメイン", "")) or line.get("domain", "") or top,
+            "t_kingdom": taxon(b.get("界", "")) or line.get("kingdom", ""),
+            "t_phylum": taxon(b.get("門", "")) or line.get("phylum", ""),
+            "class": taxon(b.get("綱", "")) or line.get("class", ""),
+            "order": taxon(b.get("目", "")) or line.get("order", ""),
+            "family": taxon(b.get("科", "")) or line.get("family", ""),
+            "genus": taxon(b.get("属", "")) or line.get("genus", ""), "rank": RANK_JA.get(own, ""),
             "sci": sci_name(b.get("学名", "")) or w.get("sci", ""), "en": plain(b.get("英名", "")),
             "status": plain(b.get("status", "")).upper()[:2],
             "image": image_name(b.get("画像", "")) or w.get("image", ""), "wikidata": p["qid"], "note": r["note"],

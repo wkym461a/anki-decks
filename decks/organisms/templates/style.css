@@ -1,5 +1,8 @@
-/* 動植物デッキだけの見た目。共通の見た目は ankigen/slide.css */
+/* 生物デッキだけの見た目。共通の見た目は ankigen/slide.css */
 .q-photo { margin: 14px auto 4px; text-align: center; }
 .q-photo img { max-width: 100%; max-height: 52vh; border-radius: 8px; }
 .s-fig.photo img { max-width: 100%; max-height: 300px; border-radius: 8px; }
 .s-en i { font-style: italic; }
+/* 分類（ドメイン→種）は行を詰めて、ひとまとまりに見せる */
+.taxo .s-row { padding-top: 3px; padding-bottom: 3px; }
+.taxo .s-row dd i { font-style: italic; }
