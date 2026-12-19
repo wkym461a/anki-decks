@@ -1,0 +1,28 @@
+{
+ "slug": "organisms",
+ "order": 12,
+ "lead": "一般教養として知っておきたい動物と植物（きのこ・海藻を含む）。写真を見て名前を答える。裏面に学名・英名・分類（綱・目・科）・保全状況・特徴。",
+ "status": "入れる種類は AI が選んだもので、特徴の文も AI の下書きです（未確認）。分類・学名・写真は日本語版ウィキペディアと Wikidata によります。写真がその種かどうかは一覧で目で見ましたが、専門の資料とは照らしていません。",
+ "mode": "slide",
+ "group": "Group",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Sci",
+  "En",
+  "Group",
+  "Order",
+  "Family",
+  "Note"
+ ],
+ "name": "動植物",
+ "notes": 596,
+ "cards": 596,
+ "ways": [
+  "写真→名前（動物）",
+  "写真→名前（植物）"
+ ],
+ "output": "organisms.apkg",
+ "size": "45 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">動植物</th><td class=\"tr-c tr-sum\">計 596</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">動物</th><td class=\"tr-c tr-n\">383</td></tr><tr><th scope=\"row\" class=\"tr-d1\">植物</th><td class=\"tr-c tr-n\">213</td></tr></tbody></table></div>"
+}

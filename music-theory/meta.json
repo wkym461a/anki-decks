@@ -1,0 +1,28 @@
+{
+ "slug": "music-theory",
+ "order": 9,
+ "lead": "五線譜を見て答える、音楽理論の丸暗記。和音（重ねた音符→和音名。転回形は C/E のように答える）、主音（調号→長調・短調の主音）、音階（ドから並べた音→音階名）、コード進行（ハ長調で書いた和音の並びと度数→進行名）。",
+ "status": "和音・音階・コード進行の選び方と名前は AI の下書きで、楽典の本とは照らし合わせていません。音階やコード進行の通称は、本や人によって指す形が違うことがあります。",
+ "mode": "slide",
+ "group": "Kind",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Sub",
+  "Notes",
+  "Kind"
+ ],
+ "name": "音楽理論",
+ "notes": 415,
+ "cards": 415,
+ "ways": [
+  "和音（五線譜→和音名）",
+  "主音（調号→主音）",
+  "音階（音の並び→音階名）",
+  "コード進行（和音の並び→進行名）",
+  "和音の転回形（五線譜→和音名）"
+ ],
+ "output": "music-theory.apkg",
+ "size": "5 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">音楽理論</th><td class=\"tr-c tr-sum\">計 415</td></tr><tr><td class=\"tr-pad\" rowspan=\"4\"></td><th scope=\"row\" class=\"tr-d1\">和音</th><td class=\"tr-c tr-n\">340</td></tr><tr><th scope=\"row\" class=\"tr-d1\">主音</th><td class=\"tr-c tr-n\">30</td></tr><tr><th scope=\"row\" class=\"tr-d1\">音階</th><td class=\"tr-c tr-n\">27</td></tr><tr><th scope=\"row\" class=\"tr-d1\">コード進行</th><td class=\"tr-c tr-n\">18</td></tr></tbody></table></div>"
+}

@@ -1,0 +1,26 @@
+{
+ "slug": "sp500",
+ "order": 11,
+ "lead": "アメリカの株価指数 S&P 500 に入ったことのある会社（いまの構成銘柄と、入れ替えの履歴に出てくる会社）。企業名から GICS の分野を答えるカードと、ロゴから企業名を答えるカード。裏面にティッカー・概要・設立・解散・指数に入っていた期間。",
+ "status": "一覧と入れ替えの日付は英語版ウィキペディア、設立日・解散日・ロゴは Wikidata によります（未確認）。2000年ごろより前の入れ替えは抜けが多く、採用の日付が分からない会社は「?」です。概要の多くと、指数から外れた会社の分野は AI が書いたものです。上場期間は、出どころが無いので入っていません。",
+ "mode": "slide",
+ "group": "Sector",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameSub",
+  "Code",
+  "Sector",
+  "Summary"
+ ],
+ "name": "S&P500",
+ "notes": 863,
+ "cards": 1561,
+ "ways": [
+  "企業名→分野",
+  "ロゴ→企業名"
+ ],
+ "output": "sp500.apkg",
+ "size": "7 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">S&amp;P500</th><td class=\"tr-c tr-sum\">計 1561</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">分野</th><td class=\"tr-c tr-n\">863</td></tr><tr><th scope=\"row\" class=\"tr-d1\">ロゴ</th><td class=\"tr-c tr-n\">698</td></tr></tbody></table></div>"
+}

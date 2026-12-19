@@ -1,0 +1,28 @@
+{
+ "section": "物質",
+ "slug": "hazmat-c4",
+ "name": "消防法危険物（第4類）",
+ "order": 8,
+ "lead": "消防法の危険物のうち、第4類（引火性液体）。52物質（物質名から品名と指定数量）と、7つの品名（分類基準と名称）。Anki では「消防法危険物::第4類」に入ります。法令と物理化学は別の .apkg です。",
+ "status": "物質の選び方・品名・数値（引火点など）は AI の下書きで、試験のテキストとは照らし合わせていません。数値は資料によって少し違います。蒸気比重は、混合物でない物質は分子量÷29 で計算した値、混合物は未確認の値です。動植物油類のヨウ素価も AI の下書きで、資料によって幅があります。画像は51物質にあります（混合物でない31物質は自作の構造式の図、15物質は Wikimedia Commons の写真、テレピン油・クレオソート油・ギヤー油・タービン油・ツバキ油の5物質は AI で生成した画像）。第4類は性質で決まる区分なので、当てはまる物質をすべて載せているわけではありません。 品名の分類基準と指定数量は、消防法の別表第一と危険物の規制に関する政令の別表第三と照らして確かめました。",
+ "mode": "slide",
+ "group": "Hinmei",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Alias",
+  "Formula",
+  "Hinmei"
+ ],
+ "notes": 59,
+ "cards": 118,
+ "ways": [
+  "第4類 物質名→品名",
+  "第4類 物質名→指定数量",
+  "第4類の品名 分類基準→名称",
+  "第4類の品名 名称→分類基準"
+ ],
+ "output": "hazmat-c4.apkg",
+ "size": "3 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"4\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"4\" class=\"tr-d0\">消防法危険物</th><td class=\"tr-c tr-sum\">計 118</td></tr><tr><td class=\"tr-pad\" rowspan=\"7\"></td><th scope=\"row\" colspan=\"3\" class=\"tr-d1\">第4類</th><td class=\"tr-c tr-sum\">計 118</td></tr><tr><td class=\"tr-pad\" rowspan=\"6\"></td><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">物質</th><td class=\"tr-c tr-sum\">計 104</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">品名</th><td class=\"tr-c tr-n\">52</td></tr><tr><th scope=\"row\" class=\"tr-d3\">指定数量</th><td class=\"tr-c tr-n\">52</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">品名</th><td class=\"tr-c tr-sum\">計 14</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">7</td></tr><tr><th scope=\"row\" class=\"tr-d3\">分類基準</th><td class=\"tr-c tr-n\">7</td></tr></tbody></table></div>"
+}

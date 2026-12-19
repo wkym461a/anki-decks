@@ -1,0 +1,34 @@
+{
+ "slug": "artworks",
+ "order": 5,
+ "lead": "美術検定に向けて、時代・流派ごとに定番の作家と代表作を選んだ絵画と彫刻、985件。西洋は先史・古代から現代、日本は飛鳥から現代、東洋。裏面に作者・制作年・時代・流派・技法・所蔵。",
+ "status": "作品の選定と、時代・流派の分類は AI が行ったもので、美術検定の公式テキストとは照らし合わせていません（一覧は decks/artworks/canon.txt）。作者・年・所蔵・技法は Wikidata の値そのまま、国宝は日本語版ウィキペディアの一覧の値そのままで、確かめていません。Wikidata に見つからなかった作品と、自由に使える画像が無い作品（著作権が残る近現代の作品など）は、画像なしで作品名から作者を答えるカードになります。",
+ "mode": "slide",
+ "index": "{{Image}}<span class=\"ix-name\">{{Name}}</span>",
+ "group": "Movement",
+ "search": [
+  "Name",
+  "NameEn",
+  "Reading",
+  "Creator",
+  "CreatorEn",
+  "Type",
+  "Period",
+  "Movement",
+  "Collection",
+  "Location",
+  "Country",
+  "Designation"
+ ],
+ "name": "美術作品",
+ "notes": 985,
+ "cards": 1727,
+ "ways": [
+  "画像→作品名",
+  "画像→作者",
+  "作品名→作者（画像なし）"
+ ],
+ "output": "artworks.apkg",
+ "size": "247 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">美術作品</th><td class=\"tr-c tr-sum\">計 1727</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">作品名</th><td class=\"tr-c tr-n\">864</td></tr><tr><th scope=\"row\" class=\"tr-d1\">作者</th><td class=\"tr-c tr-n\">863</td></tr></tbody></table></div>"
+}

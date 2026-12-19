@@ -1,0 +1,29 @@
+{
+ "slug": "world-heritage",
+ "order": 1,
+ "lead": "世界遺産327件（日本の27件と、世界遺産検定2級の範囲の世界の300件）。カードは、登録名から所在国（日本の遺産は都道府県）を答える「所在地」。下は登録年ごとの一覧と、写真・地図・登録基準・経緯・要点を1件1枚にまとめたスライド。",
+ "status": "経緯・要点・構成資産は AI が書いた下書きで、公式テキストと照らし合わせていません。世界の300件は出どころを調べずに書いています。",
+ "mode": "slide",
+ "index": "{{Photo}}<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "Country",
+  "Prefecture",
+  "Category",
+  "Traits",
+  "Year"
+ ],
+ "group": "YearHead",
+ "group_sort": true,
+ "name": "世界遺産",
+ "notes": 327,
+ "cards": 654,
+ "ways": [
+  "所在地",
+  "登録基準"
+ ],
+ "output": "world-heritage.apkg",
+ "size": "150 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">世界遺産</th><td class=\"tr-c tr-sum\">計 654</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">所在地</th><td class=\"tr-c tr-n\">327</td></tr><tr><th scope=\"row\" class=\"tr-d1\">登録基準</th><td class=\"tr-c tr-n\">327</td></tr></tbody></table></div>"
+}

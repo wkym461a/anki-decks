@@ -1,0 +1,34 @@
+{
+ "slug": "hazmat-chem",
+ "order": 7,
+ "name": "消防法危険物（物理化学）",
+ "lead": "危険物の物理化学のうち、燃焼と消火。燃焼の三要素、燃焼の種類（定常燃焼・非定常燃焼、蒸発燃焼・表面燃焼など）、消火の要素（除去・窒息・冷却・抑制）、火災区分（A・B・C）、消火器の区分ごとの適応する火災と消火効果。Anki では「消防法危険物::物理化学」に入ります。",
+ "status": "内容は AI の下書きで、試験のテキストとは照らし合わせていません。消火器の適応する火災と消火効果は、資料によって書き方が少し違います。",
+ "mode": "slide",
+ "group": "Group",
+ "index": "<span class=\"ix-name\">{{Name}}{{#State}}（{{State}}）{{/State}}</span>",
+ "search": [
+  "Name",
+  "Define",
+  "Examples"
+ ],
+ "notes": 41,
+ "cards": 70,
+ "ways": [
+  "三要素 説明→名称",
+  "三要素 名称→説明",
+  "燃焼の種類 説明→名称",
+  "燃焼の種類 名称→説明",
+  "燃焼の種類 物質例→名称",
+  "消火の要素 説明→名称",
+  "消火の要素 名称→説明",
+  "消火の要素 名称→取り除く要素",
+  "火災区分 説明→名称",
+  "火災区分 名称→説明",
+  "消火器区分 区分→適応する火災",
+  "消火器区分 区分→消火効果"
+ ],
+ "output": "hazmat-chem.apkg",
+ "size": "0 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"5\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"5\" class=\"tr-d0\">消防法危険物</th><td class=\"tr-c tr-sum\">計 70</td></tr><tr><td class=\"tr-pad\" rowspan=\"20\"></td><th scope=\"row\" colspan=\"4\" class=\"tr-d1\">物理化学</th><td class=\"tr-c tr-sum\">計 70</td></tr><tr><td class=\"tr-pad\" rowspan=\"19\"></td><th scope=\"row\" colspan=\"3\" class=\"tr-d2\">燃焼</th><td class=\"tr-c tr-sum\">計 35</td></tr><tr><td class=\"tr-pad\" rowspan=\"7\"></td><th scope=\"row\" colspan=\"2\" class=\"tr-d3\">三要素</th><td class=\"tr-c tr-sum\">計 6</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">3</td></tr><tr><th scope=\"row\" class=\"tr-d3\">説明</th><td class=\"tr-c tr-n\">3</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d3\">種類</th><td class=\"tr-c tr-sum\">計 29</td></tr><tr><td class=\"tr-pad\" rowspan=\"3\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">7</td></tr><tr><th scope=\"row\" class=\"tr-d3\">説明</th><td class=\"tr-c tr-n\">7</td></tr><tr><th scope=\"row\" class=\"tr-d3\">物質</th><td class=\"tr-c tr-n\">15</td></tr><tr><th scope=\"row\" colspan=\"3\" class=\"tr-d2\">消火</th><td class=\"tr-c tr-sum\">計 35</td></tr><tr><td class=\"tr-pad\" rowspan=\"10\"></td><th scope=\"row\" colspan=\"2\" class=\"tr-d3\">要素</th><td class=\"tr-c tr-sum\">計 11</td></tr><tr><td class=\"tr-pad\" rowspan=\"3\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">4</td></tr><tr><th scope=\"row\" class=\"tr-d3\">説明</th><td class=\"tr-c tr-n\">4</td></tr><tr><th scope=\"row\" class=\"tr-d3\">除去対象</th><td class=\"tr-c tr-n\">3</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d3\">火災区分</th><td class=\"tr-c tr-sum\">計 6</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">3</td></tr><tr><th scope=\"row\" class=\"tr-d3\">説明</th><td class=\"tr-c tr-n\">3</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d3\">消火器区分</th><td class=\"tr-c tr-sum\">計 18</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">適応する火災</th><td class=\"tr-c tr-n\">9</td></tr><tr><th scope=\"row\" class=\"tr-d3\">消火効果</th><td class=\"tr-c tr-n\">9</td></tr></tbody></table></div>"
+}

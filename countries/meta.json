@@ -1,0 +1,26 @@
+{
+ "slug": "countries",
+ "order": 3,
+ "lead": "199の国と地域。国旗・地図・首都・人口・公用語・通貨と、覚えておきたい特徴。",
+ "status": "国名の表記の基準は未決定です（今は CLDR の表記）。特徴の箇条書きは AI の下書きで、確かめていません。",
+ "mode": "slide",
+ "group": "Region",
+ "index": "{{Flag}}<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "Capital",
+  "Region"
+ ],
+ "name": "世界の国",
+ "notes": 199,
+ "cards": 597,
+ "ways": [
+  "国旗→国名",
+  "国名→首都",
+  "地図→国名"
+ ],
+ "output": "countries.apkg",
+ "size": "85 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">世界の国</th><td class=\"tr-c tr-sum\">計 597</td></tr><tr><td class=\"tr-pad\" rowspan=\"3\"></td><th scope=\"row\" class=\"tr-d1\">国旗</th><td class=\"tr-c tr-n\">199</td></tr><tr><th scope=\"row\" class=\"tr-d1\">首都</th><td class=\"tr-c tr-n\">199</td></tr><tr><th scope=\"row\" class=\"tr-d1\">地図</th><td class=\"tr-c tr-n\">199</td></tr></tbody></table></div>"
+}
