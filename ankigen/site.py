@@ -282,11 +282,7 @@ def write_index():
     repo, tag = repo_url(), release_tag()
     cards = "".join(f"""<article class="tp-deck">
   <h2><a href="{m["slug"]}/">{html.escape(m["name"])}</a></h2>
-  <p>{html.escape(m.get("lead", ""))}</p>
-  <p class="tp-ways">{"".join(f"<span>{html.escape(w)}</span>" for w in m["ways"])}</p>
   <p class="tp-n">{m["notes"]} ノート・{m["cards"]} カード</p>
-  {m.get("tree", "")}
-  {f'<p class="st-status">{html.escape(m["status"])}</p>' if m.get("status") else ""}
   <p class="tp-act"><a class="st-btn" href="{m["slug"]}/">中身を見る</a>
   <a class="st-btn sub" href="{apkg_url(m["output"])}">.apkg（{m["size"]}）</a></p>
 </article>""" for m in metas)
