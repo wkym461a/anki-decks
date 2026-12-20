@@ -2,7 +2,9 @@
 # group=見出し（地域や分類。空でもよい）/ place=所在地 / desc=概要（短く）
 # quiz=「構成資産→登録名」のカードにするか。空なら作る、0 なら作らない（名前が答えそのもの、公式の構成資産ではない内訳、細かすぎるもの）
 # 「構成資産→登録名」のカードは site_id と name で見分ける。name を書き換えると別のカードになり、学習の記録が切れる。
-# ユネスコの公開データの構成資産一覧を骨組みに、日本語の名称と概要を公式サイトなどで調べた下書き。
+# 日本の遺産: ユネスコの公開データの構成資産一覧を骨組みに、日本語の名称と概要を公式サイトなどで調べた下書き。
+# 世界の遺産（2026-12-20 に足した）: ユネスコの公開データで構成資産が2つ以上ある遺産の全件。name は AI が訳した日本語（未確認。音写を含む）、
+# desc はユネスコのデータにある元の名前、group は複数の国にまたがる遺産の国名。構成資産が1つの遺産には行を作らない
 site_id	group	name	place	desc	quiz
 660		法隆寺	奈良県斑鳩町	西院（金堂・五重塔・中門・回廊）と東院（夢殿など）、子院群	0
 660		法起寺	奈良県斑鳩町岡本	706年完成の三重塔のみ創建時から残る。現存最古の三重塔	
@@ -317,3 +319,1457 @@ site_id	group	name	place	desc	quiz
 1757	墳墓	中尾山古墳	明日香村	火葬による単独埋葬の八角墳。文武天皇陵の可能性	
 1757	墳墓	キトラ古墳	明日香村	壁画古墳。四神、十二支、東アジア現存最古の天文図	
 1757	墳墓	高松塚古墳	明日香村	壁画古墳。男女の群像、四神、星宿図。壁画は国宝	
+31		ビルケナウ	ブジェジンカ	Birkenau	0
+31		アウシュヴィッツ	オシフィエンチム	Auschwitz	0
+1708		（ユネスコのデータに名称なし）			0
+1708		（ユネスコのデータに名称なし）			0
+1708		タレントゥム（ターラント）	プーリア州ターラント	Tarentum	0
+1708		ブルンディシウム（ブリンディジ）	プーリア州ブリンディジ	Brundisium	0
+1708		古代カプア	カンパニア州サンタ・マリア・カプア・ヴェーテレ	Ancient Capua	0
+1708		フンディのアッピア街道	ラツィオ州フォンディ	The Via Appia in Fundi	0
+1708		イトリ峠のアッピア街道	ラツィオ州イトリ	The Via Appia at the Itri Pass	0
+1708		アルバーノ丘陵を越えるアッピア街道	ラツィオ州	The Via Appia across Alban Hills	0
+1708		ベネウェントゥムとトラヤヌスの凱旋門	カンパニア州ベネヴェント	Beneventum and the Arch of Trajan	0
+1708		ミントゥルナエとガリリャーノ川の渡河地	ラツィオ州ミントゥルノ	Minturnae and the Garigliano crossing	0
+1708		83マイル地点からフォルミアエまでのアッピア街道	ラツィオ州フォルミア	The Via Appia from 83rd mile to Formiae	0
+1708		メソコルムからスカムヌムまでのアッピア街道	プーリア州	The Via Appia from Mesochorum to Scamnum	0
+1708		アエカエからヘルドニアまでのトラヤナ街道	プーリア州	The Appia Traiana from Aecae to Herdonia	0
+1708		ブラダーノ川上流域のアッピア街道	バジリカータ州	The Via Appia in the upper Bradano Valley	0
+1708		タッラキナとラウトゥラエ峠越え	ラツィオ州テッラチーナ	Tarracina and the crossing of the Lautulae Pass	0
+1708		シヌエッサからパグス・サルクラヌスまでのアッピア街道	カンパニア州	The Via Appia from Sinuessa to the Pagus Sarclanus	0
+1708		ベネウェントゥムからアエクウム・トゥティクムまでのトラヤナ街道	カンパニア州	The Appia Traiana from Beneventum to Aequum Tuticum	0
+1708		カヌシウムとオファント川沿いのトラヤナ街道	プーリア州カノーザ・ディ・プーリア	The Appia Traiana at Canusium and the Ofanto course	0
+1708		ローマのアッピア街道（1～13マイル）	ローマ	The Via Appia in Rome, from the 1st to the 13th mile	0
+1708		ベネウェントゥムからアエクラヌムまでのアッピア街道	カンパニア州	The Via Appia on the route from Beneventum to Aeclanum	0
+1708		アドリア海沿岸のトラヤナ街道（エグナティア経由）	プーリア州	The Appia Traiana along the Adriatic coast, through Egnatia	0
+1692		ボローニャの石膏地帯	エミリア＝ロマーニャ州	Gessi Bolognesi	0
+1692		オンフェルノの石膏地帯	エミリア＝ロマーニャ州	Gessi di Onferno	0
+1692		セッキア渓谷上流部	エミリア＝ロマーニャ州	Alta Valle secchia	0
+1692		サン・レオの蒸発岩	エミリア＝ロマーニャ州	Evaporiti di San Leo	0
+1692		ゾーラ・プレドーザの石膏地帯	エミリア＝ロマーニャ州	Gessi di Zola predosa	0
+1692		レッジョの低丘陵地帯	エミリア＝ロマーニャ州	Bassa collina reggiana	0
+1692		ヴェーナ・デル・ジェッソ・ロマニョーラ（カジーノ山）	エミリア＝ロマーニャ州	Vena del Gesso Romagnola - M.te Casino	0
+1692		ヴェーナ・デル・ジェッソ・ロマニョーラ（ペンツォラ山）	エミリア＝ロマーニャ州	Vena del Gesso Romagnola - M.te Penzola	0
+1692		ヴェーナ・デル・ジェッソ・ロマニョーラ（マウロ山）	エミリア＝ロマーニャ州	Vena del Gesso Romagnola – M.te Mauro	0
+1313	スロベニア	カムシュト揚水機・ラケ水路・コビラ堰	イドリヤ	Idrija – Kamšt water pump with the Rake water channel and Kobila dam	0
+1313	スロベニア	ベルツァ川のベルツァ堰（ブルスの堰）	イドリスカ・ベラ	Idrijska Bela – Belca Water Barrier on the Belca creek (or Brus`s Water Barrier)	0
+1313	スロベニア	イドリヤ旧市街	イドリヤ	Idrija – Old Town	0
+1313	スロベニア	イドリヤの製錬所	イドリヤ	Idrija – Smelting Plant	0
+1313	スロベニア	イドリイツァ堰	ヴォイスコ	Vojsko – Idrijca Water Barrier	0
+1313	スロベニア	カノミリャ堰（オウチャク堰）	ゴレニャ・カノミリャ	Gorenja Kanomilja – Kanomilja or Ovcjak Water Barrier	0
+1313	スロベニア	ベルツァ川のプトリフの堰	イドリスカ・ベラ	Idrijska Bela – Putrih’s Water Barrier on the Belca creek	0
+1313	スペイン	闘牛場	アルマデン	Bullring	0
+1313	スペイン	アルマデン旧市街	アルマデン	Almadén- Old Town	0
+1313	スペイン	王立強制労働監獄	アルマデン	Royal Forced Labour Gaol	0
+1313	スペイン	カスティーリョ鉱山の建物群	アルマデン	Mina del Castillo Buildings	0
+1313	スペイン	サン・ラファエル王立鉱夫病院	アルマデン	San Rafael Royal Hospital for Miners	0
+668		アンコール	シェムリアップ州	Angkor	0
+668		ロリュオス	シェムリアップ州	Roluos	0
+668		バンテアイ・スレイ	シェムリアップ州	Banteay Srei	0
+320		グエル公園	バルセロナ	Park Güell	0
+320		カサ・ビセンス	バルセロナ	Casa Vicens	0
+320		カサ・バトリョ	バルセロナ	Casa Batlló	0
+320		グエル邸	バルセロナ	Palacio Güell	0
+320		カサ・ミラ（ラ・ペドレラ）	バルセロナ	Casa Milà "La Pedrera"	0
+320		コロニア・グエル教会の地下聖堂	サンタ・クローマ・ダ・サルバリョ	Crypt at the Colònia Güell	0
+320		サグラダ・ファミリアの生誕のファサードと地下聖堂	バルセロナ	Nativity Façade and Crypt of the Basílica de la Sagrada Família	0
+1114		王陵区	河南省安陽市	Royal Tombs Area	0
+1114		宮殿宗廟区	河南省安陽市	Palace and Royal Ancestral Shrines Area	0
+944		カールカー＝シムラー鉄道	ハリヤーナー州・ヒマーチャル・プラデーシュ州	Kalka Shimla Railway	0
+944		ニルギリ山岳鉄道	タミル・ナードゥ州	Nilgiri Mountain Railway	0
+944		ダージリン・ヒマラヤ鉄道	西ベンガル州	Darjeeling Himalayan Railway	0
+32		ボフニャ岩塩坑	ボフニャ	Salt Mine in Bochnia	0
+32		ヴィエリチカ岩塩坑	ヴィエリチカ	Salt Mine in Wieliczka	0
+32		ヴィエリチカの製塩所城	ヴィエリチカ	Saltworks Castle in Wieliczka	0
+85		ルフィニャック洞窟（クロ・ド・グランヴィル）	ルフィニャック＝サン＝セルナン＝ド＝レイヤック	Cro de Granville (cro de Rouffignac) (Rouffignac-Saint-Cernin-de-Reilhac)	0
+85		ラスコー洞窟	モンティニャック	Lascaux (Montignac)	0
+85		ラ・マドレーヌ岩陰	テュルサック	La Madeleine (Tursac)	0
+85		カップ・ブラン岩陰	マルケー	Le Cap Blanc (Marquay)	0
+85		サン＝シルの岩	サン＝シル	Roc de Saint-Cirq (Saint-Cirq)	0
+85		グラン・ロック洞窟	レ・ゼジー＝ド＝タヤック＝シルイユ	Le Grand Roc (Les Eyzies-de-Tayac-Sireuil)	0
+85		ル・ムスティエ岩陰	サン＝レオン＝シュル＝ヴェゼール	Le Moustier (Saint-Léon-sur-Vézère)	0
+85		ラ・ムート洞窟	レ・ゼジー＝ド＝タヤック＝シルイユ	La Mouthe (Les Eyzies-de-Tayac-Sireuil)	0
+85		ラ・ミコック遺跡	レ・ゼジー＝ド＝タヤック＝シルイユ	La Micoque (Les Eyzies-de-Tayac-Sireuil)	0
+85		ロージュリー・バス岩陰	レ・ゼジー＝ド＝タヤック＝シルイユ	Laugerie basse (Les Eyzies-de-Tayac-Sireuil)	0
+85		ポワソン岩陰	レ・ゼジー＝ド＝タヤック＝シルイユ	Abri du Poisson (Les Eyzies-de-Tayac-Sireuil)	0
+85		フォン・ド・ゴーム洞窟	レ・ゼジー＝ド＝タヤック＝シルイユ	Font de Gaume (Les Eyzies-de-Tayac-Sireuil)	0
+85		ロージュリー・オート岩陰	レ・ゼジー＝ド＝タヤック＝シルイユ	Laugerie haute (Les Eyzies-de-Tayac-Sireuil)	0
+85		レ・コンバレル洞窟	レ・ゼジー＝ド＝タヤック＝シルイユ	Les Combarelles (Les Eyzies-de-Tayac-Sireuil)	0
+85		クロマニョン岩陰	レ・ゼジー＝ド＝タヤック＝シルイユ	Abri de Cro-Magnon (Les Eyzies-de-Tayac-Sireuil)	0
+1011		ズヴァルトノツの考古遺跡	アルマヴィル地方	Archaeological site of Zvartnots with ruins of the Temple, the Royal Palace, and other constructions	0
+1011		修道士の墓地	ヴァガルシャパト	Cemetery of Congregation	0
+1011		聖ガヤネ教会と周辺の建物	ヴァガルシャパト	Church Saint Gayaneh and surrounding buildings	0
+1011		聖フリプシメ教会と聖ショガカト教会（その1）	ヴァガルシャパト	Saint Hripsimeh Church and St. Shoghakat Church - part I	0
+1011		聖フリプシメ教会と聖ショガカト教会（その2）	ヴァガルシャパト	Saint Hripsimeh Church and St. Shoghakat Church - part II	0
+1011		エチミアジン大聖堂と周辺の建造物	ヴァガルシャパト	Mother Cathedral of Echmiatsin and surrounding constructions	0
+554		サン・イグナシオ潟	バハ・カリフォルニア・スル州	Laguna San Ignacio	0
+554		オホ・デ・リエブレ潟	バハ・カリフォルニア・スル州	Laguna Ojo de Liebre	0
+368		テビオット州有林	クイーンズランド州	Teviot State Forest	0
+368		イルカ自然保護区	ニューサウスウェールズ州	Iluka Nature Reserve	0
+368		ギルバート州有林	クイーンズランド州	Gilbert State Forest	0
+368		アマルー植物保護区	ニューサウスウェールズ州	Amaroo Flora Reserve	0
+368		ドリゴ国立公園	ニューサウスウェールズ州	Dorrigo National Park	0
+368		エミュー・ベール州有林	クイーンズランド州	Emu Vale State Forest	0
+368		ガンブバル州有林	クイーンズランド州	Gambubal State Forest	0
+368		ナイトキャップ国立公園	ニューサウスウェールズ州	Nightcap National Park	0
+368		ウォッシュプール国立公園	ニューサウスウェールズ州	Washpool National Park	0
+368		グーンバラ州有林	クイーンズランド州	Goomburra State Forest	0
+368		キラーニー州有林	クイーンズランド州	Killarney State Forest	0
+368		ヌミンバ自然保護区	ニューサウスウェールズ州	Numinbah Nature Reserve	0
+368		ラミントン国立公園	クイーンズランド州	Lamington National Park	0
+368		ハイランド山自然保護区	ニューサウスウェールズ州	Mt Hyland Nature Reserve	0
+368		ウェリキンベ国立公園	ニューサウスウェールズ州	Werrikimbe National Park	0
+368		メイン・レンジ国立公園	クイーンズランド州	Main Range National Park	0
+368		スパイサーズ・ギャップ州有林	クイーンズランド州	Spicers Gap State Forest	0
+368		リンピンウッド自然保護区	ニューサウスウェールズ州	Limpinwood Nature Reserve	0
+368		ニューイングランド国立公園	ニューサウスウェールズ州	New England National Park	0
+368		シービュー山自然保護区	ニューサウスウェールズ州	Mt Seaview Nature Reserve	0
+368		クローナン・クリーク州有林	クイーンズランド州	Cronan Creek State Forest	0
+368		テレモン環境公園	クイーンズランド州	Telemon Environmental Park	0
+368		バーネット・クリーク州有林	クイーンズランド州	Burnett Creek State Forest	0
+368		ペイレン・クリーク州有林	クイーンズランド州	'Palen Creek' State Forest	0
+368		ウィルソンズ・ピーク植物保護区	ニューサウスウェールズ州	Wilsons Peak Flora Reserve	0
+368		クルーニー山植物保護区	ニューサウスウェールズ州	Mount Clunie Flora Reserve	0
+368		ボーダー・レンジズ国立公園	ニューサウスウェールズ州	Border Ranges National Park	0
+368		ウォーニング山国立公園	ニューサウスウェールズ州	Mount Warning National Park	0
+368		チンギー山国立公園	クイーンズランド州	Mount Chinghee National Park	0
+368		フェンウィックス・スクラブ植物保護区	ニューサウスウェールズ州	Fenwicks Scrub Flora Reserve	0
+368		ケリピット・ビーチ植物保護区	ニューサウスウェールズ州	Kerripit Beech Flora Reserve	0
+368		バリントン・トップス国立公園	ニューサウスウェールズ州	Barrington Tops National Park	0
+368		ノソファガス山植物保護区	ニューサウスウェールズ州	Mount Nothofagus Flora Reserve	0
+368		ジブラルタル・レンジ国立公園	ニューサウスウェールズ州	Gibraltar Ranger National Park	0
+368		タートル・ロック環境公園	クイーンズランド州	Turtle Rock Environmental Park	0
+368		ラビット・ボード・パドック保護区	クイーンズランド州	Rabbitt Board Paddock Reserves	0
+368		スプリングブルック国立公園（一部）	クイーンズランド州	Springbrook National Park (part)	0
+368		バーニー山国立公園（一部）	クイーンズランド州	Mount Barney National Park (part)	0
+368		ミステイク山国立公園（一部）	クイーンズランド州	Mount Mistake National Park (part)	0
+368		ウィリ・ウィリ国立公園	ニューサウスウェールズ州	Willi Willi NP (formerly Banda Banda Flora Reserve)	0
+1306		フリーマントル刑務所	西オーストラリア州フリーマントル	Fremantle Prison	0
+1306		ハイド・パーク・バラックス	ニューサウスウェールズ州シドニー	Hyde Park Barracks	0
+1306		オールド・グレート・ノース・ロード	ニューサウスウェールズ州	Old Great North Road	0
+1306		カスケーズ女子工場	タスマニア州ホバート	Cascades Female Factory (“Cascades”)	0
+1306		石炭鉱山史跡	タスマニア州	Coal Mines Historic Site (“Coal Mines”)	0
+1306		ポート・アーサー史跡	タスマニア州	Port Arthur Historic Site (“Port Arthur”)	0
+1306		ダーリントン保護観察所	タスマニア州マライア島	Darlington Probation Station (“Darlington”)	0
+1306		コカトゥー島囚人遺跡	ニューサウスウェールズ州シドニー	Cockatoo Island Convict Site (“Cockatoo Island”)	0
+1306		キングストンとアーサーズ・ベール歴史地区	ノーフォーク島	Kingston and Arthur`s Vale Historic Area (“KAVHA”)	0
+1306		旧総督官邸とドメイン	ニューサウスウェールズ州パラマタ	Old Government House and Domain (“Old Government House”)	0
+1306		ブリッケンドンとウールマーズの農園	タスマニア州ロングフォード	Brickendon and Woolmers Estates (“Brickendon- Woolmers”)	0
+1492		エリア1		Area 1	0
+1492		エリア2		Area 2	0
+89		イブン・トゥールーン・モスク、シタデル地区、ファーティマ朝の旧市街、墓地群	カイロ	Mosque of Ahmed Ibn Tulun, The Citadel Area, The Fatimid Nucleus of Cairo, Necropolis	0
+89		フスタート	カイロ	Al-Fustat	0
+89		カーイトバーイの墓地	カイロ	Qayitbay Necropolis	0
+89		イマーム・シャーフィイーの墓地	カイロ	Al-Imam ash-Shaf'i Necropolis	0
+89		サイイダ・ナフィーサの墓地	カイロ	As-Sayyidah Nafisah Necropolis	0
+147		フィールド島	ノーザンテリトリー	Field Island	0
+147		バロン島	ノーザンテリトリー	Barron Island	0
+147		カカドゥ国立公園	ノーザンテリトリー	Kakadu National Park	0
+240	東群	カクラ・マート		Kakra Marh. Eastern group	0
+240	東群	ガンタイ寺院		Ghanti Temple. Eastern group	0
+240	東群	ヴァーマナ寺院		Vamana Temple. Eastern group	0
+240	東群	ブラフマー寺院		Brahma Temple. Eastern Group.	0
+240	東群	ジャヴァリ寺院		Javari Temple. Eastern group.	0
+240	東群	アーディナータ寺院		Adinath Temple. Eastern Group	0
+240	東群	シャーンティナータ寺院		Santinatha Temple. Eastern group	0
+240	東群	パールシュヴァナータ寺院		Parsvanatha Temple. Eastern group	0
+240	東群	ハヌマーンの巨像		Colossal statue of Shri Hanuman. Eastern Group.	0
+240	南群	ドゥーラーデーオ寺院		Duladeo Temple. Southern group	0
+240	南群	チャトゥルブジャ寺院		Chaturbuj Temple. Southern group	0
+240	西群	保護寺院区域		Protected Temple Area. Western Group.	0
+240	西群	チャウサト・ヨーギニー寺院		Chausath Jogini Temple. Western Group	0
+240	西群	チョプラ（方形の貯水池）		Chopra or square tank. Western group.	0
+240	西群	ラールグアン・マハーデーヴァ寺院		Laguan Mahadeva Temple. Western Group.	0
+121		スワヤンブナート	カトマンズ	Swayambhu	0
+121		パシュパティナート	カトマンズ	Pashupati	0
+121		ボダナート	カトマンズ	Bauddhanath	0
+121		チャング・ナラヤン	バクタプル郡	Changunarayan	0
+121		パタンのダルバール広場	パタン（ラリトプル）	Patan Durbar Square	0
+121		バクタプルのダルバール広場	バクタプル	Bhaktapur Durbar Square	0
+121		ハヌマン・ドカ（カトマンズのダルバール広場）	カトマンズ	Hanuman Dhoka Durbar Square	0
+765		ナリチェヴォ自然公園	カムチャツカ地方	"Nalychevo" Regional Nature Park	0
+765		ビストリンスキー自然公園	カムチャツカ地方	"Bystrinsky" Regional Nature Park	0
+765		南カムチャツカ野生生物保護区	カムチャツカ地方	Southern Kamchatka Wildlife Reserve	0
+765		クリュチェフスコイ自然公園	カムチャツカ地方	"Kluchevskoy" Regional Nature Park"	0
+765		クロノツキー自然保護区	カムチャツカ地方	Kronotsky Strict Nature Reserve (two parcels)	0
+765		南カムチャツカ自然公園	カムチャツカ地方	Southern Kamchatka" Regional Nature Park (two parcels)	0
+37		マゴン地区		Magon District	0
+37		エル・ムバザアの土地		El Mbazaa Field	0
+37		丘陵地区		The area of the hills	0
+37		ローマ時代の邸宅の敷地		Land of the Roman house	0
+37		ビル・メサウダ区域		Sector of Bir Messaouda	0
+37		聖キプリアヌスのバシリカ		Basilica of Saint Cyprien	0
+37		デルメシュのバシリカ区域		Sector of Dermech Basilica	0
+37		ビル・クニシアのバシリカ区域		Sector of Bib Knissia Basilica	0
+37		アミルカルのローマ時代の邸宅群の敷地		Land of the Roman houses of Amilcar	0
+37		港の入口の区域		Zone of the entrance to the harbours	0
+37		「戦車競走の家」の敷地		Land of the "Maison de la course des chars"	0
+37		「猪狩りの家」の敷地		Land of the "Maison de la chasse au sanglier"	0
+37		カルタゴの港とトフェトの地区		District of the punic ports and of the tophet	0
+1133	アルバニア	ラヤツァ		Rrajca	0
+1133	アルバニア	ガシ川		Lumi i gashit	0
+1133	スロベニア	クロカル		Krokar	0
+1133	スロベニア	スネジュニク＝ジュドロツレ		Snežnik-Ždrocle	0
+1133	フランス	マサーヌ		Massane	0
+1133	フランス	シャピトル		Chapitre	0
+1133	フランス	グラン・ヴァントロン		Grand Ventron	0
+1133	ドイツ	ヤスムント	メクレンブルク＝フォアポンメルン州	Jasmund	0
+1133	ドイツ	ゼラーン	メクレンブルク＝フォアポンメルン州	Serrahn	0
+1133	ドイツ	グルムジン	ブランデンブルク州	Grumsin	0
+1133	ドイツ	ハイニヒ	テューリンゲン州	Hainich	0
+1133	ドイツ	ケラーヴァルト	ヘッセン州	Kellerwald	0
+1133	ウクライナ	ゴルガニ		Gorgany	0
+1133	ウクライナ	スヴィドヴェツ	ザカルパッチャ州	Svydovets	0
+1133	ウクライナ	ロズトーチャ	リヴィウ州	Roztochya	0
+1133	ウクライナ	チョルノホラ	ザカルパッチャ州	Chornohora	0
+1133	ウクライナ	マラマロシュ	ザカルパッチャ州	Maramarosh	0
+1133	ウクライナ	サタニウスカ・ダーチャ		Satanіvska Dacha	0
+1133	ウクライナ	シネヴィル（ストリンバ）	ザカルパッチャ州	Synevyr – Strymba	0
+1133	ウクライナ	クジー＝トリブシャニ	ザカルパッチャ州	Kuziy – Trybushany	0
+1133	ウクライナ	ストゥジツァ＝ウジョク	ザカルパッチャ州	Stuzhytsia – Uzhok	0
+1133	ウクライナ	シネヴィル（ダルヴァイカ）	ザカルパッチャ州	Synevyr – Darvaika	0
+1133	ウクライナ	シネヴィル（ヴィルシャニ）	ザカルパッチャ州	Synevyr – Vilshany	0
+1133	ウクライナ	シネヴィル（クヴァソヴェツ）	ザカルパッチャ州	Synevyr – Kvasovets	0
+1133	ウクライナ	ウホルカ＝シロキー・ルフ	ザカルパッチャ州	Uholka – Shyrikyi Luh	0
+1133	ウクライナ	ザチャロヴァニー・クライ（イルシャウカ）	ザカルパッチャ州	Zacharovanyi Krai – Irshavka	0
+1133	ウクライナ	ザチャロヴァニー・クライ（ヴェリキー・ディル）	ザカルパッチャ州	Zacharovanyi Krai – Velykyi Dil	0
+1133	スロバキア	ヴィホルラト		Vihorlat	0
+1133	スロバキア	ウダヴァ（ポロニニ）		Udava (Poloniny)	0
+1133	スロバキア	ロジョク（ポロニニ）		Rožok (Poloniny)	0
+1133	スロバキア	ハヴェショヴァー原生林（ポロニニ）		Havešová Primeval Forest (Poloniny)	0
+1133	スロバキア	ストゥジツァ＝ブコウスケー山地（ポロニニ）		Stužica - Bukovské Vrchy (Poloniny)	0
+1133	北マケドニア	ドラボカ・レカ		Dlaboka Reka	0
+1133	ボスニア・ヘルツェゴビナ	ヤニ原生林		Prašuma Janj	0
+1133	イタリア	チミーノ山	ラツィオ州	Monte Cimino	0
+1133	イタリア	ラスキオ山	ラツィオ州	Monte Raschio	0
+1133	イタリア	サッソ・フラティーノ	エミリア＝ロマーニャ州	Sasso Fratino	0
+1133	イタリア	インフェルナーレ渓谷		Valle Infernale	0
+1133	イタリア	ファラスコーネ（ウンブラの森）	プッリャ州	Falascone (Foresta Umbra)	0
+1133	イタリア	パヴァリ＝スフィルツィ（ウンブラの森）	プッリャ州	Pavari-Sfilzi (Foresta Umbra)	0
+1133	イタリア	ポッリネッロ（ポッリーノ国立公園）		Pollinello (Pollino National Park)	0
+1133	イタリア	コッツォ・フェッリエーロ（ポッリーノ国立公園）		Cozzo Ferriero (Pollino National Park)	0
+1133	イタリア	アブルッツォ・ラツィオ・モリーゼ（フォンディッロ谷）		Abruzzo, Lazio & Molise – Val Fondillo	0
+1133	イタリア	アブルッツォ・ラツィオ・モリーゼ（チェルヴァーラ谷）		Abruzzo, Lazio & Molise – Valle Cervara	0
+1133	イタリア	アブルッツォ・ラツィオ・モリーゼ（セルヴァ・モリチェント）		Abruzzo, Lazio & Molise – Selva Moricento	0
+1133	イタリア	アブルッツォ・ラツィオ・モリーゼ（コッポ・デル・モルト）		Abruzzo, Lazio & Molise – Coppo del Morto	0
+1133	イタリア	アブルッツォ・ラツィオ・モリーゼ（コッポ・デル・プリンチペ）		Abruzzo, Lazio & Molise – Coppo del Principe	0
+1133	ルーマニア	ネラ川源流		Izvoarele Nerei	0
+1133	ルーマニア	ストリンブ・バイウツ		Strimbu Băiuț	0
+1133	ルーマニア	コジア（ロトリショル）		Cozia – Lotrisor	0
+1133	ルーマニア	シンカ原生林		Codrul secular Șinca	0
+1133	ルーマニア	ネラ渓谷＝ベウシュニツァ		Cheile Nerei-Beușnița	0
+1133	ルーマニア	コジア（コジア山塊）		Cozia – Masivul Cozia	0
+1133	ルーマニア	スラティオアラ原生林		Codrul Secular Slătioara	0
+1133	ルーマニア	グロシー・ツィブレシュルイ（プレルチ）		Groșii Țibleșului – Preluci	0
+1133	ルーマニア	グロシー・ツィブレシュルイ（イズヴォルル・シュリー）		Groșii Țibleșului – Izvorul Șurii	0
+1133	ルーマニア	ドモグレド＝チェルナ渓谷（ヤウナ・クラヨヴェイ）		Domogled – Valea Cernei – Iauna Craiovei	0
+1133	ルーマニア	ドモグレド＝チェルナ渓谷（チュチェヴェレ・チェルネイ）		Domogled – Valea Cernei – Ciucevele Cerne	0
+1133	ルーマニア	ドモグレド＝チェルナ渓谷（ドモグレド＝コロニニ＝ベディナ）		Domogled – Valea Cernei – Domogled-Coronini – Bedina	0
+1133	チェコ	イゼラ山地		Jizera Mountains	0
+1133	オーストリア	カルクアルペン（ウルラッハ）	オーバーエスターライヒ州	Kalkalpen – Urlach	0
+1133	オーストリア	デュレンシュタイン＝ラッシングタール		Dürrenstein-Lassingtal	0
+1133	オーストリア	カルクアルペン（ヒンターゲビルク）	オーバーエスターライヒ州	Kalkalpen – Hintergebirg	0
+1133	オーストリア	カルクアルペン（ボーディンググラーベン）	オーバーエスターライヒ州	Kalkalpen – Bodinggraben	0
+1133	オーストリア	カルクアルペン（ヴィルダー・グラーベン）	オーバーエスターライヒ州	Kalkalpen – Wilder Graben	0
+1133	クロアチア	パクレニツァ国立公園		Paklenica National Park	0
+1133	クロアチア	ハイドゥチキ・クコヴィとロジャンスキ・クコヴィ		Hajdučki i Rožanski kukovi	0
+1133	スイス	ベットラッハシュトックの森	ゾロトゥルン州	Forêt de la Bettlachstock	0
+1133	スイス	ロダーノ谷・ブザイ・ソラディーノ森林保護区	ティチーノ州	Valli di Lodano, Busai and Soladino Forest Reserves	0
+1133	スペイン	アイリョンのブナ林（モンテホ）		Hayedos de Ayllon – Montejo	0
+1133	スペイン	ナバラのブナ林（アスタパレタ）	ナバラ州	Hayedos de Navarra – Aztaparreta	0
+1133	スペイン	ナバラのブナ林（リサルドイア）	ナバラ州	Hayedos de Navarra – Lizardoia	0
+1133	スペイン	アイリョンのブナ林（テヘラ・ネグラ）		Hayedos de Ayllon – Tejera Negra	0
+1133	スペイン	ピコス・デ・エウロパのブナ林（クエスタ・フリア）		Hayedos de Picos de Europa – Cuesta Fria	0
+1133	スペイン	ピコス・デ・エウロパのブナ林（アソティン谷）		Hayedos de Picos de Europa – Canal de Asotin	0
+1133	ベルギー	ソワーニュの森（グリッペンスデレA）		Sonian Forest – Grippensdelle A	0
+1133	ベルギー	ソワーニュの森（グリッペンスデレB）		Sonian Forest – Grippensdelle B	0
+1133	ベルギー	ソワーニュの森（ティクトン森林保護区A）		Sonian Forest – Réserve forestière du Ticton A	0
+1133	ベルギー	ソワーニュの森（ティクトン森林保護区B）		Sonian Forest – Réserve forestière du Ticton B	0
+1133	ベルギー	ソワーニュの森（ジョゼフ・ズワネポール森林保護区）		Sonian Forest – Forest Reserve “Joseph Zwaenepoel”	0
+1133	ブルガリア	中央バルカン（ボアティン保護区）		Central Balkan – Boatin Reserve	0
+1133	ブルガリア	中央バルカン（ステネト保護区）		Central Balkan – Steneto Reserve	0
+1133	ブルガリア	中央バルカン（ソコルナ保護区）		Central Balkan – Sokolna Reserve	0
+1133	ブルガリア	中央バルカン（ジェンデマ保護区）		Central Balkan – Dzhendema Reserve	0
+1133	ブルガリア	中央バルカン（ツァリチナ保護区）		Central Balkan – Tsarichina Reserve	0
+1133	ブルガリア	中央バルカン（スタラ・レカ保護区）		Central Balkan – Stara Reka Reserve	0
+1133	ブルガリア	中央バルカン（コズヤ・ステナ保護区）		Central Balkan – Kozya stena Reserve	0
+1133	ブルガリア	中央バルカン（ペーシュ・スカリ保護区）		Central Balkan – Peesh skali Reserve	0
+1133	ブルガリア	中央バルカン（北ジェンデム保護区）		Central Balkan – Severen Dzhendem Reserve	0
+1133	ポーランド	ヴォウォサトカ川の谷（ビェシュチャディ）		Wolosatka stream valley (Bieszczady)	0
+1133	ポーランド	テレボヴィエツ川の谷（ビェシュチャディ）		Terebowiec stream valley (Bieszczady)	0
+1133	ポーランド	ポウォニナ・ヴェトリンスカとスメレク（ビェシュチャディ）		Polonina Wetlinska and Smerek (Bieszczady)	0
+1133	ポーランド	国境の尾根とグルナ・ソリンカ谷（ビェシュチャディ）		Border Ridge and Gorna Solinka valley (Bieszczady)	0
+1424	ウクライナ	聖ゲオルギイ聖堂（ドロホビチ）	リヴィウ州ドロホビチ	Drohobych-Tserkva of Saint George	0
+1424	ウクライナ	聖三位一体聖堂（ジョウクヴァ）	リヴィウ州ジョウクヴァ	Zhovkva-Tserkva of the Holy Trinity	0
+1424	ウクライナ	主の昇天聖堂（ヤシニャ）	ザカルパッチャ州	Yasynia-Tserkva of Our Lord’s Ascension	0
+1424	ウクライナ	聖霊降臨聖堂（ロハティン）	イヴァーノ＝フランキーウシク州	Rohatyn-Tserkva of the Descent of the Holy Spirit	0
+1424	ウクライナ	聖霊降臨聖堂（ポテリチ）	リヴィウ州	Potelych-Tserkva of the Descent of the Holy Spirit	0
+1424	ウクライナ	大天使ミカエル会衆聖堂（ウジョク）	ザカルパッチャ州	Uzhok-Tserkva of the Synaxis of the Archangel Michael	0
+1424	ウクライナ	生神女会衆聖堂（マトキウ）	リヴィウ州	Matkiv-Tserkva of the Synaxis of the Blessed Virgin Mary	0
+1424	ウクライナ	生神女誕生聖堂（ニジニー・ヴェルビジ）	イヴァーノ＝フランキーウシク州	Nyzhniy Verbizh-Tserkva of the Nativity of the Blessed Virgin Mary	0
+1424	ポーランド	聖パラスケヴァ聖堂（ラドルシュ）	ポトカルパチェ県	Radruż-Tserkva of Saint Paraskeva	0
+1424	ポーランド	聖パラスケヴァ聖堂（クフィアトン）	マウォポルスカ県	Kwiatoń-Tserkva of Saint Paraskeva	0
+1424	ポーランド	生神女庇護聖堂（オフチャリ）	マウォポルスカ県	Owczary-Tserkva of Our Lady’s Protection	0
+1424	ポーランド	大天使ミカエル聖堂（スモルニク）	ポトカルパチェ県	Smolnik-Tserkva of Saint Michael the Archangel	0
+1424	ポーランド	大天使ミカエル聖堂（トゥジャンスク）	ポトカルパチェ県	Turzańsk-Tserkva of Saint Michael the Archangel	0
+1424	ポーランド	大天使ミカエル聖堂（ブルナリ・ヴィジネ）	マウォポルスカ県	Brunary Wyżne-Tserkva of Saint Michael the Archangel	0
+1424	ポーランド	使徒小ヤコブ聖堂（ポヴロジニク）	マウォポルスカ県	Powroźnik-Tserkva of Saint James the Less, the Apostle	0
+1424	ポーランド	生神女誕生聖堂（ホティニェツ）	ポトカルパチェ県	Chotyniec-Tserkva of the Birth of the Blessed Virgin Mary	0
+527		キーウ・ペチェルーシク大修道院	キーウ	Kyiv-Pechersk Lavra	0
+527		聖ソフィア大聖堂	キーウ	Saint-Sophia Cathedral	0
+527		ベレストヴェの救世主聖堂	キーウ	Church of the Saviour at Berestove	0
+1008		ヤテラス	グアンタナモ州	Yateras	0
+1008		エル・コブレ	サンティアゴ・デ・クーバ州	El Cobre	0
+1008		グアンタナモ	グアンタナモ州	Guantanamo	0
+1008		エル・サルバドル	グアンタナモ州	El Salvador	0
+1008		ニセト・ペレス	グアンタナモ州	Niceto Pérez	0
+1008		ラ・グラン・ピエドラ	サンティアゴ・デ・クーバ州	La Gran Piedra	0
+1008		ドス・パルマス（コントラマエストレ）	サンティアゴ・デ・クーバ州	Dos Palmas Contramaestre	0
+275	アルゼンチン	サン・イグナシオ・ミニ	ミシオネス州	San Ignacio Mini	0
+275	アルゼンチン	サンタ・マリア・ラ・マヨール	ミシオネス州	Santa María la Mayor	0
+275	アルゼンチン	ヌエストラ・セニョーラ・デ・ロレト	ミシオネス州	Nuestra Señora de Loreto	0
+275	アルゼンチン	ヌエストラ・セニョーラ・デ・サンタ・アナ	ミシオネス州	Nuestra Señora de Santa Ana	0
+275	ブラジル	サン・ミゲル・ダス・ミソンイス	リオグランデ・ド・スル州	São Miguel das Missões	0
+273		ベレン広場と教会	クスコ	Belén Square and Church	0
+273		サンティアゴ広場と教会	クスコ	Santiago Square and Church	0
+273		アルムデナ地区とアルムデナ教会	クスコ	Almudena and Almudena Church	0
+273		アルマス広場と歴史地区	クスコ	Main Square and Historic Centre	0
+1229		クラック・デ・シュヴァリエ	ホムス県	Crac des Chevaliers	0
+1229		カラット・サラーフ・アッディーン	ラタキア県	Qal’at Salah El-Din	0
+761		ブレン砦	バラ	Fort Bullen	0
+761		ジェームズ島		James Island	0
+761		CFAOの建物	アルブレダ	CFAO Building	0
+761		六門砲台	バンジュール	Six-Gun Battery	0
+761		サン・ドミンゴの遺跡		Ruins of San Domingo	0
+761		モーレル・フレール商会の建物	ジュフレ	Maurel Frères Building	0
+761		ポルトガル礼拝堂跡	アルブレダ	Remains of Portuguese Chapel	0
+1443		清口枢紐	江蘇省淮安市	Qingkou Complex	0
+1443		南旺枢紐	山東省済寧市	Nanwang Complex	0
+1443		寧波三江口	浙江省寧波市	Ningbo Sanjiangkou	0
+1443		柳孜運河遺跡	安徽省淮北市	Canal Site at Liuzi	0
+1443		回洛倉遺跡	河南省洛陽市	Site of Huiloa Granary	0
+1443		黎陽倉遺跡	河南省鶴壁市	Site of Liyang Granary	0
+1443		含嘉倉160号倉窖遺跡	河南省洛陽市	No.160 Site of Hanjia Granary	0
+1443		中河 宿遷段	江蘇省宿遷市	Suqian Section of Zhong Canal	0
+1443		浙東運河 寧波段	浙江省寧波市	Ningbo Section of Zhedong Canal	0
+1443		会通河 陽穀段	山東省聊城市	Yanggu Section of Huitong Canal	0
+1443		江南運河 蘇州段	江蘇省蘇州市	Suzhou Section of Jiangnan Canal	0
+1443		江南運河 南潯段	浙江省湖州市	Nanxun Section of Jiangnan Canal	0
+1443		会通河 臨清段	山東省聊城市	Linqing Section of Huitong Canal	0
+1443		会通河 微山段	山東省済寧市	Weishan Section of Huitong Canal	0
+1443		通済渠 鄭州段	河南省鄭州市	Zhengzhou Section of Tongji Canal	0
+1443		通済渠 泗県段	安徽省宿州市	Si County Section of Tongji Canal	0
+1443		通恵河 通州段	北京市	Tongzhou Section of Tonghui Canal	0
+1443		淮揚運河 揚州段	江蘇省揚州市	Yangzhou Section of Huaiyang Canal	0
+1443		中河 台児荘段	山東省棗荘市	Taierzhuang Section of Zhong Canal	0
+1443		総督漕運公署遺跡	江蘇省淮安市	Site of Caoyun Governor’s Mansion	0
+1443		江南運河 無錫城区段	江蘇省無錫市	Wuxi City Section of Jiangnan Canal	0
+1443		南運河 滄州－徳州段	河北省・山東省	Cangzhou-Dezhou Section of Nan Canal	0
+1443		浙東運河 上虞－余姚段	浙江省	Shangyu-YuyaoSection of Zhedong Canal	0
+1443		通済渠 商丘夏邑段	河南省商丘市	Shangqiu Xiayi Section of Tongji Canal	0
+1443		江南運河 常州城区段	江蘇省常州市	Changzhou City Section of Jiangnan Canal	0
+1443		通済渠 商丘南関段	河南省商丘市	Shangqiu Nanguan Section of Tongji Canal	0
+1443		通恵河 北京旧城段	北京市	Old Beijing City Section of Tonghui Canal	0
+1443		江南運河 嘉興－杭州段	浙江省	Jiaxing-Hangzhou Section of Jiangnan Canal	0
+1443		浙東運河 杭州蕭山－紹興段	浙江省	Hangzhou Xiaoshan – Shaoxing Section of Zhedong Canal	0
+1443		北運河・南運河 天津三岔口段	天津市	Sanchkou Section of Bei Canal and Nana Canal in Tianjin	0
+1443		衛河（永済渠）滑県・浚県段	河南省	Hua County and Xun County Section of Wei Canal (Yongji Canal)	0
+1723		シブドゥ洞窟	クワズール・ナタール州	Sibhudu Cave	0
+1723		ディープクルーフ岩陰	西ケープ州	Diepkloof Rock Shelter	0
+1723		ピナクル・ポイント遺跡群	西ケープ州モッセルベイ	Pinnacle Point Site Complex	0
+1005		タッセル邸	ブリュッセル	Hôtel Tassel	0
+1005		ソルヴェー邸	ブリュッセル	Hôtel Solvay	0
+1005		ヴァン・エトヴェルド邸	ブリュッセル	Hôtel van Eetvelde	0
+1005		オルタ自邸とアトリエ	ブリュッセル	Maison & Atelier Horta	0
+886		メルヴ・オアシスの歴史的都市中心部（エルク・カラ、ギャウル・カラ、スルタン・カラ）		Historic urban centre of the Merv oasis, Erk and Gyaur Kala and Sultan Kala	0
+886		トゴロク		Togoluk	0
+886		ゴヌル・テペ		Gonur Tepe	0
+886		ガラム・キョシュク		Garam koshk	0
+886		トゥッリ・キョシュク		Thulli koshk	0
+886		ユースフ・ハマダーニー廟		Yusuf Hamdani	0
+886		オヴリアリ・キョシュク		Ovliali koshk	0
+886		ドゥルナリ・キョシュク		Durnali koshk	0
+886		タヒルバイ・テペ		Takhirbaj Tepe	0
+886		ヤキ・ピル・キョシュク		Yaki Pir koshk	0
+886		ベシュ・アギズ・キョシュク		Besh Agyz koshk	0
+886		バイラム・アリ・ディング		Bairam Ali Ding	0
+886		アブドゥッラー・ハーン・カラ		Abdullah Khan Kala	0
+886		ケルテ・ミナラ・キョシュク		Kelte Minara koshk	0
+886		ヤズ・テペとギョベクリ・テペ		Yaz and Gobekli Tepes	0
+886		ケレリ、アジ・クイ、タイプ		Kelleli; Adji Kui; Taip	0
+886		ティムール朝のイーワーン（アスハーブ）		Timurid iwans or Askhab	0
+886		イマーム・カースィム廟		Mausoleum of Imam Qasim	0
+886		クルトリの「隊商宿」		Kurtly ‘caravanserai’	0
+886		大キズ・カラと小キズ・カラ		Greater and Lesser Kiz Kala	0
+886		大ナギム・カラと小ナギム・カラ		Greater and Lesser Nagym Kalas	0
+886		イマーム・バクル廟とイマーム・シャーフィイー廟		Mausolea of Imam Bakr and Shafi	0
+886		タルハタン・ババのモスク兼廟		Mosque/Mausoleum of Talkhattan Baba	0
+886		アブドゥッラー・ハーン・カラ近くのキョシュク・イマレト		Koshk Imaret near Abdullah Khan Kala	0
+886		フダイ・ナザル廟とギョク・グンバズ廟群		Mausoleum of Huday Nazar; the Mausolea of Gok Gumbaz	0
+87		ルクソール神殿	ルクソール	Temple of Luxor	0
+87		カルナック神殿	ルクソール	Temple of Karnak	0
+87		テーベのネクロポリス	ルクソール	Ancient Thebes Necropolis	0
+203		アルケ＝スナン王立製塩所	ドゥー県アルケ＝スナン	Saline Royale d'Arc-et-Senans	0
+203		サラン＝レ＝バン大製塩所	ジュラ県サラン＝レ＝バン	Saline de Salins-les-Bains	0
+1466		ミッション・エスパダ	テキサス州サンアントニオ	Mission Espada	0
+1466		ミッション・バレロ（アラモ）	テキサス州サンアントニオ	Mission Valero	0
+1466		ミッション・サン・フアン	テキサス州サンアントニオ	Mission San Juan	0
+1466		ミッション・サン・ホセ	テキサス州サンアントニオ	Mission San José	0
+1466		ミッション・コンセプシオン	テキサス州サンアントニオ	Mission Concepcion	0
+1466		ランチョ・デ・ラス・カブラス	テキサス州フローレスビル	Rancho de las Cabras	0
+540		沿岸要塞「シャネツ」	クロンシュタット	The Coastal fort “Shanetz” (“Alexander and Nikolai Shanetz”)	0
+540		ガッチナ歴史地区とガッチナ宮殿	ガッチナ	Historical Centre of the Town of Gatchina, including Gatchinsky Palace	0
+540		プーシキン歴史地区とエカテリーナ宮殿	プーシキン	Historical Centre of the Town of Pushkin, including the Catherine Palace	0
+540		ペテルゴフ歴史地区と宮殿・公園	ペテルゴフ	Historical Centre of the Town of Peterhof, including the Palace and Park	0
+540		ストレリナ歴史地区とストレリナ宮殿	ストレリナ	Historical Centre of the Village of Strelna, including Strelninsky Palace	0
+540		パヴロフスク歴史地区とパヴロフスク宮殿・公園	パヴロフスク	Historical Centre of the Town of Pavlovsk, including the Pavlovsky Palace and Park	0
+540		タイツィ村の宮殿と公園、タイツィ水道	タイツィ	The Palace and Park Ensemble of the Village of Taytsy. The Waterline Taytsky (system and equipment)	0
+540		ロモノーソフ（オラニエンバウム）歴史地区と宮殿・公園	ロモノーソフ	Historical Centre of the Town of Lomonosov (Oranienbaum), including the Palace and Park Ensemble of the Upper Park and Lower Garden	0
+540		ペトロフスキー航路		Petrovsky	0
+540		クラスノエ・セロー	クラスノエ・セロー	Krasnoe Selo	0
+540		クロンシュタット航路		Kronstadtsky	0
+540		ゼレノゴルスク航路		Zelenogorsky	0
+540		イノ要塞		Fort «Ino»	0
+540		プリオラート公園	ガッチナ	Prioratsky Park	0
+540		オトデリヌイ公園	プーシキン	The Otdelny Park	0
+540		イギリス公園	ペテルゴフ	The English Park	0
+540		キエフ街道		Kievskoe Highway	0
+540		封鎖環（レニングラード包囲線）		The Blocade Ring	0
+540		命の道		The Road of Life	0
+540		ズヴェリネツ（狩猟園）	パヴロフスク	«The Menagerie»	0
+540		A.F.オルロフの別荘	ストレリナ	A.F.Orlov's Datcha	0
+540		ドゥブキ公園	セストロレツク	The Park «Dubki»	0
+540		タリン街道		Tallinskoe Highway	0
+540		プリモルスコエ街道		Primorskoe Highway	0
+540		ピョートル1世要塞	クロンシュタット	Fort «Peter I»	0
+540		バボロヴォ公園	プーシキン	The Babolovsky Park	0
+540		セストロレツキー・ラズリフ	セストロレツク	Sestroretsky Razliv	0
+540		ヴォルホンスコエ街道		Volkhonskoe Highway	0
+540		ロプシャ街道		Ropshinskoe Highway	0
+540		コルトゥシ街道		Koltushskoe Highway	0
+540		コロニスト公園	ペテルゴフ	The Colonizer's Park	0
+540		マクシモフの別荘	ロモノーソフ	The Maximov's Datcha	0
+540		ドゥデルゴフ（モジャイスキー）		Dudergof (Mohzaisky)	0
+540		ゴスチリツィ街道		Gostilitskoe Highway	0
+540		海上運河		The Maritime Channel	0
+540		コンスタンチン要塞	クロンシュタット	Fort «Constantin»	0
+540		クロンシュロット要塞	クロンシュタット	Fort «Kronshlot»	0
+540		杭の防材（海中障害）		The Barrier of Pile	0
+540		オリギノ村		The Village of Olgino	0
+540		テリオキ（ゼレノゴルスク）	ゼレノゴルスク	Terioki (Zelenogorsk)	0
+540		リンドゥロフスカヤ林（カラマツ林）		Lindulovskaya Roshcha	0
+540		ユッキ高地		Yukkovskaya Elevation	0
+540		クロンシュタット街道		Kronstadtskoe Highway	0
+540		石の防材（海中障害）		The Barrier of Stone	0
+540		Yu.P.サモイロワの別荘	パヴロフスク	Yu.P.Samoilova's Villa	0
+540		マリエンタール公園	パヴロフスク	The Park «Mariental»	0
+540		プルコヴォ天文台	プルコヴォ	Pulkovskaya Observatory	0
+540		ズヴェリネツ公園（狩猟園）	ガッチナ	Park «The Menagerie»	0
+540		アレクサンドリースキー公園	ペテルゴフ	The Alexandriysky Park	0
+540		モルドヴィノフの領地	ロモノーソフ	The Mordvinov's Estate	0
+540		イジョラ崖線（グリント）		Izhorsky Bench (Glint)	0
+540		コルトゥシ高地		Koltushskaya Elevation	0
+540		アレクサンドル1世要塞	クロンシュタット	Fort «Alexander I»	0
+540		アレクサンドリア公園	ペテルゴフ	The Park «Alexandria»	0
+540		ドゥデルゴフ高地		Dudergofskaya Elevation	0
+540		北第1砲台	クロンシュタット	Northern battery No. 1	0
+540		北第2砲台	クロンシュタット	Northern battery No. 2	0
+540		北第3砲台	クロンシュタット	Northern battery No. 3	0
+540		北第5砲台	クロンシュタット	Northern battery No. 5	0
+540		北第6砲台	クロンシュタット	Northern battery No. 6	0
+540		北第7砲台	クロンシュタット	Northern battery No. 7	0
+540		セーラヤ・ローシャチ要塞		Fort «Seraya Loshad»	0
+540		ネヴァ川と河岸		The Neva River with Banks	0
+540		南第1砲台	クロンシュタット	Southern battery No. 1	0
+540		クラスナヤ・ゴルカ要塞		Fort «Krasnaya Gorka»	0
+540		木枠の防材（海中障害）		The Barrier of Cribwork	0
+540		コトリン島の要塞群	クロンシュタット	Forts of the Island Kotlin	0
+540		病院の別荘	ロモノーソフ	The Datcha of the Hospital	0
+540		ブリジニエ・ドゥブキ公園		The Park «Nearest Dubki»	0
+540		モスクワ街道		Moskovskaya Road (Highway)	0
+540		プーシキン＝ガッチナ街道		Highway Pushkin - Gatchina	0
+540		ヴィボルグ街道		Vyborgskaya Road (Highway)	0
+540		オラニエンバウム橋頭堡		Oranienbaumsky Springboard	0
+540		沿岸要塞「リフ」	クロンシュタット	The Coastal Fort «Reef»	0
+540		ルゴヴォイ（オゼルコヴイ）公園	ペテルゴフ	The Lugovoy (Ozerkovy) Park	0
+540		ステンボック＝フェルモルの領地		The Steinbok-Fermor's Estate	0
+540		ペテルゴフ街道		Peterhofskaya Road (Highway)	0
+540		ズーボフの領地「オトラーダ」	ロモノーソフ	The Zubov's Estate «Otrada»	0
+540		アレクサンドロヴァ・ダーチャ公園	パヴロフスク	The Park «Alexandrova Datchs»	0
+540		パーヴェル1世要塞（リスバンク）	クロンシュタット	Fort «Paul I» («Riesbank»)	0
+540		S.K.グレイグの領地「サン・ザンニュイ」	ロモノーソフ	S.K.Grieg's Estate «Sans Ennui»	0
+540		レーピンの家「ペナトゥイ」	レーピノ	The I.Repin Estate «The Penates»	0
+540		サンクト・ペテルブルク歴史地区	サンクトペテルブルク	Historic Centre of Saint-Petersburg	0
+540		サンクトペテルブルク＝パヴロフスク鉄道		Railway Saint Petersburg - Pavlovsk	0
+540		トロイツェ・セルギエフ修道院	ストレリナ	The Monastery Troitse-Sergieva Pustin	0
+540		トトレーベン要塞（ペルヴォマイスキー）	クロンシュタット	Fort «Totleben» («Pervomaysky»)	0
+540		北第4砲台（ズヴェレフ）	クロンシュタット	Northern battery No. 4 («Zverev»)	0
+540		ペテルゴフの導水施設	ペテルゴフ	The Water-bringing system of Peterhof	0
+540		ラトコフ＝ロジノフの領地「ドゥブキ」	ロモノーソフ	The Ratkov-Rozhnov'a Estate «Dubki»	0
+540		コマロヴォ村の墓地	コマロヴォ	The Cemetery of the Village of Komarovo	0
+540		南第3砲台（ミリューチン）	クロンシュタット	Southern battery No 3 («Milyutin»)	0
+540		P.K.アレクサンドロフの別荘（リヴォフ宮殿）	ストレリナ	P.K.Alexandrov's Datcha (Lvovsky Palace)	0
+540		オブルチェフ要塞（クラスノアルメイスキー）	クロンシュタット	Fort «Obrutchev» («Krasnoarmeysky»)	0
+540		セルギエフカの宮殿と公園	ペテルゴフ	The Palace and Park Ensemble «Sergievka»	0
+540		リゴフスキー大通り（旧リゴフスキー運河）	サンクトペテルブルク	Ligovsky prospect (former Ligovsky canal)	0
+540		南第2砲台（ジチカネツ）	クロンシュタット	Southern battery No 2 («Dzichkanets»)	0
+540		クロンシュタット歴史地区	クロンシュタット	The Historical Part of the Town of Kronstadt	0
+540		トルブーヒン灯台	トルブーヒン島	Tolbukhin Lighthouse on Tolbukhin Island	0
+540		オルデンブルク公の農場の公園	ペテルゴフ	The Park of the Farm of Prince of Oldenburg	0
+540		シュリッセリブルク、旧・新ラドガ運河	シュリッセリブルク	Schlisselburg. Old Ladoga and New Ladoga canals	0
+540		ソーブストヴェンナヤ・ダーチャの宮殿と公園	ペテルゴフ	The Palace and Park Ensemble «Sobstvennaya Datcha»	0
+540		ロプシャ村の宮殿と公園	ロプシャ	The Palace and Park Ensemble of the Village of Ropsha	0
+540		アレクサンドル宮殿と公園	プーシキン	Alexander Palace and park, including the Park of Farm	0
+540		生理学者パヴロフの研究学園村	コルトゥシ	Scientific Town-Institution of Physiologist I.P.Pavlov	0
+540		ゴスチリツィ村の宮殿と公園	ゴスチリツィ	The Palace and Park Ensemble of the Village of Gostilitsy	0
+540		ズナメンカ（ズナメンスカヤ・ダーチャ）の宮殿と公園	ペテルゴフ	The Palace and Park of the Znamenskaya Datcha («Znamenka»)	0
+540		ジノヴィエフの別荘（ボゴスロフカ領地）		The Ensemble of the Zinoviev's Datcha (Estate «Bogoslovka»)	0
+540		シュヴァーロフの領地「パルゴロヴォ」	パルゴロヴォ	The Shuvalov's (E.A.Vorontsova-Dashkova) Estate «Pargolovo»	0
+540		ミハイロフカ（ミハイロフスカヤ・ダーチャ）の宮殿と公園	ペテルゴフ	The Palace and Park of the Mikhailovskaya Datcha («Mikhailovka»)	0
+540		ロプヒナの領地「オシノヴァヤ・ロシチャ」		The E.I.Lopukhina's (Levashov's, Viazemsky's) «Osinovaya Roshcha»	0
+540		プーシキン（ツァールスコエ・セロー）の宮殿と公園群	プーシキン	The Palace and Park Ensembles of the Town of Pushkin (Tzarskoe Selo)	0
+540		オレシェク要塞（シュリッセリブルク要塞）	シュリッセリブルク	The ensemble of the Oreshek fortress (the Shlisselburgskaya fortress-	0
+347		サンタ・マリア・デ・コンショ修道院	サンティアゴ・デ・コンポステーラ	Santa Maria del Conxo Monastery	0
+347		サンティアゴ・デ・コンポステーラ歴史地区	サンティアゴ・デ・コンポステーラ	Historic Centre of Santiago de Compostela	0
+669		原始の道（カミノ・プリミティボ）		Chemin Primitif	0
+669		海岸の道（北の道）		Chemin de la Côte	0
+669		ルーゴ大聖堂	ルーゴ	Cathédral de Lugo	0
+669		サン・サルバドル教会		Eglise San Salvador	0
+669		リエバナの道	カンタブリア州	Chemin de la Liébana	0
+669		シオルツァ参事会教会	ビスカヤ県	Collégiale de Ziortza	0
+669		モンドニェード大聖堂	モンドニェード	Cathedrale de Mondonedo	0
+669		内陸の道（バスク・リオハの道）		Chemin de l’Intérieur	0
+669		ルーゴのローマ城壁	ルーゴ	Remparts Romains de Lugo	0
+669		ビトリア＝ガステイス大聖堂	ビトリア＝ガステイス	Cathedrale de Vitoria-Gasteiz	0
+669		ソブラド・ドス・モンシェス修道院	ア・コルーニャ県	Monaster de Sobrado Dos Monxes	0
+669		サンタ・マリア・デ・ラ・アスンシオン教会		Eglise Santa Maria de la Asuncion	0
+669		サン・アドリアンの石畳道とトンネル		Chaussée et Tunnel de San Adrian	0
+669		エブロ川のブリニャス橋	ブリニャス	Pont de Briñas sur le Fleuve Ebro	0
+669		サン・サルバドル教会・修道院		Eglise et Monastère de San Salvador	0
+669		使徒聖ヤコブ大聖堂（サンティアゴ大聖堂）	ビルバオ	Cathédrale de Saint Jacques Apôtre	0
+669		ソト・デ・ルイニャのサンタ・マリア教会	アストゥリアス州	Eglise Santa Maria de Soto de Luiña	0
+669		サント・トリビオ・デ・リエバナ修道院	カンタブリア州	Monastère de Santo Toribio de Liébana	0
+669		サン・サルバドル大聖堂と聖室（カマラ・サンタ）	オビエド	Cathédrale San Salvador et Chambre Sainte	0
+669		サンタ・フリアナ参事会教会と回廊	サンティリャーナ・デル・マル	Collégiale de Santa Juliana et son Cloître	0
+116		カニアナ		Kaniana	0
+116		トノンバ		Tonomba	0
+116		ジェンネ	モプティ州	Djenné	0
+116		ハンバルケトロ		Hambarketolo	0
+116		ジェンネ・ジェノ（旧ジェンネ）	モプティ州	Djenné-Djeno (ancienne Djenné)	0
+1187	モルドバ	ルディ		RUDY Rudi	0
+1187	エストニア	シムナ（カトコ）		KATKO Simuna	0
+1187	エストニア	ヴォイヴェレ		WOIBIFER Võivere	0
+1187	エストニア	タルトゥ天文台（ドルパト）	タルトゥ	DORPAT Tartu Observatory	0
+1187	ベラルーシ	ロパティ		LOPATI Lopaty	0
+1187	ベラルーシ	トゥピシキ		TUPISCHKI Tupishki	0
+1187	ベラルーシ	チェクツク		TCHEKUTSK Chekutsk	0
+1187	ベラルーシ	オソヴニツァ		OSSOWNITZA Ossovnitsa	0
+1187	ベラルーシ	レスコヴィチ		LESKOWITSCHI Leskovichi	0
+1187	スウェーデン	プッリンキ	エーヴェルトーネオー	PULLINKI Pullinki	0
+1187	スウェーデン	ユプッカ	パヤラ	KERROJUPUKKA Jupukka	0
+1187	スウェーデン	ペラヴァーラ	ハパランダ	PERRA-VAARA Perävaara	0
+1187	スウェーデン	ティンニュリラキ（パイタスヴァーラ）	キルナ	PAJTAS-VAARA Tynnyrilaki	0
+1187	ノルウェー	フグレネス	ハンメルフェスト	FUGLENAES Fuglenes	0
+1187	ノルウェー	ライパス（リレ・レイパス）	アルタ	LILLE-REIPAS Raipas	0
+1187	ノルウェー	ルヴディーチョフカ	カウトケイノ	LOHDIZHJOKKI Luvdiidcohkka	0
+1187	ノルウェー	ベリャスヴァリ	カウトケイノ	BÄLJATZ-VAARA Baelljasvarri	0
+1187	フィンランド	アーヴァサクサ	ユリトルニオ	AVASAKSA Aavasaksa	0
+1187	フィンランド	オラヴィヴオリ（プオラッカ）		PUOLAKKA Oravivuori	0
+1187	フィンランド	ムスタヴィーリ（スヴァルトヴィーラ）	ピュフター	SVARTVIRA Mustaviiri	0
+1187	フィンランド	トルニカッリオ（ポルロム）	ラピンヤルヴィ	PORLOM II Tornikallio	0
+1187	フィンランド	アラトルニオ教会（トルネオ）	トルニオ	TORNEA Alatornion kirkko	0
+1187	フィンランド	ストゥオラハノアイヴィ	エノンテキエ	STUOR-OIVI Stuorrahanoaivi	0
+1187	ラトビア	ジエストゥ（セストゥカルンス）		SESTU-KALNS Ziestu	0
+1187	ラトビア	イェーカブピルス（ヤコブシュタット）	イェーカブピルス	JACOBSTADT Jekabpils	0
+1187	ウクライナ	フェルシュティン		FELSCHTIN Felschtin	0
+1187	ウクライナ	バラノフカ		BARANOWKA Baranowka	0
+1187	ウクライナ	カテリノフカ		KATERINOWKA Katerinowka	0
+1187	ウクライナ	スタラ・ネクラシフカ	オデーサ州	STARO-NEKRASSOWKA Stara Nekrasivka	0
+1187	リトアニア	ギレイシェイ（カリシュキ）		KARISCHKI Gireišiai	0
+1187	リトアニア	メシュコニス		MESCHKANZI Meškonys	0
+1187	リトアニア	パリエピウカイ（ベレスニャキ）		BERESNÄKI Paliepiukai	0
+1187	ロシア	マキパッリュス	ゴーグラント島	MÄKI-PÄÄLYS Mäkipällys	0
+1187	ロシア	ゴーグラント島 Z点	ゴーグラント島	HOGLAND, Z Gogland, Tochka Z	0
+1442	カザフスタン	クラン遺跡		Site of Kulan	0
+1442	カザフスタン	オルネク遺跡		Site of Ornek	0
+1442	カザフスタン	タルガル遺跡		Site of Talgar	0
+1442	カザフスタン	アクトベ遺跡		Site of Aktobe	0
+1442	カザフスタン	カヤリク遺跡		Site of Kayalyk	0
+1442	カザフスタン	アクルタス遺跡		Site of Akyrtas	0
+1442	カザフスタン	コストベ遺跡		Site of Kostobe	0
+1442	カザフスタン	カラメルゲン遺跡		Site of Karamergen	0
+1442	中国	交河故城	新疆ウイグル自治区トルファン	Site of Yar City	0
+1442	中国	興教寺塔	陝西省西安	Xingjiaosi Pagodas	0
+1442	中国	張騫墓	陝西省城固県	Tomb of Zhang Qian	0
+1442	中国	高昌故城	新疆ウイグル自治区トルファン	Site of Qocho City	0
+1442	中国	玉門関遺跡	甘粛省敦煌	Site of Yumen Pass	0
+1442	中国	鎖陽城遺跡	甘粛省瓜州県	Site of Suoyang City	0
+1442	中国	スバシ仏教寺院遺跡	新疆ウイグル自治区クチャ	Subash Buddhist Ruins	0
+1442	中国	彬県大仏寺石窟	陝西省彬州	Bin County Cave Temple	0
+1442	中国	北庭故城	新疆ウイグル自治区ジムサル県	Site of Bashbaliq City	0
+1442	中国	キジルガハ烽火台	新疆ウイグル自治区クチャ	Kizilgaha Beacon Tower	0
+1442	中国	大雁塔	陝西省西安	Great Wild Goose Pagoda	0
+1442	中国	小雁塔	陝西省西安	Small Wild Goose Pagoda	0
+1442	中国	キジル石窟	新疆ウイグル自治区拝城県	Kizil Cave-Temple Complex	0
+1442	中国	懸泉置遺跡	甘粛省敦煌	Site of Xuanquan Posthouse	0
+1442	中国	炳霊寺石窟	甘粛省永靖県	Bingling Cave-Temple Complex	0
+1442	中国	麦積山石窟	甘粛省天水	Maijishan Cave-Temple Complex	0
+1442	中国	崤函古道石壕段遺跡	河南省三門峡	Site of Shihao Section of Xiaohan Ancient Route	0
+1442	中国	新安漢函谷関遺跡	河南省新安県	Site of Han’gu Pass of Han Dynasty in Xin’an County	0
+1442	中国	唐長安城大明宮遺跡	陝西省西安	Site of Daming Palace in Chang’an City of Tang Dynasty	0
+1442	中国	隋唐洛陽城定鼎門遺跡	河南省洛陽	Site of Dingding Gate, Luoyang City of Sui and Tang Dynasties	0
+1442	中国	漢魏洛陽城遺跡	河南省洛陽	Site of Luoyang City from the Eastern Han to Northern Wei Dynasty	0
+1442	中国	漢長安城未央宮遺跡	陝西省西安	Site of Weiyang Palace in Chang’an City of the Western Han Dynasty	0
+1442	キルギス	スイアブ（アク・ベシム遺跡）		City of Suyab (Site of Ak-Beshim)	0
+1442	キルギス	バラサグン（ブラナ遺跡）		City of Balasagun (Site of Burana)	0
+1442	キルギス	ネヴァケト（クラスナヤ・レーチカ遺跡）		City of Nevaket (Site of Krasnaya Rechka)	0
+1676		オーランゲ学院	クワズール・ナタール州	Ohlange	0
+1676		リリーズリーフ農場	ヨハネスブルグ	Liliesleaf	0
+1676		ユニオン・ビル	プレトリア	Union Buildings	0
+1676		コンスティテューション・ヒル	ヨハネスブルグ	Constitution Hill	0
+1676		ウォルター・シスル広場	ソウェト	Walter Sisulu Square	0
+1676		フォートヘア大学	東ケープ州アリス	University of Fort Hare	0
+1676		ワーイフック・ウェスレアン教会	ブルームフォンテーン	Waaihoek Wesleyan Church	0
+1676		シャープビルの墓地 A	シャープビル	Sharpeville Graves site A	0
+1676		シャープビルの墓地 B	シャープビル	Sharpeville Graves site B	0
+1676		シャープビル追悼庭園	シャープビル	Sharpeville Memorial garden	0
+1676		ムケケズウェニの王宮（グレート・プレイス）	東ケープ州	The Great Place at Mqhekezweni	0
+1676		シャープビル虐殺事件の現場（警察署）	シャープビル	Sharpeville Massacre Site: police station	0
+1676		フォートヘア大学 Z.K.マシューズ邸	東ケープ州アリス	University of Fort Hare: ZK Matthews House	0
+1676		1976年6月16日：オーランド・ウェストの通り	ソウェト	16 June 1976 – The Streets of Orlando West	0
+373		エイヴベリーと関連遺跡群	ウィルトシャー	Avebury and Associated Monuments	0
+373		ストーンヘンジと関連遺跡群	ウィルトシャー	Stonehenge and Associated Monuments	0
+1203		ホートン・プレインズ国立公園		Horton Plains National Park (HPNP)	0
+1203		ナックルズ保護林		Knuckles Conservation Forest (KCF)	0
+1203		ピーク・ウィルダーネス保護区		Peak Wilderness Protected Area (PWPA)	0
+499		シディ・サハブの霊廟（ザーウィヤ）	カイラワーン	Zawiya de Sidi Sahib	0
+499		メディナ（旧市街）と郊外地区	カイラワーン	La Médina et ses Faubourgs	0
+499		アグラブ朝の小貯水池	カイラワーン	Le Petit Bassin des Aghlabites	0
+499		アグラブ朝の大貯水池	カイラワーン	Le Grand Bassin des Aghlabites	0
+383		アルカサル	セビーリャ	Reales Alcázares	0
+383		インディアス古文書館	セビーリャ	Archivo de Indias	0
+383		セビーリャ大聖堂	セビーリャ	Catedral de Sevilla	0
+1561		石湖埠頭	福建省石獅市	Shihu Dock	0
+1561		泉州旧市街	福建省泉州	The Old City	0
+1561		安平橋	福建省晋江市	Anping Bridge	0
+1561		イスラム教聖墓	福建省泉州	Islamic Tombs	0
+1561		万寿塔	福建省石獅市	Wanshou Pagoda	0
+1561		洛陽橋	福建省泉州	Luoyang Bridge	0
+1561		六勝塔	福建省石獅市	Liusheng Pagoda	0
+1561		老君岩造像	福建省泉州	Statue of Lao Tze	0
+1561		順済橋遺跡	福建省泉州	Site of Shunji Bridge	0
+1561		真武廟と江口埠頭	福建省泉州	Zhenwu Temple and Estuary Docks	0
+1561		草庵摩尼光仏造像	福建省晋江市	Statue of Mani in Cao'an Temple	0
+1561		徳化窯跡（屈斗宮窯）	福建省徳化県	Sites of Dehua Kilns (Qudougong Kiln)	0
+1561		九日山祈風石刻	福建省南安市	Jiuri Mountain Wind-Praying Inscriptions	0
+1561		磁灶窯跡（金交椅山窯）	福建省晋江市	Sites of Cizao Kilns (Jinjiaoyishan Kilns)	0
+1561		徳化窯跡（尉林・内坂窯）	福建省徳化県	Sites of Dehua Kilns (Weilin-Neiban Kilns)	0
+1561		安渓青陽下草埔製鉄遺跡	福建省安渓県	Xiacaopu Iron Production Site of Qingyang Village in Anxi	0
+1263		サムハ島		Samha	0
+1263		ダルサ島		Darsa	0
+1263		サブーニヤ岩礁		Sabunya	0
+1263		カル・ファルウン岩礁		Kalfarun	0
+1263		ソコトラ島 A		Socotra A	0
+1263		ソコトラ島 B		Socotra B	0
+1263		アブド・アル・クーリー島		Abd Alkuri	0
+1263		ソコトラ島 a（海域）		Socotra a (marine area)	0
+1263		ソコトラ島 b（海域）		Socotra b (marine area)	0
+1263		ソコトラ島 c（海域）		Socotra c (marine area)	0
+1263		ソコトラ島 d（海域）		Socotra d (marine area)	0
+1263		ソコトラ島 e（海域）		Socotra e (marine area)	0
+1263		ソコトラ島 f（海域）		Socotra f (marine area)	0
+1263		ソコトラ島 g（海域）		Socotra g (marine area)	0
+1263		ソコトラ島 h（海域）		Socotra h (marine area)	0
+1263		アブド・アル・クーリー島 a（海域）		Abd Alkuri a (marine area)	0
+1263		アブド・アル・クーリー島 b（海域）		Abd Alkuri b (marine area)	0
+1263		アブド・アル・クーリー島 c（海域）		Abd Alkuri c (marine area)	0
+1411		ベルマン谷のチョーラ区画	セヴァストポリ	Chora plot in Berman’s Gully	0
+1411		古代都市ケルソネソス・タウリケ	セヴァストポリ	Ancient city of Tauric Chersonese	0
+1411		ユハリナ谷のチョーラ区画	セヴァストポリ	Chora plot in the Yukharina Gully	0
+1411		ストレレツカヤ谷のチョーラ区画	セヴァストポリ	Chora plot in the Streletskaya Gully	0
+1411		ベズィミャンナヤ高地のチョーラ区画	セヴァストポリ	Chora plot on the Bezymyannaya Height	0
+1411		マヤチヌイ半島の地峡のチョーラ区画	セヴァストポリ	Chora plot on the isthmus of the Mayachny Peninsula	0
+1411		マヤチヌイ半島の地峡のチョーラ区画 第1部	セヴァストポリ	Chora plot on the isthmus of the Mayachny Peninsula – part I	0
+1411		マヤチヌイ半島の地峡のチョーラ区画 第2部	セヴァストポリ	Chora plot on the isthmus of the Mayachny Peninsula – part II	0
+749	ベナン／ブルキナファソ	W・アルリ・ペンジャリ自然公園群		W-Arly-Pendjari Complex	0
+749	ベナン／ブルキナファソ	W・アルリ・ペンジャリ自然公園群		W-Arly-Pendjari Complex	0
+749	ニジェール	ニジェールW国立公園		W National Park of Niger	0
+1264		漢拏山天然保護区	済州島	Hallasan Natural Reserve	0
+1264		城山日出峰	済州島	Seongsan Ilchulbong Tuff Cone	0
+1264		拒文岳溶岩洞窟系 1	済州島	Geomunoreum Lava Tube System - 1	0
+1264		拒文岳溶岩洞窟系 2	済州島	Geomunoreum Lava Tube System - 2	0
+1264		拒文岳溶岩洞窟系 3	済州島	Geomunoreum Lava Tube System - 3	0
+1264		拒文岳溶岩洞窟系 5	済州島	Geomunoreum Lava Tube System - 5	0
+1264		拒文岳溶岩洞窟系 4	済州島	Geomunoreum Lava Tube System - 4	0
+1606		南大港湿地の渡り鳥生息地	河北省滄州市	Migratory Bird Habitat at Nandagang wetland, Cangzou, Hebei, Province	0
+1606		二道溝		Erdaogou	0
+1606		大汶流	山東省東営市	Dawenliu	0
+1606		九頭山		Jiutou Hill	0
+1606		大洋河	遼寧省	Dayang River	0
+1606		蛇島	遼寧省大連市	Snake lsland	0
+1606		大耗子島		Dahaozi Island	0
+1606		広鹿島の礬坨子	遼寧省大連市	Fantuozi Islet of Guanglu Island	0
+1606		格仙島の頭坨子A	遼寧省大連市	Toutuozi Islet of Gexian Island A	0
+1606		格仙島の頭坨子B	遼寧省大連市	Toutuozi Islet of Gexian Island B	0
+1606		格仙島の頭坨子C	遼寧省大連市	Toutuozi Islet of Gexian Island C	0
+1606		黄河の旧河口	山東省東営市	Old Course of Yellow River Estuary	0
+1606		黄河河口の北部	山東省東営市	North Part of the Yellow River Estuary	0
+1606		黄河河口の南部	山東省東営市	South Part of the Yellow River Estuary	0
+1606		巴蛸島の南部岩礁帯A		Southern Lithoherm Belt of Bashao Island A	0
+1606		巴蛸島の南部岩礁帯B		Southern Lithoherm Belt of Bashao Island B	0
+1606		崇明東灘の渡り鳥生息地	上海市	Migratory Bird Habitat at Chongming Dongtan, Shanghai	0
+1606		塩城南部の渡り鳥生息地	江蘇省塩城市	Migratory Bird Habitat in the South of Yancheng, Jiangsu	0
+1606		塩城北部の渡り鳥生息地	江蘇省塩城市	Migratory Bird Habitat in the North of Yancheng, Jiangsu	0
+1694		マフムト・ベイ・モスク	カスタモヌ県	Mahmut Bey Mosque	0
+1694		エシュレフオール・モスク	コンヤ県ベイシェヒル	Eşrefoğlu Mosque	0
+1694		シヴリヒサル大モスク	エスキシェヒル県シヴリヒサル	Sivrihisar Ulu Mosque	0
+1694		アフィヨンカラヒサル大モスク	アフィヨンカラヒサル	Afyonkarahisar Ulu Mosque	0
+1694		アヒ・シェラフェッディン（アスランハーネ）・モスク	アンカラ	Ahi Şerefeddin (Arslanhane) Mosque	0
+1707		ウアポウ島（複合区域）	ウアポウ島	Ensemble mixte de Ua Pou	0
+1707		ファトゥウク島（複合区域）	ファトゥウク島	Ensemble mixte de Fatu Uku	0
+1707		ファトゥヒバ島（複合区域）	ファトゥヒバ島	Ensemble mixte de Fatu Iva	0
+1707		ヌクヒバ島（複合区域）	ヌクヒバ島	Ensemble mixte de Nuku Hiva	0
+1707		エイアオ島・ハトゥトゥ島（複合区域）		Ensemble mixte de Eiao-Hatu Tu	0
+1707		ウアフカ島の沿岸海域	ウアフカ島	Aire marine côtière de Ua Huka	0
+1707		ヒバオア島・タフアタ島（複合区域）		Ensemble mixte de Hiva Oa-Tahuata	0
+1029		ライム・リージス〜ウェスト・ベイ	ドーセット州	Lyme Regis to West Bay	0
+1029		ポートランド港の岸	ドーセット州	Portland Harbour Shore	0
+1029		ニュー・スワネージ〜スタッドランド湾	ドーセット州	New Swanage to Studland Bay	0
+1029		ボウリーズ・コーヴ〜ペヴェリル岬	ドーセット州	Bowleaze Cove to Peveril Point	0
+1029		シド川（シドマス）〜シートン・ホール	デヴォン州	River Sid, Sidmouth to Seaton Hole	0
+1029		チェジル・ビーチ、フリート潟、ポートランド海岸	ドーセット州	Chesil, the Fleet and Portland Coast	0
+1029		オーコム・ロックス〜チット・ロックス（シドマス）	デヴォン州	Orcombe Rocks to Chit Rocks, Sidmouth	0
+1029		アックス川（アックスマス）〜ライム・リージスのコブ		River Axe, Axmouth to The Cobb, Lyme Regis	0
+421		第1構成資産		First component	0
+421		第2構成資産		Second component	0
+1490	カザフスタン	カラタウ国立自然保護区		Karatau State Nature Reserve	0
+1490	カザフスタン	アクス・ジャバグリ国立自然保護区（主要部）		Aksu-Jabagly State Nature Reserve – main part	0
+1490	カザフスタン	サイラム・ウガム国立自然公園（ボラルダイタウ地区）		Sairam-Ugam State National Nature Park – Boraldaitau area	0
+1490	カザフスタン	サイラム・ウガム国立自然公園（サイラム・ウガム地区）		Sairam-Ugam State National Nature Park – Sairam-Ugam area	0
+1490	カザフスタン	サイラム・ウガム国立自然公園（イルス・ダウバビン地区）		Sairam-Ugam State National Nature Park – Irsu-Daubabin area	0
+1490	キルギス	パディシャ・アタ国立自然保護区	ジャララバード州	Padysha-Ata State Nature Reserve	0
+1490	キルギス	サリ・チェレク国立生物圏自然保護区	ジャララバード州	Sary-Chelek State Biosphere Nature Reserve	0
+1490	キルギス	ベシュ・アラル国立自然保護区（主要部）	ジャララバード州	Besh-Aral State Nature Reserve – main part	0
+1490	キルギス	ベシュ・アラル国立自然保護区（シャンダラシュ地区）	ジャララバード州	Besh-Aral State Nature Reserve - Shandalash area	0
+1490	ウズベキスタン	チャトカル国立生物圏自然保護区（マイダンタル地区）	タシケント州	The Chatkal State Biosphere Nature Reserve – Maidantal area	0
+1490	ウズベキスタン	チャトカル国立生物圏自然保護区（バシキジルサイ地区）	タシケント州	The Chatkal State Biosphere Nature Reserve – Bashkizilsay area	0
+1697		ニュングウェ国有林		Nyungwe National Forest	0
+1697		ギサクラ自然林		Gisakura Natural Forest	0
+1697		チャムドンゴ自然林		Cyamudongo Natural Forest	0
+208		バーミヤンの崖（大仏の仏龕と石窟群）		Bamiyan Cliff including niches of the 38 meter Buddha, seated Buddhas, 55 meter Buddha and surrounding caves	0
+208		シャフリ・ゾハーク		Shahr-i-Zuhak	0
+208		カライ・カファリA		Qallay Kaphari A	0
+208		カライ・カファリB		Qallay Kaphari B	0
+208		シャフリ・ゴルゴラ		Shahr-i-Ghulghulah	0
+208		フォーラーディー渓谷のコウリ・アクラム石窟		Qoul-I Akram Caves in the Fuladi Valley	0
+208		フォーラーディー渓谷のカライ・ガマイ石窟		Kalai Ghamai Caves in the Fuladi Valley	0
+208		カクラク渓谷の石窟群		Kakrak Valley caves including the niche of the standing Buddha	0
+1220		牢獄	アッコ	Prison	0
+1220		バハジ	アッコ近郊	Bahjí	0
+1220		ジュナイン庭園		Junayn Garden	0
+1220		レズワーン庭園	アッコ近郊	Ridván Gardens	0
+1220		ペルシア人地区	ハイファ	Persian Quarter	0
+1220		アッブードの家	アッコ	House of ‘Abbúd	0
+1220		マズラエの邸宅		Mansion of Mazra‘ih	0
+1220		ハイファのバハイ墓地	ハイファ	Haifa Bahá’í Cemetery	0
+1220		カルメル山北斜面	ハイファ	North Slope of Mount Carmel	0
+1220		アブドゥッラー・パシャの家	アッコ	House of ‘Abdu’lláh Páshá	0
+1220		「カルメルの書簡」啓示の地	ハイファ	Place of Revelation of the “Tablet of Carmel”	0
+729		バウハウス校舎	デッサウ	The Bauhaus	0
+729		ハウス・アム・ホルン	ヴァイマール	The House Am Horn	0
+729		マイスターハウス（教員住宅）	デッサウ	The Masters’ Houses	0
+729		旧美術学校	ヴァイマール	The Former School of Art	0
+729		ADGB連邦学校（労働組合学校）	ベルナウ	The ADGB Trade Union School	0
+729		旧工芸学校	ヴァイマール	The former School of Applied Art	0
+729		外廊下式集合住宅（ミッテルブライテ6番地）	デッサウ	House with Balcony access - Mittelbreite 6	0
+729		外廊下式集合住宅（ミッテルブライテ14番地）	デッサウ	House with Balcony access - Mittelbreite 14	0
+729		外廊下式集合住宅（ペーターホルツ通り40番地）	デッサウ	House with Balcony access - Peterholzstr. 40	0
+729		外廊下式集合住宅（ペーターホルツ通り48番地）	デッサウ	House with Balcony access - Peterholzstr. 48	0
+729		外廊下式集合住宅（ペーターホルツ通り56番地）	デッサウ	House with Balcony access - Peterholzstr. 56	0
+1588		構成資産1		Component 1	0
+1588		構成資産2		Component 2	0
+1588		構成資産3		Component 3	0
+1588		構成資産4		Component 4	0
+1588		構成資産5		Component 5	0
+1588		構成資産6		Component 6	0
+1588		構成資産7		Component 7	0
+1194		バトゥール湖	バリ州バンリ県	Lake Batur	0
+1194		タマン・アユン寺院	バリ州バドゥン県	Royal Water Temple Pura Taman Ayun	0
+1194		パクリサン川流域のスバックの景観	バリ州ギャニャール県	Subak Landscape of Pekerisan Watershed	0
+1194		チャトゥール・アンガ・バトゥカルのスバックの景観	バリ州タバナン県	Subak Landscape of Catur Angga Batukaru	0
+1194		ウルン・ダヌ・バトゥール寺院	バリ州バンリ県	Supreme Water Temple Pura Ulun Danu Batur	0
+409		オーラア森林区画	ハワイ島	Ola'a Forest Tract	0
+409		マウナ・ロア火山とキラウエア火山	ハワイ島	Mauna Loa and Kilauea Volcanoes	0
+516		ソンゴ村	モプティ州	Village de Songo	0
+516		バンディアガラの断崖	モプティ州	La Falaise de Bandiagara	0
+377		カヤル・ボアズ（前哨）	チョルム県	Kayali Bogaz (outpost)	0
+377		オスマンカヤス（岩窟墓地）	チョルム県ボアズカレ	Osmankayasi (rock necropolis)	0
+377		ハットゥシャ（とイビクチャムの森）	チョルム県ボアズカレ	Hattousa [and Ibikçam Forest]	0
+377		ヤズルカヤ（岩の聖所）	チョルム県ボアズカレ	Yazilikaya (rupestral sanctuary)	0
+1619		サイダ	ナジュラーン州	Saidah	0
+1619		ズィバ	ナジュラーン州	Dhibah	0
+1619		ミンシャフ	ナジュラーン州	Minshaf	0
+1619		ヒマーの井戸	ナジュラーン州	Hima Wells	0
+1619		アーン・ジャマル	ナジュラーン州	‘An Jamal	0
+1619		ナジュド・ハイラーン	ナジュラーン州	Najd Khayran	0
+677		サン・アグスチン教会（パオアイ）	北イロコス州パオアイ	Church of San Agustin (Paoay)	0
+677		サント・トマス・デ・ビリャヌエバ教会	イロイロ州ミアガオ	Church of Santo Tomas de Villanueva	0
+677		ヌエストラ・セニョーラ・デ・ラ・アスンシオン教会	南イロコス州サンタ・マリア	Church of La Nuestra Senora de la Asuncion	0
+677		サン・アグスチン教会（マニラ）	マニラ	Church of the Immaculate Conception of San Agustin (Manila)	0
+400		アンドラーシ通りと地下鉄	ブダペスト	Andrássy Avenue and the Underground	0
+400		ブダペストのドナウ河岸とブダ城地区	ブダペスト	Budapest, the Banks of the Danube and the Buda Castle Quarter	0
+1113		和貴楼	福建省南靖県	Hegui Lou	0
+1113		振福楼	福建省永定	Zhenfu Lou	0
+1113		衍香楼	福建省永定	Yanxiang Lou	0
+1113		懐遠楼	福建省南靖県	Huaiyuan Lou	0
+1113		大地土楼群	福建省華安県	Dadi Tulou Cluster	0
+1113		初渓土楼群	福建省永定	Chuxi Tulou Cluster	0
+1113		高北土楼群	福建省永定	Gaobei Tulou Cluster	0
+1113		河坑土楼群	福建省南靖県	Hekeng Tulou Cluster	0
+1113		洪坑土楼群	福建省永定	Hokgkeng Tulou Cluster	0
+1113		田螺坑土楼群	福建省南靖県	Tianloukeng Tulou Cluster	0
+616		プルーホニツェ公園	プルーホニツェ	Průhonice Park	0
+616		プラハ歴史地区	プラハ	Historic Centre of Prague	0
+1496		タリアセン	ウィスコンシン州スプリンググリーン	Taliesin	0
+1496		ユニティ・テンプル	イリノイ州オークパーク	Unity Temple	0
+1496		落水荘	ペンシルベニア州ミルラン	Fallingwater	0
+1496		タリアセン・ウエスト	アリゾナ州スコッツデール	Taliesin West	0
+1496		ホリーホック邸	カリフォルニア州ロサンゼルス	Hollyhock House	0
+1496		ロビー邸	イリノイ州シカゴ	Frederick C. Robie House	0
+1496		グッゲンハイム美術館	ニューヨーク	Solomon R. Guggenheim Museum	0
+1496		ジェイコブス邸	ウィスコンシン州マディソン	Herbert and Katherine Jacobs House	0
+1657		カルベ峰群とモルヌ・ジャコブの山塊	マルティニーク	Massifs des Pitons du Carbet et du Morne Jacob	0
+1657		プレ山とコニル山の山塊	マルティニーク	Massifs de la Montagne Pelée et du Mont Conil	0
+898	スウェーデン	ヘーガ・クステン	ヴェステルノールランド県	High Coast	0
+898	フィンランド	クヴァルケン群島（A区域）		The Kvarken Archipelago - Zone A	0
+898	フィンランド	クヴァルケン群島（B区域）		The Kvarken Archipelago - Zone B	0
+764		ブルーホール天然記念物		Blue Hole Natural Monument	0
+764		グローバーズ・リーフ海洋保護区		Glovers Reef Marine Reserve	0
+764		サポディラ・キーズ海洋保護区		Sapodilla Cayes Marine Reserve	0
+764		ハーフムーン・キー天然記念物		Half Moon Caye Natural Monument	0
+764		サウス・ウォーター・キー海洋保護区		South Water Caye Marine Reserve	0
+764		ラフィング・バード・キー国立公園		Laughing Bird Caye National Park	0
+764		バカラル・チコ国立公園・海洋保護区		Bacalar Chico National Park and Marine Reserve	0
+59		ブリッゲン	ベルゲン	Bryggen	0
+59		フィンネゴーデン1a-1b	ベルゲン	Finnegården 1a-1b	0
+1668		ガズ	イスファハーン州	Gaz	0
+1668		メフル		Mehr	0
+1668		ティティ	ギーラーン州	Titi	0
+1668		ホイ	西アーザルバーイジャーン州	Khoy	0
+1668		ゲッリ		Qelli	0
+1668		ハーン		Khān	0
+1668		アフザル		Afzal	0
+1668		パランド	テヘラン州	Parand	0
+1668		メイボド	ヤズド州	Meybod	0
+1668		サーイーン		Sāeen	0
+1668		ラシュティ		Rashti	0
+1668		バスタク	ホルモズガーン州	Bastak	0
+1668		マフヤール	イスファハーン州	Mahyār	0
+1668		マズィーナーン		Mazinān	0
+1668		マヤーメイ	セムナーン州	Mayāmey	0
+1668		ファラスファジ		Farasfaj	0
+1668		ビーソトゥーン	ケルマーンシャー州	Bisotūn	0
+1668		グージェベル		Goujebel	0
+1668		デヘダシュト	コフギールーイェ・ブーイェル＝アフマド州	Dehdasht	0
+1668		チャメシュク		Chameshk	0
+1668		アーホヴァーン	セムナーン州	Āhovān	0
+1668		マランジャーブ	イスファハーン州	Maranjāb	0
+1668		サラーヤーン	南ホラーサーン州	Sarāyān	0
+1668		ハラーナグ	ヤズド州	Kharānaq	0
+1668		クーフパーイェ	イスファハーン州	Kūhpāyeh	0
+1668		ミヤーンダシュト	セムナーン州	Miāndasht	0
+1668		ゼイノッディーン	ヤズド州	Zeynoddīn	0
+1668		ボラーズジャーン	ブーシェフル州	Borāzjān	0
+1668		ヌーシールヴァーン		Noushirvān	0
+1668		アミーン・アーバード		Amin Ābād	0
+1668		ガブル・アーバード		Gabr Ābād	0
+1668		イーザドハースト	ファールス州	Īzadkhāst	0
+1668		ネイェスターナク		Neyestānak	0
+1668		タージ・アーバード		Tāj Ābād	0
+1668		ザアファラーニーイェ		Zafarāniyeh	0
+1668		ファフル・アーバード		Fakhr Ābād	0
+1668		イェンゲ・エマーム		Yengeh Emām	0
+1668		デヘ・モハンマド		Deh Mohammad	0
+1668		デイレ・ガチーン	ゴム州	Deyr-e Gachin	0
+1668		アンジーレ・サンギー		Anjireh Sangi	0
+1668		ジャマール・アーバード		Jamāl Ābād	0
+1668		アッバース・アーバード		Abbās Ābād	0
+1668		ガンジ・アリー・ハーン	ケルマーン	Ganjali Khān	0
+1668		ハージェ・ナザル		Khājeh Nazar	0
+1668		チェヘル・パーイェ		Chehel Pāyeh	0
+1668		チャーフ・クーラーン		Chāh kūrān	0
+1668		アンジーレ・アージョリー		Anjireh Ājori	0
+1668		ガスレ・バフラーム	セムナーン州	Qasr-e Bahrām	0
+1668		バーゲ・シェイフ		Bāgh-e Sheikh	0
+1668		ファフレ・ダーヴード		Fakhr-e Dāvūd	0
+1668		シェイフ・アリー・ハーン		Sheikhali Khān	0
+1668		ロバーテ・シャラフ	ラザヴィー・ホラーサーン州	Robāt-e Sharaf	0
+1668		サアドッサルタネ	ガズヴィーン	Saʿadossaltaneh	0
+1668		アッバース・アーバード（タイバード）	ラザヴィー・ホラーサーン州	Abbās Ābād Tāybād	0
+1364		ムラード邸	ムハッラク	Murad House	0
+1364		ファフロ邸	ムハッラク	Fakhro House	0
+1364		ムラード・マジュリス	ムハッラク	Murad Majlis	0
+1364		シヤーディ商店群	ムハッラク	Siyadi Shops	0
+1364		シヤーディ邸	ムハッラク	Siyadi House	0
+1364		ハイル・シュタイヤ（真珠貝の漁場）		Hayr Shtayyah	0
+1364		アル・アラウィ邸	ムハッラク	Al-Alawi House	0
+1364		シヤーディ・マジュリス	ムハッラク	Siyadi Majlis	0
+1364		シヤーディ・モスク	ムハッラク	Siyadi Mosque	0
+1364		ヌーヒザ邸	ムハッラク	Nūkhidhah House	0
+1364		アル・グース邸	ムハッラク	Al-Ghūṣ House	0
+1364		アル・ジャラフマ邸	ムハッラク	Al-Jalahma House	0
+1364		バドル・グルーム邸	ムハッラク	Badr Ghulum House	0
+1364		ハイル・ブー・ルサーマ（真珠貝の漁場）		Hayr Bū-l-Thāmah	0
+1364		ハイル・ブー・アマーマ（真珠貝の漁場）		Hayr Bū ‘Amāmah	0
+1364		ブー・マーヒル海岸	ムハッラク	Bū Māhir Seashore	0
+1364		ブー・マーヒル砦	ムハッラク	Qal‘at Bū Māhir	0
+1364		ユースフ・A・ファフロの商館	ムハッラク	Amārat Yousif A.‘Fakhro	0
+1364		アリー・ラーシド・ファフロの商館（I）	ムハッラク	‘Amārat Ali Rashed Fakhro (I)	0
+1364		アリー・ラーシド・ファフロの商館（II）	ムハッラク	‘Amārat Ali Rashed Fakhro (II)	0
+592		パウォン寺院	中部ジャワ州	Pawon Temple	0
+592		ムンドゥット寺院	中部ジャワ州	Mendut Temple	0
+592		ボロブドゥール寺院	中部ジャワ州	Borobudur Temple	0
+829		ポンペイ	カンパニア州ポンペイ	Pompeii	0
+829		ヘルクラネウム（エルコラーノ）	カンパニア州エルコラーノ	Herculaneum	0
+829		ヘルクラネウムの劇場	カンパニア州エルコラーノ	Theatre of Herculaneum	0
+829		トッレ・アンヌンツィアータ：ヴィラA	カンパニア州トッレ・アンヌンツィアータ	Torre Annunziata: Villa A	0
+829		トッレ・アンヌンツィアータ：ヴィラB	カンパニア州トッレ・アンヌンツィアータ	Torre Annunziata: Villa B	0
+829		秘儀荘	カンパニア州ポンペイ	Villa dei Misteri (Pompei)	0
+829		パピルス荘	カンパニア州エルコラーノ	Villa dei Papiri (Herculaneum)	0
+1110		ゾーン2（ギア丘）	マカオ	Zone 2 (Guia Hill)	0
+1110		ゾーン1（モンテの丘とバラの丘の間）	マカオ	Zone 1 (Between Mount Hill and Barra Hill)	0
+318		カシータ・デル・インファンテ	サン・ロレンソ・デ・エル・エスコリアル	Subsidiary building "La Casita del Infante"	0
+318		宮殿・修道院・付属建物・庭園	サン・ロレンソ・デ・エル・エスコリアル	Palace, monastery, subsidiary buildings and gardens	0
+331		メナラ庭園	マラケシュ	Jardin de la Menara	0
+331		メディナとアグダル庭園	マラケシュ	Médina et le jardin d'Agdal	0
+132		スコルバ神殿	マルタ島	Skorba	0
+132		イムナイドラ神殿	マルタ島	Mnajdra	0
+132		タルシーン神殿	マルタ島	Tarxien	0
+132		タ・ハジュラト神殿	マルタ島	Ta' Hagrat	0
+132		ハジャー・イム神殿	マルタ島	Ħaġar Qim	0
+132		ジュガンティーヤ神殿	ゴゾ島	Ġgantija Temples	0
+985	レソト	セサバテーベ国立公園		Sehlabathebe National Park	0
+985	南アフリカ	ウクハランバ・ドラケンスバーグ公園	クワズール・ナタール州	uKhahlamba Drakensberg Park	0
+664		地方フォルム	メリダ	Local Forum	0
+664		コルナルボ・ダム		Cornalvo Dam	0
+664		プロセルピナ・ダム	メリダ	Proserpina Dam	0
+664		ディアナ神殿	メリダ	Temple of Diana	0
+664		ローマ競技場	メリダ	The Roman Circus	0
+664		アルカンタリーリャ橋		Alcantarilla Bridge	0
+664		サン・ラサロ水道橋	メリダ	San Lázaro Aqueduct	0
+664		サンタ・エウラリアのオベリスク	メリダ	Sta. Eulalia Obelisk	0
+664		ロス・ミラグロス水道橋	メリダ	Los Milagros Aqueduct	0
+664		カサ・エレーラのバシリカ		Casa Herrera Basilica	0
+664		サンタ・カタリナのバシリカ	メリダ	Sta. Catalina Basilica	0
+664		アランヘの浴場	アランヘ	Thermal Baths at Alange	0
+664		国立ローマ美術館	メリダ	National Museum of Roman Art	0
+664		トラヤヌスの凱旋門とコンコルディア神殿	メリダ	Trajan's Arch, Concordia Temple	0
+664		アルバレガス川のローマ橋	メリダ	Roman Bridge over Albarregas River	0
+664		レイエス・ウエルタス通りの浴場	メリダ	Thermal Baths at Reyes Huertas St.	0
+664		ローマの城壁とイスラムのアルバラーナ塔	メリダ	Roman Wall and Albarrana Islamic Tower	0
+664		ミトラ神殿の家と納骨堂墓域	メリダ	The Mithraeum House - The Columbaria Funerary Area	0
+664		サンタ・クララ教会と西ゴート美術コレクション	メリダ	Church of Sta. Clara and Visigothic Art Collection	0
+664		ローマ劇場・円形闘技場・円形闘技場の家	メリダ	Roman Theatre, Amphitheatre, the Amphitheatre House	0
+664		サンタ・エウラリアのバシリカとマルス神殿	メリダ	Sta. Eulalia Basilica: Interpretation Centre, Temple of Mars	0
+664		グアディアナ川の堤防・ローマ橋・アルカサバ	メリダ	Guadiana River Dam, Roman Bridge over Guadiana River, Alcazaba	0
+86		メンフィスの遺跡	ギザ県	Site of Memphis	0
+86		ギザからダハシュールまでのピラミッド地帯	ギザ県	Pyramid fields from Giza to Dahshur	0
+1468	ドイツ	ヘルンフート	ザクセン州	Herrnhut	0
+1468	アメリカ	ベスレヘム	ペンシルベニア州	Bethlehem	0
+1468	イギリス	グレースヒル	北アイルランド	Gracehill	0
+1468	デンマーク	クリスチャンスフェルド		Christiansfeld	0
+80		モワドレーの旧風車	ポントルソン	Ancien moulin de Moidrey	0
+80		モン・サン・ミシェルとその湾		Le Mont Saint-Michel et sa baie	0
+1054		聖霊に捧げられたルター派平和教会（ヤヴォル）	ヤヴォル	Lutheran Church of Peace under the invocation of the Holy Ghost	0
+1054		聖三位一体に捧げられたルター派平和教会（シフィドニツァ）	シフィドニツァ	Lutheran Church of Peace under the invocation of the Holy Trinity	0
+1613	ベルギー	スパ	リエージュ州	Spa	0
+1613	フランス	ヴィシー	アリエ県	Vichy	0
+1613	ドイツ	バート・エムス	ラインラント＝プファルツ州	Bad Ems	0
+1613	ドイツ	バーデン＝バーデン	バーデン＝ヴュルテンベルク州	Baden-Baden	0
+1613	ドイツ	バート・キッシンゲン	バイエルン州	Bad Kissingen	0
+1613	チェコ	カルロヴィ・ヴァリ		Karlovy Vary	0
+1613	チェコ	マリアーンスケー・ラーズニェ		Mariánské Lázne	0
+1613	チェコ	フランティシュコヴィ・ラーズニェ		Františkovy Lázne	0
+1613	イギリス	バース市街	イングランド	City of Bath	0
+1613	オーストリア	バーデン・バイ・ウィーン	ニーダーエスターライヒ州	Baden bei Wien	0
+1613	イタリア	モンテカティーニ・テルメ	トスカーナ州	Montecatini Terme	0
+788		アリウス派洗礼堂	ラヴェンナ	Arian Baptistry	0
+788		ネオニアーノ洗礼堂	ラヴェンナ	Neonian Baptistry	0
+788		サン・ヴィターレ聖堂	ラヴェンナ	Church of St. Vitale	0
+788		大司教礼拝堂	ラヴェンナ	Archiepiscopal Chapel	0
+788		テオドリック廟	ラヴェンナ	Mauseoleum of Theodoric	0
+788		ガッラ・プラキディア廟堂	ラヴェンナ	Mausoleum of Galla Placida	0
+788		サンタポリナーレ・ヌオヴォ聖堂	ラヴェンナ	Basilica of St. Apollinaire Nuovo	0
+788		サンタポリナーレ・イン・クラッセ聖堂	ラヴェンナ	Basilica of St. Apollinare in Classe	0
+707		ノルブリンカ	ラサ	Norbulingka	0
+707		ポタラ宮	ラサ	Potala Palace	0
+707		ジョカン寺（大昭寺）	ラサ	Jokhang Temple Monastery	0
+247		アンベール城	ラージャスターン州ジャイプル	Amber Fort	0
+247		ガーグロン城	ラージャスターン州ジャーラーワール	Gagron Fort	0
+247		ジャイサルメール城	ラージャスターン州ジャイサルメール	Jaisalmer Fort	0
+247		チットールガル城	ラージャスターン州チットールガル	Chittorgarh Fort	0
+247		クンバルガル城	ラージャスターン州ラージサマンド	Kumbhalgarh Fort	0
+247		ランタンボール城	ラージャスターン州サワーイー・マードープル	Ranthambore Fort	0
+1302		ル・ロクル	ヌーシャテル州	Le Locle	0
+1302		ラ・ショー・ド・フォン	ヌーシャテル州	La Chaux-de-Fonds	0
+1401		新市街、ウダイヤのカスバ、試験植物園、メディナ、ムワッヒド朝の城壁と門、シェラ遺跡	ラバト	Ville nouvelle, Qasba des Oudaïa, Jardin d'Essais, Médina, Remparts et portes almohades, Site archéologique du Chellah	0
+1401		ディウール・ジャマーのハブス地区	ラバト	Quartier Habous de Diour Jamaâ	0
+1401		ハッサン・モスクとムハンマド5世廟	ラバト	Mosquée Hassanet mousolée Mohammed V	0
+1100		グアナバラ湾口と人工の海岸線（フラメンゴ公園、ニテロイの要塞群、ポン・ヂ・アスーカル、コパカバーナ海岸）	リオデジャネイロ	Mouth of Guanabara Bay and Manmade Shorelines – Flamengo Park, Historic Forts of Niterói, Sugar Loaf Natural Monument Copacabana Seafront	0
+1100		ペドラ・ボニータとペドラ・ダ・ガヴェア（チジュカ国立公園）	リオデジャネイロ	Pedra Bonita and Pedra da Gávea - Tijuca National Park	0
+1100		チジュカの森、プレトス・フォロス、コヴァンカ（チジュカ国立公園）	リオデジャネイロ	Tijuca Forest, Pretos Forros and Covanca – Tijuca National Park	0
+1100		カリオカ山地（チジュカ国立公園）と植物園	リオデジャネイロ	Carioca Mountaion range - Tijuca National Park and Botanic Gardens	0
+263		ベレンの塔	リスボン	Tower of Belem	0
+263		ジェロニモス修道院	リスボン	Monastery of the Hieronymites	0
+1643		リュブリャニツァ川の河岸遊歩道と橋	リュブリャナ	Promenade along the Embankments and Bridges of the Ljubljanica River	0
+1643		トルノヴォ橋	リュブリャナ	Trnovo Bridge	0
+1643		ミリエのローマ城壁	リュブリャナ	Roman Walls in Mirje	0
+1643		聖ミカエル教会	リュブリャナ（チュルナ・ヴァス）	Church of St. Michael	0
+1643		アッシジの聖フランチェスコ教会	リュブリャナ	Church of St. Francis of Assisi	0
+1643		ヴェゴヴァ通りの緑の遊歩道	リュブリャナ	Green Promenade along Vegova Street	0
+1643		ジャーレ墓地（諸聖人の庭）	リュブリャナ	Plečnik’s Žale – Garden of All Saints	0
+216		リラ修道院		Rila Monastery Complex	0
+216		オルリツァ女子修道院		Orlitsa Convent Complex	0
+216		プチェリノ女子修道院		"Pchelino Convent" Complex	0
+216		聖ルカの庵		"St. Luke Hermitage" Complex	0
+216		聖イヴァン・リルスキの墓		"Grave of St. Ivan Rilski" Complex	0
+1586		ニャマタ	ブゲセラ郡	Nyamata	0
+1586		ムランビ	ニャマガベ郡	Murambi	0
+1586		ギソジ A	キガリ	Gisozi A	0
+1586		ビセセロ	カロンギ郡	Bisesero	0
+1586		ギソジ B	キガリ	Gisozi B	0
+811		束河古鎮	雲南省麗江市	Shuhe Town	0
+811		大研古城	雲南省麗江市	Dayan Old Town	0
+811		白沙村	雲南省麗江市	Baisha Village	0
+811		黒龍潭	雲南省麗江市	Heilongtan Pool	0
+430	ドイツ	監視塔 WP 14/63〜14/78、ヘーゲローエ小砦・ビービヒ小砦	バイエルン州	Watchtowers WP 14/63 to 14/78 including fortlets Hegelohe and Biebig	0
+430	ドイツ	ヤークストハウゼン砦跡と民間集落（中央・東部）	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Jagsthausen central and eastern part	0
+430	ドイツ	ヤークストハウゼン砦跡と民間集落（北・東部）	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Jagsthausen northern and eastern part	0
+430	ドイツ	監視塔 WP 14/29〜14/62、カルドルフ小砦・ライテンブーフ小砦	バイエルン州	Watchtowers WP 14/29 to 14/62 including fortlets Kaldorf and Raitenbuch	0
+430	ドイツ	ミルテンベルク＝アルトシュタット砦跡と民間集落（北東部）	バイエルン州	Fort site and civil settlement of Miltenberg-Altstadt north-eastern part	0
+430	ドイツ	監視塔 WP 2/17〜2/19、フンツェル砦と民間集落	ラインラント＝プファルツ州	Watchtowers WP 2/17 to 2/19 including fort and civil settlement of Hunzel	0
+430	ドイツ	監視塔 WP 9/101〜9/131、レーテルゼー小砦・エープニゼー小砦	バーデン＝ヴュルテンベルク州	Watchtowers WP 9/101 to 9/131 including the fortlets of Rötelsee and Ebnisee	0
+430	ドイツ	監視塔 WP 15/11〜15/26、ヒンテラー・ゼーグラーベン小砦・ギュスグラーベン小砦	バイエルン州	Watchtowers WP 15/11 to 15/26 and fortlets Hinterer Seegraben and Güssgraben	0
+430	ドイツ	監視塔 WP 4/76〜4/80、ウンターヴィッダースハイム小砦・マゾーヒ小砦	ヘッセン州	Watchtowers WP 4/76 to 4/80 including the fortlets Unterwiddersheim and Masohi	0
+430	ドイツ	ザールブルク民間集落（B456東側）、監視塔 WP 3/67〜3/69	ヘッセン州	Civil settlement of Saalburg east of B 456 including watchtowers WP 3/67 to 3/69	0
+430	ドイツ	監視塔 WP 4/59〜4/71、フェルトハイマー・ヴァルト小砦・ラングスドルフ小砦	ヘッセン州	Watchtowers WP 4/59 to 4/71 including the fortlets Feldheimer Wald and Langsdorf	0
+430	ドイツ	監視塔 WP 12/86〜13/5、ハルハイム砦跡と民間集落	バーデン＝ヴュルテンベルク州	Watchtowers WP 12/86 to 13/5 including fort site and civil settlement of Halheim	0
+430	ドイツ	監視塔 WP 13/16〜13/36、ダムバッハ砦跡と民間集落	バイエルン州	Watchtowers WP 13/16 to 13/36 including fort site and civil setllement of Dambach	0
+430	ドイツ	監視塔 WP 3/1〜3/14、ツークマンテル民間集落（西部）	ヘッセン州	Watchtower WP 3/1 to 3/14 including the civil settlement of Zugmantel western part	0
+430	ドイツ	監視塔 WP 3/45〜3/52、フェルトベルク砦跡と民間集落	ヘッセン州	Watchtowers WP 3/45 to 3/52 including the fort site and civil settlement of Feldberg	0
+430	ドイツ	監視塔 WP 4/45〜4/52、ハインハウス小砦・ホルツハイマー・ウンターヴァルト小砦	ヘッセン州	Watchtowers WP 4/45 to 4/52 including the fortlets Hainhaus and Holzheimer Unterwald	0
+430	ドイツ	監視塔 WP 4/20〜4/36、フンネンキルヒホーフ第1・第2小砦	ヘッセン州	Watchtowers WP 4/20 to 4/36 including the fortlets Hunnenkirchhof 1 and Hunnenkirchhof 2	0
+430	ドイツ	監視塔 WP 14/1〜14/27、ギュンダースバッハ小砦・ヒンテラー・シュロスベルク小砦	バイエルン州	Watchtowers WP 14/1 to 14/27 including the fortlets of Gündersbach and Hinterer Schlossberg	0
+430	ドイツ	ホルツハウゼン砦跡と民間集落（西部）、監視塔 WP 2/31a〜2/34	ラインラント＝プファルツ州	Fortsite of Holzhausen and civil settlement western part including watchtowers WP 2/31a to 2/34	0
+430	ドイツ	監視塔 WP 3/15〜3/19、ツークマンテル砦跡と民間集落（東部）	ヘッセン州	Watchtowers WP 3/15 to 3/19 including the fort site of Zugmantel and civil settlement eastern part	0
+430	ドイツ	監視塔 WP 4/1〜4/19a、カイザーグルーベ・オクシュタッター・ヴァルト・カパースブルク・リッターグレーバーの各小砦	ヘッセン州	Watchtowers WP 4/1 to 4/19a including fortlets Kaisergrube, Ockstadter Wald, Kapersburg, Rittergraber	0
+430	ドイツ	監視塔 WP 2/35〜2/48、デルステンベルク小砦、ホルツハウゼン民間集落（東部）	ラインラント＝プファルツ州	Watchtowers WP 2/35 to 2/48 including the fortlet Dörstenberg and the civil settlement of Holzhausen eastern part	0
+430	ドイツ	リーメス区間 WP 1/93〜2/13、バート・エムス砦跡と民間集落（南部）	ラインラント＝プファルツ州	Limessection between watchtowers WP 1/93 and 2/13 including fort site and civil settlement of Bad Ems southern part	0
+430	ドイツ	監視塔 WP 7/1〜7/36、ハーゼルブルク小砦・ビュルクシュタット小砦、ミルテンベルク東砦跡と民間集落	バイエルン州	Watchtowers WP 7/1 to 7/36 including fortlets Haselburg,Buergstadt and fort site and civil settlement of Miltenberg-Ost	0
+430	ドイツ	監視塔 WP 4/82〜5/8、ランゲンディーバッハ・ブーフコプフ・シュタムハイム・シュターデン・ロッホベルク・ハーゼルヘック・アルテンシュタットの各小砦	ヘッセン州	Watchtowers WP 4/82 to 5/8 including fortlets Langendiebach, Buchkopf, Stammheim, Staden, Lochberg, Haselheck, Altenstadt	0
+430	ドイツ	ザールブルク砦跡と民間集落（B456西側）、監視塔 WP 3/56・3/66、ハイデンシュトック小砦・アルテス・ヤークトハウス小砦	ヘッセン州	Fort site and civil settlement of Saalburg west of B 456 including watchtowers WP 3/56, 3/66, fortlets Heidenstock and Altes Jagdhaus	0
+430	ドイツ	監視塔 WP 3/24〜3/40、マイゼル小砦、アルテブルク＝ヘフトリヒ砦と民間集落、アイヒェルガルテン小砦	ヘッセン州	Watchtowers WP 3/24 to 3/40Watchtowers WP 3/24 to 3/40 including the fortlet Maisel, fort and civil settlement Alteburg-Heftrich, fortlet Eichelgarten	0
+430	ドイツ	シュレンツァー砦	ヘッセン州	Fort Schrenzer	0
+430	ドイツ	フェルバッハ小砦	ラインラント＝プファルツ州	Fortlet Ferbach	0
+430	ドイツ	アイヒコプフ小砦	ヘッセン州	Fortlet Eichkopf	0
+430	ドイツ	アドルフスエック小砦	ヘッセン州	Fortlet Adolfseck	0
+430	ドイツ	ラインブロール小砦	ラインラント＝プファルツ州	Fortlet Rheinbohl	0
+430	ドイツ	監視塔 WP 1/73	ラインラント＝プファルツ州	Watchtower WP 1/73	0
+430	ドイツ	監視塔 WP 1/77	ラインラント＝プファルツ州	Watchtower WP 1/77	0
+430	ドイツ	監視塔 WP 1/84	ラインラント＝プファルツ州	Watchtower WP 1/84	0
+430	ドイツ	監視塔 WP 1/87	ラインラント＝プファルツ州	Watchtower WP 1/87	0
+430	ドイツ	監視塔 WP 1/88	ラインラント＝プファルツ州	Watchtower WP 1/88	0
+430	ドイツ	監視塔 WP 1/93	ラインラント＝プファルツ州	Watchtower WP 1/93	0
+430	ドイツ	監視塔 WP 2/31	ラインラント＝プファルツ州	Watchtower WP 2/31	0
+430	ドイツ	監視塔 WP 3/4*	ヘッセン州	Watchtower WP 3/4*	0
+430	ドイツ	監視塔 SP 3/5*	ヘッセン州	Watchtower SP 3/5*	0
+430	ドイツ	ロッホミューレ小砦	ヘッセン州	Fortlet Lochmühle	0
+430	ドイツ	監視塔 WP 4/81	ヘッセン州	Watchtower WP 4/81	0
+430	ドイツ	監視塔 WP 7/37		Watchtower WP 7/37	0
+430	ドイツ	監視塔 WP 1/31	ラインラント＝プファルツ州	Watchtower WP 1/31	0
+430	ドイツ	監視塔 WP 1/39	ラインラント＝プファルツ州	Watchtower WP 1/39	0
+430	ドイツ	監視塔 WP 1/51	ラインラント＝プファルツ州	Watchtower WP 1/51	0
+430	ドイツ	監視塔 WP 1/52	ラインラント＝プファルツ州	Watchtower WP 1/52	0
+430	ドイツ	監視塔 WP 1/60	ラインラント＝プファルツ州	Watchtower WP 1/60	0
+430	ドイツ	監視塔 WP 1/61	ラインラント＝プファルツ州	Watchtower WP 1/61	0
+430	ドイツ	監視塔 WP 1/62	ラインラント＝プファルツ州	Watchtower WP 1/62	0
+430	ドイツ	監視塔 WP 1/64	ラインラント＝プファルツ州	Watchtower WP 1/64	0
+430	ドイツ	監視塔 WP 1/65	ラインラント＝プファルツ州	Watchtower WP 1/65	0
+430	ドイツ	監視塔 WP 3/23*	ヘッセン州	Watchtower WP 3/23*	0
+430	ドイツ	監視塔 WP 3/23	ヘッセン州	Watchtowers WP 3/23	0
+430	ドイツ	監視塔 WP 3/38*	ヘッセン州	Watchtower WP 3/38*	0
+430	ドイツ	監視塔 WP 3/42*	ヘッセン州	Watchtower WP 3/42*	0
+430	ドイツ	監視塔 WP 3/49*	ヘッセン州	Watchtower WP 3/49*	0
+430	ドイツ	監視塔 WP 4/17*	ヘッセン州	Watchtower WP 4/17*	0
+430	ドイツ	監視塔 WP 4/37*	ヘッセン州	Watchtower WP 4/37*	0
+430	ドイツ	監視塔 WP 4/39*	ヘッセン州	Watchtower WP 4/39*	0
+430	ドイツ	ホルダーブッシュ小砦		Fortlet Holderbusch	0
+430	ドイツ	監視塔 WP 13/40	バイエルン州	Watchtower WP 13/40	0
+430	ドイツ	監視塔 WP 13/50	バイエルン州	Watchtower WP 13/50	0
+430	ドイツ	監視塔 WP 13/54	バイエルン州	Watchtower WP 13/54	0
+430	ドイツ	監視塔 WP 14/28	バイエルン州	Watchtower WP 14/28	0
+430	ドイツ	監視塔 WP 1/30	ラインラント＝プファルツ州	Watchtowers WP 1/30	0
+430	ドイツ	ヴィンゲルツベルク小砦		Fortlet Wingertsberg	0
+430	ドイツ	レーネンヴィーゼン小砦		Fortlet Lehnenwiesen	0
+430	ドイツ	監視塔 WP 9/100		Watchtowers WP 9/100	0
+430	ドイツ	監視塔 WP 12/39		Watchtowers WP 12/39	0
+430	ドイツ	監視塔 WP 13/40		Watchtowers WP 13/40	0
+430	ドイツ	監視塔 WP 1/36*		Watchtowers WP 1/36*	0
+430	ドイツ	プファルホーフェン小砦		Fortlet of Pfarrhofen	0
+430	ドイツ	ディッカー・ヴァルト第1小砦		Fortlet Dicker Wald 1	0
+430	ドイツ	フライミューレ小砦	バーデン＝ヴュルテンベルク州	Fortlet of Freimühle	0
+430	ドイツ	アルトハイマー通り城砦	バーデン＝ヴュルテンベルク州	Fort Altheimer Strasse	0
+430	ドイツ	ブルクザラッハ城砦跡	バイエルン州	Fort site of Burgsalach	0
+430	ドイツ	ヨハニスベルク信号塔	ヘッセン州	Signaltower Johannisberg	0
+430	ドイツ	監視塔 WP 2/2〜2/4		Watchtowers WP 2/2 to 2/4	0
+430	ドイツ	監視塔 WP 2/5〜2/6		Watchtowers WP 2/5 to 2/6	0
+430	ドイツ	監視塔 WP 1/1〜1/2		Watchtowers WP 1/1 to 1/2	0
+430	ドイツ	監視塔 WP 2/26〜2/30		Watchtoers WP 2/26 to 2/30	0
+430	ドイツ	監視塔 WP 5/9〜5/10		Watchtowers WP 5/9 to 5/10	0
+430	ドイツ	監視塔 WP 8/44〜9/2		Watchtowers WP 8/44 to 9/2	0
+430	ドイツ	オーバーホッホシュタット城砦跡	バイエルン州	Fort site of Oberhochstatt	0
+430	ドイツ	監視塔 WP 1/3〜1/10		Watchtowers WP 1/3 to 1/10	0
+430	ドイツ	監視塔 WP 1/67〜1/66		Watchtowers WP 1/67 to 1/66	0
+430	ドイツ	監視塔 WP 1/74〜1/76		Watchtowers WP 1/74 to 1/76	0
+430	ドイツ	監視塔 WP 1/78〜1/81		Watchtowers WP 1/78 to 1/81	0
+430	ドイツ	監視塔 WP 1/83〜1/86		Watchtowers WP 1/83 to 1/86	0
+430	ドイツ	監視塔 WP 1/89〜1/92		Watchtowers WP 1/89 to 1/92	0
+430	ドイツ	監視塔 WP 2/14〜2/16		Watchtowers WP 2/14 to 2/16	0
+430	ドイツ	監視塔 WP 2/20〜2/22		Watchtowers WP 2/20 to 2/22	0
+430	ドイツ	監視塔 WP 3/20〜3/22		Watchtowers WP 3/20 to 3/22	0
+430	ドイツ	監視塔 WP 3/41〜3/44		Watchtowers WP 3/41 to 3/44	0
+430	ドイツ	監視塔 WP 4/53〜4/57		Watchtowers WP 4/53 to 4/57	0
+430	ドイツ	監視塔 WP 4/72〜4/73		Watchtowers WP 4/72 to 4/73	0
+430	ドイツ	監視塔 WP 5/11〜5/12		Watchtowers WP 5/11 to 5/12	0
+430	ドイツ	監視塔 WP 5/15〜5/16		Watchtowers WP 5/15 to 5/16	0
+430	ドイツ	監視塔 WP 8/29〜8/30		Watchtowers WP 8/29 to 8/30	0
+430	ドイツ	監視塔 WP 8/31〜8/41		Watchtowers WP 8/31 to 8/41	0
+430	ドイツ	監視塔 WP 9/2*〜9/13		Watchtowers WP 9/2* to 9/13	0
+430	ドイツ	監視塔 WP 9/33〜9/35		Watchtowers WP 9/33 to 9/35	0
+430	ドイツ	監視塔 WP 9/36〜9/68		Watchtowers WP 9/36 to 9/68	0
+430	ドイツ	監視塔 WP 15/1〜15/7		Watchtowers WP 15/1 to 15/7	0
+430	ドイツ	監視塔 WP 1/21〜1/22		Watchtowers WP 1/21 to 1/22	0
+430	ドイツ	監視塔 WP 1/23〜1/24		Watchtowers WP 1/23 to 1/24	0
+430	ドイツ	監視塔 WP 1/24〜1/26		Watchtowers WP 1/24 to 1/26	0
+430	ドイツ	監視塔 WP 1/27〜1/29		Watchtowers WP 1/27 to 1/29	0
+430	ドイツ	監視塔 WP 1/32〜1/34		Watchtowers WP 1/32 to 1/34	0
+430	ドイツ	監視塔 WP 1/37〜1/38		Watchtowers WP 1/37 to 1/38	0
+430	ドイツ	監視塔 WP 1/53〜1/57		Watchtowers WP 1/53 to 1/57	0
+430	ドイツ	監視塔 WP 1/58〜1/59		Watchtowers WP 1/58 to 1/59	0
+430	ドイツ	監視塔 WP 3/19*〜3/21*		Watchtower WP 3/19* to 3/21*	0
+430	ドイツ	ブッツバッハ民間集落	ヘッセン州	Civil settlement of Butzbach	0
+430	ドイツ	フンゲン＝インハイデン城砦跡	ヘッセン州	Fort site of Hungen-Inheiden	0
+430	ドイツ	監視塔 WP 13/6〜13/12		Watchtowers WP 13/6 to 13/12	0
+430	ドイツ	監視塔 WP 15/8〜15/10		Watchtowers WP 15/8 to 15/10	0
+430	ドイツ	アルツバッハ北方のリーメス区間	ラインラント＝プファルツ州	Limessection north of Arzbach	0
+430	ドイツ	監視塔 WP 15/27〜15/47		Watchtowers WP 15/27 to 15/47	0
+430	ドイツ	アイニング＝ウンターフェルト城砦跡	バイエルン州	Fort site of Eining-Unterfeld	0
+430	ドイツ	監視塔 WP 12/40〜12/59		Watchtowers WP 12/40 to 12/59	0
+430	ドイツ	監視塔 WP 12/60〜12/68		Watchtowers WP 12/60 to 12/68	0
+430	ドイツ	監視塔 WP 12/69〜12/85		Watchtowers WP 12/69 to 12/85	0
+430	ドイツ	監視塔 WP 13/13〜13/15		Watchtowers WP 13/13 to 13/15	0
+430	ドイツ	監視塔 WP 13/37〜13/40		Watchtowers WP 13/37 to 13/40	0
+430	ドイツ	監視塔 WP 13/41〜13/45		Watchtowers WP 13/41 to 13/45	0
+430	ドイツ	監視塔 WP 13/46〜13/49		Watchtowers WP 13/46 to 13/49	0
+430	ドイツ	監視塔 WP 13/51〜13/53		Watchtowers WP 13/51 to 13/53	0
+430	ドイツ	監視塔 WP 1/35・1/35a		Watchtowers WP 1/35 and 1/35a	0
+430	ドイツ	ヴェルファースハイムの森 信号塔	ヘッセン州	Signaltower Wölferheimer Wald	0
+430	ドイツ	マインハルト＝ヘレンヴィーゼン小砦	バーデン＝ヴュルテンベルク州	Fortlet Mainhardt-Herrenwiesen	0
+430	ドイツ	ゲッツィンゲン北方の建物遺構	バーデン＝ヴュルテンベルク州	Building remains north of Götzingen	0
+430	ドイツ	ゲッツィンゲン南方の建物遺構	バーデン＝ヴュルテンベルク州	Building remains south of Götzingen	0
+430	ドイツ	リーメス区間 WP 4/36〜4/37		Limessection between WP 4/36 and 4/37	0
+430	ドイツ	リーメス区間 WP 4/37〜4/39		Limessection between WP 4/37 and 4/39	0
+430	ドイツ	リーメス区間 WP 4/81〜4/82		Limessection between WP 4/81 and 4/82	0
+430	ドイツ	ザールブルク南西の建物遺構	ヘッセン州	Building remains southwest of Saalburg	0
+430	ドイツ	プファールハイム南方の建物遺構	バーデン＝ヴュルテンベルク州	Building remains of south of Pfahlheim	0
+430	ドイツ	アーレン城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Aalen	0
+430	ドイツ	エヒツェル城砦跡と民間集落	ヘッセン州	Fortsite and civil settlement of Echzell	0
+430	ドイツ	ヴェルト城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Wörth	0
+430	ドイツ	アイニング城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Eining	0
+430	ドイツ	ムルハルト民間集落（北部）	バーデン＝ヴュルテンベルク州	Murrhardt civil settlement northern part	0
+430	ドイツ	ロルヒ城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Lorsch	0
+430	ドイツ	プフュンツ城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Pfünz	0
+430	ドイツ	アルツバッハ城砦跡と民間集落	ラインラント＝プファルツ州	Fort site and civil settlement of Arzbach	0
+430	ドイツ	アルンスブルク城砦跡と民間集落	ヘッセン州	Fort site and civil settlement of Arnsburg	0
+430	ドイツ	ベーミング城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Boehming	0
+430	ドイツ	フリートベルク城砦跡と民間集落	ヘッセン州	Fort site and civil settlement of Friedberg	0
+430	ドイツ	マルケーベル城砦跡と民間集落	ヘッセン州	Fort site and civil settlement of Marköbel	0
+430	ドイツ	オーベルンブルク城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Obernburg	0
+430	ドイツ	トレンフルト城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Trennfurt	0
+430	ドイツ	ヴァルデュルン城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Walldürn	0
+430	ドイツ	マインハルト城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Mainhardt	0
+430	ドイツ	ムルハルト城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Murrhardt	0
+430	ドイツ	ヴェルツハイム東 民間集落（北部）	バーデン＝ヴュルテンベルク州	Welzheim-Ost civil settlement northern part	0
+430	ドイツ	グノッツハイム城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Gnotzheim	0
+430	ドイツ	ケーシング城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Kösching	0
+430	ドイツ	ニーダーベルク城砦跡と民間集落	ラインラント＝プファルツ州	Fort site and civil settlement of Niederberg	0
+430	ドイツ	マリーエンフェルス城砦跡と民間集落	ラインラント＝プファルツ州	Fort site and civil settlement of Marienfels	0
+430	ドイツ	ランゲンハイン城砦跡と民間集落	ヘッセン州	Fort site and civil settlement of Langenhain	0
+430	ドイツ	シーレンホーフ城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Schirenhof	0
+430	ドイツ	ヘッデスドルフ城砦跡と民間集落	ラインラント＝プファルツ州	Fort site and civil settlement of Heddesdorf	0
+430	ドイツ	ニーデルンベルク民間集落（北部）	バイエルン州	Civil settlement of Niedernberg northern part	0
+430	ドイツ	ニーデルンベルク城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Niedernberg	0
+430	ドイツ	オスターブルケン城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Osterburken	0
+430	ドイツ	ヤクストハウゼン城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Jagsthausen	0
+430	ドイツ	ライナウ＝ブーフ城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Reinau-Buch	0
+430	ドイツ	ルッフェンホーフェン城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Ruffenhofen	0
+430	ドイツ	ゼーリゲンシュタット城砦跡と民間集落	ヘッセン州	Fort site and civil settlement of Seligenstadt	0
+430	ドイツ	ヴェルツハイム西城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Welheim-West	0
+430	ドイツ	ヴェルツハイム東城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Welzheim-Ost	0
+430	ドイツ	タイレンホーフェン城砦跡と民間集落	バイエルン州	fort site and civil settlement of Theilenhofen	0
+430	ドイツ	ニーダービーバー城砦跡と民間集落	ラインラント＝プファルツ州	Fort site and civil settlement of Niederbieber	0
+430	ドイツ	オーバー＝フロールシュタット城砦跡と民間集落	ヘッセン州	Fortsite and civil settlement of Ober-Florstadt	0
+430	ドイツ	リーメス区間 WP 1/87〜1/88		Limessection between watchtower WP 1/87 and 1/88	0
+430	ドイツ	監視塔 WP 9/67 南方の建物遺構		Building remains south of the watchtower WP 9/67	0
+430	ドイツ	ウンターベービンゲン城砦跡と民間集落	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Unterböbingen	0
+430	ドイツ	リーメス区間 WP 1/2〜1/3		Limes section between watchtowers WP 1/2 and 1/3	0
+430	ドイツ	リーメス区間 WP 1/67〜1/69		Limessection between watchtowers WP 1/67 and 1/69	0
+430	ドイツ	リーメス区間 WP 1/88〜1/89		Limessection between watchtowers WP 1/88 and 1/89	0
+430	ドイツ	リーメス区間 WP 2/13〜2/14		Limessection between watchtowers WP 2/13 and 2/14	0
+430	ドイツ	リーメス区間 WP 9/68〜9/70		Limessection between watchtowers WP 9/68 and 9/70	0
+430	ドイツ	リーメス区間 WP 13/5〜13/6		Limessection between Watchtowers WP 13/5 and 13/6	0
+430	ドイツ	リーメス区間 WP 1/39〜1/40		Limessection between watchtowers WP 1/39 and 1/40	0
+430	ドイツ	リーメス区間 WP 1/60〜1/61		Limessection between watchtowers WP 1/60 and 1/61	0
+430	ドイツ	グロースクロッツェンブルク城砦跡と民間集落	ヘッセン州	Fort site and civil settlement of Grosskrotzenburg	0
+430	ドイツ	ウンターシュヴァーニンゲン城砦跡と民間集落	バイエルン州	Fort site and civil settlement of Unterschwaningen	0
+430	ドイツ	リーメス区間 WP 1/30〜1/31		Limessection between watchtowzers WP 1/30 and 1/31	0
+430	ドイツ	リーメス区間 WP 1/34〜1/35		Limessection between watchtowers WP/ 1/34 and 1/35	0
+430	ドイツ	リーメス区間 WP 13/40〜13/41		Limessection between watchtowers WP 13/40 and 13/41	0
+430	ドイツ	リーメス区間 WP 13/40〜13/41		Limessection between watchtowers WP 13/40 and 13/41	0
+430	ドイツ	監視塔 WP 2/50〜2/55（ユスティニウスの岩を含む）		Watchtowers WP 2/50 to 2/55 including Justinius Rock	0
+430	ドイツ	監視塔 WP 2/7・2/13（ベッヘルン小砦を含む）	ラインラント＝プファルツ州	Watchtowers WP 2/7 and 2/13 including fortlet Becheln	0
+430	ドイツ	監視塔 WP 2/23〜2/26（ポール小砦を含む）	ラインラント＝プファルツ州	Watchtowers WP WP 2/23 to 2/26 including fortlet Pohl	0
+430	ドイツ	監視塔 WP 7/38〜8/10（レーベルク小砦を含む）		Watchtowers WP 7/38 to 8/10 including fortlet Rehberg	0
+430	ドイツ	バート・エムス城砦跡と民間集落（北部）	ラインラント＝プファルツ州	Fort site and civil settlement of Bad Ems northern part	0
+430	ドイツ	ブッツバッハ城砦跡と民間集落（西部）	ヘッセン州	Fort site and civil settlement of Butzbach western part	0
+430	ドイツ	ブッツバッハ城砦跡と民間集落（東部）	ヘッセン州	Fort site and civil settlement of Butzbach eastern part	0
+430	ドイツ	リュッキンゲン城砦跡と民間集落（中央部）	ヘッセン州	Fort site and civil settlement of Rückingen central part	0
+430	ドイツ	リュッキンゲン城砦跡と民間集落（東部）	ヘッセン州	Fort site and civil settlement of Rückingen eastern part	0
+430	ドイツ	監視塔 WP 2/1（バート・エムス＝アウフ・デア・シャンツ小砦を含む）	ラインラント＝プファルツ州	Watchtower WP 2/1 including fortlet Bad Ems Auf der Schanz	0
+430	ドイツ	リュッキンゲン城砦跡と民間集落（西部）	ヘッセン州	Fort site and civil settlement of Rückingen, western part	0
+430	ドイツ	ヤクストハウゼン城砦跡と民間集落（西部）	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Jagsthausen western part	0
+430	ドイツ	ヤクストハウゼン城砦跡と民間集落（東部）	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Jagsthausen eastern part	0
+430	ドイツ	ヴァイセンブルク城砦跡と民間集落（東部）	バイエルン州	Fort site and civil settlement of Weissenburg eastern part	0
+430	ドイツ	ヴァイセンブルク城砦跡と民間集落（東部）	バイエルン州	Fort site and civil setllement of Weissenburg eastern part	0
+430	ドイツ	監視塔 WP 1/41〜1/50（アンハウゼン小砦を含む）	ラインラント＝プファルツ州	Watchtowers WP 1/41 to 1/50 including the fortlet Anhausen	0
+430	ドイツ	ケーメルの小砦群・城砦跡と民間集落	ヘッセン州	Fortlets and site of the fort and civil settlement of Kemel	0
+430	ドイツ	監視塔 WP 8/11〜8/28（ヒンテレ・カルベ小砦を含む）		Watchtowers WP 8/11 to 8/28 including fortlet Hintere Kalbe	0
+430	ドイツ	監視塔 WP 1/69〜1/72（ヒルシャイト小砦を含む）	ラインラント＝プファルツ州	Watchtowers WP 1/69 to 1/72 including the fortlet Hillscheid	0
+430	ドイツ	エリンゲン城砦跡と民間集落（道路2389号の北）	バイエルン州	Fort site and civil settlement of Ellingen north of Road 2389	0
+430	ドイツ	エリンゲン城砦跡と民間集落（道路2389号の南）	バイエルン州	Fort site and civil settlement of Ellingen south of Road 2389	0
+430	ドイツ	監視塔 WP 5/13〜5/14（ノイヴィルツハウス小砦を含む）	ヘッセン州	Watchtowers WP 5/13 to 5/14 including the fortlet Neuwirtshaus	0
+430	ドイツ	プフェーリング城砦跡と民間集落（国道B299号の西）	バイエルン州	Fort site and civil settlement of Pfoerring west of road B 299	0
+430	ドイツ	監視塔 WP 9/132〜12/38（クラインダインバッハ小砦を含む）	バーデン＝ヴュルテンベルク州	Watchtowers WP 9/132 to 12/38 including fortlet Klein-Deinbach	0
+430	ドイツ	監視塔 WP 4/40〜4/44（ディッカー・ヴァルト第2小砦を含む）		Watchtowers WP 4/40 to 4/44 including the fortlet Dicker Wald 2	0
+430	ドイツ	プフェーリング城砦跡と民間集落（国道B299号の北）	バイエルン州	Fort site and civil settlement of Pfoerring north of road B 299	0
+430	ドイツ	プフェーリング城砦跡と民間集落（国道B299号の南）	バイエルン州	Fort site and civil settlement of Pfoerring south of road B 299	0
+430	ドイツ	ヤクストハウゼン城砦跡と民間集落（南西部）	バーデン＝ヴュルテンベルク州	Fort site and civil settlement of Jagsthausen south-western part	0
+430	ドイツ	監視塔 WP 9/70〜9/99a（ハンケルツミューレ小砦を含む）	バーデン＝ヴュルテンベルク州	Watchtowers WP 9/70 to 9/99a including the fortlet Hankertsmühle	0
+430	ドイツ	監視塔 WP 1/11〜1/20（アム・フォルストハウスヴェーク小砦を含む）		Watchtowers WP 1/11 to 1/20 including the fortlet Am Forsthausweg	0
+430	ドイツ	ミルテンベルク旧市街城砦跡と民間集落（西部）	バイエルン州	Fort site and civil settlement of Miltenberg-Altstadt western part	0
+430	ドイツ	監視塔 WP 9/14〜9/32（ヴェスターンバッハ城砦跡を含む）	バーデン＝ヴュルテンベルク州	Watchtowers WP 9/14 to 9/32 including the fort site of Westernbach	0
+430	ドイツ	ミルテンベルク旧市街城砦跡と民間集落（南部）	バイエルン州	Fort site and civil settlement of Miltenberg-Altstadt southern part	0
+430	イギリス	フェル・エンド仮設陣営とステインゲイト街道	ノーサンバーランド州	Fell End Roman temporary camp and section of the Stanegate Roman road	0
+430	イギリス	ハドリアヌスの長城（第78マイル、ポート・カーライルのカークランド・ハウス北）	カンブリア州	Hadrian's Wall north of Kirkland House, Port Carlisle in wall mile 78	0
+430	イギリス	ハドリアヌスの長城（第56マイル、イーデン・ヴェイル邸〜カム・ベック）	カンブリア州	Hadrian's Wall between Eden Vale house and the Cam Beck in wall mile 56	0
+430	イギリス	クイーンズ・クラッグズのローマ採石場碑文	ノーサンバーランド州	Roman quarry inscription on Queen's Crags, 680m south east of East Hotbank	0
+430	イギリス	マイルストーン・ハウス仮設陣営とステインゲイト街道	ノーサンバーランド州	Milestone House Roman temporary camp and section of the Stanegate Roman road	0
+430	イギリス	ハドリアヌスの長城（第56〜57マイル、カム・ベック〜ニュータウン・ファーム）	カンブリア州	Hadrian's Wall between the Cam Beck and Newtown Farm in wall miles 56 and 57	0
+430	イギリス	ウェスト・クリンドルダイクス南の防御集落とローマ信号所	ノーサンバーランド州	Defended settlement and Roman signal station 410m south of West Crindledikes	0
+430	イギリス	ハルトホイッスル・バーン第1仮設陣営・小砦とステインゲイト街道	ノーサンバーランド州	Haltwhistle Burn 1 Roman temporary camp, fortlet and section of the Stanegate	0
+430	イギリス	ネザー・デントン砦・ウィクスとステインゲイト街道	カンブリア州	Nether Denton Roman fort, associated vicus and length of Stanegate Roman road	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第10マイル、ディーン・ハウス〜スロックリー・バンク・トップ）	ニューカッスル・アポン・タイン	Hadrian's Wall and vallum in wall mile 10 from Dene House to Throckley Bank Top	0
+430	イギリス	ハルトホイッスル・バーン第2・第3仮設陣営と畝状耕作跡	ノーサンバーランド州	Haltwhistle Burn Roman temporary camps 2 and 3 and area of cord rig cultivation	0
+430	イギリス	ローマ砦・アングロサクソン墓地・モット・アンド・ベーリー城・塔型キープ城		Roman fort, Anglo-Saxon cemetery, motte and bailey castle and tower keep castle	0
+430	イギリス	ハドリアヌスの長城（第78〜79マイル、ポート・カーライル〜ボウネス＝オン＝ソルウェイ）	カンブリア州	Hadrian's Wall between Port Carlisle and Bowness-on-Solway in wall miles 78 & 79	0
+430	イギリス	カースルステッズ砦北東のローマ浴場（第56マイル）	カンブリア州	The Roman bath house to the north east of Castlesteads Roman fort in wall mile 56	0
+430	イギリス	ヴァルム（第64マイル、ドローダイクス城〜ホワイトクローズゲート）	カンブリア州	Hadrian's Wall vallum between Drawdykes Castle and Whiteclosegate in wall mile 64	0
+430	イギリス	ハドリアヌスの長城（第0マイル、イーストフィールド通り〜テュミュラス通り）		Hadrian's Wall in wall mile 0, section between Eastfield Avenue and Tumulus Avenue	0
+430	イギリス	ヴァルム（第64マイル、M6高速道路〜ドローダイクス城）	カンブリア州	Hadrian's Wall vallum between the M6 motorway and Drawdykes Castle in wall mile 64	0
+430	イギリス	ハドリアヌスの長城（第64〜65マイル、タラビー〜ノウフィールドのビーチ・グローヴ）	カンブリア州	Hadrian's Wall between Tarraby and Beech Grove, Knowefield in wall miles 64 and 65	0
+430	イギリス	ハドリアヌスの長城（第1マイル、ストッツ通り〜ヴォクソール通りの3区間）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 1, three sections between Stotts Road and Vauxhall Road	0
+430	イギリス	ハドリアヌスの長城（第45マイル、ウォールタウン採石場の東〜西）	ノーサンバーランド州	Hadrian's Wall between Walltown Quarry East and Walltown Quarry West in wall mile 45	0
+430	イギリス	ハドリアヌスの長城（第5マイル、ラザフォード校運動場）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 5, sections of wall in playing field of Rutherford School	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第16〜18マイル、B6309〜B6321）	ノーサンバーランド州	Hadrian's Wall and vallum between the B6309 and the B6321 in wall miles 16, 17 and 18	0
+430	イギリス	ハドリアヌスの長城（第4マイル、クローホール通り〜ジュビリー通り）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 4, sections of wall between Crawhall Road and Jubilee Road	0
+430	イギリス	ヴァルム（第43〜45マイル、コックマウント・ヒル〜ウォールタウン採石場西）	ノーサンバーランド州	The vallum between Cockmount Hill and Walltown Quarry West in wall miles 43, 44 and 45	0
+430	イギリス	ボーモントのモット城とハドリアヌスの長城（第70マイル、小塔70a）	カンブリア州	Beaumont motte castle and section of Hadrian's Wall in wall mile 70 including turret 70a	0
+430	イギリス	ハドリアヌスの長城（第16マイル、ハーロウ・ヒルのオーテンズ・バンク〜ホイットル・ディーン水路）	ノーサンバーランド州	Hadrian's Wall from Oatens Bank, Harlow Hill, to Whittle Dene Watercourse in wall mile 16	0
+430	イギリス	ヴァルム（第16マイル、ハーロウ・ヒルのオーテンズ・バンク〜ホイットル・ディーン水路）	ノーサンバーランド州	The vallum between Oatens Bank, Harlow Hill, and Whittle Dene Watercourse in wall mile 16	0
+430	イギリス	ハドリアヌスの長城（第77マイル、ウェストフィールドのアップル・ガース〜廃線跡）	カンブリア州	Hadrian's Wall between Apple Garth, Westfield, and the dismantled railway in wall mile 77	0
+430	イギリス	ブリッターリーズ（マイル小砦12）（カンブリア海岸防衛線）	カンブリア州	Blitterlees (milefortlet 12), part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第7マイル、スコッツウッド区間、デントン通り〜デントン・ディーン）	ニューカッスル・アポン・タイン	Hadrian's Wall and vallum in wall mile 7, Scotswood section from Denton Road to Denton Dene	0
+430	イギリス	クームクラッグの森のローマ採石場の碑文8点	カンブリア州	Eight Roman inscriptions in the Roman quarry in Combcrag Wood, 350m south of Hadrian's Wall	0
+430	イギリス	パスチャー・ハウス（マイル小砦3）（カンブリア海岸防衛線）	カンブリア州	Pasture House (milefortlet 3), part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ヴァルム（第7マイル、スコッツウッド区間、デントン・ディーンの75m）	ニューカッスル・アポン・タイン	Hadrian's Wall and vallum in wall mile 7, Scotswood section of vallum 75m long at Denton Dene	0
+430	イギリス	ヴァルム（第59〜60マイル、オールドウォール〜バロンズ・ダイク）	カンブリア州	The vallum between the road to Laversdale at Oldwall and Baron's Dike in wall miles 59 and 60	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第41〜42マイル、コー・ギャップ〜コー・バーン）	ノーサンバーランド州	Hadrian's Wall and vallum between the road to Caw Gap and the Caw Burn in wall miles 41 and 42	0
+430	イギリス	ハドリアヌスの長城（第72〜73マイル、ブラフ・バイ・サンズのフルウッド・ハウス〜ブラフ・マーシュ）	カンブリア州	Hadrian's Wall between Fulwood House at Burgh by Sands and Burgh Marsh in wall miles 72 and 73	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第11マイル、スロックリー〜ヘドン＝オン＝ザ＝ウォール）		Hadrian's Wall and vallum from Throckley to East Town House, Heddon-on-the-Wall in wall mile 11	0
+430	イギリス	ハドリアヌスの長城（第0マイル、シャープ通り〜ジ・アヴェニューの2区間）		Hadrian's Wall in wall mile 0, two sections of Hadrian's Wall between Sharpe Road and The Avenue	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第27〜29マイル、チェスターズ〜サイモンバーンへの道）	ノーサンバーランド州	Hadrian's Wall and vallum between Chesters and the road to Simonburn in wall miles 27, 28 and 29	0
+430	イギリス	ヴァルム（第57マイル、ヘッズ・ウッド南東〜A6071）	カンブリア州	The vallum between the field boundary south east of Heads Wood and the A6071 road in wall mile 57	0
+430	イギリス	ハドリアヌスの長城（第59〜60マイル、オールドウォール〜バロンズ・ダイク）	カンブリア州	Hadrian's Wall between the road to Laversdale at Oldwall and Baron's Dike in wall miles 59 and 60	0
+430	イギリス	ハドリアヌスの長城（第54〜55マイル、ガースサイドへの道〜ウォルトン）	カンブリア州	Hadrian's Wall between the road to Garthside and The Centurion Inn, Walton, in wall miles 54 and 55	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第60〜62マイル、バロンズ・ダイク〜ウォルビーのバーキー・レーン）	カンブリア州	Hadrian's Wall and vallum between Baron's Dike and Birky Lane at Walby, in wall miles 60, 61 and 62.	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第18〜19マイル、B6321〜ホールトン・シールズ）	ノーサンバーランド州	Hadrian's Wall and vallum between the B6321 and Sunnybrae at Halton Shields, in wall miles 18 and 19	0
+430	イギリス	ヴァルム（第39〜41マイル、スティール・リグ〜コー・ギャップ）	ノーサンバーランド州	The vallum between the road to Steel Rigg car park and the road in Caw Gap in wall miles 39, 40 and 41	0
+430	イギリス	ヴァルム（第54〜56マイル、ガースサイドへの道〜カースルステッズ東）	カンブリア州	The vallum between the road to Garthside and the track east of Castlesteads in wall miles 54, 55 and 56	0
+430	イギリス	ヴァルム（第69マイル、ミル・ベック〜カーカンドルーズ農場東）	カンブリア州	Hadrian's Wall vallum between Mill Beck and the field boundary east of Kirkandrews Farm in wall mile 69	0
+430	イギリス	ドラムバラ砦とハドリアヌスの長城（第76〜77マイル、ブラフ・マーシュ〜ウェストフィールド・ハウス）	カンブリア州	Drumburgh Roman fort and Hadrian's Wall between Burgh Marsh and Westfield House in wall miles 76 and 77	0
+430	イギリス	ハドリアヌスの長城（第43〜45マイル、コックマウント・ヒル〜ウォールタウン採石場東）	ノーサンバーランド州	Hadrian's Wall between the track to Cockmount Hill and Walltown Quarry East in wall miles 43, 44 and 45	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第12マイル、ヘドン＝オン＝ザ＝ウォール〜A69）	ノーサンバーランド州	Hadrian's Wall and vallum from East Town House, Heddon-on-the-Wall to the A69 trunk road in wall mile 12	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第13〜15マイル、マーチ・バーン〜ハーロウ・ヒル）	ノーサンバーランド州	Hadrian's Wall and vallum between the March Burn and Oatens Bank, Harlow Hill in wall miles 13,14 and 15	0
+430	イギリス	ハドリアヌスの長城（第7マイル、スコッツウッド区間、ウェスト・ロード・メソジスト礼拝堂の庭）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 7, Scotswood section of Hadrian's Wall in garden of West Road Methodist Chapel	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第21〜22マイル、フェンス・バーン〜ポートゲート・コテージ）	ノーサンバーランド州	Hadrian's Wall and vallum between the Fence Burn and the track to Portgate Cottage in wall miles 21 and 22	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第62〜63マイル、ウォルビーのバーキー・レーン〜M6東側）	カンブリア州	Hadrian's Wall and vallum between Birky Lane at Walby and the east side of the M6 in wall miles 62 and 63	0
+430	イギリス	ハドリアヌスの長城（第77マイル、廃線跡〜グレンデール・キャラバンパーク）	カンブリア州	Hadrian's Wall between the dismantled railway and the access road to Glendale caravan park in wall mile 77	0
+430	イギリス	ヴァルム（第72〜73マイル、ブラフ・バイ・サンズ西端〜ダイクスフィールド）	カンブリア州	Hadrian's Wall vallum between West End, Burgh By Sands and the track to Dykesfield in wall miles 72 and 73	0
+430	イギリス	ハドリアヌスの長城（第2マイル、ウォーカー区間、ミラーズ・ディーン運動場の171m）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 2, Walker section of Hadrian's Wall 171m long across Millers Dene playing field	0
+430	イギリス	ウォルスティ南・塔13b（カンブリア海岸防衛線）	カンブリア州	Wolsty South tower 13b, 200m WNW of New House, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ヴァルム（第78〜79マイル、カークランド・ハウス南〜ボウネス＝オン＝ソルウェイ）	カンブリア州	Hadrian's Wall vallum between the track south of Kirkland House and Bowness-on-Solway in wall miles 78 & 79	0
+430	イギリス	チェスターズのローマ砦・ウィクス・橋台（第27マイル）	ノーサンバーランド州	The Roman fort, vicus, bridge abutments and associated remains of Hadrian's Wall at Chesters in wall mile 27	0
+430	イギリス	ハドリアヌスの長城（第2マイル、ウォーカー区間、パブ「フォッス」前庭の下）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 2, Walker section of Hadrian's Wall under the forecourt of the Fosse public house	0
+430	イギリス	ハドリアヌスの長城（第2マイル、ウォーカー区間、フォスウェイとシールズ通りの交差点付近）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 2, Walker section of Hadrian's Wall near the junction of Fossway and Shields Road	0
+430	イギリス	ビューカースル砦・聖カスバート教会墓地の高十字架・ビュー城	カンブリア州	Bewcastle Roman fort, high cross shaft in St Cuthbert's churchyard, and Bew Castle medieval shell keep castle	0
+430	イギリス	ハドリアヌスの長城（第7マイル、スコッツウッド区間、ベンウェル・ヒル・クリケットクラブ敷地）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 7, Scotswood section of Hadrian's Wall in the grounds of Benwell Hill Cricket Club	0
+430	イギリス	モーブレー砂採場・塔16b（カンブリア海岸防衛線）	カンブリア州	Mawbray Sandpit tower 16b, 680m WSW of Hailforth, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハドリアヌスの長城（第64マイル、M6高速道路〜ホートン通り東）	カンブリア州	Hadrian's Wall between the M6 motorway and the property boundaries to the east of Houghton Road in wall mile 64	0
+430	イギリス	ロー・マイア（マイル小砦20）（カンブリア海岸防衛線）	カンブリア州	Low Mire (milefortlet 20) 50m north of Heather Bank, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	スキンバーネス（マイル小砦9）と先行するローマ陣営	カンブリア州	Skinburness (milefortlet 9), part of the Roman frontier defences along the Cumbrian coast, and earlier Roman camp	0
+430	イギリス	ダブミル・ポイント・マイル小砦17（カンブリア海岸防衛線）	カンブリア州	Dubmill Point milefortlet 17, 560m WNW of Hill House, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	カークブライド砦・ウィクス・ローマ道	カンブリア州	Kirkbride Roman fort, part of associated vicus and length of Roman road around, 370m south east of Whitrigg Bridge	0
+430	イギリス	ヴァルム（第6マイル、ベンウェル区間、聖カスバート校敷地）	ニューカッスル・アポン・タイン	Hadrian's Wall vallum in wall mile 6, Benwell length of vallum of Hadrian's Wall in grounds of St Cuthbert's School	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第20〜21マイル、ホールトン・シールズ〜ホールトンチェスターズ砦）	ノーサンバーランド州	Hadrian's Wall and vallum between Sunnybrae at Halton Shields and Haltonchesters Roman fort in wall miles 20 and 21	0
+430	イギリス	バンク・ミル・塔15a（カンブリア海岸防衛線）	カンブリア州	Bank Mill tower 15a, 250m north west of Belmont House, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第48マイル、ポルトロス・バーン〜アーシング川）		Hadrian's Wall and vallum and their associated features between Poltross Burn and the River Irthing in wall mile 48	0
+430	イギリス	ウォルスティ北・塔13a（カンブリア海岸防衛線）	カンブリア州	Wolsty North tower 13a, 500m south west of Wolsty Farm, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	シー・ブラウズ（マイル小砦23）（カンブリア海岸防衛線）	カンブリア州	Sea Brows (milefortlet 23), 500m south west of Bank End part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	スワーシー・ヒル・マイル小砦21（カンブリア海岸防衛線）	カンブリア州	Swarthy Hill milefortlet 21, 80m south of the Saltpans, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ヴァルム（第7マイル、ベンウェル区間、ベンウェル・ヒル・クリケットクラブ敷地）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 7, Benwell length of vallum of Hadrian's Wall in the grounds of Benwell Hill Cricket Club	0
+430	イギリス	ハドリアヌスの長城（第2マイル、バイカー区間）とマイルカースル3推定地	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 2, Byker section of Hadrian's Wall and presumed site of milecastle 3 at Shields Road West	0
+430	イギリス	カースルステッズ砦とヴァルム（砦東の小道〜カム・ベック）	カンブリア州	Castlesteads Roman fort and the vallum between the track to the east of Castlesteads fort and the Cam Beck in the west	0
+430	イギリス	スワーシー・ヒル北・塔20b（カンブリア海岸防衛線）	カンブリア州	Swarthy Hill North tower 20b, 460m south west of Blue Dial, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ブラウンリグ北・塔21b（カンブリア海岸防衛線）	カンブリア州	Brownrigg North tower 21b, 830m north west of Canonby Hall, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	シロス・ゴルフコース・塔12a（カンブリア海岸防衛線）	カンブリア州	Silloth Golf Course tower 12a, 670m WNW of Blitterlees Farm, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第7マイル、デントン区間、デントン小塔、ウェスト・デントン）	ニューカッスル・アポン・タイン	Hadrian's Wall and vallum in wall mile 7, Denton section of Hadrian's Wall, Denton Turret and Hadrian's Wall at West Denton	0
+430	イギリス	シロス・ゴルフコース・塔12b（カンブリア海岸防衛線）	カンブリア州	Silloth Golf Course tower 12b, 410m north west of Heatherbank, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハード・ヒル北（塔3b）（カンブリア海岸防衛線）	カンブリア州	Herd Hill North (tower 3b), 175m north east of the sheep wash, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第25〜27マイル、ブラントン・ゲート東〜ノース・タイン川）	ノーサンバーランド州	Hadrian's Wall and vallum between St Oswald's Cottages, east of Brunton Gate and the North Tyne in wall miles 25, 26 and 27	0
+430	イギリス	ビグランズ・ハウス（マイル小砦1）と並行する溝（カンブリア海岸防衛線）	カンブリア州	Biglands House (milefortlet 1) and associated parallel ditches, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	カーダーノック（塔4b）と先行する溝・巡回路（カンブリア海岸防衛線）	カンブリア州	Cardurnock (tower 4b) and earlier ditch system and patrol road, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	グレート・チェスターズ砦とハドリアヌスの長城（第42〜43マイル、コー・バーン〜コックマウント・ヒル農場）	ノーサンバーランド州	Great Chesters Roman fort and Hadrian's Wall between the Caw Burn and the track to Cockmount Hill farm in wall miles 42 and 43	0
+430	イギリス	ブラウンリグ・マイル小砦22（カンブリア海岸防衛線）	カンブリア州	Brownrigg milefortlet 22, 800m north east of the Cemetery Chapel, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	メアリーポート・ゴルフコース・塔22a（カンブリア海岸防衛線）	カンブリア州	Maryport Golf Course tower 22a, 350m north of the Cemetery Chapel, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハード・ヒル（マイル小砦4）と並行する土塁・溝（カンブリア海岸防衛線）	カンブリア州	Herd Hill (milefortlet 4) and associated parallel banks and ditches, part of the Roman frontier defences along the Cumbrian coast	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第22〜23マイル、ポートゲート・コテージ〜マイルカースル24東）	ノーサンバーランド州	Hadrian's Wall and vallum between the track to Portgate Cottage and the field boundary east of milecastle 24 in wall miles 22 and 23	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第46マイル、カーヴォラン砦西〜B6318西側）	ノーサンバーランド州	Hadrian's Wall and vallum between the field boundary west of Carvoran Roman fort and the west side of the B6318 road in wall mile 46	0
+430	イギリス	マーカム・コテージ第1・第2仮設陣営、ステインゲイト街道、ローマ墓地2か所	ノーサンバーランド州	Markham Cottage Roman temporary camps 1 and 2, a section of the Stanegate Roman road, a length of Roman road and two Roman cemeteries	0
+430	イギリス	ヴィンドランダ（チェスターホルム）の砦・民間集落・墓地とステインゲイト街道	ノーサンバーランド州	Vindolanda (Chesterholm) Roman forts, civil settlement and cemeteries, adjacent length of the Stanegate Roman road and two milestones	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第29〜31マイル、サイモンバーンへの道〜カラバラ駐車場東）	ノーサンバーランド州	Hadrian's Wall and vallum between the road to Simonburn and the field boundary east of Carrawburgh car park in wall miles 29, 30 and 31	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第24〜25マイル、マイルカースル24東〜小塔25b跡西）	ノーサンバーランド州	Hadrian's Wall & vallum between field boundary east of milecastle 24 & field boundary west of the site of turret 25b in wall miles 24-25	0
+430	イギリス	ヴァルム（第68マイル、ブーンビー・ギル南の廃線跡〜ミル・ベック南東）	カンブリア州	Hadrian's Wall vallum between the dismantled railway south of Boomby Gill and the field boundary south east of Mill Beck in wall mile 68	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第77〜78マイル、グレンデール・キャラバンパーク〜カークランド・ハウス南）	カンブリア州	Hadrian's Wall and vallum between the access road to Glendale caravan park and the track south of Kirkland House in wall miles 77 and 78	0
+430	イギリス	ヴァルム（第71〜72マイル、ブラフ・ヘッド〜ブラフ・バイ・サンズのアッシュ・ツリー・スクエア南）	カンブリア州	Hadrian's Wall vallum between east side of road at Burgh Head, & boundary south of Ash Tree Square, Burgh-by-Sands in wall miles 71 & 72	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第32〜34マイル、ブラウン・ダイクス〜小塔34a東）	ノーサンバーランド州	Hadrian's Wall and vallum between the field boundary at Brown Dikes and the field boundary east of turret 34a in wall miles 32, 33 and 34	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第50〜51マイル、マイルカースル50東〜クーム・クラッグ西）	カンブリア州	Hadrian's Wall and vallum between the field boundaries east of milecastle 50 and the boundary west of Coombe Crag in wall miles 50 and 51	0
+430	イギリス	ハドリアヌスの長城（第69〜70マイル、聖アンドルー教会跡南〜ボーモントのイーデン・バンク）	カンブリア州	Hadrian's Wall between the field boundary to the south of the site of St Andrew's Church and Eden Bank at Beaumont in wall miles 69 and 70	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第31〜32マイル、コヴェンティナの泉西〜ブラウン・ダイクス）	ノーサンバーランド州	Hadrian's Wall and vallum between the field boundary west of Coventina's Well and the field boundary at Brown Dikes in wall miles 31 and 32	0
+430	イギリス	バードスウォルド砦とハドリアヌスの長城・ヴァルム（アーシング川〜マイルカースル50東）	カンブリア州	Birdoswald Roman fort and the section of Hadrian's Wall and vallum between the River Irthing and the field boundaries east of milecastle 50	0
+430	イギリス	メアリーポート（アラウナ）砦・ウィクス・ローマ道（カンブリア海岸防衛線）	カンブリア州	Maryport (Alavna) Roman fort, part of the Roman frontier defences along the Cumbrian coast, its associated vicus and a length of Roman road	0
+430	イギリス	ハドリアヌスの長城（第68〜69マイル、グリンズデール〜カーカンドルーズ・オン・イーデンの聖アンドルー教会跡南）	カンブリア州	Hadrian's Wall between Grinsdale and the field boundary south of the site of St Andrew's Church, Kirkandrews on Eden in wall miles 68 and 69	0
+430	イギリス	ラドチェスター砦・民間集落とハドリアヌスの長城・ヴァルム（第13マイル、A69〜マーチ・バーン）	ノーサンバーランド州	Rudchester Roman fort, associated civil settlement and a section of Hadrian's Wall and vallum from the A69 to the March Burn in wall mile 13	0
+430	イギリス	ヴァルム（第76〜77マイル、グラッソン南東の水路〜グレンデール・キャラバンパーク）	カンブリア州	Hadrian's Wall vallum between the watercourse 400m south east of Glasson and the access road to Glendale caravan park in wall miles 76 and 77	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第65マイル、ウォール・ノウ西〜スコットランド通り）とスタンウィックス砦	カンブリア州	Hadrian's Wall and vallum between the field boundary west of Wall Knowe and Scotland Road including the Roman fort at Stanwix in wall mile 65	0
+430	イギリス	ヴァルムとブリトン人集落（第37〜39マイル、小塔37a西〜スティール・リグ）	ノーサンバーランド州	The vallum and a British settlement between the field boundary west of turret 37a & the road to Steel Rigg car park, in wall miles 37, 38 & 39	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第57〜59マイル、A6071〜オールドウォール）	カンブリア州	Hadrian's Wall & vallum from A6071 to The Cottage in the case of the Wall, & to the road to Oldwall, for the vallum, in wall miles 57, 58 & 59	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第52〜54マイル、バンクス〜ガースサイドへの道）	カンブリア州	Hadrian's Wall and vallum between Banks Green Cottage and the road to Lanercost at Banks and the road to Garthside in wall miles 52, 53 and 54	0
+430	イギリス	グリーンリー湖南の環状列石・防御集落・ローマ時代の農場と耕地・ローマ陣営・夏営小屋群	ノーサンバーランド州	Stone circle, defended settlement, Romano-British farmstead & field system, Roman camp & group of shielings immediately south of Greenlee Lough	0
+430	イギリス	ボウネス＝オン＝ソルウェイのローマ砦・民間集落と中世の塔屋（第80マイル、長城西端）	カンブリア州	The Roman fort and associated civil settlement and a medieval tower house at Bowness on Solway at the west end of Hadrian's Wall in wall mile 80	0
+430	イギリス	ヴァルム（第67マイル、ノッカップワース・コテージ北の廃線跡〜ブーンビー・ギル南の廃線跡）	カンブリア州	Hadrian's Wall vallum between the dismantled railway north of Knockupworth Cottage and the dismantled railway south of Boomby Gill in wall mile 67	0
+430	イギリス	ハドリアヌスの長城と付属遺構（第37〜39マイル、小塔37a西〜スティール・リグ）	ノーサンバーランド州	Hadrian's Wall and associated features between the field boundary west of turret 37a and the road to Steel Rigg car park in wall miles 37, 38 and 39	0
+430	イギリス	ホールトンチェスターズ砦・集落とハドリアヌスの長城・ヴァルム（砦東〜フェンス・バーン）	ノーサンバーランド州	Haltonchesters Roman fort, settlement & Hadrian's Wall & vallum between the field boundary east of Haltonchesters fort & the Fence Burn in wall mile 2	0
+430	イギリス	シートサイズ第1仮設陣営とステインゲイト街道	ノーサンバーランド州	Seatsides 1 Roman temporary camp and section of the Stanegate Roman road from the west side of the road from Once Brewed to the south side of the B631	0
+430	イギリス	ステインゲイト街道（フェル・エンド仮設陣営〜オールド・シールドへの道）とカーヴォラン砦隣のローマ墓地	ノーサンバーランド州	The section of Stanegate Roman road from Fell End Roman temporary camp to the track to Old Shield, and the Roman cemetery adjacent to Carvoran Roman f	0
+430	イギリス	ハドリアヌスの長城と付属遺構（第34〜36マイル、小塔34a東〜マイルカースル36西）	ノーサンバーランド州	Hadrian's Wall and associated features between the boundary east of turret 34a and the field boundary west of milecastle 36 in wall miles 34, 35 and 3	0
+430	イギリス	ヴァルムと初期ローマ道（第34〜36マイル、小塔34a東〜マイルカースル36西）	ノーサンバーランド州	The vallum and early Roman road between the field boundary east of turret 34a and the field boundary west of milecastle 36 in wall miles 34, 35 and 36	0
+430	イギリス	ハドリアヌスの長城・付属遺構とローマ時代のブリトン人集落（第39マイル〜、スティール・リグ〜コー・ギャップ）	ノーサンバーランド州	Hadrian's Wall, associated features & a Romano-British settlement between the road to Steel Rigg car park & the road through Caw Gap in wall miles 39	0
+430	イギリス	カーヴォラン砦とハドリアヌスの長城・ヴァルム（第45マイル〜、オールド・シールドへの道〜砦西）	ノーサンバーランド州	Carvoran Roman fort and Hadrian's Wall and vallum between the unclassified road to Old Shield & the field boundary west of the fort in wall miles 45 &	0
+430	イギリス	ハドリアヌスの長城・ヴァルム・ステインゲイト街道・仮設陣営（第46マイル〜、B6318〜ポルトロス・バーン）		Hadrian's Wall, vallum, section of the Stanegate Roman road and a Roman temporary camp between the B6318 road and Poltross Burn in wall miles 46 and 4	0
+430	イギリス	ハドリアヌスの長城とヴァルム（第51マイル〜、クーム・クラッグ西〜バンクス）	カンブリア州	Hadrian's Wall and vallum between the field boundary west of Coombe Crag and Banks Green Cottage and the road to Lanercost at Banks in wall miles 51 &	0
+430	イギリス	ヴァルム（第70マイル〜、カーカンドルーズ農場西の廃線跡〜ブラフ・バイ・サンズ南東の廃線跡）	カンブリア州	Hadrian's Wall vallum between the dismantled railway west of Kirkandrews Farm & the dismantled railway south east of Burgh by Sands in wall miles 70 &	0
+430	イギリス	ライズ・ハウ・塔25a（カンブリア海岸防衛線）	カンブリア州	Rise How tower 25a, part of the Roman frontier defences along the Cumbrian coast including remains of prehistoric burial mound and early medieval kil	0
+430	イギリス	キャンプフィールド（塔2b）と並行する溝・ローマ道（カンブリア海岸防衛線）	カンブリア州	Campfield (tower 2b) & associated parallel ditches & Roman road, 350m south west of Campfield Farm part of Roman frontier defences along Cumbrian coas	0
+430	イギリス	柵列の溝（カンブリア海岸防衛線）、ローマ陣営・道、ローマ時代の耕地跡（シロス北）	カンブリア州	Palisade ditches, part of Roman frontier defences along Cumbrian coast, Roman camp & road & part of Romano-British field system,250m north of Silloth	0
+430	イギリス	カラバラ砦とハドリアヌスの長城・ヴァルム（砦東〜コヴェンティナの泉西）	ノーサンバーランド州	Carrawburgh Roman fort & Hadrian's Wall & vallum between the field boundary east of the fort & the field boundary west of Coventina's Well in wall mil	0
+430	イギリス	ヴァルム（第64マイル〜、ホワイトクローズゲート北〜ウォール・ノウ西）	カンブリア州	Hadrian's Wall vallum between the boundaries north of the properties on Whiteclosegate and the field boundary west of Wall Knowe in wall miles 64 and	0
+430	イギリス	メイデン・ウェイ街道、ギラリーズ・ビーコン信号所、ビーコン・パスチャー集落跡	カンブリア州	Maiden Way Roman road from B6318 to 450m SW of High House, Gillalees Beacon signal station and Beacon Pasture early post-medieval dispersed settlement	0
+430	イギリス	ハドリアヌスの長城（デイヴィッドソンズ・バンクス東端〜グリンズデールへの道）とヴァルム（第67マイル〜）	カンブリア州	Hadrian's Wall between the east end of Davidson's Banks & road to Grinsdale & vallum between Davidson's Banks & dismantled railway in wall miles 67 &	0
+430	イギリス	ブラフ・バイ・サンズ砦、ボーモント陣営、ブラフ城、ハドリアヌスの長城（ボーモント〜ブラフ・ヘッド、第70マイル〜）	カンブリア州	Burgh by Sands Roman fort, Beaumont camp, Burgh Castle & Hadrian's Wall from boundary west of churchyard, Beaumont to Burgh Head in wall miles 70 and	0
+430	イギリス	ハウスステッズ砦とハドリアヌスの長城・ヴァルム（第36マイル〜、マイルカースル36西〜小塔37a西）	ノーサンバーランド州	Housesteads fort, section of Wall & vallum between the field boundary west of milecastle 36 & the field boundary west of turret 37a in wall miles 36 &	0
+430	イギリス	パートン砦	カンブリア州	Parton Roman fort	0
+430	イギリス	ブースビー砦	カンブリア州	Boothby Roman fort	0
+430	イギリス	ベックフット砦	カンブリア州	Beckfoot Roman fort	0
+430	イギリス	スロップ小砦		Throp Roman fortlet	0
+430	イギリス	レッド・ハウス陣営	ノーサンバーランド州	Red House Roman camp	0
+430	イギリス	リーズ・ホール ローマ軍野営地		Lees Hall Roman camp	0
+430	イギリス	レイヴングラス ローマ砦	カンブリア州	Ravenglass Roman fort	0
+430	イギリス	バロウ・ウォールズ ローマ砦	カンブリア州	Burrow Walls Roman fort	0
+430	イギリス	パスチャー・ハウス小塔 3a	カンブリア州	Pasture House turret 3a	0
+430	イギリス	サウス・シールズ ローマ砦（アルベイア）	サウス・シールズ	Roman fort, South Shields	0
+430	イギリス	カーダーノック・マーシュ小塔 4a	カンブリア州	Cardurnock Marsh turret 4a	0
+430	イギリス	クルックス ローマ軍仮設野営地		Crooks Roman temporary camp	0
+430	イギリス	クロスビー・ロッジのステインゲート	カンブリア州	The Stangate at Crosby Lodge	0
+430	イギリス	カーダーノック マイル小砦（Mf 5）	カンブリア州	Cardurnock milefortlet (Mf 5)	0
+430	イギリス	バーンヘッド ローマ軍仮設野営地		Burnhead Roman temporary camp	0
+430	イギリス	コーフィールズ ローマ軍仮設野営地		Cawfields Roman temporary camp	0
+430	イギリス	ウィローフォード ローマ軍仮設野営地		Willowford Roman temporary camp	0
+430	イギリス	ウォッチクローズ ローマ軍仮設野営地		Watchclose Roman temporary camp	0
+430	イギリス	ブラウン・ムーア ローマ軍仮設野営地		Brown Moor Roman temporary camp	0
+430	イギリス	ブラウン・ダイクス ローマ軍仮設野営地		Brown Dikes Roman temporary camp	0
+430	イギリス	シートサイズ2 ローマ軍仮設野営地		Seatsides 2 Roman temporary camp	0
+430	イギリス	ビーン・バーン1 ローマ軍仮設野営地		Bean Burn 1 Roman temporary camp	0
+430	イギリス	ビーン・バーン2 ローマ軍仮設野営地		Bean Burn 2 Roman temporary camp	0
+430	イギリス	チャペル・リッグ ローマ軍仮設野営地		Chapel Rigg Roman temporary camp	0
+430	イギリス	ウォリック・フェル ローマ軍仮設野営地		Walwick Fell Roman temporary camp	0
+430	イギリス	コーサイク東 ローマ軍仮設野営地		Coesike East Roman temporary camp	0
+430	イギリス	サニー・リッグ1 ローマ軍仮設野営地		Sunny Rigg 1 Roman temporary camp	0
+430	イギリス	サニー・リッグ2 ローマ軍仮設野営地		Sunny Rigg 2 Roman temporary camp	0
+430	イギリス	サニー・リッグ3 ローマ軍仮設野営地		Sunny Rigg 3 Roman temporary camp	0
+430	イギリス	トワイス・ブルード ローマ軍仮設野営地		Twice Brewed Roman temporary camp	0
+430	イギリス	チェスターズ・パイク ローマ軍仮設野営地		Chesters Pike Roman temporary camp	0
+430	イギリス	メインズ・リッグのローマ信号所	カンブリア州	Roman signal station on Mains Rigg	0
+430	イギリス	ナウトラー・ヒル1 ローマ軍仮設野営地		Nowtler Hill 1 Roman temporary camp	0
+430	イギリス	ナウトラー・ヒル2 ローマ軍仮設野営地		Nowtler Hill 2 Roman temporary camp	0
+430	イギリス	グリンドン・スクール ローマ軍仮設野営地		Grindon School Roman temporary camp	0
+430	イギリス	コーブリッジ（コルストピトゥム）ローマ駐屯地	ノーサンバーランド州	Corbridge (Corstopitum) Roman station	0
+430	イギリス	ライムストーン・コーナー ローマ軍仮設野営地		Limestone Corner Roman temporary camp	0
+430	イギリス	キャッスル・フィールズ南南西40mのローマ小砦		Roman fortlet 40m SSW of Castle Fields	0
+430	イギリス	ホルトウィッスル・バーン4 ローマ軍仮設野営地		Haltwhistle Burn 4 Roman temporary camp	0
+430	イギリス	モス・サイド第1・第2 ローマ軍仮設野営地		Moss Side 1 and 2 Roman temporary camps	0
+430	イギリス	ブームビー・レーン第1・第2 ローマ軍仮設野営地		Boomby Lane 1 and 2 Roman temporary camps	0
+430	イギリス	セルダム・シーン北西290mのローマ軍野営地	ノーサンバーランド州	Roman camp, 290m north west of Seldom Seen	0
+430	イギリス	コーサイク西 第1・第2 ローマ軍仮設野営地	ノーサンバーランド州	Coesike West Roman temporary camps 1 and 2	0
+430	イギリス	グレイ・ヘイヴンズのノッククロス ローマ軍仮設野営地	カンブリア州	Knockcross Roman temporary camp at Grey Havens	0
+430	イギリス	ゲルトの刻文岩（ローマ時代の採石場碑文）	カンブリア州	Written Rock of Gelt: Roman quarry inscriptions	0
+430	イギリス	コーバーンからグレート・チェスターズへのローマ水道	ノーサンバーランド州	Roman aqueduct to Great Chesters from the Cawburn	0
+430	イギリス	アンバーフィールド南南西800mのローマ砦と監視塔		Roman fort and watch tower, 800m SSW of Amberfield	0
+430	イギリス	ハドリアヌスの長城 第6マイル区間・コンデルクム砦（ベンウェル）	ニューカッスル・アポン・タイン	Hadrian's Wall in wall mile 6, Condercum Roman fort, Benwell	0
+430	イギリス	レイヴングラス ローマ砦の浴場（ウォールズ・カッスル）	カンブリア州	Ravenglass Roman fort bath-house, also known as Walls Castle	0
+430	イギリス	ハドリアヌスの長城 第0マイル区間・ウォールズエンド砦（セゲドゥヌム）	ウォールズエンド	Hadrian's Wall in wall mile 0, Wallsend Roman fort, Segedunum	0
+430	イギリス	ハドリアヌスの長城とヴァルム 第8マイル区間（デントン〜ブルーカー）	ニューカッスル・アポン・タイン	Hadrian's Wall and vallum in wall mile 8 from Denton to Blucher	0
+430	イギリス	ハドリアヌスの長城とヴァルム 第9マイル区間（ブルーカー〜ディーン・ハウス）	ニューカッスル・アポン・タイン	Hadrian's Wall and vallum in wall mile 9, Blucher to Dene House	0
+430	イギリス	ハドリアヌスの長城 第64マイル区間（ホートン・ロード〜タラビー）	カーライル	Hadrian's Wall between Houghton Road and Tarraby in wall mile 64	0
+430	イギリス	ハドリアヌスの長城とヴァルム 第66マイル区間（スタンウィックス・バンク〜ステイントン）	カーライル	Hadrian's Wall and vallum in wall mile 66, Stanwix Bank to Stainton	0
+430	イギリス	ブランプトン・オールド・チャーチ ローマ砦と中世の聖マーティン教会	カンブリア州	Brampton Old Church Roman fort and the medieval Church of St Martin	0
+91	バチカン	ローマ市内にある教皇庁の治外法権建造物群	ローマ	Properties of the Holy See in that City Enjoying Extraterritorial Rights	0
+91	バチカン	サン・パオロ・フオーリ・レ・ムーラ大聖堂	ローマ	San Paolo Fuori le Mura	0
+91	イタリア	ローマ歴史地区	ローマ	Historic Centre of Rome	0
+1314	ドイツ・デンマーク	シュレースヴィヒ＝ホルシュタイン・ワッデン海国立公園／デンマーク・ワッデン海自然野生生物保護区 第1部		National Park Wadden Sea Schleswig-Holstein / Danish Wadden Sea Nature and Wildlife Reserve, part I	0
+1314	オランダ	ワッデン海基本計画決定（PKB）区域 第1部		Key Planning Decision (PKB) Wadden Sea, part I	0
+1314	オランダ	ワッデン海基本計画決定（PKB）区域 第3部		Key Planning Decision (PKB) Wadden Sea, part III	0
+1314	オランダ	ワッデン海基本計画決定（PKB）区域 第2部		Key Planning Decision (PKB) Wadden Sea, part II – Netherlands	0
+1314	ドイツ	ニーダーザクセン・ワッデン海国立公園 第2部	ニーダーザクセン州	National Park Wadden Sea Niedersachsen, part II	0
+1314	ドイツ	ニーダーザクセン・ワッデン海国立公園 第4部	ニーダーザクセン州	National Park Wadden Sea Niedersachsen, part IV	0
+1314	ドイツ	ニーダーザクセン・ワッデン海国立公園 第3部	ニーダーザクセン州	National Park Wadden Sea Niedersachsen, part III	0
+1314	デンマーク	デンマーク・ワッデン海自然野生生物保護区 第2部		Danish Wadden Sea Nature and Wildlife Reserve, part II	0
