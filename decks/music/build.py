@@ -104,14 +104,15 @@ def main():
                  "Notes": both(tones), "Formula": k["formula"], "Related": k["name_ja"]},
                 [f"和音::{k['reading'].replace('・', '')}", f"根音::{root.name()}"])
 
-    # 通称のある変わった和音。ブラックアダー・コードは12の低音で作り、ほかは決まった音で1枚ずつ
+    # 通称のある変わった和音。ブラックアダー・コードは12の低音で作り（名前に低音を添える。「ブラックアダー・コード（C）」）、
+    # ほかは決まった音で1枚ずつ
     for letter, acc in ROOTS:
         bass = Note(letter, acc)
         tones = spell(bass, "1 2 #4 #6")
         slug = letter + {0: "", 1: "s", -1: "b"}[acc]
         add(f"chord-{slug}-blackadder", "和音", "IsChord", f"music_chord_{slug}_blackadder.png",
             lambda out, tones=tones: score.chord_image(tones, out),
-            {"Name": "ブラックアダー・コード", "Sub": f"{tones[1].name()}aug/{bass.name()}（イキスギコードとも呼ばれる）",
+            {"Name": f"ブラックアダー・コード（{bass.name()}）", "Sub": f"{tones[1].name()}aug/{bass.name()}（イキスギコードとも呼ばれる）",
              "Notes": both(tones), "Formula": "オーギュメント（増三和音）の下に、その根音より全音低い音を置く",
              "Related": "", "Memo": "低音から見ると、9th・♯11th・短7度にあたる音が乗った形。J-POP やアニメソングで、強い浮遊感を出すのに使われる"},
             ["和音::通称のある和音", f"根音::{bass.name()}"])
@@ -153,7 +154,7 @@ def main():
             slug = f"{'s' if count > 0 else 'f' if count < 0 else 'n'}{abs(count)}"
             add(f"key-{slug}-{'minor' if minor else 'major'}", "主音", "IsKey", f"music_key_{slug}.png",
                 lambda out, count=count: score.key_image(count, out),
-                {"Name": t.name(True), "Ask": "短調" if minor else "長調", "Notes": sign,
+                {"Name": f"{t.name(True)}（{'短調' if minor else '長調'}）", "Ask": "短調" if minor else "長調", "Notes": sign,
                  "Sub": f"{key_name(t, minor)}（{t.name()} {'minor' if minor else 'major'}）",
                  "Related": f"{key_name(other, not minor)}（主音は{other.name(True)}）"},
                 ["調::短調" if minor else "調::長調"])

@@ -25,7 +25,7 @@ if [ -n "$(git status --porcelain)" ]; then
   echo "コミットしていない変更がある。先にコミットして push する。" >&2
   exit 1
 fi
-git fetch -q origin
+git fetch -q origin main   # main だけ取る（gh-pages を取ると、毎回のサイト一式が .git にたまって数十GBになる）
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
   echo "手元と GitHub の main が違う。先に push する。" >&2
   exit 1
