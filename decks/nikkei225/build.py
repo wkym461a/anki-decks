@@ -2,9 +2,9 @@
 
     .venv/bin/python decks/nikkei225/build.py
 
-1社が1ノート（companies.tsv の1行。一覧は sync.py が作る）。カードは2種類:
-    業種  企業名 → 業種（業種が分かる会社だけ。いまの会社は日経の業種、外れた会社は記事にある業種）
-    ロゴ  ロゴ → 企業名（Wikimedia Commons にロゴがある会社だけ）
+いまの構成銘柄の1社が1ノート（companies.tsv の now のある行。一覧は sync.py が作る）。カードは1種類:
+    業種  企業名 → 業種
+ロゴは裏面に出すだけ（ロゴ → 企業名のカードと、指数から外れた会社は 2026-12-20 にやめた）。
 """
 import re
 import sys
@@ -42,7 +42,8 @@ NO_LOGO = {"株式会社フジタ", "株式会社日本興業銀行", "三洋電
 
 def main():
     config = deck.load_config(DECK_DIR)
-    rows = [r for r in data.read_tsv(DECK_DIR / "companies.tsv") if not r["skip"]]
+    # いまの構成銘柄だけを入れる（外れた会社は companies.tsv に残すが、デッキには入れない）
+    rows = [r for r in data.read_tsv(DECK_DIR / "companies.tsv") if not r["skip"] and r["now"]]
     # その会社のものでないロゴ（グループや後の会社のロゴ、社屋の写真）は使わない
     for r in rows:
         if r["name"] in NO_LOGO:
@@ -84,7 +85,7 @@ def main():
                 "Periods": "<br>".join(("1970年以前" + p if p.startswith("〜") else p) + ("現在" if p.endswith("〜") else "")
                                       for p in r["periods"].split("、")),
                 "Status": "現在の構成銘柄" if r["now"] else "過去の構成銘柄", "HQ": "", "Source": SOURCE,
-                "AskSector": "1" if sector else "",
+                "AskSector": "1" if sector else "", "Retired": "",
             },
             "media": [media.dir / logo] if logo else [],
             "tags": ["現在の構成銘柄" if r["now"] else "過去の構成銘柄"] + ([f"業種::{sector.replace(' ', '_')}"] if sector else []),

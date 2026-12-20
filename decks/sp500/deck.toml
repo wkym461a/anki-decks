@@ -22,6 +22,7 @@ fields = [
   "HQ",
   "Source",
   "AskSector",  # 分野を問うカードを作るか（1）
+  "Retired",    # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
 ]
 
 [[templates]]
@@ -31,19 +32,18 @@ deck = "分野"
 answer = ["sector"]
 deck_id = 1766500011
 
+# サブデッキ「ロゴ」（deck_id 1766500012）は 2026-12-20 にやめた。deck_id は使い回さない
 [[templates]]
-name = "ロゴ→企業名"
-front = "front_logo.html"
-deck = "ロゴ"
-answer = ["name"]
-deck_id = 1766500012
+name = "（廃止）ロゴ→企業名"
+front = "front_retired.html"
+retired = true
 
 # サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
 [site]
 slug = "sp500"
 order = 11
-lead = "アメリカの株価指数 S&P 500 に入ったことのある会社（いまの構成銘柄と、入れ替えの履歴に出てくる会社）。企業名から GICS の分野を答えるカードと、ロゴから企業名を答えるカード。裏面にティッカー・概要・設立・解散・指数に入っていた期間。"
-status = "一覧と入れ替えの日付は英語版ウィキペディア、設立日・解散日・ロゴは Wikidata によります（未確認）。2000年ごろより前の入れ替えは抜けが多く、採用の日付が分からない会社は「?」です。概要の多くと、指数から外れた会社の分野は AI が書いたものです。上場期間は、出どころが無いので入っていません。"
+lead = "アメリカの株価指数 S&P 500 のいまの構成銘柄。企業名から GICS の分野を答える。裏面にティッカー・ロゴ・概要・設立・指数に入った時期。"
+status = "一覧と採用の日付は英語版ウィキペディア、設立日・ロゴは Wikidata によります（未確認）。採用の日付が分からない会社は「?」です。概要の多くは AI が書いたものです。指数から外れた会社は入っていません。"
 mode = "slide"
 group = "Sector"
 index = '<span class="ix-name">{{Name}}</span>'
