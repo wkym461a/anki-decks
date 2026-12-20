@@ -4,6 +4,7 @@
 
 - 位置（経度・緯度）: 日本語版ウィキペディアの記事の座標。無ければ Wikidata の P625 → cache/geography_jp/pages.json・wikidata.json
 - 大きさ: Wikidata の標高（P2044）・長さ（P2043）・面積（P2046）
+- 湖・湾・海・海峡の面の形: OpenStreetMap（Nominatim の検索。あるものだけ）→ cache/geography_jp/osm/<名前>.area.json
 - 川の線: OpenStreetMap（Nominatim の検索。川1本ごとに1回、間をあけて問い合わせる）→ cache/geography_jp/osm/ に置き、
   粗くして decks/geography/rivers_jp.json にまとめる（© OpenStreetMap contributors、ODbL）。同じ名前の川は、いちばん長いもの
 """
@@ -127,6 +128,29 @@ def rivers(rows):
     (DECK_DIR / "rivers_jp.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 
 
+def areas(rows, pg, wd):
+    """湖・湾・海・海峡の面の形（OpenStreetMap にあるものだけ）→ cache/geography_jp/osm/<名前>.area.json"""
+    for r in rows:
+        if r["kind"] not in ("湖", "湾", "海", "海峡・運河"):
+            continue
+        path = JP_DIR / "osm" / f'{r["name"]}.area.json'
+        if path.exists():
+            continue
+        raw = get(NOMINATIM + "?" + urllib.parse.urlencode({
+            "q": r["title"] or r["name"], "countrycodes": "jp", "polygon_geojson": 1, "polygon_threshold": 0.001,
+            "format": "jsonv2", "limit": 20}))
+        try:
+            found = json.loads(raw)
+        except Exception:  # noqa: BLE001
+            print("[取れない]", r["name"], flush=True)
+            continue
+        keep = [x for x in found if x.get("category") in ("natural", "water", "place", "waterway")
+                and "Polygon" in x["geojson"]["type"]]
+        path.write_text(json.dumps(keep, ensure_ascii=False))
+        print(r["name"], len(keep), flush=True)
+        time.sleep(2)
+
+
 def main():
     rows = data.read_tsv(DECK_DIR / "japan.tsv")
     JP_DIR.mkdir(parents=True, exist_ok=True)
@@ -137,6 +161,7 @@ def main():
         if not p or p["missing"] or p["dis"]:
             print("[記事]", r["name"], p)
     rivers(rows)
+    areas(rows, pg, None)
 
 
 if __name__ == "__main__":

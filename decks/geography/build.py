@@ -24,7 +24,8 @@ MEDIA = DECK_DIR / "media"
 SOURCE = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　"
           "地域と所在国: 国境データと重ねて機械的に出したもの（海などの地域は AI が書いたもの）")
 SOURCE_JP = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　位置: 日本語版ウィキペディア・Wikidata　"
-             "川の線: © OpenStreetMap contributors　県境: 国土数値情報（行政区域）　都道府県: AI が書いたもの（未確認）")
+             "川の線、湖・湾の面: © OpenStreetMap contributors　海岸線・県境: 国土数値情報（行政区域）　"
+             "標高: Mapzen Terrain Tiles（JAXA AW3D30 など）　範囲は機械的に出しためやす　都道府県: AI が書いたもの（未確認）")
 _prefs = None
 _names = None
 

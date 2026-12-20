@@ -22,7 +22,7 @@ CREDIT = "NASA Earth Observatory（Blue Marble Next Generation）"
 W, H = 850, 680
 SS = 2                      # この倍率で描いてから縮める（線と縁をなめらかにする）
 MIN_HALF = {"poly": 7.0, "line": 7.0, "point": 9.0}   # 視野の半径（度）の下限
-MIN_HALF_JP = 2.6           # 日本の地物の視野の半径（度）の下限
+MIN_HALF_JP = {"poly": 1.5, "line": 2.6, "point": 2.6}   # 日本の地物の視野の半径（度）の下限。面は形が分かるように近くから見る
 WHOLE = 36.0                # 視野の半径がこれを超えたら、地球全体を描く
 RED = (232, 48, 40)
 SPACE = (8, 10, 16)
@@ -171,7 +171,7 @@ def _edge(mask, r):
 def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
     """prefs に都道府県の (名前, 形) の並びを渡すと、日本の地物として、近くから見た図にし、答えの面に県境と県名を入れる。"""
     lon0, lat0, reach = center_of(geom)
-    half = max(MIN_HALF_JP if prefs else MIN_HALF[shape], reach * (2.2 if prefs else 1.75))
+    half = max(MIN_HALF_JP[shape] if prefs else MIN_HALF[shape], reach * (2.2 if prefs else 1.75))
     view = View(lon0, lat0, 90.0 if half >= WHOLE else half)
     rgb, lon, lat, on = base(view)
 
@@ -183,7 +183,7 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
             rgb = np.where(mask[..., None], (rgb * 0.75 + 45) * 0.56 + tint * 0.44, rgb)
             rgb = np.where(_edge(mask, 2)[..., None], np.array((255, 236, 230), float), rgb)
             rgb = np.where((_edge(mask, 1))[..., None], tint, rgb)
-            shape_mark = "ring" if mask.sum() < 700 else None   # 小さな島などは、塗ったうえで輪でも囲む
+            shape_mark = "ring" if mask.sum() < (150 if prefs else 700) else None   # 小さな島などは、塗ったうえで輪でも囲む
         else:
             shape_mark = "ring"   # 塗っても見えない小さな島などは輪で囲む
     else:

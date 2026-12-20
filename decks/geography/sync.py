@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
 
+import shapely  # noqa: E402
 from shapely.geometry import Point  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
@@ -362,28 +363,101 @@ def _land_part(lon, lat):
     return best if best.distance(pt) < 0.03 else None
 
 
+JP_SHAPES = DECK_DIR / "shapes_jp.json"   # 日本の地物の形（sync.py が make_jp_geometry で作って書く。build.py はこれを読む）
+_shapes = None
+
+
 def jp_geometry(row):
-    """日本の地物の形と shape（poly / line / point）。"""
+    """日本の地物の形と shape（poly / line / point）。shapes_jp.json から読む。"""
+    global _shapes
+    from shapely.geometry import shape as to_shape
+    if _shapes is None:
+        _shapes = json.loads(JP_SHAPES.read_text()) if JP_SHAPES.exists() else {}
+    got = _shapes.get(row["id"])
+    if got:
+        return to_shape(got["geometry"]), got["shape"]
+    return Point(float(row["lon"]), float(row["lat"])), "point"
+
+
+def _osm_area(name, lon, lat):
+    """OpenStreetMap にある面の形（japan_fetch.py が取ったもの）。位置から遠いものは別物なので使わない。"""
+    from shapely.geometry import shape as to_shape
+    path = JP_DIR / "osm" / f"{name}.area.json"
+    if not path.exists():
+        return None
+    best = None
+    for x in json.loads(path.read_text()):
+        g = to_shape(x["geojson"]).buffer(0)
+        if g.distance(Point(lon, lat)) < 0.3 and (best is None or g.area > best.area):
+            best = g
+    return best
+
+
+def _nearest_part(g, lon, lat):
+    parts = [p for p in getattr(g, "geoms", [g]) if not p.is_empty]
+    return min(parts, key=lambda p: p.distance(Point(lon, lat))) if parts else None
+
+
+def make_jp_geometry(row):
+    """japan.tsv の geo の指定から、海岸線と標高のデータを使って形を作る。(形, shape)"""
+    import math
+    import terrain
     from shapely.affinity import scale
-    from shapely.geometry import LineString
-    geo, lon, lat = row["geo"], float(row["lon"]), float(row["lat"])
+    from shapely.geometry import LineString, MultiLineString, Polygon
+    kind, geo, lon, lat = row["kind"], row["geo"], float(row["lon"]), float(row["lat"])
+    point = (Point(lon, lat), "point")
     if geo == "osm":
         rivers = json.loads(JP_RIVERS.read_text()) if JP_RIVERS.exists() else {}
-        if row["name"] in rivers:
-            from shapely.geometry import MultiLineString
-            return MultiLineString(rivers[row["name"]]), "line"
-        return Point(lon, lat), "point"
+        return (MultiLineString(rivers[row["name"]]), "line") if row["name"] in rivers else point
     if geo == "land":
-        part = _land_part(lon, lat)
-        return (part, "poly") if part is not None else (Point(lon, lat), "point")
+        g = terrain.island(lon, lat)
+        return (g, "poly") if g is not None else point
+    cut = None
+    if ";cut=" in geo:
+        geo, _, cut = geo.partition(";cut=")
+    base = r = None
     if "|w=" in geo:
         path, _, w = geo.partition("|w=")
-        pts = [tuple(map(float, p.split(","))) for p in path.split(";")]
-        return LineString(pts).buffer(float(w)), "poly"
-    if "r=" in geo:
+        base = LineString([tuple(map(float, p.split(","))) for p in path.split(";")]).buffer(float(w))
+    elif geo.startswith("poly="):
+        base = Polygon([tuple(map(float, p.split(","))) for p in geo[5:].split(";")]).buffer(0)
+    elif "r=" in geo:
         r = float(geo.rpartition("r=")[2])
-        return scale(Point(lon, lat).buffer(1.0, 24), r / max(0.2, __import__("math").cos(__import__("math").radians(lat))), r), "poly"
-    return Point(lon, lat), "point"
+        base = scale(Point(lon, lat).buffer(1.0, 32), r / max(0.2, math.cos(math.radians(lat))), r)
+    g = None
+    if kind in ("湖", "湾", "海", "海峡・運河"):
+        g = None if geo.startswith("poly=") else _osm_area(row["name"], lon, lat)
+        if g is None and base is not None:
+            g = terrain.sea_in(base)
+    elif base is None:
+        return point
+    elif kind == "半島・地峡":
+        if cut and r:   # 付け根の線で陸地を切り離して、中心の側に残った所（円は、探す範囲を決めるだけ）
+            (ax, ay), (bx, by) = [tuple(map(float, p.split(","))) for p in cut.split("/")]
+            n = math.hypot(bx - ax, by - ay)
+            ux, uy = (bx - ax) / n * 0.05, (by - ay) / n * 0.05   # 海岸に届くように、両端を少し延ばす
+            line = LineString([(ax - ux, ay - uy), (bx + ux, by + uy)]).buffer(0.004)
+            wide = scale(Point(lon, lat).buffer(1.0, 32), 2.5 * r / max(0.2, math.cos(math.radians(lat))), 2.5 * r)
+            g = terrain.land_in(wide)
+            g = g.difference(line) if g is not None else None
+        else:
+            g = terrain.land_in(base)
+        g = _nearest_part(g, lon, lat) if g is not None else None
+    elif kind == "平野・低地":
+        g = terrain.plain(lon, lat, r) if r else terrain.land_in(base)
+    elif kind == "盆地・谷":
+        g = terrain.basin(lon, lat, r) if r else terrain.land_in(base)
+    elif kind == "高原・台地":
+        g = terrain.plateau(lon, lat, r) if r else terrain.land_in(base)
+    elif kind == "山脈":
+        g = terrain.highland(base)
+    elif kind == "諸島":
+        g = terrain.islands_in(base, pad=0.02)
+    else:   # 海岸など
+        g = terrain.land_in(base)
+    if g is None or g.is_empty:
+        return (base, "poly") if base is not None else point
+    return g, "poly"
 
 
 def jp_rows(names_ja):
@@ -425,7 +499,6 @@ def jp_rows(names_ja):
                "name_en": "", "layer": "jp", "ne": "", "lon": f"{lon:.4f}", "lat": f"{lat:.4f}", "countries": "日本",
                "area": "東アジア", "prefs": "" if r["prefs"] == "-" else r["prefs"], "geo": geo, "size": size,
                "wikidata": page.get("qid") or ""}
-        _, row["shape"] = jp_geometry(row)
         out.append(row)
     return out
 
@@ -540,6 +613,18 @@ def main():
     if missing:
         print("データに無い:", " ".join(missing))
     jp = jp_rows(names_ja)
+    # 日本の地物の形を作って shapes_jp.json に書く（粗くして小さくする）
+    from shapely.geometry import mapping
+    sys.path.insert(0, str(DECK_DIR))
+    shapes = {}
+    for r in jp:
+        g, r["shape"] = make_jp_geometry(r)
+        if r["shape"] != "point":
+            if r["shape"] == "poly":   # 粗くして、崩れた所（自分と交わる縁など）を直し、面でないかけらを捨てる
+                g = shapely.set_precision(shapely.make_valid(g.simplify(0.003)), 0.0001)
+                g = unary_union([p for p in shapely.get_parts(g) if "Polygon" in p.geom_type and p.area > 1e-6])
+            shapes[r["id"]] = {"name": r["name"], "shape": r["shape"], "geometry": json.loads(json.dumps(mapping(g)), parse_float=lambda v: round(float(v), 4))}
+    JP_SHAPES.write_text(json.dumps(shapes, ensure_ascii=False, separators=(",", ":")))
     have = {r["name"] for r in rows}
     dup = [r["name"] for r in jp if r["name"] in have]
     assert not dup, dup
