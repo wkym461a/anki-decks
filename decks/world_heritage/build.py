@@ -63,6 +63,19 @@ def components_html(note, rows, hit=None):
     return "".join(out)
 
 
+def criteria_html(rows):
+    """登録基準ごとの、その基準に当てはまる理由（ユネスコの「顕著な普遍的価値の言明」の、基準ごとの段落）。
+
+    rows は criteria_text.tsv のその遺産の行。和訳を並べ、原文は折りたたんでおく。"""
+    out = []
+    for r in rows:
+        out.append(f'<div class="s-crit-item"><div class="s-crit-no">({r["criterion"]})</div><div class="s-crit-body">'
+                   f'<div class="s-crit-ja">{html.escape(r["text_ja"])}</div>'
+                   f'<details class="s-comp-fold s-crit-fold"><summary>原文</summary>'
+                   f'<div class="s-crit-en">{html.escape(r["text_en"])}</div></details></div></div>')
+    return "".join(out)
+
+
 def figure(name, caption, credit):
     """写真の一覧の1枚分。説明と権利者は、選んだときに大きい写真の下に出る。"""
     return (f'<figure>{deck.img(name)}<figcaption>{html.escape(caption)}'
@@ -134,6 +147,9 @@ def main():
     media = commons.Media(DECK_DIR)
     notes = []
     components, sources = {}, {}
+    criteria_text = {}
+    for c in data.read_tsv(DECK_DIR / "criteria_text.tsv"):
+        criteria_text.setdefault(c["site_id"], []).append(c)
     for c in data.read_tsv(DECK_DIR / "components.tsv"):
         components.setdefault(c["site_id"], []).append(c)
     for s in data.read_tsv(DECK_DIR / "sources.tsv"):
@@ -233,6 +249,7 @@ def main():
             "Extended": "".join(label for t, label in marks if t == "拡大登録"),
             # 国旗＋国名。2か国以上なら箇条書き
             "CountryFlags": flags.listing(flagged) or html.escape(r.get("location", "")),
+            "CriteriaText": criteria_html(criteria_text.get(sid, [])),
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
         tags += [t for t, _ in marks] + ["危機遺産"] * bool(r["danger"]) + [f'{r["year"]}年登録']

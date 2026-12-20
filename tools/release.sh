@@ -72,7 +72,7 @@ Anki で開くと取り込めます（画像も入っています）。
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
 ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
-地図は Natural Earth、自然地理の衛星画像は NASA の Blue Marble Next Generation、日本の川の線は OpenStreetMap（© OpenStreetMap contributors）、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。
+地図は Natural Earth、自然地理の衛星画像は NASA の Blue Marble Next Generation、日本の川の線は OpenStreetMap（© OpenStreetMap contributors）、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。世界遺産の「登録基準ごとの理由」は、同じ公開データにある「顕著な普遍的価値の言明」（© UNESCO World Heritage Centre、CC BY-SA 4.0）の基準ごとの段落と、その和訳（AI が訳したもので未確認）で、この欄は CC BY-SA 4.0 です。
 日経225 の構成銘柄と入れ替え・各社の情報は日本語版ウィキペディア、解散日・概要は Wikidata、ロゴは Wikimedia Commons によります。
 生物の分類・学名は日本語版ウィキペディアと Wikidata、写真は Wikimedia Commons によります（撮影者とライセンスは各カードの下）。
 S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア、設立日・解散日・ロゴは Wikidata と Wikimedia Commons によります。

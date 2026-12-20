@@ -92,6 +92,14 @@
 .s-comp-fold > summary::before { content: "＋ "; }
 .s-comp-fold[open] > summary::before { content: "－ "; }
 .s-comp-fold[open] > summary { margin-bottom: 6px; }
+/* 登録基準ごとの理由（世界遺産） */
+.s-crit-item { display: flex; gap: 8px; margin: 6px 0 10px; text-align: left; }
+.s-crit-no { flex: 0 0 2.6em; font-weight: 700; }
+.s-crit-body { flex: 1; min-width: 0; }
+.s-crit-ja { font-size: 0.92em; line-height: 1.6; }
+.s-crit-fold { margin-top: 4px; }
+.s-crit-fold > summary { font-size: 0.78em; }
+.s-crit-en { font-size: 0.8em; line-height: 1.5; color: #7b7f86; }
 .s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
             font-size: 0.8em; font-weight: 700; break-after: avoid; }
 .s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
