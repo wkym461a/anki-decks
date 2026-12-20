@@ -23,6 +23,13 @@ fields = [
   "Source",
   "AskSector",  # 分野を問うカードを作るか（1）
   "Retired",    # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
+  "Brands",     # 代表的な商品・ブランド（画像つきの並び。build.py が作る）
+  "BrandCredit",  # 商品・ブランドの画像の作者とライセンス
+  "Group",      # 企業グループ・系列
+  "Parent",     # 親会社・大株主
+  "Subsidiaries",  # 主な子会社
+  "Affiliates",    # そのほかの関係（関連会社、提携先、前身など）
+  "RelNote",    # 関係についての一言
 ]
 
 [[templates]]
@@ -42,9 +49,9 @@ retired = true
 [site]
 slug = "nikkei225"
 order = 10
-lead = "日経平均株価（日経225）のいまの225社。企業名から業種を答える。裏面に証券コード・ロゴ・概要・設立・上場日・日経225に入った時期。"
-status = "一覧と採用の年は日本語版ウィキペディアの「日経平均株価」、設立・業種・上場日は各社の記事、ロゴ・概要は Wikidata によります（未確認）。入った時期は年の単位で、表から機械的に出したものです。指数から外れた会社は入っていません。"
+lead = "日経平均株価（日経225）のいまの225社。企業名から業種を答える。裏面に証券コード・ロゴ・代表的な商品とブランド（画像つき）・概要・企業グループと親会社・子会社などの関係・設立・上場日・日経225に入った時期。"
+status = "一覧と採用の年は日本語版ウィキペディアの「日経平均株価」、設立・業種・上場日は各社の記事、ロゴ・概要は Wikidata によります（未確認）。入った時期は年の単位で、表から機械的に出したものです。指数から外れた会社は入っていません。代表的な商品・ブランドと、企業間の関係（グループ・親会社・子会社・関連）は AI が知識だけで書いた下書きで、確かめていません（最近の再編は古い可能性があります）。商品・ブランドの画像は、日本語版ウィキペディアの記事の画像か Wikidata のロゴのうち Wikimedia Commons にあるものだけです。"
 mode = "slide"
 group = "Sector"
 index = '<span class="ix-name">{{Name}}</span>'
-search = ["Name", "NameSub", "Code", "Sector", "Summary"]
+search = ["Name", "NameSub", "Code", "Sector", "Summary", "Brands", "Group", "Parent", "Subsidiaries", "Affiliates"]
