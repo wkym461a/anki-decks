@@ -1,4 +1,4 @@
-"""世界の自然地理のデッキを作る。
+"""自然地理のデッキを作る（世界と日本）。
 
     .venv/bin/python decks/geography/build.py               # デッキを作る（無い地図だけ描く）
     .venv/bin/python decks/geography/build.py --maps        # 地図をすべて描き直す
@@ -6,7 +6,7 @@
 
 1つの地物が1ノート（features.tsv の1行。一覧は sync.py が作る）。カードは2種類:
     地図    赤で示した地図 → 名称
-    所在地  名称 → 所在国すべて（所在国の欄があるものだけ。海・大陸などには作らない）
+    所在地  名称 → 地域（東アジア など）。国に属するものは国も、日本のものは都道府県も答える（大陸と大洋には作らない）
 """
 import argparse
 import multiprocessing
@@ -21,8 +21,20 @@ sys.path.insert(0, str(DECK_DIR))
 from ankigen import data, deck, flags  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
-SOURCE = "衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　所在国: 国境データと重ねて機械的に出したもの"
+SOURCE = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　"
+          "地域と所在国: 国境データと重ねて機械的に出したもの（海などの地域は AI が書いたもの）")
+SOURCE_JP = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　位置: 日本語版ウィキペディア・Wikidata　"
+             "川の線: © OpenStreetMap contributors　県境: 国土数値情報（行政区域）　都道府県: AI が書いたもの（未確認）")
+_prefs = None
 _names = None
+
+
+def listing(text):
+    """「、」区切りを、1つならそのまま、2つ以上なら箇条書きにする。"""
+    items = [f'<span class="hl">{t}</span>' for t in text.split("、") if t]
+    if len(items) <= 1:
+        return "".join(items)
+    return '<ul class="flag-list">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
 
 
 def files(row):
@@ -33,13 +45,27 @@ def draw(row):
     import globe
     import sync
     from shapely.geometry import Point
+    q, a = files(row)
+    if row["layer"] == "jp":   # 日本の地物は、近くから見た図にして、答えの面に県境と県名を入れる
+        geom, _ = sync.jp_geometry(row)
+        globe.draw(geom, row["shape"], row["kind"], MEDIA / q, MEDIA / a, _names, prefs=prefectures())
+        return row["id"]
     if row["shape"] == "point":
         geom = Point(float(row["lon"]), float(row["lat"]))
     else:
         geom, _ = sync.geometry(row["layer"], row["ne"].split("|"))
-    q, a = files(row)
     globe.draw(geom, row["shape"], row["kind"], MEDIA / q, MEDIA / a, _names)
     return row["id"]
+
+
+def prefectures():
+    """都道府県の形と名前（市区町村デッキが取ってきた国土数値情報の行政区域を、県ごとにまとめて粗くしたもの）。"""
+    global _prefs
+    if _prefs is None:
+        import geopandas as gpd
+        g = gpd.read_file(ROOT / "cache" / "municipalities" / "prefectures.json")
+        _prefs = [(n, geom.simplify(0.003)) for n, geom in zip(g["N03_001"], g.geometry)]
+    return _prefs
 
 
 def main():
@@ -67,6 +93,7 @@ def main():
     for r in rows:
         q, a = files(r)
         countries = r["countries_fix"] or r["countries"]
+        area = r["area_fix"] or r["area"]
         flagged, icons = [], []   # 国旗＋国名（裏面の「所在国」用）。「フランス（仏領ギアナ）」はフランスの国旗
         for c in [c for c in countries.split("、") if c]:
             icon = flags.icon(MEDIA, codes.get(c.split("（")[0], ""), "geo_flag_")
@@ -78,12 +105,15 @@ def main():
             "fields": {
                 "ID": r["id"], "Name": r["name"], "NameEn": r["name_en"], "Kind": r["kind"],
                 "MapQuiz": deck.img(q), "MapAnswer": deck.img(a),
-                "Countries": countries, "Size": r["size"], "Source": SOURCE,
+                "Countries": countries, "Size": r["size"], "Source": SOURCE_JP if r["layer"] == "jp" else SOURCE,
                 "AskCountry": "1" if countries else "",
                 "CountryFlags": flags.listing(flagged),
+                "Area": area, "AreaList": listing(area), "Prefectures": r["prefs"], "PrefList": listing(r["prefs"]),
+                "AskPlace": "1" if area else "",
             },
             "media": [MEDIA / q, MEDIA / a] + icons,
-            "tags": ["分類::" + r["kind"].replace("・", "_")],
+            "tags": ["分類::" + r["kind"].replace("・", "_")] + (["日本"] if "日本" == countries else [])
+                    + ["地域::" + a for a in area.split("、") if a],
         })
     deck.build(config, notes)
 

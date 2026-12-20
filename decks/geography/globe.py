@@ -22,6 +22,7 @@ CREDIT = "NASA Earth Observatory（Blue Marble Next Generation）"
 W, H = 850, 680
 SS = 2                      # この倍率で描いてから縮める（線と縁をなめらかにする）
 MIN_HALF = {"poly": 7.0, "line": 7.0, "point": 9.0}   # 視野の半径（度）の下限
+MIN_HALF_JP = 2.6           # 日本の地物の視野の半径（度）の下限
 WHOLE = 36.0                # 視野の半径がこれを超えたら、地球全体を描く
 RED = (232, 48, 40)
 SPACE = (8, 10, 16)
@@ -167,9 +168,10 @@ def _edge(mask, r):
     return grown & ~mask
 
 
-def draw(geom, shape, kind, out_quiz, out_answer, names_ja):
+def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
+    """prefs に都道府県の (名前, 形) の並びを渡すと、日本の地物として、近くから見た図にし、答えの面に県境と県名を入れる。"""
     lon0, lat0, reach = center_of(geom)
-    half = max(MIN_HALF[shape], reach * 1.75)
+    half = max(MIN_HALF_JP if prefs else MIN_HALF[shape], reach * (2.2 if prefs else 1.75))
     view = View(lon0, lat0, 90.0 if half >= WHOLE else half)
     rgb, lon, lat, on = base(view)
 
@@ -195,6 +197,9 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja):
             world = maps.world()
             for g in world.geometry:
                 _lines(d, view, g, (255, 255, 255, 150), 2)
+            for _, g in prefs or ():
+                if g.distance(geom) < view.half * 1.6:
+                    _lines(d, view, g, (255, 255, 255, 170), 2)
         if shape == "line":
             _lines(d, view, geom, (255, 255, 255, 255), 5 * SS)
             _lines(d, view, geom, RED + (255,), 3 * SS)
@@ -212,7 +217,9 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja):
                 if shape == "point":
                     d.ellipse([x - 3 * SS, y - 3 * SS, x + 3 * SS, y + 3 * SS], fill=RED + (255,))
         out = big.resize((view.w, view.h), Image.Resampling.LANCZOS).convert("RGB")
-        if names:
+        if names and prefs:
+            _labels_jp(out, view, prefs)
+        elif names:
             _labels(out, view, names_ja)
         if not view.whole:
             _inset(out, lon0, lat0)
@@ -243,6 +250,28 @@ def _labels(img, view, names_ja):
         if not ok or not (tw / 2 + 6 < x < view.w - tw / 2 - 6 and 14 < y < view.h - 14):
             continue
         if not view.whole and x < 190 and y > view.h - 190:   # 隅の小さい地球に重なる
+            continue
+        if any(abs(x - px) < (tw + pw) / 2 + 8 and abs(y - py) < size + 6 for px, py, pw in placed):
+            continue
+        d.text((x, y), text, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(20, 24, 30))
+        placed.append((x, y, tw))
+
+
+def _labels_jp(img, view, prefs):
+    """県名（視野に入る県。画面の中心に近いものから。重なるものは省く）。"""
+    d = ImageDraw.Draw(img)
+    size = 17
+    font = ImageFont.truetype(maps.jp_font().get_file(), size)
+    rows = []
+    for name, g in prefs:
+        p = g.representative_point()
+        x, y, ok = view.forward(p.x, p.y)
+        if ok:
+            rows.append((np.hypot(float(x) - view.w / 2, float(y) - view.h / 2), float(x), float(y), name))
+    placed = []
+    for _, x, y, text in sorted(rows):
+        tw = d.textlength(text, font=font)
+        if not (tw / 2 + 6 < x < view.w - tw / 2 - 6 and 14 < y < view.h - 14) or (x < 190 and y > view.h - 190):
             continue
         if any(abs(x - px) < (tw + pw) / 2 + 8 and abs(y - py) < size + 6 for px, py, pw in placed):
             continue

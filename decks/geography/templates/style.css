@@ -1,5 +1,7 @@
-/* 世界の自然地理デッキだけの見た目 */
-.ans-countries .a-countries, .ans-countries .a-countries .flag-list .flag-item {
+/* 自然地理デッキだけの見た目 */
+.ans-countries .a-countries, .ans-countries .a-countries .flag-list .flag-item,
+.ans-area .a-area .hl, .ans-prefs .a-prefs .hl {
   color: var(--ans); font-weight: 700;
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px;
 }
+.q-label small { font-size: .8em; opacity: .8; }

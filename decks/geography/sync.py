@@ -1,4 +1,4 @@
-"""世界の自然地理の一覧（features.tsv）を作る。
+"""自然地理の一覧（features.tsv）を作る。世界の地物はこのファイルの表から、日本の地物は japan.tsv から。
 
     .venv/bin/python decks/geography/sync.py            # features.tsv を作り直す（手で直した列は残す）
     .venv/bin/python decks/geography/sync.py --numbers  # 長さ・面積も Wikidata から取り直す
@@ -15,6 +15,10 @@ features.tsv の列:
     layer・ne  元のデータの層と日本語名（「|」区切りは合わせて1つにする）
     lon・lat   point の位置
     countries  所在国（国境データと重ねて機械的に出したもの）。countries_fix に書くとそちらを使う
+    area       地域（東アジア、西ヨーロッパ など。国連の地理区分にならう）。所在国から機械的に出し、国の無い海などは AREA の表から。
+               area_fix に書くとそちらを使う
+    prefs      日本の地物の都道府県（japan.tsv と JP_PREFS から。7つ以上にまたがるものは空）
+    geo        日本の地物の形（japan.tsv の geo。layer が jp の行）
     size       標高・長さ・面積（山は Natural Earth、ほかは Wikidata）
     skip       1 ならデッキに入れない
 """
@@ -38,7 +42,7 @@ from ankigen import data, maps  # noqa: E402
 REGIONS, MARINE = "ne_50m_geography_regions_polys", "ne_50m_geography_marine_polys"
 POINTS, LAKES, RIVERS = "ne_50m_geography_regions_elevation_points", "ne_50m_lakes", "ne_50m_rivers_lake_centerlines"
 COLUMNS = ["id", "kind", "name", "name_en", "shape", "layer", "ne", "lon", "lat", "countries", "countries_fix",
-           "size", "wikidata", "skip", "memo"]
+           "size", "wikidata", "skip", "memo", "area", "area_fix", "prefs", "geo"]
 
 # 分類 → (層, 名前の並び)。「元の名前=デッキでの名前」。「a|b」は合わせて1つの形にする（デッキでの名前は必ず付ける）
 PICK = [
@@ -245,6 +249,187 @@ def countries_of(geom, shape, names_ja):
     return "、".join(dict.fromkeys(n for _, n in sorted(out)))
 
 
+# ---- 地域 ----
+# Natural Earth の SUBREGION（国連の地理区分）→ 日本語。オセアニアは1つにまとめる
+REGION_JA = {
+    "Eastern Asia": "東アジア", "South-Eastern Asia": "東南アジア", "Southern Asia": "南アジア", "Central Asia": "中央アジア",
+    "Western Asia": "西アジア", "Northern Europe": "北ヨーロッパ", "Western Europe": "西ヨーロッパ",
+    "Eastern Europe": "東ヨーロッパ", "Southern Europe": "南ヨーロッパ", "Northern Africa": "北アフリカ",
+    "Western Africa": "西アフリカ", "Middle Africa": "中部アフリカ", "Eastern Africa": "東アフリカ",
+    "Southern Africa": "南部アフリカ", "Northern America": "北アメリカ", "Central America": "中央アメリカ",
+    "Caribbean": "カリブ海地域", "South America": "南アメリカ", "Australia and New Zealand": "オセアニア",
+    "Melanesia": "オセアニア", "Micronesia": "オセアニア", "Polynesia": "オセアニア", "Antarctica": "南極",
+}
+REGION_BY_CODE = {"ir": "西アジア"}   # 国連の区分では南アジアだが、日本の地理では西アジアに入れる
+URAL_LON = 60.0   # ロシアは、ここより東を北アジア、西を東ヨーロッパとする
+
+
+def areas_of(geom, shape):
+    """形と重なる地域を、重なりの大きい順に返す（重なりが全体の1割に満たない地域は入れない）。"""
+    from shapely.geometry import box
+    world = maps.world()
+    probe = geom.buffer(0.05) if shape != "poly" else geom
+    total = (geom.length if shape == "line" else geom.area) or 1
+    got = {}
+
+    def share(part):
+        if shape == "point":
+            return 1.0
+        if shape == "line":
+            return geom.intersection(part.buffer(0.05)).length / total
+        return geom.intersection(part).area / total
+
+    for code, sub, cg in zip(world[maps.CODE_COL], world["SUBREGION"], world.geometry):
+        code = (code or "").lower()
+        if cg is None or not cg.intersects(probe):
+            continue
+        if code == "ru":
+            parts = [("東ヨーロッパ", cg.intersection(box(-30, -90, URAL_LON, 90))),
+                     ("北アジア", cg.difference(box(-30, -90, URAL_LON, 90)))]
+        else:
+            parts = [(REGION_BY_CODE.get(code) or REGION_JA.get(sub), cg)]
+        for name, part in parts:
+            if name and not part.is_empty and part.intersects(probe):
+                got[name] = got.get(name, 0) + share(part)
+    if not got:
+        return ""
+    top = max(got.values())
+    keep = sorted(((-v, k) for k, v in got.items() if v >= 0.1 or v == top))
+    return "、".join(k for _, k in keep)
+
+
+# 国の無いもの（海・湾・海峡など）の地域。まわりの陸地の地域を、AI が書いたもの。大洋と大陸には付けない
+AREA = {k: v for line in """
+地中海=南ヨーロッパ、北アフリカ、西アジア 黒海=東ヨーロッパ、西アジア 紅海=西アジア、北アフリカ、東アフリカ
+カリブ海=カリブ海地域、中央アメリカ、南アメリカ アラビア海=南アジア、西アジア 南シナ海=東南アジア、東アジア 東シナ海=東アジア
+日本海=東アジア、北アジア オホーツク海=北アジア、東アジア ベーリング海=北アジア、北アメリカ フィリピン海=東アジア、東南アジア
+タスマン海=オセアニア 珊瑚海=オセアニア ボーフォート海=北アメリカ ラブラドル海=北アメリカ ウェッデル海=南極 ロス海=南極
+セレベス海=東南アジア スールー海=東南アジア ノルウェー海=北ヨーロッパ グリーンランド海=北ヨーロッパ、北アメリカ バンダ海=東南アジア
+バルト海=北ヨーロッパ、東ヨーロッパ、西ヨーロッパ バレンツ海=北ヨーロッパ、東ヨーロッパ 北海=北ヨーロッパ、西ヨーロッパ
+アイリッシュ海=北ヨーロッパ ジャワ海=東南アジア アンダマン海=東南アジア、南アジア 黄海=東アジア チュクチ海=北アジア、北アメリカ
+アラフラ海=オセアニア、東南アジア ティモール海=東南アジア、オセアニア カラ海=北アジア ラプテフ海=北アジア サルガッソ海=大西洋
+ティレニア海=南ヨーロッパ 白海=東ヨーロッパ アドリア海=南ヨーロッパ イオニア海=南ヨーロッパ 瀬戸内海=東アジア
+エーゲ海=南ヨーロッパ、西アジア 渤海=東アジア グレートバリアリーフ=オセアニア
+ベンガル湾=南アジア、東南アジア ハドソン湾=北アメリカ バフィン湾=北アメリカ ビスケー湾=西ヨーロッパ、南ヨーロッパ
+カンペチェ湾=中央アメリカ メキシコ湾=北アメリカ、中央アメリカ、カリブ海地域 アラスカ湾=北アメリカ ペルシア湾=西アジア
+ギニア湾=西アフリカ、中部アフリカ タイランド湾=東南アジア グレートオーストラリア湾=オセアニア アデン湾=西アジア、東アフリカ
+オマーン湾=西アジア カーペンタリア湾=オセアニア カリフォルニア湾=中央アメリカ ボスニア湾=北ヨーロッパ
+フィンランド湾=北ヨーロッパ、東ヨーロッパ セントローレンス湾=北アメリカ トンキン湾=東南アジア、東アジア ジェームズ湾=北アメリカ
+モザンビーク海峡=東アフリカ イギリス海峡=北ヨーロッパ、西ヨーロッパ デービス海峡=北アメリカ ハドソン海峡=北アメリカ
+フロリダ海峡=北アメリカ、カリブ海地域 マラッカ海峡=東南アジア マカッサル海峡=東南アジア 台湾海峡=東アジア
+ジブラルタル海峡=南ヨーロッパ、北アフリカ 対馬海峡=東アジア ホルムズ海峡=西アジア ボスポラス海峡=西アジア ダーダネルス海峡=西アジア
+ベーリング海峡=北アジア、北アメリカ ドーバー海峡=北ヨーロッパ、西ヨーロッパ バブ・エル・マンデブ海峡=西アジア、東アフリカ
+マゼラン海峡=南アメリカ トレス海峡=オセアニア バス海峡=オセアニア クック海峡=オセアニア ロンボク海峡=東南アジア
+スンダ海峡=東南アジア 宗谷海峡=東アジア、北アジア 津軽海峡=東アジア 間宮海峡=北アジア デンマーク海峡=北ヨーロッパ、北アメリカ
+ドレーク海峡=南アメリカ、南極 ルソン海峡=東アジア、東南アジア
+メラネシア=オセアニア ミクロネシア=オセアニア ポリネシア=オセアニア 西インド諸島=カリブ海地域 小アンティル諸島=カリブ海地域 南沙諸島=東南アジア
+""".split() for k, v in [line.split("=")]}
+# 機械的に出した地域を直すもの
+AREA_FIX = {}
+# 国の無い分類でも、1つの国の中にあるもの
+COUNTRY_ADD = {"瀬戸内海": "日本", "グレートバリアリーフ": "オーストラリア", "津軽海峡": "日本"}
+# 前からある日本の地物の都道府県（7つ以上にまたがるものは書かない）
+JP_PREFS = {"北海道": "北海道", "沖縄本島": "沖縄県", "琵琶湖": "滋賀県", "富士山": "静岡県、山梨県",
+            "四国": "徳島県、香川県、愛媛県、高知県", "津軽海峡": "北海道、青森県"}
+
+
+# ---- 日本の地物（japan.tsv） ----
+JP_DIR = ROOT / "cache" / "geography_jp"
+JP_RIVERS = DECK_DIR / "rivers_jp.json"   # 川の線（OpenStreetMap から取って粗くしたもの。© OpenStreetMap contributors、ODbL）
+_land = None
+
+
+def _land_part(lon, lat):
+    """その位置にある島の形（Natural Earth 1:10m の陸地から）。本州などの大きな陸地や、見つからないときは None。"""
+    global _land
+    if _land is None:
+        import geopandas as gpd
+        import zipfile
+        d = ROOT / "cache" / "ne10" / "ne_10m_land"
+        if not (d / "ne_10m_land.shp").exists():
+            d.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request("https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip",
+                                         headers={"User-Agent": "anki-deck-builder/0.1"})
+            with urllib.request.urlopen(req, timeout=300) as res:
+                (d / "src.zip").write_bytes(res.read())
+            zipfile.ZipFile(d / "src.zip").extractall(d)
+        from shapely.geometry import box
+        g = gpd.read_file(d / "ne_10m_land.shp")
+        _land = [p for geom in g.geometry for p in getattr(geom, "geoms", [geom])
+                 if p.intersects(box(120, 20, 155, 47)) and p.area < 1.5]
+    pt = Point(lon, lat)
+    best = min(_land, key=lambda p: p.distance(pt))
+    return best if best.distance(pt) < 0.03 else None
+
+
+def jp_geometry(row):
+    """日本の地物の形と shape（poly / line / point）。"""
+    from shapely.affinity import scale
+    from shapely.geometry import LineString
+    geo, lon, lat = row["geo"], float(row["lon"]), float(row["lat"])
+    if geo == "osm":
+        rivers = json.loads(JP_RIVERS.read_text()) if JP_RIVERS.exists() else {}
+        if row["name"] in rivers:
+            from shapely.geometry import MultiLineString
+            return MultiLineString(rivers[row["name"]]), "line"
+        return Point(lon, lat), "point"
+    if geo == "land":
+        part = _land_part(lon, lat)
+        return (part, "poly") if part is not None else (Point(lon, lat), "point")
+    if "|w=" in geo:
+        path, _, w = geo.partition("|w=")
+        pts = [tuple(map(float, p.split(","))) for p in path.split(";")]
+        return LineString(pts).buffer(float(w)), "poly"
+    if "r=" in geo:
+        r = float(geo.rpartition("r=")[2])
+        return scale(Point(lon, lat).buffer(1.0, 24), r / max(0.2, __import__("math").cos(__import__("math").radians(lat))), r), "poly"
+    return Point(lon, lat), "point"
+
+
+def jp_rows(names_ja):
+    """japan.tsv → features.tsv の行。位置と大きさは cache/geography_jp/（japan_fetch で取る）から。"""
+    import hashlib
+    pages = json.loads((JP_DIR / "pages.json").read_text())
+    wd = json.loads((JP_DIR / "wikidata.json").read_text())
+    prefs_geo = None
+    out = []
+    for r in data.read_tsv(DECK_DIR / "japan.tsv"):
+        page = pages.get(r["title"] or r["name"], {})
+        ent = wd.get(page.get("qid") or "", {})
+        lon, lat = page.get("lon"), page.get("lat")
+        if lon is None and "P625" in ent:
+            lon, lat = ent["P625"]["longitude"], ent["P625"]["latitude"]
+        geo = r["geo"]
+        if geo.startswith("@"):
+            at, _, geo = geo[1:].partition(";")
+            lon, lat = map(float, at.split(","))
+        elif "|w=" in geo:
+            pts = [tuple(map(float, p.split(","))) for p in geo.partition("|w=")[0].split(";")]
+            lon, lat = pts[len(pts) // 2]
+        if lon is None:
+            print("[位置なし]", r["kind"], r["name"])
+            continue
+
+        def num(p):
+            v = ent.get(p)
+            return float(v["amount"]) * UNITS.get(v["unit"].rsplit("/", 1)[-1], 0) if v else None
+        size = ""
+        if r["kind"] == "山・低地点" and num("P2044"):
+            size = f"標高 {num('P2044'):,.0f} m"
+        elif r["kind"] == "川" and num("P2043"):
+            size = f"長さ 約{num('P2043') / 1000:,.0f} km"
+        elif r["kind"] in ("湖", "島") and num("P2046"):
+            km2 = num("P2046") / 1e6
+            size = f"面積 約{km2:,.0f} km²" if km2 >= 10 else f"面積 約{km2:,.1f} km²"
+        row = {"id": "jp-" + hashlib.sha1(r["name"].encode()).hexdigest()[:8], "kind": r["kind"], "name": r["name"],
+               "name_en": "", "layer": "jp", "ne": "", "lon": f"{lon:.4f}", "lat": f"{lat:.4f}", "countries": "日本",
+               "area": "東アジア", "prefs": "" if r["prefs"] == "-" else r["prefs"], "geo": geo, "size": size,
+               "wikidata": page.get("qid") or ""}
+        _, row["shape"] = jp_geometry(row)
+        out.append(row)
+    return out
+
+
 UNITS = {"Q11573": 1, "Q828224": 1000, "Q253276": 1609.344, "Q3710": 0.3048,
          "Q712226": 1e6, "Q25343": 1, "Q35852": 1e4, "Q232291": 2.589988e6}
 
@@ -354,6 +539,11 @@ def main():
                      "_geom": Point(lon, lat)})
     if missing:
         print("データに無い:", " ".join(missing))
+    jp = jp_rows(names_ja)
+    have = {r["name"] for r in rows}
+    dup = [r["name"] for r in jp if r["name"] in have]
+    assert not dup, dup
+    rows += jp
     ids = [r["id"] for r in rows]
     assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
 
@@ -366,19 +556,31 @@ def main():
         cache.write_text(json.dumps(nums))
     for r in rows:
         o = old.get(r["id"], {})
+        if r["layer"] == "jp":
+            for col in ("countries_fix", "skip", "memo", "area_fix"):
+                r[col] = o.get(col, "")
+            continue
+        geom = r["_geom"]
         strait_point = r["kind"] == "海峡・運河" and not r["name"].endswith("運河")
         r["countries"] = "" if r["kind"] in NO_COUNTRY or strait_point else countries_of(r.pop("_geom"), r["shape"], names_ja)
         r.pop("_geom", None)
         if r["name"] in NO_COUNTRY_NAMES:
             r["countries"] = ""
-        r["countries"] = COUNTRY_FIX.get(r["name"], r["countries"])
+        r["countries"] = COUNTRY_ADD.get(r["name"]) or COUNTRY_FIX.get(r["name"], r["countries"])
+        if r["kind"] in ("大陸", "大洋"):
+            r["area"] = ""
+        else:
+            r["area"] = AREA_FIX.get(r["name"]) or AREA.get(r["name"]) or areas_of(geom, r["shape"])
+            if not r["area"]:
+                print("[地域なし]", r["kind"], r["name"])
+        r["prefs"] = JP_PREFS.get(r["name"], "")
         if r["name"] in SIZE_FIX:
             r["size"] = SIZE_FIX[r["name"]]
         if "size" not in r:
             r["size"] = size_text(r["kind"], *nums.get(r["wikidata"], (None, None)))
-        for col in ("countries_fix", "skip", "memo"):
+        for col in ("countries_fix", "skip", "memo", "area_fix"):
             r[col] = o.get(col, "")
-    head = ["# 世界の自然地理の一覧。sync.py が作る。手で直すのは countries_fix・skip・memo だけ（ほかは sync.py の表を直す）。"]
+    head = ["# 自然地理の一覧。sync.py が作る。手で直すのは countries_fix・area_fix・skip・memo だけ（ほかは sync.py の表と japan.tsv を直す）。"]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(head) + "\n" + "\t".join(COLUMNS) + "\n")
         for r in rows:
