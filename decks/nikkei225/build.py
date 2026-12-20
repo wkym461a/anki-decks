@@ -49,8 +49,11 @@ def brand_stem(b):
 
 
 def listing(cell):
-    """「;」区切りを「、」でつなぐ。"""
-    return "、".join(html.escape(t.strip()) for t in cell.split(";") if t.strip())
+    """「;」区切りを、1つならそのまま、2つ以上なら箇条書きにする。"""
+    items = [html.escape(t.strip()) for t in cell.split(";") if t.strip()]
+    if len(items) <= 1:
+        return "".join(items)
+    return '<ul class="flag-list">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
 
 
 def main():
