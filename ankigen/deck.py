@@ -55,6 +55,31 @@ def back_html(config, template):
     return f'<div class="{classes}">\n{config["back_html"]}</div>\n'
 
 
+def listing(text, sep="、"):
+    """区切り文字で並べた語を、1つならそのまま、2つ以上なら箇条書きにする（かっこの中の区切りでは分けない）。
+
+    裏面に名前などを2つ以上並べるときは、読点でつながずに箇条書きにする決まり。答えの強調は1行ずつ付く（flag-item）。"""
+    items, depth, cur = [], 0, ""
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch in "（(「『[<":
+            depth += 1
+        elif ch in "）)」』]>":
+            depth = max(0, depth - 1)
+        if depth == 0 and text.startswith(sep, i):
+            items.append(cur)
+            cur = ""
+            i += len(sep)
+            continue
+        cur += ch
+        i += 1
+    items = [t.strip() for t in items + [cur] if t.strip()]
+    if len(items) <= 1:
+        return text
+    return '<ul class="flag-list">' + "".join(f'<li><span class="flag-item">{t}</span></li>' for t in items) + "</ul>"
+
+
 def img(filename, path=None):
     """<img> タグを作る。path（PNG の実ファイル）を渡すと、元の画像の幅と高さを書き込む。
 

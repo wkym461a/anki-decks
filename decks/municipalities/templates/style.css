@@ -16,3 +16,7 @@
 .ans-pref .s-sub .tag.a-pref { background: var(--ans); color: #fff; font-weight: 700; }
 .nightMode .m-kana, .night_mode .m-kana { color: #c2c0b8; }
 .nightMode .ans-pref .s-sub .tag.a-pref, .night_mode .ans-pref .s-sub .tag.a-pref { color: #1d1f23; }
+
+/* 隣の市町村の箇条書き。数が多いので、幅があれば段に分ける */
+ul.m-near { columns: 9em auto; column-gap: 1.6em; }
+ul.m-near li { break-inside: avoid; }

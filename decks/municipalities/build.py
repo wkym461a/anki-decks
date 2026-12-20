@@ -164,9 +164,13 @@ def main():
         for c in near:
             if by_code[c]["pref"] != pref:
                 outside[by_code[c]["pref"]].append(by_code[c]["name"])
-        parts = (["、".join(inside)] if inside else []) + [
-            f'<span class="m-other"><span class="m-pref">（{p}）</span>{"、".join(names)}</span>'
-            for p, names in outside.items()]
+        # 隣の市町村は箇条書き（ほかの都道府県のものは、名前の後ろに県名）
+        near_items = inside + [f'{n}<span class="m-other"><span class="m-pref">（{p}）</span></span>'
+                               for p, names in outside.items() for n in names]
+        if len(near_items) > 1:
+            near_html = '<ul class="flag-list m-near">' + "".join(f"<li>{t}</li>" for t in near_items) + "</ul>"
+        else:
+            near_html = "".join(near_items)
         others = [x for x in same[r["name"]] if x["code"] != code]
         badges = "".join(f'<span class="tag">{t}</span>' for t, on in (
             ("政令指定都市", r["designated"]), ("都道府県庁の所在地", r["capital"])) if on)
@@ -198,8 +202,8 @@ def main():
                 "Population": population,
                 "Area": area,
                 "Density": density,
-                "Neighbors": "　".join(parts),
-                "SameName": "、".join(f'{x["pref"]}{x["name"]}（{x["kana"]}）' for x in others),
+                "Neighbors": near_html,
+                "SameName": deck.listing("、".join(f'{x["pref"]}{x["name"]}（{x["kana"]}）' for x in others)),
                 "Hard": "1" if r["hard"] == "1" else "",
                 "Points": bullets(r.get("points", "")),
                 "Source": SOURCE,

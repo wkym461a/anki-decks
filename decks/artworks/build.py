@@ -80,16 +80,17 @@ def main():
             "id": r["id"],
             "fields": {
                 "ID": r["id"], "Name": name, "NameEn": r["name_en"],
-                "Creator": creator, "CreatorEn": r["creator_en"] if r["creator_en"] != creator else "",
+                "Creator": deck.listing(creator), "CreatorEn": deck.listing(r["creator_en"], ", ") if r["creator_en"] != creator else "",
                 "Year": r["year"], "Type": r["kind"],
-                "Collection": r["collection"], "Location": r["location"] if r["location"] != r["collection"] else "",
-                "Country": r["country"], "Movement": movement,
+                "Collection": deck.listing(r["collection"]),
+                "Location": deck.listing(r["location"]) if r["location"] != r["collection"] else "",
+                "Country": deck.listing(r["country"]), "Movement": deck.listing(movement),
                 "Image": deck.img(image) if image else "", "Fame": "",
                 "ImageCredit": (media.credit_line(image) + ("" if r["id"] in extra else "（Wikimedia Commons）"))
                                if image else "",
                 "ImageNote": r.get("image_note", "") if image else "",
                 "Source": SOURCES.get(r["source"], SOURCES["wikidata"]),
-                "Period": period, "Technique": technique, "Designation": r["designation"], "Reading": "",
+                "Period": deck.listing(period), "Technique": deck.listing(technique), "Designation": r["designation"], "Reading": "",
                 "AskCreator": name if not image and creator else "",
                 "AskCollection": "",   # 2026-12-18 から使わない（作品名→所蔵の問いをやめた）
             },

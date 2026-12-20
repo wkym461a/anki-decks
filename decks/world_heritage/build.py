@@ -243,10 +243,10 @@ def main():
             "Components": components_html(r.get("components_note", ""), components.get(sid, [])),
             "Photos": "".join(figures) if len(figures) > 1 else "",
             # 「所在地」の答え。日本だけにある遺産は都道府県、ほかは国（Country）
-            "Prefecture": prefs,
+            "Prefecture": deck.listing(prefs, "・"),
             "Places": places,
             "Traits": "".join(f'<span class="tag">{html.escape(label)}</span>' for t, label in marks if t != "拡大登録"),
-            "Extended": "".join(label for t, label in marks if t == "拡大登録"),
+            "Extended": deck.listing("".join(label for t, label in marks if t == "拡大登録"), "・"),
             # 国旗＋国名。2か国以上なら箇条書き
             "CountryFlags": flags.listing(flagged) or html.escape(r.get("location", "")),
             "CriteriaText": criteria_html(criteria_text.get(sid, [])),

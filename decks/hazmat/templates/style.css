@@ -49,3 +49,8 @@
 /* 掲示板の「種類→該当危険物」: 答えの一覧を強調する */
 .ans-members .a-members { color: var(--ans); font-weight: 700; }
 .hz-sign { display: inline-block; padding: 1px 10px; border-radius: 3px; color: #fff; font-weight: 700; margin-right: 8px; }
+
+/* 答えが箇条書きのとき（適応火災・消火効果）: 強調は1行ずつ付ける */
+.a-fires:has(.flag-list), .a-effects:has(.flag-list), .a-quantity:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+.ans-fires .a-fires .flag-item, .ans-effects .a-effects .flag-item, .ans-quantity .a-quantity .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }

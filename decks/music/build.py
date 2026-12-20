@@ -119,7 +119,7 @@ def main():
         tones = [Note(m[0], m[1:-1].count("#") - m[1:-1].count("b"), int(m[-1])) for m in r["notes"].split()]
         add(f"chord-x-{r['id']}", "和音", "IsChord", f"music_chord_x_{r['id']}.png",
             lambda out, tones=tones: score.chord_image(tones, out),
-            {"Name": r["name"], "Sub": r["alias"], "Notes": both(tones), "Formula": r["formula"], "Memo": r["memo"]},
+            {"Name": r["name"], "Sub": deck.listing(r["alias"]), "Notes": both(tones), "Formula": r["formula"], "Memo": r["memo"]},
             ["和音::通称のある和音"])
 
     # 和音の転回形。転回しても名前が1つに決まる種類だけ（6 や m7 は、転回すると別の和音と同じ音になる）
@@ -164,9 +164,9 @@ def main():
         gaps = [b.midi - a.midi for a, b in zip(tones, tones[1:])]
         add(f"scale-{r['id']}", "音階", "IsScale", f"music_scale_{r['id']}.png",
             lambda out, tones=tones: score.scale_image(tones, out),
-            {"Name": r["name"], "Sub": r["alias"], "Notes": both(tones[:-1]),
+            {"Name": r["name"], "Sub": deck.listing(r["alias"]), "Notes": both(tones[:-1]),
              "Formula": "半音の数で " + "–".join(str(g) for g in gaps) + "（2 が全音、1 が半音）",
-             "Memo": r["note"], "Feel": r["feel"], "Songs": r["songs"]},
+             "Memo": r["note"], "Feel": r["feel"], "Songs": deck.listing(r["songs"])},
             [f"音階::{r['group'].replace('・', '_')}"])
 
     # コード進行: ハ長調で書く
@@ -175,8 +175,8 @@ def main():
         parts = [chord_of(t, by_suffix) for t in r["degrees"].split()]
         add(f"prog-{r['id']}", "コード進行", "IsProg", f"music_prog_{r['id']}.png",
             lambda out, parts=parts: score.progression_image([p[0] for p in parts], [p[2] for p in parts], out),
-            {"Name": r["name"], "Sub": r["alias"], "Notes": " – ".join(p[2] for p in parts),
-             "Formula": " – ".join(p[1] for p in parts), "Memo": r["note"], "Feel": r["feel"], "Songs": r["songs"]},
+            {"Name": r["name"], "Sub": deck.listing(r["alias"]), "Notes": " – ".join(p[2] for p in parts),
+             "Formula": " – ".join(p[1] for p in parts), "Memo": r["note"], "Feel": r["feel"], "Songs": deck.listing(r["songs"])},
             [])
     deck.build(config, notes)
 

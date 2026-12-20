@@ -154,7 +154,7 @@ def law_notes(media):
     for r in data.read_tsv(DECK_DIR / "law_classes.tsv"):
         notes.append({"id": r["id"], "tags": ["法令::類別"], "fields": {
             "ID": r["id"], "Group": "類別", "Name": r["name"], "Sub": r["number"], "Number": r["number"],
-            "State": r["state"], "Burn": r["burn"], "Examples": r["examples"],
+            "State": r["state"], "Burn": r["burn"], "Examples": deck.listing(r["examples"]),
             "Basis": "消防法 別表第一", "IsClass": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_facilities.tsv"):
         if r["safety"] not in ("必要", "不要"):
@@ -177,9 +177,9 @@ def law_notes(media):
             "Basis": r["basis"], "IsDistance": "1"}})
     for name, (define, quantities) in C4.items():   # 第4類の品名（定義と指定数量は、物質のカードと同じもの）
         slug, examples = C4_ITEMS[name]
-        quantity = "、".join(f"{k}は {v}" if k else v for k, v in quantities.items())
+        quantity = deck.listing("、".join(f"{k}は {v}" if k else v for k, v in quantities.items()))
         notes.append({"id": f"c4-item-{slug}", "tags": ["第4類：引火性液体", "第4類::品名"], "fields": {
-            "ID": f"c4-item-{slug}", "Group": "第4類の品名", "Name": name, "Define": define, "Examples": examples,
+            "ID": f"c4-item-{slug}", "Group": "第4類の品名", "Name": name, "Define": define, "Examples": deck.listing(examples),
             "Quantity": quantity, "Basis": "消防法 別表第一 備考、政令 別表第三", "IsHinmei": "1"}})
     rows = data.read_tsv(DECK_DIR / "law_extinguishers.tsv")
     # カードは設備ごと（名称→第何種）。裏面は「第1種消火設備」のスライドで、その種の設備を並べる（問われた設備は太字）。
@@ -233,8 +233,9 @@ def chem_notes():
     def fields(r, asked=None):
         mine = [i for i in items if i["kind"] == r["id"]]  # 燃焼の種類は、例を物質例の一覧から作る（問われた物質は太字）
         examples = "、".join(f'<b>{i["item"]}</b>' if i is asked else i["item"] for i in mine) or r["examples"]
-        return {"Group": r["group"], "Name": r["name"], "State": r["state"], "Define": r["define"], "Examples": examples,
-                "Target": r["target"], "Fires": r["fires"], "Effects": r["effects"], "Note": r["note"]}
+        return {"Group": r["group"], "Name": r["name"], "State": r["state"], "Define": r["define"], "Examples": deck.listing(examples),
+                "Target": r["target"], "Fires": deck.listing(r["fires"], "・"), "Effects": deck.listing(r["effects"], "・"),
+                "Note": r["note"]}
 
     notes = []
     for r in rows:
@@ -266,7 +267,7 @@ def main():
         fields = {
             "Photo": tag, "PhotoCredit": credit,
             "ID": r["id"], "Class": r["class"], "ClassName": CLASS_NAMES[r["class"]],
-            "Name": r["name"], "Alias": r["alias"], "Formula": formula(r["formula"]),
+            "Name": r["name"], "Alias": deck.listing(r["alias"]), "Formula": formula(r["formula"]),
             "Hinmei": r["hinmei"], "Soluble": r["soluble"],
             "Quantity": quantities.get(r["soluble"], ""),  # 区分のある品名で区分が空（未確認）なら、出さない
             "Define": define, "Points": bullets(r.get("points", "")), "Source": SOURCE, "C4": "1",

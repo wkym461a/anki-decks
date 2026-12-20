@@ -111,7 +111,7 @@ def main():
         notes.append({
             "id": r["id"],
             "fields": {
-                "ID": r["id"], "Name": r["name"], "Sci": r["sci"], "En": r["en"], "Group": r["group"],
+                "ID": r["id"], "Name": r["name"], "Sci": r["sci"], "En": deck.listing(deck.listing(r["en"]), ", ") if "、" not in r["en"] else deck.listing(r["en"]), "Group": r["group"],
                 "Class": tax["Class"], "Order": tax["Order"], "Family": tax["Family"],
                 "Status": STATUS.get(r["status"], ""),
                 "Image": deck.img(img), "ImageCredit": media.credit_line(img), "Note": r["note"], "Source": SOURCE,
