@@ -1,0 +1,20 @@
+# 記事にも Wikidata にもロゴが無い会社、または取れたロゴがその会社のものでない会社のロゴ（手で探したもの）。
+# id=companies.tsv の id。logo=Wikimedia Commons のファイル名。ここに書いたものが companies.tsv の logo より先に使われる。
+# local=Commons に無い会社の、logos/ に置いた画像のファイル名（公式サイトのロゴを、出どころを示して引用したもの。著作権と商標は各社にある）。
+# author・license・source_url は local のときだけ書く（Commons のものは credits.tsv に自動で入る）。
+# Commons にあっても縮小版が作れないもの（壊れた SVG）は、手元で PNG にして local に置く（東急不動産ホールディングス）。
+id	name	logo	local	author	license	source_url
+NK-9b265cc6	SHIFT	SHIFT INC logo.svg				
+NK-8f57425f	電通グループ	Dentsu logo.svg				
+NK-a6b1d195	日本電気硝子	Nippon Electric Glass.svg				
+NK-93488bb8	しずおかフィナンシャルグループ	Shizuoka Financial Group Logo.svg				
+NK-7ec225ac	横浜フィナンシャルグループ	Yokohama Financial Group Logo.svg				
+NK-663909f8	豊田通商	Toyota Tsusho Corporation.svg				
+NK-aee169cf	丸井グループ	Marui Group Logo.png				
+NK-c692f9f6	ヤマトホールディングス	Yamato logo 2021.png				
+NK-21efd315	ソフトバンクグループ	SoftBank Group logo.svg				
+NK-7aebe59a	東急不動産ホールディングス		tokyu-fudosan.png	東急不動産ホールディングス	Public domain	https://commons.wikimedia.org/wiki/File:TokyuFudosanHDLogotype.svg
+NK-b1bf3da7	千葉銀行	The Chiba Bank Logo.svg				
+NK-8ce35666	SCREENホールディングス	Dainippon Screen logo.svg				
+NK-cc144aff	エムスリー		m3.png	エムスリー株式会社	公式サイトから引用（corporate.m3.com）	https://corporate.m3.com/
+NK-33746b20	ディスコ		disco.jpg	株式会社ディスコ	公式サイトから引用（disco.co.jp）	https://www.disco.co.jp/

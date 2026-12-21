@@ -9,8 +9,10 @@
 import hashlib
 import html
 import re
+import shutil
 import sys
 import urllib.error
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -18,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
 
 from ankigen import commons, data, deck  # noqa: E402
+from PIL import Image  # noqa: E402
 
 LOGO_WIDTH = 330
 BRAND_WIDTH = 250
@@ -44,6 +47,46 @@ NO_LOGO = {"株式会社フジタ", "株式会社日本興業銀行", "三洋電
            "明治乳業株式会社", "（過去データ）明治製菓株式会社", "新日本石油株式会社",
            "パナソニック エレクトリックワークス株式会社", "株式会社SCREENホールディングス", "ソフトバンクグループ株式会社"}
 
+def shrink(path, width):
+    """公式サイトから取った画像を、幅 width までに縮める（大きな写真でデッキが重くならないように）。"""
+    with Image.open(path) as im:
+        if im.width <= width:
+            return
+        im = im.copy()
+    im.thumbnail((width, width * 4))
+    im.save(path)
+
+
+def credit(media, name):
+    """画像の作者とライセンスの1行。Commons のものには「Wikimedia Commons」と添える（公式サイトの引用と見分けるため）。"""
+    line = media.credit_line(name)
+    where = media.credits[name]["commons_title"]
+    if not where.startswith("http") or "commons.wikimedia.org" in where:
+        line += "（Wikimedia Commons）"
+    return line
+
+
+def site(url):
+    """出どころとしてカードに出す、サイトの名前（ドメイン）。"""
+    host = urllib.parse.urlparse(url).netloc
+    return host[4:] if host.startswith("www.") else host
+
+
+def quoted(media, stem, q):
+    """公式サイトの画像（brand_quotes.tsv・logos.tsv の引用）を media/ に用意する。取れなければ None。"""
+    try:
+        url = urllib.parse.quote(q["image_url"], safe=":/?&=%#+,;@~")   # 日本語の入った URL
+        name = media.ensure_url(stem, url, {"author": q["company"],
+                                                         "license": f"公式サイトから引用（{site(q['page_url'] or q['image_url'])}）",
+                                                         "source_url": q["page_url"]})
+    except Exception as e:  # noqa: BLE001
+        print(f'[warn] {q["brand"]}: {e}')
+        return None
+    if name:
+        shrink(media.dir / name, BRAND_WIDTH * 2)
+    return name
+
+
 def brand_stem(b):
     return "nkb_" + b["id"][3:] + "_" + hashlib.sha1(b["brand"].encode()).hexdigest()[:6]
 
@@ -61,9 +104,14 @@ def main():
     # いまの構成銘柄だけを入れる（外れた会社は companies.tsv に残すが、デッキには入れない）
     rows = [r for r in data.read_tsv(DECK_DIR / "companies.tsv") if not r["skip"] and r["now"]]
     # その会社のものでないロゴ（グループや後の会社のロゴ、社屋の写真）は使わない
+    # logos.tsv に手で書いたロゴがあれば、そちらを使う
+    picked = data.read_tsv(DECK_DIR / "logos.tsv")
+    fixed = {r["id"]: r["logo"] for r in picked}
+    local = {r["id"]: r for r in picked if r["local"]}   # Commons に無く、logos/ に置いたもの
     for r in rows:
         if r["name"] in NO_LOGO:
             r["logo"] = ""
+        r["logo"] = fixed.get(r["id"]) or r["logo"]
     media = commons.Media(DECK_DIR)
     extra = {r["name"]: r for r in data.read_tsv(DECK_DIR / "extra.tsv")}
     media.prefetch([(f'nk_{r["id"]}', r["logo"]) for r in rows if r["logo"]], LOGO_WIDTH)
@@ -75,10 +123,18 @@ def main():
     wanted = [(brand_stem(b), b["image_fix"] or b["image"]) for bs in brands.values() for b in bs
               if (b["image_fix"] or b["image"]) not in ("", "-")]
     media.prefetch(wanted, BRAND_WIDTH)
+    # Commons に画像が無い商品・ブランドは、公式サイトの画像を出どころを示して引用する（brand_quotes.tsv）
+    quotes = {(q["id"], q["brand"]): q for q in data.read_tsv(DECK_DIR / "brand_quotes.tsv") if q["image_url"]}
     notes = []
     for r in rows:
         logo = None
-        if r["logo"]:
+        if r["id"] in local:
+            x = local[r["id"]]
+            logo = f'nk_{r["id"]}.' + x["local"].rsplit(".", 1)[-1]
+            shutil.copyfile(DECK_DIR / "logos" / x["local"], media.dir / logo)
+            media.credits[logo] = {"file": logo, "commons_title": x["source_url"], "author": x["author"],
+                                   "license": x["license"], "license_url": "", "source_url": x["source_url"]}
+        elif r["logo"]:
             try:
                 logo = media.ensure(f'nk_{r["id"]}', r["logo"], LOGO_WIDTH)
             except urllib.error.HTTPError as e:
@@ -109,9 +165,11 @@ def main():
                         media.save()
                         raise SystemExit(f'{b["brand"]}: Commons に断られた（HTTP 429）。時間をおいてやり直す')
                     print(f'[warn] {b["brand"]}: HTTP {e.code}')
+            if not img and (b["id"], b["brand"]) in quotes:
+                img = quoted(media, brand_stem(b), quotes[(b["id"], b["brand"])])
             if img:
                 tiles.append(f'<div class="s-brand">{deck.img(img)}{html.escape(b["brand"])}</div>')
-                credits.append(f'{html.escape(b["brand"])}: {media.credit_line(img)}')
+                credits.append(f'{html.escape(b["brand"])}: {credit(media, img)}')
                 files.append(media.dir / img)
             else:
                 tiles.append(f'<div class="s-brand noimg">{html.escape(b["brand"])}</div>')
@@ -124,7 +182,7 @@ def main():
                 "NameSub": "当時の社名: " + r["old_names"] if r["old_names"] and r["old_names"] != name else "",
                 "Code": r["code"], "Sector": sector,
                 "SubSector": r["industry"] if r["sector"] and r["industry"] != r["sector"] else "",
-                "Logo": deck.img(logo) if logo else "", "LogoCredit": media.credit_line(logo) if logo else "",
+                "Logo": deck.img(logo) if logo else "", "LogoCredit": credit(media, logo) if logo else "",
                 "Summary": summary, "Founded": r["founded"], "Dissolved": r["dissolved"], "Listed": listed,
                 "Periods": "<br>".join(("1970年以前" + p if p.startswith("〜") else p) + ("現在" if p.endswith("〜") else "")
                                       for p in r["periods"].split("、")),

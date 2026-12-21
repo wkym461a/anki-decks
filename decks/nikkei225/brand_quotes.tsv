@@ -1,0 +1,957 @@
+# Commons に画像が無い商品・ブランドの、公式サイトの画像（出どころを示した引用）。image_url=画像そのもの、page_url=載っているページ（カードに出す出どころ）。
+# 調べたのは AI（2026-12）。会社のサイトの作りが変わると取れなくなる。id と brand は brand_images.tsv と同じ。
+id	brand	company	image_url	page_url	note
+NK-821d973c	大きな大きな焼きおにぎり	ニッスイ	https://www.nissui.co.jp/product/img/p_00189_mv.png	https://www.nissui.co.jp/product/00189.html	
+NK-821d973c	おさかなのソーセージ（魚肉ソーセージ）	ニッスイ	https://www.nissui.co.jp/product/img/p_00125_mv.png	https://www.nissui.co.jp/product/00125.html	
+NK-821d973c	活ちくわ	ニッスイ	https://www.nissui.co.jp/product/img/p_00014_mv.png	https://www.nissui.co.jp/product/00014.html	
+NK-821d973c	ほしいぶんだけ	ニッスイ	https://www.nissui.co.jp/product/brands/img/panel_hoshiibundake.jpg	https://www.nissui.co.jp/product/brands/index.html	
+NK-821d973c	黒瀬ぶり	ニッスイ	https://www.nissui.co.jp/group/business/img/marineproducts_figure_06.jpg	https://www.nissui.co.jp/group/business/marineproducts.html	水産事業ページの「黒瀬水産（日本）」の写真
+NK-821d973c	水産・冷凍食品	ニッスイ	https://www.nissui.co.jp/group/business/img/marineproducts_figure_01.jpg	https://www.nissui.co.jp/group/business/marineproducts.html	水産事業ページの写真
+NK-821d973c	EPA（ファインケミカル）	ニッスイ	https://www.nissui.co.jp/group/business/img/finechemicals_figure_04.jpg	https://www.nissui.co.jp/group/business/finechemicals.html	ファインケミカル事業ページの写真
+NK-72e5fa25	イクシスLNGプロジェクト	INPEX	https://www.inpex.com/business/project/pic-project.webp	https://www.inpex.com/business/project/	
+NK-72e5fa25	アバディLNGプロジェクト	INPEX	https://www.inpex.com/business/project/pic-project-16.webp	https://www.inpex.com/business/project/	
+NK-72e5fa25	直江津LNG基地	INPEX	https://www.inpex.com/assets/images/business/project/naoetsu/pic-project.webp	https://www.inpex.com/business/project/naoetsu.html	
+NK-72e5fa25	原油・天然ガスの開発と生産	INPEX	https://www.inpex.com/assets/images/project/bg-project-sp.jpg	https://www.inpex.com/business/project/	プロジェクト一覧ページの見出し写真
+NK-f7378057	電気通信工事（NTT向けの通信建設）	コムシスホールディングス	https://www.comsys-hd.co.jp/business/img/telecom_im02_01.webp	https://www.comsys-hd.co.jp/business/telecom.html	通信キャリア事業ページの写真
+NK-f7378057	ITソリューション	コムシスホールディングス	https://www.comsys-hd.co.jp/business/img/it-solution_im01.webp	https://www.comsys-hd.co.jp/business/it-solution.html	ITソリューション事業ページの写真
+NK-f7378057	社会システム関連工事	コムシスホールディングス	https://www.comsys-hd.co.jp/business/img/social_im01.webp	https://www.comsys-hd.co.jp/business/social.html	社会システム関連事業ページの写真
+NK-91234fe8	国立競技場（施工）	大成建設	https://www.taisei.co.jp/works/56af0e11592db67b633002e44ca2f250_2.jpg	https://www.taisei.co.jp/works/32050.html	
+NK-91234fe8	パルコン（コンクリート住宅）	大成建設	https://palcon.jp/wp2025/wp-content/uploads/2025/06/kv.jpg	https://palcon.jp/	
+NK-91234fe8	建築	大成建設			一般的な事業名
+NK-91234fe8	土木	大成建設			一般的な事業名
+NK-91234fe8	都市開発	大成建設			一般的な事業名
+NK-f3b9188a	東京スカイツリー（施工）	大林組	https://www.obayashi.co.jp/company/history/upload/img/274f3d12-bc82-43d7-9e59-9a81fe9eefc2-1.jpg	https://www.obayashi.co.jp/company/history/year_2012.html	社史年表2012年「東京スカイツリー完成」の写真
+NK-f3b9188a	六本木ヒルズ森タワー（施工）	大林組	https://www.obayashi.co.jp/works/upload/img/029_01.jpg	https://www.obayashi.co.jp/works/detail/work_29.html	
+NK-f3b9188a	建築	大林組	https://www.obayashi.co.jp/business/upload/img/building_construction-1.jpg	https://www.obayashi.co.jp/business/building_construction.html	国内建設事業（建築）ページの写真
+NK-f3b9188a	土木	大林組	https://www.obayashi.co.jp/business/upload/img/civil_engineering-1.jpg	https://www.obayashi.co.jp/business/civil_engineering.html	国内建設事業（土木）ページの写真
+NK-f3b9188a	不動産開発	大林組	https://www.obayashi.co.jp/business/upload/img/real_estate-1.jpg	https://www.obayashi.co.jp/business/real_estate.html	開発事業ページの写真
+NK-f646a972	建築	清水建設	https://www.shimz.co.jp/company/about/business/images/img_index_20.png	https://www.shimz.co.jp/company/about/business/	事業紹介ページ「建築事業」の画像
+NK-f646a972	土木	清水建設	https://www.shimz.co.jp/company/about/business/images/img_index_21.png	https://www.shimz.co.jp/company/about/business/	事業紹介ページ「土木事業」の画像
+NK-f646a972	社寺・伝統建築	清水建設	https://www.shimz.co.jp/shazi/images/main_ph001.jpg	https://www.shimz.co.jp/shazi/	
+NK-f646a972	歌舞伎座（施工）	清水建設	https://www.shimz.co.jp/topics/construction/item01/content02/images/img_index_01.jpg	https://www.shimz.co.jp/topics/construction/item01/content02/	GINZA KABUKIZA の事業トピックス
+NK-f646a972	エンジニアリング	清水建設	https://www.shimz.co.jp/company/about/business/images/img_index_24.png	https://www.shimz.co.jp/company/about/business/	事業紹介ページ「エンジニアリング事業」の画像
+NK-f646a972	不動産開発	清水建設	https://www.shimz.co.jp/company/about/business/images/img_index_23.png	https://www.shimz.co.jp/company/about/business/	事業紹介ページ「不動産開発事業」の画像
+NK-47a375fa	分譲マンションの建設	長谷工コーポレーション	https://www.haseko.co.jp/hc/img/mainVisual/pc_mainVisual14_01.jpg	https://www.haseko.co.jp/hc/	コーポレートサイトトップの写真（建設中のマンション）
+NK-47a375fa	ブランシエラ	長谷工コーポレーション	https://www.branchera.com/images/top/mv01.jpg	https://www.branchera.com/	ブランシエラ公式サイトのメイン画像（ロゴ入りの物件完成予想CG）
+NK-47a375fa	マンション管理	長谷工コーポレーション	https://www.haseko-hcm.co.jp/wp/wp-content/uploads/2020/01/page_visual_manage-640x427.jpg	https://www.haseko-hcm.co.jp/	長谷工コミュニティ（マンション管理）サイトの写真
+NK-47a375fa	リフォーム	長谷工コーポレーション			一般的な事業名
+NK-47a375fa	賃貸住宅・シニア住宅	長谷工コーポレーション	https://www.haseko-senior.co.jp/assets/images/common/img_ogp_01.jpg	https://www.haseko-senior.co.jp/	長谷工シニアウェルデザインのog:image（シニア住宅ブランシエールのロゴ）
+NK-f31ba5c3	霞が関ビルディング（施工）	鹿島建設	https://www.kajima.co.jp/news/digest/apr_2018/feature/image/img_01.jpg	https://www.kajima.co.jp/news/digest/apr_2018/feature/index-j.html	KAJIMAダイジェスト特集「超高層50年」の写真（現在の霞が関ビル）
+NK-f31ba5c3	超高層ビル建築	鹿島建設	https://www.kajima.co.jp/static/business/sectors/sector02@pc.webp	https://www.kajima.co.jp/business/	事業ページ「建築事業」の写真
+NK-f31ba5c3	土木（ダム・トンネル）	鹿島建設	https://www.kajima.co.jp/static/business/sectors/sector01@pc.webp	https://www.kajima.co.jp/business/	事業ページ「土木事業」の写真
+NK-f31ba5c3	不動産開発	鹿島建設	https://www.kajima.co.jp/static/business/sectors/sector03@pc.webp	https://www.kajima.co.jp/business/	事業ページ「開発事業」の写真
+NK-f31ba5c3	海外建設	鹿島建設	https://www.kajima.co.jp/static/business/sectors/sector04@pc.webp	https://www.kajima.co.jp/business/	事業ページ「海外事業」の写真
+NK-a6c048ca	xevo（戸建住宅）	大和ハウス工業			公式サイト（daiwahouse.co.jp）が自動アクセスを拒否（403）
+NK-a6c048ca	D-ROOM（賃貸住宅）	大和ハウス工業	https://www.daiwaliving.co.jp/dest/img/index/swiper-slide_pic2.jpg	https://www.daiwaliving.co.jp/	大和リビング（グループ会社）サイトのD-ROOMバナー（ロゴと建物写真）
+NK-a6c048ca	ダイワロイネットホテル	大和ハウス工業	https://www.daiwaroynet.jp/ogp.jpg	https://www.daiwaroynet.jp/	ホテル公式サイトのog:image
+NK-a6c048ca	Dプロジェクト（物流施設）	大和ハウス工業			公式サイト（daiwahouse.co.jp）が自動アクセスを拒否（403）
+NK-a6c048ca	プレミスト（分譲マンション）	大和ハウス工業			公式サイト（daiwahouse.co.jp）が自動アクセスを拒否（403）
+NK-ca0436c3	イズ・シリーズ（鉄骨戸建）	積水ハウス[https://www.sekisuihouse.co.jp/company/info/outline/ 会社概要	https://www.sekisuihouse.co.jp/library/kodate/products/steel2/kodate_01_20260128_2_pc.jpg	https://www.sekisuihouse.co.jp/kodate/products/steel2/	商品情報「鉄骨1・2階建て」ページの主画像（ページ内にイズの名は展示場名のみ）
+NK-ca0436c3	シャーウッド（木造戸建）	積水ハウス[https://www.sekisuihouse.co.jp/company/info/outline/ 会社概要	https://www.sekisuihouse.co.jp/library/kodate/products/shawood/kodate_01_pc_Chg.jpg	https://www.sekisuihouse.co.jp/kodate/products/shawood/	商品情報「シャーウッド」ページの主画像
+NK-ca0436c3	シャーメゾン（賃貸住宅）	積水ハウス[https://www.sekisuihouse.co.jp/company/info/outline/ 会社概要	https://www.shamaison.com/assets/img/shamaison-OGP.png	https://www.shamaison.com/	シャーメゾン公式サイトのog:image
+NK-ca0436c3	グランドメゾン（分譲マンション）	積水ハウス[https://www.sekisuihouse.co.jp/company/info/outline/ 会社概要	https://www.sekisuihouse.co.jp/gm/assets/ogp/og_img.jpg	https://www.sekisuihouse.co.jp/gm/	グランドメゾン公式サイトのog:image（ロゴ）
+NK-1a8dd674	LNGプラント	日揮ホールディングス	https://www.jgc.com/jp/business/oil-gas/lng/img/index_im01.jpg	https://www.jgc.com/jp/business/oil-gas/lng/	事業紹介「LNG」ページの主画像
+NK-1a8dd674	石油精製・石油化学プラント	日揮ホールディングス	https://www.jgc.com/jp/business/oil-gas/p-refining/img/index_im01.jpg	https://www.jgc.com/jp/business/oil-gas/p-refining/	事業紹介「石油精製」ページの主画像
+NK-1a8dd674	触媒	日揮ホールディングス	https://www.jgccc.com/top/catalyst.png	http://www.jgccc.com/	日揮触媒化成（グループ会社）トップの触媒製品写真
+NK-1a8dd674	ファインセラミックス	日揮ホールディングス	https://www.japan-fc.co.jp/images/kg-top2.png	https://www.japan-fc.co.jp/	日本ファインセラミックス（グループ会社）トップの製品写真（SN基板）
+NK-85bbdac7	日清 フラワー（小麦粉）	日清製粉グループ本社	https://www.nisshin-seifun-welna.com/index/products/product_file/file/4902110320978.jpg	https://www.nisshin-seifun-welna.com/index/products/flour/	日清製粉ウェルナの小麦粉商品一覧の画像（日清 フラワー チャック付）
+NK-85bbdac7	マ・マー（パスタ）	日清製粉グループ本社	https://www.nisshin-seifun-welna.com/index/images/index/img_brand_mama02.jpg	https://www.nisshin-seifun-welna.com/index/brand/	日清製粉ウェルナのブランド一覧の画像
+NK-85bbdac7	青の洞窟（パスタソース）	日清製粉グループ本社	https://www.nisshin-seifun-welna.com/index/images/index/img_brand_aodo.jpg	https://www.nisshin-seifun-welna.com/index/brand/	日清製粉ウェルナのブランド一覧の画像
+NK-85bbdac7	日清 カメリヤ（強力粉）	日清製粉グループ本社	https://www.nisshin-seifun-welna.com/index/products/product_file/file/4902110341812.jpg	https://www.nisshin-seifun-welna.com/index/products/flour/	日清製粉ウェルナの小麦粉商品一覧の画像（日清 カメリヤ チャック付）
+NK-85bbdac7	業務用小麦粉	日清製粉グループ本社	https://www.nisshin.com/business/img/seifun_p01.jpg	https://www.nisshin.com/business/seifun.html	製粉事業ページの写真（業務用小麦粉の袋）
+NK-85bbdac7	中食・惣菜	日清製粉グループ本社	https://www.nisshin.com/business/img/prepared_dishes_p01.jpg	https://www.nisshin.com/business/prepared_dishes.html	中食・惣菜事業ページの写真
+NK-22a8e49e	明治ブルガリアヨーグルト	明治ホールディングス	https://www.meiji.co.jp/products/yogurt/assets/img/4902705011625.jpg	https://www.meiji.co.jp/products/yogurt/4902705011625.html	商品ページの画像（LB81プレーン）
+NK-22a8e49e	明治おいしい牛乳	明治ホールディングス	https://www.meiji.co.jp/products/milk_drink/assets/img/4902705126558.jpg	https://www.meiji.co.jp/products/milk_drink/4902705126558.html	商品ページの画像
+NK-22a8e49e	R-1	明治ホールディングス	https://www.meiji.co.jp/dairies/yogurt/meiji-r1/assets/img/ogp.jpg	https://www.meiji.co.jp/dairies/yogurt/meiji-r1/index.html	R-1ブランドサイトのog:image
+NK-22a8e49e	ザバス	明治ホールディングス	https://www.meiji.co.jp/sports/savas/assets/img/og_default.png	https://www.meiji.co.jp/sports/savas/	ザバスブランドサイトのog:image
+NK-bd701526	石窯工房	日本ハム	https://www.nipponham.co.jp/files/topics/1780_ext_11_0.jpg	https://www.nipponham.co.jp/products/processed_foods/bread_pizza/2215/	商品ページの画像（石窯工房 マルゲリータ）
+NK-bd701526	中華名菜	日本ハム	https://www.nipponham.co.jp/files/topics/25478_ext_11_0.jpg	https://www.nipponham.co.jp/products/processed_foods/dishes/china/25478/	中華名菜シリーズの商品ページの画像（麻婆豆腐 甘口）
+NK-bd701526	チキチキボーン	日本ハム	https://www.nipponham.co.jp/files/topics/1774_ext_11_0.jpg	https://www.nipponham.co.jp/products/processed_foods/chicken/2202/	商品ページの画像
+NK-bd701526	森の薫り	日本ハム	https://www.nipponham.co.jp/files/topics/1853_ext_11_0.jpg	https://www.nipponham.co.jp/products/ham_sausages/sausages/win/11140/	商品ページの画像（森の薫り あらびきウインナー）
+NK-cc144aff	m3.com	エムスリー	https://corporate.m3.com/images/service/logos/m3com.png	https://corporate.m3.com/service/	サービス一覧ページのロゴ
+NK-cc144aff	MR君	エムスリー	https://corporate.m3.com/images/service/logos/mrkun.png	https://corporate.m3.com/service/	サービス一覧ページのロゴ
+NK-cc144aff	AskDoctors	エムスリー	https://corporate.m3.com/images/service/logos/askdoctors.png	https://corporate.m3.com/service/	サービス一覧ページのロゴ
+NK-cc144aff	エムスリーキャリア（医師の転職支援）	エムスリー	https://corporate.m3.com/images/service/logos/career.png	https://corporate.m3.com/service/	サービス一覧ページのロゴ（m3.com CAREER）
+NK-cc144aff	治験支援	エムスリー	https://corporate.m3.com/images/service/logos/chikenkun.png	https://corporate.m3.com/service/	サービス一覧ページのロゴ（治験君）
+NK-79d6a54c	Pococha	ディー・エヌ・エー	https://www.pococha.com/ogp.png	https://www.pococha.com/ja-jp	公式サイトのog:image
+NK-79d6a54c	逆転オセロニア	ディー・エヌ・エー	https://firebasestorage.googleapis.com/v0/b/dena-othellonia-admin-prod-gcp.appspot.com/o/ogp-image%2Fimage%2Fmj9qb9x3.png?alt=media&token=86a0f2ba-dca5-4bc0-8c7f-86769eccc190	https://othellonia.com/	公式サイトのog:image（DeNAの管理用ストレージに置かれた画像）
+NK-79d6a54c	川崎ブレイブサンダース	ディー・エヌ・エー	https://kawasaki-bravethunders.com/files/user/_/common/img/libs/ogp_icon.png	https://kawasaki-bravethunders.com/	クラブ公式サイトのog:image
+NK-0b727a21	麦とホップ	サッポロホールディングス			公式サイト（sapporobeer.jp）が自動アクセスに503を返す
+NK-0b727a21	ポッカレモン100	サッポロホールディングス	https://www.pokkasapporo-fb.jp/lemon100/default/img/sns_thumb.jpg	https://www.pokkasapporo-fb.jp/lemon100/	ブランドサイトのog:image（ロゴ）
+NK-0b727a21	銀座ライオン	サッポロホールディングス	https://www.ginzalion.jp/images/common/ogp.png	https://www.ginzalion.jp/	公式サイトのog:image
+NK-00ab01f5	ウィルキンソン	アサヒグループホールディングス	https://www.asahiinryo.co.jp/products/img/brand/wilkinson.png	https://www.asahiinryo.co.jp/products/wilkinson/	アサヒ飲料のブランドロゴ画像
+NK-00ab01f5	ワンダ	アサヒグループホールディングス	https://www.asahiinryo.co.jp/products/img/brand/wonda.png	https://www.asahiinryo.co.jp/products/wonda/	アサヒ飲料のブランドロゴ画像
+NK-00ab01f5	ブラックニッカ	アサヒグループホールディングス	https://www.nikka.com/brands/blacknikkaseries/img/ogp.jpg	https://www.nikka.com/brands/blacknikkaseries/	ニッカウヰスキーのブランドページのog:image（ヒゲのおじさん）
+NK-baec0fa4	キリン一番搾り生ビール	キリンホールディングス	https://www.kirin.co.jp/alcohol/beer/ichiban/images/ogp/ogp.png	https://www.kirin.co.jp/alcohol/beer/ichiban/	ブランドサイトのog:image
+NK-baec0fa4	キリンラガービール	キリンホールディングス	https://www.kirin.co.jp/alcohol/beer/lager/images/og.jpg	https://www.kirin.co.jp/alcohol/beer/lager/	ブランドサイトのog:image
+NK-baec0fa4	午後の紅茶	キリンホールディングス	https://www.kirin.co.jp/softdrink/gogo/images/ogp.jpg	https://www.kirin.co.jp/softdrink/gogo/	ブランドサイトのog:image
+NK-baec0fa4	氷結	キリンホールディングス	https://www.kirin.co.jp/alcohol/rtd/hyoketsu/index/images/index-img-ogp-20260630.jpg	https://www.kirin.co.jp/alcohol/rtd/hyoketsu/	ブランドサイトのog:image
+NK-baec0fa4	本麒麟	キリンホールディングス	https://www.kirin.co.jp/alcohol/beer/honkirin/index/images/index-img-ogp.jpg	https://www.kirin.co.jp/alcohol/beer/honkirin/	ブランドサイトのog:image
+NK-baec0fa4	iMUSE	キリンホールディングス	https://www.imuse-p.jp/plasma/ogp/ogp_20261102.jpg	https://www.imuse-p.jp/plasma/imuse/about/	キリンのプラズマ乳酸菌サイトのog:image（iMUSE商品が並ぶ）
+NK-baec0fa4	ファンケル	キリンホールディングス	https://www.fancl.co.jp/img/ogp.jpg	https://www.fancl.co.jp/	公式サイトのog:image（ロゴ）
+NK-b9303d0a	総合商社	双日			一般的な事業名
+NK-b9303d0a	自動車販売	双日	https://www.sojitz.com/images/business/top/business_bg_01.webp	https://www.sojitz.com/jp/business/	事業紹介ページ「自動車本部」の写真
+NK-b9303d0a	航空機（ボーイングの販売代理）	双日	https://www.sojitz.com/images/business/top/business_bg_02.webp	https://www.sojitz.com/jp/business/	事業紹介ページ「航空・交通インフラ本部」の写真（航空機と貨車）
+NK-b9303d0a	化学品	双日	https://www.sojitz.com/images/business/top/business_bg_05.webp	https://www.sojitz.com/jp/business/	事業紹介ページ「化学本部」の写真
+NK-b9303d0a	金属資源	双日	https://www.sojitz.com/images/business/top/business_bg_04.webp	https://www.sojitz.com/jp/business/	事業紹介ページ「金属・資源・リサイクル本部」の写真
+NK-b9303d0a	リテール・食料	双日	https://www.sojitz.com/images/business/top/business_bg_07.webp	https://www.sojitz.com/jp/business/	事業紹介ページ「リテール・コンシューマーサービス本部」の写真（養殖いけす）
+NK-0e549179	キッコーマンしょうゆ	キッコーマン	https://www.kikkoman.co.jp/products/assets/img/11115.jpg	https://www.kikkoman.co.jp/products/K05/detail/K050505.html	商品ページの画像（キッコーマン しょうゆ）
+NK-0e549179	特選丸大豆しょうゆ	キッコーマン	https://www.kikkoman.co.jp/products/assets/img/12042.jpg	https://www.kikkoman.co.jp/products/K05/detail/K051005.html	商品ページの画像
+NK-0e549179	いつでも新鮮 しぼりたて生しょうゆ	キッコーマン	https://www.kikkoman.co.jp/products/assets/img/12248.jpg	https://www.kikkoman.co.jp/products/K05/detail/K050300.html	商品ページの画像
+NK-0e549179	デルモンテ	キッコーマン	https://www.kikkoman.co.jp/old-contents/img/brand_delmonte_thumb.jpg	https://www.kikkoman.co.jp/delmonte/	ブランドページのog:image
+NK-0e549179	マンジョウ本みりん	キッコーマン	https://www.kikkoman.co.jp/old-contents/img/brand_manjo_thumb.jpg	https://www.kikkoman.co.jp/manjo/	ブランドページのog:image（萬上のロゴ）
+NK-0e549179	マンズワイン	キッコーマン	https://mannswines.com/wp-content/uploads/2026/02/slider012.jpg	https://mannswines.com/	マンズワイン公式サイトのog:image（勝沼ワイナリー）
+NK-0e549179	キッコーマン豆乳	キッコーマン	https://www.k-tounyu.jp/wp/wp-content/uploads/2019/03/ogp.jpg	https://www.k-tounyu.jp/	豆乳ブランドサイトのog:image
+NK-ab1eab4e	Cook Do	味の素	https://www.ajinomoto.co.jp/cookdo/assets/img/ogp_image1.png	https://www.ajinomoto.co.jp/cookdo/	ブランドサイトのog:image
+NK-ab1eab4e	クノール	味の素	https://www.ajinomoto.co.jp/knorr/img/knorr_ogimage.png	https://www.ajinomoto.co.jp/knorr/	ブランドサイトのog:image
+NK-ab1eab4e	ギョーザ（冷凍餃子）	味の素	https://www.ffa.ajinomoto.com/_var/gyoza/img/ogp__7.png?resize=1200x630	https://www.ffa.ajinomoto.com/gyoza/	味の素冷凍食品のギョーザ特設サイトのog:image
+NK-ab1eab4e	ブレンディ	味の素	https://agf.ajinomoto.co.jp/brand/blendy/assets/img/parts/og_image_01.png	https://agf.ajinomoto.co.jp/brand/blendy/	味の素AGFのブランドサイトのog:image
+NK-ab1eab4e	アミノバイタル	味の素	https://www.ajinomoto.co.jp/aminovital/images/share_icon.jpg	https://www.ajinomoto.co.jp/aminovital/	ブランドサイトのog:image
+NK-ab1eab4e	味の素ビルドアップフィルム（ABF）	味の素	https://www.ajinomoto.co.jp/company/jp/rd/assets/images/our_innovation/abf_img01.jpg	https://www.ajinomoto.co.jp/company/jp/rd/our_innovation/abf/	研究開発ページの画像（ABFが使われる半導体パッケージのイラスト）
+NK-23d6456d	BiCS FLASH	キオクシア	https://www.kioxia.com/content/dam/kioxia/ja-jp/rd/technology/bics-flash/img/bics-flash_img_001.png	https://www.kioxia.com/ja-jp/rd/technology/bics-flash.html	技術紹介「BiCS FLASH」ページの画像（3次元積層構造の図）
+NK-23d6456d	SSD	キオクシア	https://www.kioxia.com/content/dam/kioxia/shared/business/ssd/img/ssd_hero_001_pc.png	https://www.kioxia.com/ja-jp/business/ssd.html	法人向けSSDページの見出し画像（製品写真）
+NK-23d6456d	SDメモリカード	キオクシア	https://www.kioxia.com/content/dam/kioxia/ja-jp/personal/sd-card/img/sd-card_img_009.jpg	https://www.kioxia.com/ja-jp/personal/sd-card.html	SDメモリカードページの製品画像（EXCERIA BASIC）
+NK-23d6456d	EXCERIA	キオクシア	https://www.kioxia.com/content/dam/kioxia/shared/personal/sd-card/exceria-plus-g2/exceria-plus-g2-sdcard-gallery-01.jpg	https://www.kioxia.com/ja-jp/personal/sd-card.html	SDメモリカードページの製品画像（EXCERIA PLUS）
+NK-ce793a04	本格炒め炒飯	ニチレイ			商品の公式サイト（nichireifoods.co.jp）が自動アクセスを拒否（403）
+NK-ce793a04	特から	ニチレイ			商品の公式サイト（nichireifoods.co.jp）が自動アクセスを拒否（403）
+NK-ce793a04	今川焼	ニチレイ			商品の公式サイト（nichireifoods.co.jp）が自動アクセスを拒否（403）
+NK-ce793a04	アセロラドリンク	ニチレイ			商品の公式サイト（nichireifoods.co.jp）が自動アクセスを拒否（403）
+NK-ce793a04	低温物流（ニチレイロジグループ）	ニチレイ	https://www.nichirei-logi.co.jp/images/top/slide1.jpg	https://www.nichirei-logi.co.jp/	ニチレイロジグループ公式サイトトップの写真（冷凍倉庫）
+NK-ce793a04	冷凍食品	ニチレイ	https://www.nichirei.co.jp/assets/images/corpo/outline/group/img_company_02.jpg	https://www.nichirei.co.jp/corpo/outline/group	グループ紹介ページ「食品事業 ニチレイフーズ」の写真（食事する子ども）
+NK-07faf74a	ウィンストン	日本たばこ産業			公式サイト（jt.com 403、jti.com 429）が自動アクセスを拒否
+NK-07faf74a	キャメル	日本たばこ産業			公式サイト（jt.com 403、jti.com 429）が自動アクセスを拒否
+NK-07faf74a	プルーム（加熱式たばこ）	日本たばこ産業			ploom.jpはCLUB JT（会員サイト）へ転送され、og:imageも空で商品画像を確認できず
+NK-07faf74a	テーブルマーク（冷凍うどん・パックご飯）	日本たばこ産業	https://www.tablemark.co.jp/products/frozen/udon/detail/__icsFiles/afieldfile/2026/08/24/7117542.jpg	https://www.tablemark.co.jp/products/frozen/udon/detail/7117542.html	テーブルマーク公式の冷凍うどん商品ページの画像（うどん和膳 かしわ天と玉子あんかけ）
+NK-2fe5f9e2	大丸松坂屋カード	J.フロント リテイリング	https://www.jfr-card.co.jp/assets/css/_demo/img/img-card-01_newcard25.png	https://www.jfr-card.co.jp/dmcard/	
+NK-456910d2	ZOZOTOWN	ZOZO	https://corp.zozo.com/service/files/images/logo_zozotown.gif	https://corp.zozo.com/service/	
+NK-456910d2	WEAR	ZOZO	https://corp.zozo.com/service/files/images/logo_wear.png	https://corp.zozo.com/service/	
+NK-456910d2	ZOZOUSED	ZOZO	https://corp.zozo.com/service/files/images/logo-zozoused.png	https://corp.zozo.com/service/	
+NK-456910d2	ZOZOSUIT	ZOZO	https://corp.zozo.com/service/files/images/logo-zozosuit.gif	https://corp.zozo.com/service/	
+NK-456910d2	ZOZOマリンスタジアム（命名権）	ZOZO	https://www.marines.co.jp/media/sites/5/stadium/top/ph_stadium_guide.jpg	https://www.marines.co.jp/stadium/	
+NK-f3d7b628	日本橋三越本店	三越伊勢丹ホールディングス	https://www.mitsukoshi.mistore.jp/content/dam/isetan_mitsukoshi/site/nihombashi/top/ogp/nihombashi_ogp.jpg.transform/thumbnail/img.jpg	https://www.mistore.jp/store/nihombashi.html	
+NK-f3d7b628	伊勢丹新宿本店	三越伊勢丹ホールディングス	https://www.isetan.mistore.jp/content/dam/isetan_mitsukoshi/site/shinjuku/top/ogp/shinjuku_ogp.jpg.transform/thumbnail/img.jpg	https://www.mistore.jp/store/shinjuku.html	
+NK-f3d7b628	エムアイカード	三越伊勢丹ホールディングス	https://www2.micard.co.jp/content/dam/micard/images/index/card_basic.png	https://www2.micard.co.jp/index.html	
+NK-7aebe59a	ブランズ	東急不動産ホールディングス	https://www.tokyu-land.co.jp/img/home/logo-brand-07.png	https://www.tokyu-land.co.jp/	
+NK-7aebe59a	東急ハーヴェストクラブ	東急不動産ホールディングス	https://www.tokyu-land.co.jp/img/home/logo-brand-12.png	https://www.tokyu-land.co.jp/	
+NK-7aebe59a	東急ステイ	東急不動産ホールディングス	https://www.tokyustay.co.jp/common/images/og.jpg	https://www.tokyustay.co.jp/	
+NK-7aebe59a	リエネ（再生可能エネルギー）	東急不動産ホールディングス	https://www.tokyu-land.co.jp/img/home/logo-brand-06.png	https://www.tokyu-land.co.jp/	
+NK-80b3de0f	セブン-イレブン	セブン&アイ・ホールディングス	https://www.7andi.com/library/group/img/convenience_store_im01.jpg	https://www.7andi.com/group/convenience_store.html	
+NK-80b3de0f	セブンプレミアム	セブン&アイ・ホールディングス	https://7premium.jp/img/logo1.png	https://7premium.jp/	
+NK-80b3de0f	nanaco	セブン&アイ・ホールディングス	https://www.nanaco-net.jp/material/img/common/logo/logo_ogp.png	https://www.nanaco-net.jp/	
+NK-80b3de0f	7-Eleven（北米）	セブン&アイ・ホールディングス	https://corp.7-eleven.com/assets/img/social-share.png	https://corp.7-eleven.com/corp/about	
+NK-80b3de0f	スピードウェイ	セブン&アイ・ホールディングス	https://www.speedway.com/assets/img/social-share.png	https://www.speedway.com/	
+NK-2ac7d0d4	テトロン（ポリエステル繊維）	帝人	https://www.teijin.co.jp/about/history/img/index01_im07.jpg	https://www.teijin.co.jp/about/history/	
+NK-2ac7d0d4	トワロン（アラミド繊維）	帝人	https://www.teijinaramid.com/sites/default/files/styles/teijin_media_and_text/public/2024-10/2400015-MC-NA%20-%20Text-Image%20794x824_0004_Twaron%20double%20bobbin.jpg	https://www.teijinaramid.com/en/products/twaron/	
+NK-2ac7d0d4	テナックス（炭素繊維）	帝人	https://www.teijincarbon.com/fileadmin/user_upload/teijin-products-filament-yarn.jpg	https://www.teijincarbon.com/products/filament-yarn/	
+NK-2ac7d0d4	パンライト（ポリカーボネート樹脂）	帝人	https://www.teijin-resin.jp/-/media/Images/jp/products/pc/pc_im01.png	https://www.teijin-resin.jp/products/pc	
+NK-2ac7d0d4	フェブリク（痛風・高尿酸血症治療薬）	帝人			公式サイトの一般向けページに製品画像なし（医療関係者向けサイトは同意認証が必要）
+NK-2ac7d0d4	在宅医療機器（酸素濃縮装置）	帝人	https://www.teijin-pharma.co.jp/business/b8qv1n00000001th-img/respiratory_img1.jpg	https://www.teijin-pharma.co.jp/business/home-healthcare.html	
+NK-ee504f26	トレカ（炭素繊維）	東レ	https://www.cf-composites.toray/ja/images/t1100g_m40x_01.png	https://www.cf-composites.toray/ja/t1100g_m40x.html	
+NK-ee504f26	テトロン（ポリエステル繊維）	東レ	https://www.toray.jp/mf/product/tetoron/images/ind_001.jpg	https://www.toray.jp/mf/product/tetoron/	
+NK-ee504f26	ルミラー（ポリエステルフィルム）	東レ	https://www.films.toray/products/lumirror/images/index_01.jpg	https://www.films.toray/products/lumirror/	
+NK-ee504f26	ウルトラスエード（人工皮革）	東レ	https://www.toray.co.jp/products/images/textiles_thumb_01.jpg	https://www.toray.co.jp/products/textiles/	
+NK-ee504f26	トレビーノ（浄水器）	東レ	https://www.toray.co.jp/products/images/water_thumb_03.jpg	https://www.toray.co.jp/products/water-environment/	
+NK-ee504f26	トレシー（めがね拭き）	東レ	https://www.toray.co.jp/products/images/textiles_thumb_06.jpg	https://www.toray.co.jp/products/textiles/	
+NK-ee504f26	逆浸透膜	東レ	https://www.toray.co.jp/products/images/water_thumb_01.jpg	https://www.toray.co.jp/products/water-environment/	
+NK-a8ce1161	クラリーノ（人工皮革）	クラレ	https://kuraray.scene7.com/is/image/kuraray/clarino	https://www.kuraray.com/jp-ja/products/clarino/	
+NK-a8ce1161	ポバール（PVA樹脂）	クラレ	https://kuraray.scene7.com/is/image/kuraray/pvoh-resin	https://www.kuraray.com/jp-ja/products/pvoh-resin/	
+NK-a8ce1161	エバール（EVOH樹脂）	クラレ	https://kuraray.scene7.com/is/image/kuraray/eval-1	https://www.kuraray.com/jp-ja/products/eval/	
+NK-a8ce1161	ビニロン	クラレ	https://kuraray.scene7.com/is/image/kuraray/mv-8	https://www.kuraray.com/jp-ja/products/pva-fiber/	
+NK-a8ce1161	マジックテープ（面ファスナー）	クラレ	https://kuraray.scene7.com/is/image/kuraray/magictape	https://www.kuraray.com/jp-ja/products/magic-tape/	
+NK-a8ce1161	ジェネスタ（耐熱ポリアミド）	クラレ	https://kuraray.scene7.com/is/image/kuraray/genestar	https://www.kuraray.com/jp-ja/products/genestar/	
+NK-5c07e630	ベンベルグ（キュプラ）	旭化成	https://www.asahi-kasei.co.jp/fibers/bemberg/shared/ogp.png	https://www.asahi-kasei.co.jp/fibers/bemberg/	
+NK-5c07e630	ハイポア（電池用セパレータ）	旭化成	https://www.asahi-kasei.co.jp/ak-bsc/storage/wysiwyg/hipore.jpg	https://www.asahi-kasei.co.jp/ak-bsc/products/	
+NK-5c07e630	フロッシュ（洗剤）	旭化成			旭化成ホームプロダクツの公式サイトにフロッシュの製品ページ・画像が見当たらない
+NK-5c07e630	ZOLL（除細動器）	旭化成	https://www.zoll.com/-/media/images/product/fielded/aedplus-320x400.ashx?la=en-us&h=400&w=320&hash=7BC2796BB0D4FDB27FD2489F3C9C2DDA	https://www.zoll.com/en-us/products/emergency-care/aeds	
+NK-69c3f743	半導体用シリコンウェーハ（300mmなど）	SUMCO	https://www.sumcosi.com/images/products/about_img01.webp	https://www.sumcosi.com/products/	
+NK-ef38a6bb	アラド戦記	ネクソン	https://www.nexon.co.jp/products/uploads/img-major_dungeon_and_fighter.jpg	https://www.nexon.co.jp/products/	
+NK-ef38a6bb	マビノギ	ネクソン	https://www.nexon.co.jp/products/uploads/img-product-mabinogi.jpg	https://www.nexon.co.jp/products/	
+NK-ef38a6bb	サドンアタック	ネクソン	https://www.nexon.co.jp/products/uploads/img-product-sudden-attack.jpg	https://www.nexon.co.jp/products/	
+NK-ef38a6bb	カートライダー	ネクソン	https://www.nexon.co.jp/products/uploads/img-product-kartrider-rush.jpg	https://www.nexon.co.jp/products/	画像は後継作「KartRider Rush+」
+NK-ef38a6bb	EA SPORTS FC ONLINE	ネクソン	https://www.nexon.co.jp/products/uploads/FCM02.png	https://www.nexon.co.jp/products/	
+NK-9b265cc6	ソフトウェアテスト・品質保証サービス	SHIFT	https://service.shiftinc.jp/wp/wp-content/themes/service/_assets/images/ogp/softwaretest_ogp.jpg	https://service.shiftinc.jp/service_cat/softwaretest/	
+NK-9b265cc6	CAT（テスト管理ツール）	SHIFT	https://www.catcloud.net/images/og-img_0203.png	https://www.catcloud.net/	
+NK-9b265cc6	セキュリティ診断	SHIFT	https://service.shiftinc.jp/wp/wp-content/themes/service/_assets/images/ogp/security_ogp.jpg	https://service.shiftinc.jp/service_cat/security/	
+NK-9b265cc6	IT人材サービス	SHIFT			一般的な事業名
+NK-7df45dae	ネピア	王子ホールディングス	https://www.ojiholdings.co.jp/uploads/ir/images/nepia2026tougou.jpg	https://www.ojiholdings.co.jp/ir/business/household/	
+NK-7df45dae	鼻セレブ	王子ホールディングス	https://www.nepia.co.jp/images/product/home-tissu01.webp	https://www.nepia.co.jp/product/index.html	
+NK-7df45dae	段ボール・板紙	王子ホールディングス	https://www.ojiholdings.co.jp/uploads/ir/images/p34_01.jpg	https://www.ojiholdings.co.jp/ir/business/household/	
+NK-7df45dae	印刷用紙	王子ホールディングス	https://www.ojiholdings.co.jp/uploads/ir/images/Publishing_Paper_Business.jpg	https://www.ojiholdings.co.jp/ir/business/printing/	
+NK-7df45dae	社有林	王子ホールディングス	https://www.ojiholdings.co.jp/oji_forest/assets/img/top/kv_slide01.jpg	https://www.ojiholdings.co.jp/oji_forest/	
+NK-0eb614f3	半導体材料（封止材・CMPスラリー・銅張積層板）	レゾナック・ホールディングス	https://www.resonac.com/sites/default/files/2022-12/img-top-pruduct-02.jpg	https://www.resonac.com/jp/products	
+NK-0eb614f3	黒鉛電極	レゾナック・ホールディングス	https://www.resonac.com/sites/default/files/2024-08/img-products-1222-1.jpg	https://www.resonac.com/jp/products/graphite/79/1222.html	
+NK-0eb614f3	ハードディスクメディア	レゾナック・ホールディングス	https://www.resonac.com/sites/default/files/2024-03/img-products-1290-01.jpg	https://www.resonac.com/jp/products/device-solution/69/1290.html	
+NK-0eb614f3	SiCエピタキシャルウェハー	レゾナック・ホールディングス	https://www.resonac.com/sites/default/files/2024-03/img-products-12892-01_0.jpg	https://www.resonac.com/jp/products/device-solution/71/12892.html	
+NK-0eb614f3	石油化学	レゾナック・ホールディングス			一般的な事業名
+NK-a74f5503	石油化学（ポリエチレン・ポリプロピレン）	住友化学	https://www.sumitomo-chem.co.jp/products/files/images/p_petrochemicals_07.jpg	https://www.sumitomo-chem.co.jp/products/essentialchemicals/	製品写真なし。ポリエチレン等を作る千葉工場の全景
+NK-a74f5503	農薬（スミチオンなど）	住友化学	https://www.sumitomo-chem.co.jp/products/files/images/p_agricultural_chemicals_06.jpg	https://www.sumitomo-chem.co.jp/products/health_crop_sciences/	製品写真なし。スミチオンを作る大分工場の全景
+NK-a74f5503	偏光フィルム	住友化学	https://www.sumitomo-chem.co.jp/products/files/images/p_it_related_chemicals_07.jpg	https://www.sumitomo-chem.co.jp/products/it_related_chemicals/	製品写真なし。偏光フィルム「スミカラン」を作る大江工場の全景
+NK-a74f5503	フォトレジスト	住友化学	https://www.sumitomo-chem.co.jp/products/files/images/p_it_related_chemicals_06.jpg	https://www.sumitomo-chem.co.jp/products/it_related_chemicals/	製品写真なし。フォトレジストを作る大阪工場の全景
+NK-a74f5503	オリセットネット（防虫蚊帳）	住友化学	https://www.sumitomo-chem.co.jp/sustainability/files/images/p_initiative_01.jpg	https://www.sumitomo-chem.co.jp/sustainability/social_contributions/vector_control/initiative/	
+NK-568f489d	ラウンドアップ（除草剤、国内販売）	日産化学	https://www.nissanchem.co.jp/products/agro/image/industrial_img01.jpg	https://www.nissanchem.co.jp/products/agro/agricultural_chemicals.html	画像は小さめ（幅140px）
+NK-568f489d	フルララネル（動物用医薬品の原薬）	日産化学	https://www.nissanchem.co.jp/products/agro/image/industrial_img03.jpg	https://www.nissanchem.co.jp/products/agro/index.html	フルララネル製剤「ブラベクト」の製品写真（幅140px）
+NK-568f489d	サンエバー（液晶配向材）	日産化学	https://www.nissanchem.co.jp/products/materials/image/index_img01.jpg	https://www.nissanchem.co.jp/products/materials/display.html	製品写真なし。サンエバーを作るポリイミド第3工場（袖ケ浦）
+NK-568f489d	ARC（半導体用反射防止コーティング材）	日産化学	https://www.nissanchem.co.jp/products/materials/image/index_img02.jpg	https://www.nissanchem.co.jp/products/materials/semiconductor.html	
+NK-568f489d	スノーテックス（コロイダルシリカ）	日産化学	https://www.nissanchem.co.jp/products/materials/image/index_img04.jpg	https://www.nissanchem.co.jp/products/materials/inorganic.html	
+NK-568f489d	リバロ（ピタバスタチンの原薬）	日産化学	https://www.nissanchem.co.jp/products/healthcare/image/index_img04.jpg	https://www.nissanchem.co.jp/products/healthcare/drug_discovery.html	製品写真なし。医薬第3工場の写真
+NK-ba7c5eef	苛性ソーダ	東ソー			一般的な事業名
+NK-ba7c5eef	塩化ビニルモノマー	東ソー			一般的な事業名
+NK-ba7c5eef	MDI（ウレタン原料）	東ソー			一般的な事業名
+NK-ba7c5eef	石英ガラス	東ソー	https://www.tosoh.co.jp/common/img/technology/rd_strategy/img_rdStrategy_08.jpg	https://www.tosoh.co.jp/technology/rd_strategy/	
+NK-ba7c5eef	バイオサイエンス（診断システム・分離カラム）	東ソー	https://www.tosoh.co.jp/common/img/product/advanced-tech/img_advanced-tech01.jpg	https://www.tosoh.co.jp/product/advanced-tech/	
+NK-b7169a6b	半導体用多結晶シリコン	トクヤマ	https://www.tokuyama.co.jp/images/products/polysilicon.jpg	https://www.tokuyama.co.jp/products/electronic_materials/polysilicon.html	
+NK-b7169a6b	苛性ソーダ	トクヤマ	https://www.tokuyama.co.jp/images/products/caustic_soda.jpg	https://www.tokuyama.co.jp/products/chemicals/caustic_soda.html	
+NK-b7169a6b	セメント	トクヤマ	https://www.tokuyama.co.jp/images/products/portland_cement_hero.jpg	https://www.tokuyama.co.jp/products/cement/portland_cement.html	
+NK-b7169a6b	乾式シリカ	トクヤマ	https://www.tokuyama.co.jp/images/products/reolosil.jpg	https://www.tokuyama.co.jp/products/advanced_materials/reolosil.html	
+NK-b7169a6b	高純度IPA	トクヤマ	https://www.tokuyama.co.jp/images/products/ipa_se.jpg	https://www.tokuyama.co.jp/products/electronic_materials/ipa_se.html	
+NK-b7169a6b	歯科材料	トクヤマ	https://www.tokuyama-dental.co.jp/images/top_mv_product_list_composite_resins.jpg	https://www.tokuyama-dental.co.jp/	
+NK-94714b13	アセチレンブラック	デンカ	https://www.denka.co.jp/images/product/detail/00025/organic_detail01.jpg	https://www.denka.co.jp/product/detail_00025/	
+NK-94714b13	球状アルミナ・溶融シリカ	デンカ	https://www.denka.co.jp/images/product/detail/00032/1233259415-44a1d4f8.jpg	https://www.denka.co.jp/product/detail_00032/	溶融シリカ球状品の顕微鏡写真
+NK-94714b13	インフルエンザワクチン	デンカ			製品ページは医療関係者向けの認証が必要で、一般向けページに画像なし
+NK-94714b13	クイックナビ（抗原検査キット）	デンカ	https://www.denka.co.jp/images/covid19/covid19_kit.jpg	https://www.denka.co.jp/covid-19/	
+NK-94714b13	トヨ雨どい	デンカ			デンカ公式サイトに雨どいの製品ページが見当たらない（旧ページは404）
+NK-94714b13	特殊混和材	デンカ	https://denka-tokkon.jp/img/index/section_products.png	https://denka-tokkon.jp/	製品写真ではなく施工例（トンネル）の写真
+NK-4481e27c	ICパッケージ基板	イビデン	https://www.ibiden.co.jp/product/items/20221025PKG.png	https://www.ibiden.co.jp/product/electronics/merchandise/index.html	
+NK-4481e27c	プリント配線板	イビデン	https://www.ibiden.co.jp/images/tech/pic_transition_02.jpg	https://www.ibiden.co.jp/tech/	
+NK-4481e27c	ディーゼル・パティキュレート・フィルター（DPF）	イビデン	https://www.ibiden.co.jp/images/product/ceramics/photo01.jpg	https://www.ibiden.co.jp/product/ceramics/merchandise/index.html	
+NK-4481e27c	特殊炭素製品（黒鉛）	イビデン	https://www.ibiden.co.jp/images/product/ceramics/photo06.jpg	https://www.ibiden.co.jp/product/ceramics/merchandise/index.html	
+NK-4481e27c	水力発電	イビデン	https://www.ibiden.co.jp/images/tech/pic_transition_01.jpg	https://www.ibiden.co.jp/tech/	イビデンの西横山発電所の写真
+NK-bd40e1a7	フォトレジスト	信越化学工業	https://www.shinetsu.co.jp/wp-content/uploads/2019/03/%E3%83%AC%E3%82%B8%E3%82%B9%E3%83%88%E3%82%92%E5%A1%97%E5%B8%83%E3%81%97%E3%81%9F%E5%BE%8C%E3%83%91%E3%82%BF%E3%83%BC%E3%83%B3%E3%82%92%E5%BD%A2%E6%88%90%E3%81%97%E3%81%9F%E3%82%A6%E3%82%A8%E3%83%8F%E3%83%BC.jpg	https://www.shinetsu.co.jp/jp/products/%e9%9b%bb%e5%ad%90%e6%9d%90%e6%96%99%e4%ba%8b%e6%a5%ad/photoresist/	
+NK-bd40e1a7	合成石英	信越化学工業	https://www.shinetsu.co.jp/wp-content/uploads/2019/03/%E5%85%89%E3%83%95%E3%82%A1%E3%82%A4%E3%83%90%E3%83%BC%E7%94%A8%E3%83%97%E3%83%AA%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0-1.jpg	https://www.shinetsu.co.jp/jp/products/%e9%9b%bb%e5%ad%90%e6%9d%90%e6%96%99%e4%ba%8b%e6%a5%ad/synthetic-quartz-glass-substrate/	光ファイバー用合成石英プリフォームの写真
+NK-bd40e1a7	希土類磁石	信越化学工業	https://www.shinetsu.co.jp/wp-content/uploads/2019/03/%E3%83%8D%E3%82%AA%E3%82%B8%E3%83%A0%E7%A3%81%E7%9F%B3.jpg	https://www.shinetsu.co.jp/jp/products/%e9%9b%bb%e5%ad%90%e6%9d%90%e6%96%99%e4%ba%8b%e6%a5%ad/neodymium-magnet/	
+NK-2899a5c0	クリースビータ	協和キリン			医療用医薬品で、製品画像は医療関係者向けサイトのみ（一般向けページに画像なし）
+NK-2899a5c0	ポテリジオ	協和キリン			医療用医薬品で、製品画像は医療関係者向けサイトのみ（一般向けページに画像なし）
+NK-2899a5c0	ネスプ	協和キリン			医療用医薬品で、製品画像は医療関係者向けサイトのみ（一般向けページに画像なし）
+NK-2899a5c0	ジーラスタ	協和キリン			医療用医薬品で、製品画像は医療関係者向けサイトのみ（一般向けページに画像なし）
+NK-2899a5c0	アレロック	協和キリン			医療用医薬品で、製品画像は医療関係者向けサイトのみ（一般向けページに画像なし）
+NK-186a887a	メガネレンズ材料	三井化学			公式サイトが自動アクセスを拒否（403）
+NK-186a887a	農薬	三井化学			公式サイトが自動アクセスを拒否（403）
+NK-186a887a	ポリウレタン原料	三井化学			公式サイトが自動アクセスを拒否（403）
+NK-ebf3704e	ポリエステルフィルム	三菱ケミカルグループ	https://www.m-chemical.co.jp/products/departments/mcc/pf/product/__icsFiles/afieldfile/2017/03/16/mpi001_main_im01.jpg	https://www.m-chemical.co.jp/products/departments/mcc/pf/product/1200426_7214.html	ダイアホイルの製品ページ
+NK-ebf3704e	産業ガス	三菱ケミカルグループ	https://jp.nipponsanso.com/Portals/0/images/business/img_01.jpg	https://jp.nipponsanso.com/business/	グループの日本酸素ホールディングスの産業ガス事業の写真
+NK-ebf3704e	クリンスイ	三菱ケミカルグループ	https://cleansui.com/cms_cleansui/wp-content/themes/cleansui-com/img/category_01.webp	https://cleansui.com/	
+NK-ebf3704e	石油化学製品	三菱ケミカルグループ			一般的な事業名
+NK-acc8cb87	カプロラクタム	UBE	https://www.ube.com/ube/assets/images/page/contents/chemical/item/caprolactam.jpg	https://www.ube.com/ube/contents/chemical/caprolactam/	
+NK-acc8cb87	ポリイミド	UBE	https://www.ube.com/ube/assets/images/page/contents/chemical/item/upilex_v2.jpg	https://www.ube.com/ube/contents/chemical/polyimide/	ポリイミドフィルム「ユーピレックス」の画像
+NK-acc8cb87	合成ゴム	UBE	https://www.ube.com/ube/assets/images/page/contents/chemical/item/polybutadiene_rubber.jpg	https://www.ube.com/ube/contents/chemical/rubber/	ポリブタジエンゴムの画像
+NK-acc8cb87	ガス分離膜	UBE	https://www.ube.com/ube/assets/images/page/contents/chemical/item/gas_separation_membrane.jpg	https://www.ube.com/ube/contents/chemical/separation/	
+NK-acc8cb87	医薬品原体	UBE	https://www.ube.com/ube/assets/images/page/contents/chemical/item/contract_manufacturing.jpg	https://www.ube.com/ube/contents/chemical/pharmaceutical/	医薬原体・中間体の受託製造の画像
+NK-6286b48d	THE STAR	野村総合研究所	https://www.nri.com/jp/service/solution/files/900029213.jpeg	https://www.nri.com/jp/service/solution/the_star.html	ロゴ入りの利用形態の図
+NK-6286b48d	BESTWAY	野村総合研究所	https://www.nri.com/jp/service/solution/files/900029169.jpeg	https://www.nri.com/jp/service/solution/bestway_jj.html	BESTWAY/JJのロゴ（幅200px）
+NK-6286b48d	I-STAR	野村総合研究所	https://www.nri.com/jp/service/solution/files/900029148.jpeg	https://www.nri.com/jp/service/solution/i_star_core.html	I-STARのロゴ（幅200px）
+NK-6286b48d	コンサルティング	野村総合研究所			一般的な事業名
+NK-6286b48d	金融ITソリューション	野村総合研究所			一般的な事業名
+NK-6286b48d	システム運用	野村総合研究所			一般的な事業名
+NK-8f57425f	広告代理店業	電通グループ			一般的な事業名
+NK-8f57425f	マーケティング	電通グループ			一般的な事業名
+NK-8f57425f	デジタル広告	電通グループ			一般的な事業名
+NK-8f57425f	スポーツ・イベント事業	電通グループ			一般的な事業名
+NK-8f57425f	システム開発	電通グループ			一般的な事業名
+NK-7ef38af3	メルカリ	メルカリ	https://web-jp-assets-v2.mercdn.net/_next/static/media/ogp.22xjh96_fq2nc.png?dpl=e98715edbd4e873ab8459708e8d43e2e864ae117	https://jp.mercari.com/	
+NK-7ef38af3	メルペイ	メルカリ	https://jp.merpay.com/assets/ogp.jpg?date=20230224	https://jp.merpay.com/	
+NK-7ef38af3	メルカード	メルカリ	https://jp-news.mercari.com/wp-content/uploads/2026/03/03-080d8fb8-kv_mercard_app_pc.png	https://jp-news.mercari.com/mercard/youth	
+NK-7ef38af3	メルカリShops	メルカリ	https://storage.googleapis.com/biyori-shop-media-prod/2026/09/d110985a-メルカリshops開設バナー_機能推し.png	https://jp-news.mercari.com/mercari-shops/	
+NK-7ef38af3	メルコイン	メルカリ	https://about.mercoin.com/ogp.png	https://about.mercoin.com/	
+NK-7ef38af3	Mercari（米国版）	メルカリ			公式サイト(www.mercari.com)が403で自動アクセス拒否
+NK-1d493dfc	アタック	花王	https://www.kao.com/content/dam/sites/kao/www-kao-com/jp/ja/products/attack/attack_logo_l.jpg	https://www.kao-kirei.com/ja/brand/khg/attack/	
+NK-1d493dfc	ビオレ	花王	https://www.kao.com/content/dam/sites/kao/www-kao-com/jp/ja/products/biore/biore_logo_l.jpg	https://www.kao-kirei.com/ja/brand/khg/biore/	
+NK-1d493dfc	メリーズ	花王	https://www.kao.com/content/dam/sites/kao/www-kao-com/jp/ja/products/merries/merries_logo_l.jpg	https://www.kao-kirei.com/ja/brand/khg/merries/	
+NK-1d493dfc	キュレル	花王	https://www.kao-kirei.com/content/dam/sites/kao/www-kao-kirei-com/jp/ja/brand/kbb/curel/curel_logo.jpg	https://www.kao-kirei.com/ja/brand/kbb/curel/	
+NK-1d493dfc	ソフィーナ	花王	https://www.kao-kirei.com/content/dam/sites/kao/www-kao-kirei-com/jp/ja/brand/kbb/sofina-basic/sofina-basic_logo.jpg	https://www.kao-kirei.com/ja/brand/kbb/sofina-basic/	ソフィーナ ベーシックのロゴ
+NK-1d493dfc	メリット	花王	https://www.kao.com/content/dam/sites/kao/www-kao-com/jp/ja/products/merit/merit_logo_l.jpg	https://www.kao-kirei.com/ja/brand/khg/merit/	
+NK-1d493dfc	クイックルワイパー	花王	https://www.kao.com/content/dam/sites/kao/www-kao-com/jp/ja/products/quickle/quickle_logo_l.jpg	https://www.kao-kirei.com/ja/brand/khg/quickle/	クイックル（ブランド）のロゴ
+NK-1d493dfc	キュキュット	花王	https://www.kao.com/content/dam/sites/kao/www-kao-com/jp/ja/products/kyukyutto/kyukyutto_logo_l.jpg	https://www.kao-kirei.com/ja/brand/khg/kyukyutto/	
+NK-6b64002e	エンティビオ	武田薬品工業	https://www.entyvio.com/content/dam/takeda/imported/entyvio/images/Entyvio-logo_OG_image.png	https://www.entyvio.com/	米国の製品サイト(武田)のロゴ
+NK-6b64002e	ビバンセ	武田薬品工業			公式製品サイト(vyvanse.com)が503、武田のサイトに製品画像なし
+NK-6b64002e	免疫グロブリン製剤	武田薬品工業	https://www.cuvitru.jp/assets/img/common/ogp.png	https://www.cuvitru.jp/	武田の免疫グロブリン製剤キュービトルのサイト画像
+NK-6b64002e	アドセトリス	武田薬品工業			武田の公式サイトに製品画像なし（adcetris.comは米国販売元Pfizerのサイト）
+NK-b4cf3c62	パドセブ	アステラス製薬			製品サイト(padcev.com)はロゴがSVGのみで、他は患者イメージ写真
+NK-d4ee7896	オルゴビクス	住友ファーマ	https://www.orgovyx.com/images/logos/logo-pill.png	https://www.orgovyx.com/	米国の製品サイトの錠剤写真
+NK-d4ee7896	ジェムテサ	住友ファーマ	https://www.gemtesa.com/images/gifs/gemtesa-logo-animation.gif	https://www.gemtesa.com/	米国の製品サイトのロゴ(GIF)
+NK-d4ee7896	ツイミーグ	住友ファーマ			公式に一般向けの製品画像なし（医療関係者向けサイトのみ）
+NK-d4ee7896	トレリーフ	住友ファーマ			公式に一般向けの製品画像なし（医療関係者向けサイトのみ）
+NK-1a1b29dd	ゾフルーザ	塩野義製薬			塩野義の公式に一般向けの製品画像なし（xofluza.comは米国販売元Genentechのサイト）
+NK-1a1b29dd	セデス	塩野義製薬	https://www.shionogi-hc.co.jp/content/dam/shc/jp/sedes/ogp_v11.png	https://www.shionogi-hc.co.jp/sedes.html	
+NK-1a1b29dd	ポポンS	塩野義製薬	https://www.shionogi-hc.co.jp/content/dam/shc/jp/popon-s/img/product1.png	https://www.shionogi-hc.co.jp/popon-s.html	
+NK-1a1b29dd	フェトロージャ	塩野義製薬	https://www.fetroja.com/fetroja-logo-og.png	https://www.fetroja.com/	米国の製品サイト(Shionogi Inc.)のロゴ
+NK-281c1f75	ヘムライブラ	中外製薬			中外の公式に製品画像なし。ロシュ・グループ米国サイト(hemlibra.com)はロゴがSVGのみ
+NK-281c1f75	アクテムラ	中外製薬	https://www.actemra.com/content/dam/gene/actemra/logos/logo-actemra.genecoreimg.1200.png	https://www.actemra.com/	ロシュ・グループ(Genentech)の米国製品サイトのロゴ
+NK-281c1f75	テセントリク	中外製薬			中外の公式に製品画像なし。ロシュ・グループ米国サイト(tecentriq.com)はロゴがSVGのみ
+NK-281c1f75	アバスチン	中外製薬	https://www.avastin.com/content/dam/gene/avastin/patient/logos/Avastin_US_Logo_2X.genecoreimg.1200.png	https://www.avastin.com/patient/mcrc.html	ロシュ・グループ(Genentech)の米国製品サイトのロゴ
+NK-43d2afa4	レケンビ	エーザイ			製品サイト(leqembi.com)の画像がimage/...で返らない(octet-stream)
+NK-43d2afa4	チョコラBB	エーザイ	https://www.chocola.com/hubfs/chocola-com/images/product/thumb_bb.png	https://www.chocola.com/	
+NK-43d2afa4	セルベール	エーザイ	https://www.eisai.jp/hubfs/eisai.jp/images/db/product/selbelle/img_products_selbelle_v2.png	https://www.eisai.jp/products/selbelle	
+NK-43d2afa4	ナボリン	エーザイ	https://www.eisai.jp/hubfs/images/db/series/img_products_nabolin.png	https://www.eisai.jp/products/nabolin	
+NK-69028a01	人工心肺装置	テルモ	https://www.terumocv.com/system1/_images/Terumo_PROD_System%201_JAN2023_LR.png	https://www.terumocv.com/system1/	グループ会社Terumo CardiovascularのSystem 1
+NK-69028a01	血液バッグ	テルモ	https://www.terumobct.com/content/dam/terumo-bct/local-images/products-and-services/whole-blood-bags/bloodbags-main.png	https://www.terumobct.com/en/gl/products-services/global-blood-solutions/global-blood-solutions-products/whole-blood-bag-system.html	グループ会社Terumo BCT
+NK-6b816375	ルル	第一三共	https://www.daiichisankyo-hc.co.jp/library/content/img_library/image/img_lulu.jpg	https://www.daiichisankyo-hc.co.jp/products/brand/	
+NK-6b816375	ガスター10	第一三共	https://www.daiichisankyo-hc.co.jp/library/content/img_library/image/img_gaster10.jpg	https://www.daiichisankyo-hc.co.jp/products/brand/	
+NK-6b816375	ミノン	第一三共	https://www.daiichisankyo-hc.co.jp/library/content/img_library/image/img_minon.jpg	https://www.daiichisankyo-hc.co.jp/products/brand/	
+NK-6b816375	トランシーノ	第一三共	https://www.daiichisankyo-hc.co.jp/library/content/img_library/image/img_transino.jpg	https://www.daiichisankyo-hc.co.jp/products/brand/	
+NK-4f465506	オロナインH軟膏	大塚ホールディングス	https://www.otsuka.co.jp/nutraceutical/products/oronine/img/index_im01.png	https://www.otsuka.co.jp/nutraceutical/products/oronine/	
+NK-4f465506	レキサルティ	大塚ホールディングス			製品サイト(rexulti.com)に製品・ロゴの画像が見当たらない（人物写真のみ）
+NK-4f465506	チオビタドリンク	大塚ホールディングス	https://www.taiho.co.jp/chc/product/files_c/2016/11/tiovita01_drink_01-thumb-370xauto-247.jpg	https://www.taiho.co.jp/chc/product/tiovita/drink/	グループ会社の大鵬薬品
+NK-40ffc858	東京ディズニーランド	オリエンタルランド			公式サイト(olc.co.jp・tokyodisneyresort.jp)が自動アクセスに応答しない(タイムアウト)
+NK-40ffc858	東京ディズニーリゾート	オリエンタルランド			公式サイト(olc.co.jp・tokyodisneyresort.jp)が自動アクセスに応答しない(タイムアウト)
+NK-40ffc858	東京ディズニーランドホテル	オリエンタルランド			公式サイト(olc.co.jp・tokyodisneyresort.jp)が自動アクセスに応答しない(タイムアウト)
+NK-9928bd96	PayPay	LINEヤフー	https://paypay.ne.jp/uploads/top/bnr_ogp_17.png	https://paypay.ne.jp/	
+NK-9928bd96	Yahoo!ショッピング	LINEヤフー	https://s.yimg.jp/images/shp_front/pc/front/images/common/img_og_01.png	https://shopping.yahoo.co.jp/	
+NK-9928bd96	ZOZOTOWN	LINEヤフー	https://corp.zozo.com/service/files/images/zozotown.png	https://corp.zozo.com/service/	運営会社ZOZOのサービス紹介ページ（zozo.jpは403）
+NK-9928bd96	Yahoo!オークション	LINEヤフー	https://s.yimg.jp/images/auc/all/common/image/1.0.0/image_ogp.png	https://auctions.yahoo.co.jp/	
+NK-f017de94	Trend Vision One	トレンドマイクロ	https://www.trendmicro.com/content/dam/trendmicro/global/ja/business/products/hybrid-cloud/deep-security/solution-image-deep-security-20250421-01.png	https://www.trendmicro.com/ja_jp/business/campaigns/deep-security.html	Trend Vision Oneの構成図と画面
+NK-f017de94	Apex One	トレンドマイクロ			製品ページに製品固有の画像なし（背景・汎用画像のみ）
+NK-f017de94	Deep Security	トレンドマイクロ			製品ページに製品固有の画像なし（後継Trend Vision Oneの図のみ）
+NK-fe8648cc	ABEMA	サイバーエージェント	https://image.p-c2-x.abema-tv.com/image/assets/splash.png?height=720&quality=75&version=20210720&width=1280	https://abema.tv/	
+NK-fe8648cc	アメーバブログ	サイバーエージェント	https://stat100.ameba.jp/ameblo/sp/img/amebloJp/ogp_image.png	https://ameblo.jp/	
+NK-fe8648cc	ウマ娘 プリティーダービー	サイバーエージェント	https://umamusume.jp/assets/images/ogp.jpg	https://umamusume.jp/	
+NK-fe8648cc	グランブルーファンタジー	サイバーエージェント	https://granbluefantasy.com/og/img/path/ogp.png	https://granbluefantasy.com/ja/	
+NK-fe8648cc	WINTICKET	サイバーエージェント	https://www.winticket.jp/assets/14f6b7/ogp.png	https://www.winticket.jp/	
+NK-fe8648cc	タップル	サイバーエージェント	https://tapple.me/ogp_img.png	https://tapple.me/	
+NK-fe8648cc	インターネット広告	サイバーエージェント			一般的な事業名
+NK-751b3e53	楽天市場	楽天グループ	https://r.r10s.jp/com/inc/home/20080930/spt/common/img/20180702_ogp.png	https://www.rakuten.co.jp/	
+NK-751b3e53	楽天カード	楽天グループ	https://image.card.jp.rakuten-static.com/card_corp/pc/contents/logo_200x200.gif	https://www.rakuten-card.co.jp/	
+NK-751b3e53	楽天トラベル	楽天グループ	https://img.travel.rakuten.co.jp/share/common/images/bnr_ogp_logo.gif	https://travel.rakuten.co.jp/	
+NK-751b3e53	楽天銀行	楽天グループ	https://www.rakuten-bank.co.jp/shared/images/contents-mod/ogp-img-01.gif	https://www.rakuten-bank.co.jp/	
+NK-751b3e53	楽天証券	楽天グループ	https://www.rakuten-sec.co.jp/web/shared/images/og-image.gif	https://www.rakuten-sec.co.jp/	
+NK-751b3e53	楽天ポイント	楽天グループ	https://point.rakuten.co.jp/img/common/ogp_pointclub_1200x630.png	https://point.rakuten.co.jp/	
+NK-b5395b09	アスタリフト	富士フイルムホールディングス	https://asset.fujifilm.com/www/jp/files/2026-10/842a3e9db7a388c50596fdf7ca12357b/news_14033_01.jpg	https://www.fujifilm.com/jp/ja/news/list/14033	富士フイルムのニュースリリースの製品写真
+NK-b5395b09	FUJIFILM Xシリーズ	富士フイルムホールディングス	https://fujifilm-x.b-cdn.net/wp-content/uploads/2022/10/koes_x-t5_thum.jpg?resize=150,150&width=150&height=150	https://www.fujifilm-x.com/ja-jp/	X-T5の写真(150px)
+NK-b5395b09	複合機	富士フイルムホールディングス			一般的な事業名
+NK-b5395b09	医療用画像診断装置	富士フイルムホールディングス			一般的な事業名
+NK-b5395b09	バイオ医薬品の受託製造	富士フイルムホールディングス			一般的な事業名
+NK-b5395b09	半導体材料	富士フイルムホールディングス	https://asset.fujifilm.com/www/jp/files/styles/1280x440/public/2023-03/5bd0ba99a315ff320af5bbaae5da656f/img_semiconductor-materials_pc.png	https://www.fujifilm.com/jp/ja/business/semiconductor-materials	事業紹介ページのウェハーの写真
+NK-d798db36	SHISEIDO	資生堂	https://corp.shiseido.com/jp/brands/img/brand_visual_img_03@2x.png	https://corp.shiseido.com/jp/brands/	
+NK-d798db36	クレ・ド・ポー ボーテ	資生堂	https://corp.shiseido.com/jp/brands/img/brand_visual_img_02@2x.png	https://corp.shiseido.com/jp/brands/	
+NK-d798db36	エリクシール	資生堂	https://corp.shiseido.com/jp/brands/img/brand_visual_img_11@2x.png	https://corp.shiseido.com/jp/brands/	
+NK-d798db36	マキアージュ	資生堂	https://corp.shiseido.com/jp/brands/img/cosmetics_logo_09@2x.png	https://corp.shiseido.com/jp/brands/	ロゴ
+NK-d798db36	アネッサ	資生堂	https://corp.shiseido.com/jp/brands/img/brand_visual_img_10@2x.png	https://corp.shiseido.com/jp/brands/	
+NK-d798db36	NARS	資生堂	https://corp.shiseido.com/jp/brands/img/brand_visual_img_04@2x.png	https://corp.shiseido.com/jp/brands/	
+NK-d798db36	イプサ	資生堂	https://corp.shiseido.com/jp/brands/img/brand_visual_img_01@2x.png	https://corp.shiseido.com/jp/brands/	
+NK-d798db36	dプログラム	資生堂	https://corp.shiseido.com/jp/brands/img/cosmetics_logo_d-program.png	https://corp.shiseido.com/jp/brands/	ロゴ
+NK-18e1162f	半導体用スパッタリングターゲット	JX金属	https://www.jx-nmm.com/products/sputtering/semiconductor_st/images/index_im01.jpg	https://www.jx-nmm.com/products/sputtering/semiconductor_st/	212px
+NK-18e1162f	圧延銅箔	JX金属	https://www.jx-nmm.com/company/glance/images/index_modal11.jpg	https://www.jx-nmm.com/company/glance/	FPC用圧延銅箔の写真
+NK-18e1162f	チタン銅	JX金属	https://www.jx-nmm.com/company/glance/images/index_modal23.jpg	https://www.jx-nmm.com/company/glance/	高強度・高耐熱チタン銅の写真
+NK-18e1162f	銅製錬	JX金属	https://www.jx-nmm.com/company/industry/images/index_im04.jpg	https://www.jx-nmm.com/company/industry/	金属・リサイクル事業の製錬所の写真
+NK-18e1162f	金属リサイクル	JX金属	https://www.jx-nmm.com/products/images/recycled_copper_im01.png	https://www.jx-nmm.com/products/recycled_copper.html	リサイクル原料から電気銅をつくる流れの図
+NK-4a5f989d	出光	出光興産	https://www.idemitsu.com/jp/assets/img/100025684.png	https://www.idemitsu.com/jp/index.html	ロゴ
+NK-4a5f989d	apollostation	出光興産	https://www.idemitsu.com/jp/business/oil/index-img/img-thumb_ss02.jpg	https://www.idemitsu.com/jp/business/oil/	apollostationのサービスステーション
+NK-4a5f989d	シェル（旧ブランド）	出光興産			出光の公式サイトに旧シェルブランドの画像なし
+NK-4a5f989d	出光カード	出光興産	https://www.idemitsucard.com/common_v2/image/card/card_std_jcb.png	https://www.idemitsucard.com/	グループ会社の出光クレジット
+NK-4a5f989d	潤滑油	出光興産	https://www.idemitsu.com/jp/assets/img/business/lube/img-kv.jpg	https://www.idemitsu.com/jp/business/lube/	事業紹介ページの写真
+NK-4a5f989d	有機EL材料	出光興産	https://www.idemitsu.com/jp/assets/img/business/denzai/img-thumb_organic_el.jpg	https://www.idemitsu.com/jp/business/denzai/	電子材料事業ページの有機ELの写真
+NK-4c18cdda	ENEOS	ENEOSホールディングス	https://www.eneos.co.jp/app-files/img/symbol/ogp.webp	https://www.eneos.co.jp/	ロゴ(WebP)
+NK-4c18cdda	ENEOSでんき	ENEOSホールディングス	https://www.eneos-power.co.jp/denki/cmn/img/ogimage.png	https://www.eneos-power.co.jp/denki/	グループ会社ENEOS Power
+NK-4c18cdda	ENEOS都市ガス	ENEOSホールディングス	https://www.eneos-power.co.jp/gas/cmn/img/ogimage.png	https://www.eneos-power.co.jp/gas/	グループ会社ENEOS Power
+NK-4c18cdda	エネファーム	ENEOSホールディングス			現在の公式サイトにエネファームのページなし（販売終了）
+NK-4c18cdda	石油精製・販売	ENEOSホールディングス			一般的な事業名
+NK-fae03392	BluEarth	横浜ゴム	https://www.y-yokohama.com/product/tire/img/searchbytirebrand_bnr_bluearth.jpg	https://www.y-yokohama.com/product/tire/bluearth/	ブランドのバナー
+NK-fae03392	GEOLANDAR	横浜ゴム	https://www.y-yokohama.com/product/tire/searchbytiresize/img/rn-icon-geolander-x-at.png	https://www.y-yokohama.com/product/tire/geolandar/	GEOLANDAR X-ATのロゴ(188px、ボタン型)
+NK-fae03392	iceGUARD	横浜ゴム	https://www.y-yokohama.com/product/tire/img/searchbytirebrand_bnr_iceguard_2107.jpg	https://www.y-yokohama.com/product/tire/iceguard/	ブランドのバナー
+NK-fae03392	プロギア	横浜ゴム	https://www.prgr-golf.com/img/index/og.jpg	https://www.prgr-golf.com/	
+NK-44b82e7a	ECOPIA	ブリヂストン	https://tire.bridgestone.co.jp/ecopia/common/images/img_nh200_01.png	https://tire.bridgestone.co.jp/ecopia/	ECOPIA NH200のタイヤ写真
+NK-44b82e7a	ブリヂストンサイクル	ブリヂストン	https://www.bscycle.co.jp/common/images/og.jpg	https://www.bscycle.co.jp/	
+NK-44b82e7a	ALENZA	ブリヂストン	https://tire.bridgestone.co.jp/alenza/images/common/tire_001.png	https://tire.bridgestone.co.jp/alenza/	ALENZA 001のタイヤ写真
+NK-da8165f1	板ガラス	AGC	https://www.agc.com/products/flat_glass/detail/__icsFiles/afieldfile/2017/06/05/product_double_glazing_glass.jpg	https://www.agc.com/products/flat_glass/index.html	建築ガラスの製品一覧にある複層ガラスの写真
+NK-da8165f1	自動車用ガラス	AGC	https://www.agc.com/products/automotive/detail/__icsFiles/afieldfile/2025/12/07/heatcontrol_windshield_1.jpg	https://www.agc.com/products/automotive/index.html	熱線遮断フロントガラスの写真
+NK-da8165f1	フッ素樹脂	AGC	https://www.agc.com/products/fluoroproducts/detail/__icsFiles/afieldfile/2017/05/19/product_fluon.jpg	https://www.agc.com/products/fluoroproducts/index.html	フッ素樹脂Fluonの写真
+NK-da8165f1	ディスプレイ用ガラス	AGC	https://www.agc.com/products/display/detail/__icsFiles/afieldfile/2017/04/13/product_display01.jpg	https://www.agc.com/products/display/index.html	ディスプレイ用ガラス基板の写真
+NK-da8165f1	EUVマスクブランクス	AGC	https://www.agc.com/en/innovation/pickup/img/electronics_p03.jpg	https://www.agc.com/en/innovation/pickup/electronics.html	英語版ページ
+NK-da8165f1	苛性ソーダ・塩化ビニル	AGC	https://www.agc.com/products/chloralkali/detail/__icsFiles/afieldfile/2017/06/29/prod_pvc_3.jpg	https://www.agc.com/products/chloralkali/index.html	ポリ塩化ビニルの写真
+NK-a6b1d195	ディスプレイ用ガラス	日本電気硝子	https://www.neg.co.jp/assets/mv-OA-11.webp	https://www.neg.co.jp/products/oa-11/index.html	液晶・有機EL用ガラス基板OA-11
+NK-a6b1d195	耐熱結晶化ガラス	日本電気硝子	https://www.neg.co.jp/assets/mv-Neoceram.webp	https://www.neg.co.jp/products/neoceram/index.html	超耐熱結晶化ガラス ネオセラム
+NK-a6b1d195	医薬用管ガラス	日本電気硝子	https://www.neg.co.jp/assets/mv-BS.webp	https://www.neg.co.jp/products/bs/index.html	医薬容器用管ガラスBS
+NK-a6b1d195	電子部品用ガラス	日本電気硝子	https://www.neg.co.jp/assets/mv-compositepowder-for-LTCC_1.webp	https://www.neg.co.jp/products/electronic-components/index.html	電子部品用ページのLTCC用粉末ガラス
+NK-d0c5592b	セメント	太平洋セメント			一般的な事業名
+NK-d0c5592b	生コンクリート	太平洋セメント			一般的な事業名
+NK-d0c5592b	廃棄物リサイクル	太平洋セメント			一般的な事業名
+NK-01431fdc	黒鉛電極	東海カーボン	https://www.tokaicarbon.co.jp/products/images/top/sec_img_1.jpg	https://www.tokaicarbon.co.jp/products/	
+NK-01431fdc	ファインカーボン	東海カーボン	https://www.tokaicarbon.co.jp/products/images/top/sec_img_3.jpg	https://www.tokaicarbon.co.jp/products/	
+NK-01431fdc	摩擦材	東海カーボン	https://www.tokaicarbon.co.jp/products/images/top/sec_img_6.jpg	https://www.tokaicarbon.co.jp/products/	
+NK-01431fdc	工業炉	東海カーボン	https://www.tokaicarbon.co.jp/products/images/top/sec_img_5.jpg	https://www.tokaicarbon.co.jp/products/	
+NK-d98f8819	ネオレスト	TOTO	https://toto.imagewave.pictures/neorest_ogp_23002206M116.png	https://jp.toto.com/products/toilet/neorest/	
+NK-d98f8819	サザナ（システムバス）	TOTO	https://toto-assets.imagewave.pictures/l-3pAqfbEI472TqMsOkHgw/c54ac222-78ce-400f-b289-a1ef74dc1100/public	https://jp.toto.com/products/bath/sazana/	
+NK-d98f8819	水栓金具	TOTO	https://toto.imagewave.pictures/01542606H001_web001_ogp_2607_v1.jpg	https://jp.toto.com/products/faucetkitchen/	
+NK-d98f8819	半導体製造装置用セラミックス	TOTO	https://toto.imagewave.pictures/_001_products_001_ceramics_001_jp_001_images_001_top_001_top_pht03.jpg	https://jp.toto.com/products/ceramics/	静電チャックの写真
+NK-bc7d7e96	がいし	NGK	https://www.ngk.co.jp/product/img/index_im04.webp	https://www.ngk.co.jp/product/	
+NK-bc7d7e96	ハニセラム（排ガス浄化用セラミックス）	NGK	https://www.ngk.co.jp/product/img/honeyceram_im01.webp	https://www.ngk.co.jp/product/honeyceram.html	
+NK-bc7d7e96	半導体製造装置用セラミックス	NGK	https://www.ngk.co.jp/product/img/index_im08.webp	https://www.ngk.co.jp/product/	
+NK-bc7d7e96	ベリリウム銅	NGK	https://www.ngk.co.jp/product/search-business/metal/img/index_im02.webp	https://www.ngk.co.jp/product/search-business/metal/	
+NK-4af33b58	高張力鋼板	日本製鉄	https://www.nipponsteel.com/product/sheet/__icsFiles/metafile/2025/08/25/sheet_im01.png	https://www.nipponsteel.com/product/sheet/	薄板の写真
+NK-4af33b58	電磁鋼板	日本製鉄	https://www.nipponsteel.com/product/electrolytic-tinplate/__icsFiles/metafile/2025/08/25/electrolytic-tinplate_im01.jpg	https://www.nipponsteel.com/product/electrolytic-tinplate/	
+NK-4af33b58	鋼管	日本製鉄	https://www.nipponsteel.com/product/pipe/__icsFiles/metafile/2025/08/25/pipe_im01.png	https://www.nipponsteel.com/product/pipe/	
+NK-4af33b58	厚板	日本製鉄	https://www.nipponsteel.com/product/plate/__icsFiles/metafile/2025/08/25/plate_im01.jpg	https://www.nipponsteel.com/product/plate/	
+NK-36ac0d5b	KOBELCO	神戸製鋼所	https://www.kobelco.co.jp/app-files/img/symbol/ogp.webp	https://www.kobelco.co.jp/	サイトのOGP画像
+NK-36ac0d5b	鉄鋼	神戸製鋼所	https://www.kobelco.co.jp/products/img/index_im01_01.webp	https://www.kobelco.co.jp/products/	鉄鋼アルミ事業の写真
+NK-36ac0d5b	溶接材料	神戸製鋼所	https://www.kobelco.co.jp/products/img/index_im01_03.webp	https://www.kobelco.co.jp/products/	
+NK-36ac0d5b	アルミ板	神戸製鋼所	https://www.kobelco.co.jp/products/steel-aluminum/almi/__icsFiles/afieldfile/2025/03/21/index_im04.webp	https://www.kobelco.co.jp/products/steel-aluminum/	
+NK-36ac0d5b	電力卸供給	神戸製鋼所	https://www.kobelco.co.jp/products/img/index_im01_07.webp	https://www.kobelco.co.jp/products/	
+NK-36ac0d5b	コベルコ神戸スティーラーズ	神戸製鋼所	https://www.kobesteelers.com/apple-touch-icon.png	https://www.kobesteelers.com/	チームのアイコン（152px）
+NK-85158f37	鋼管	JFEホールディングス	https://www.jfe-steel.co.jp/products/koukan/images/index/pctop01.jpg	https://www.jfe-steel.co.jp/products/koukan/index.php	
+NK-85158f37	エンジニアリング（プラント・橋梁）	JFEホールディングス			JFEエンジニアリングの画像は Content-Type が空で返り条件を満たさない
+NK-85158f37	鉄鋼商社	JFEホールディングス	https://www.jfe-shoji.co.jp/wjfep/wp-content/themes/wjfep_renewal/_assets/images/_etc/ogp_jp.jpg	https://www.jfe-shoji.co.jp/	JFE商事サイトのOGP画像
+NK-d3788046	プラスチック射出成形機	日本製鋼所	https://www.jsw.co.jp/product_file/file/mm_0100_010.jpg	https://www.jsw.co.jp/ja/product/	
+NK-d3788046	樹脂製造・加工機械（押出機）	日本製鋼所	https://www.jsw.co.jp/product_file/file/pm_top.jpg	https://www.jsw.co.jp/ja/product/	樹脂機械事業の写真
+NK-d3788046	発電・原子力用の鍛鋼品	日本製鋼所	https://www.jsw.co.jp/product_file/file/me_top.jpg	https://www.jsw.co.jp/ja/product/	素形材・エンジニアリング事業の写真
+NK-d3788046	火砲などの防衛機器	日本製鋼所	https://www.jsw.co.jp/product_file/file/ob_top.jpg	https://www.jsw.co.jp/ja/product/	防衛関係事業の写真
+NK-d3788046	クラッド鋼板	日本製鋼所	https://www.jsw.co.jp/product_file/file/me_top.jpg	https://www.jsw.co.jp/ja/product/	素形材・エンジニアリング事業の写真（クラッド鋼板そのものではない）
+NK-2164190f	電解銅箔	三井金属	https://em.mitsui-kinzoku.com/assets/images/common/img_header_navi_douhaku.jpg	https://em.mitsui-kinzoku.com/copper-foil/	
+NK-2164190f	排ガス浄化触媒	三井金属	https://em.mitsui-kinzoku.com/assets/images/common/img_header_navi_catalyst.jpg	https://em.mitsui-kinzoku.com/catalysts/	
+NK-2164190f	自動車用ドアロック	三井金属	https://www.hilex-act.co.jp/shared/images/business/product1.jpg	https://www.hilex-act.co.jp/products/	サイドドアラッチの写真（事業は2025年にハイレックスへ譲渡、現ハイレックスアクト）
+NK-2164190f	機能性粉体	三井金属	https://em.mitsui-kinzoku.com/assets/images/common/img_header_navi_engineered-powders.jpg	https://em.mitsui-kinzoku.com/engineered-powders/	
+NK-c38025a0	銅加工品	三菱マテリアル	https://www.mmc.co.jp/corporate/ja/business/img/banner-business-03.png	https://www.mmc.co.jp/corporate/ja/business/	伸銅品事業の画像
+NK-c38025a0	超硬工具	三菱マテリアル	https://www.mmc.co.jp/corporate/ja/business/img/banner-business-05.png	https://www.mmc.co.jp/corporate/ja/business/	超硬製品事業の画像
+NK-c38025a0	電子材料	三菱マテリアル	https://www.mmc.co.jp/corporate/ja/business/img/banner-business-06.png	https://www.mmc.co.jp/corporate/ja/business/	高機能製品事業の画像
+NK-c38025a0	金属リサイクル	三菱マテリアル	https://www.mmc.co.jp/corporate/ja/business/img/banner-business-02.png	https://www.mmc.co.jp/corporate/ja/business/	資源循環事業の画像
+NK-c38025a0	金地金	三菱マテリアル	https://www.mmc.co.jp/corporate/ja/news/press/2017/img/17-1117b.jpg	https://www.mmc.co.jp/corporate/ja/news/press/2017/17-1117.html	三菱の金地金のブランド広告
+NK-c38025a0	銅製錬	三菱マテリアル	https://www.mmc.co.jp/corporate/ja/business/img/banner-business-01.png	https://www.mmc.co.jp/corporate/ja/business/	製錬事業の画像
+NK-ed688b2a	電池正極材料	住友金属鉱山	https://www.smm.co.jp/assets/img/business/material/products/nickel_lite_img01.jpg	https://www.smm.co.jp/business/material/	ニッケル酸リチウム（NCA）
+NK-ed688b2a	電気銅	住友金属鉱山	https://www.smm.co.jp/assets/img/business/refining/products/coppe_img01.jpg	https://www.smm.co.jp/business/refining/products/	
+NK-c0a86343	非鉄金属製錬（亜鉛・銅・貴金属）	DOWAホールディングス	https://hd.dowa.co.jp/ja/index/main/05/teaserItems1/03/image/product-img02.jpg	https://hd.dowa.co.jp/ja/index.html	製錬事業の写真
+NK-c0a86343	廃棄物処理・リサイクル	DOWAホールディングス	https://hd.dowa.co.jp/ja/index/main/05/teaserItems1/00/image/product-img01.jpg	https://hd.dowa.co.jp/ja/index.html	環境・リサイクル事業の写真
+NK-c0a86343	電子材料	DOWAホールディングス	https://hd.dowa.co.jp/ja/index/main/06/teaserItems1/00/image/product-img03.jpg	https://hd.dowa.co.jp/ja/index.html	
+NK-c0a86343	金属加工（伸銅品）	DOWAホールディングス	https://hd.dowa.co.jp/ja/index/main/06/teaserItems1/03/image/product-img04.jpg	https://hd.dowa.co.jp/ja/index.html	金属加工事業の写真
+NK-d77abfbb	光ファイバー	古河電気工業	https://www.furukawaelectric.com/product/optosol/fiber/kt6sqt000000gb52-img/communication_photo_12.jpg	https://www.furukawaelectric.com/product/	
+NK-d77abfbb	電線・電力ケーブル	古河電気工業	https://www.furukawaelectric.com/product/energy/power_cable/qdgd2200000001b6-img/energy_photo_25.jpg	https://www.furukawaelectric.com/product/	
+NK-d77abfbb	ワイヤーハーネス	古河電気工業	https://www.furukawaelectric.com/product/automotive/wire/kt6sqt000000gh4b-img/automotive_photo_1.jpg	https://www.furukawaelectric.com/product/	
+NK-d77abfbb	銅箔	古河電気工業	https://www.furukawaelectric.com/product/digicomp/foil/iu2s090000007daq-img/on3u6m0000000l6w.jpg	https://www.furukawaelectric.com/product/	
+NK-d77abfbb	光通信部品	古河電気工業	https://www.furukawaelectric.com/product/digicomp/fiber/iu2s090000007ggg-img/iu2s090000007gii.jpg	https://www.furukawaelectric.com/product/	
+NK-002ed382	ワイヤーハーネス	住友電気工業	https://sumitomoelectric.com/jp/sites/japan/files/styles/crop_sei_cp_656x410/public/2021-01/products/overview_card/Various%20Wire%20Harnesses.jpg?h=18669a5d&itok=imoFayCH	https://sumitomoelectric.com/jp/automotive	
+NK-002ed382	電線・電力ケーブル	住友電気工業	https://sumitomoelectric.com/jp/sites/japan/files/styles/crop_sei_cp_656x410/public/2026-01/products/overview_card/%E7%94%BB%E5%83%8F.jpg?itok=Ji1-941D	https://sumitomoelectric.com/jp/environment-energy	配電ケーブル
+NK-002ed382	光ファイバー	住友電気工業	https://sumitomoelectric.com/jp/sites/japan/files/styles/crop_sei_cp_656x410/public/2021-02/products/overview_card/img_optixal_fiber.jpg?h=50ad84aa&itok=LriJ5qoR	https://sumitomoelectric.com/jp/info-communications	
+NK-002ed382	超硬工具（イゲタロイ）	住友電気工業	https://sumitomoelectric.com/jp/sites/japan/files/styles/crop_sei_cp_656x410/public/2021-08/products/overview_card/MicrosoftTeams-image%20%2832%29.png?itok=_MS-hPg1	https://sumitomoelectric.com/jp/industrial-materials	切削工具
+NK-002ed382	化合物半導体	住友電気工業	https://sumitomoelectric.com/jp/sites/japan/files/styles/crop_sei_cp_656x410/public/2020-12/products/overview_card/top_main_0.jpg?h=54380a9a&itok=KzfFkn5p	https://sumitomoelectric.com/jp/electronics	
+NK-002ed382	フレキシブルプリント基板	住友電気工業	https://sumitomoelectric.com/jp/sites/japan/files/styles/crop_sei_cp_656x410/public/2021-03/products/overview_card/FPC_1.jpg?h=cdcb711d&itok=fnjBtHnV	https://sumitomoelectric.com/jp/electronics	
+NK-416a0dd7	光ファイバー	フジクラ	https://www.optic-product.fujikura.com/wp-content/uploads/2026/03/img-index-02.webp	https://www.optic-product.fujikura.com/jp/	
+NK-416a0dd7	光ファイバ融着接続機	フジクラ	https://www.optic-product.fujikura.com/wp-content/uploads/2026/03/img-index-04.webp	https://www.optic-product.fujikura.com/jp/	
+NK-416a0dd7	データセンター向け光配線部品	フジクラ	https://www.optic-product.fujikura.com/wp-content/uploads/2026/03/img-index-05.webp	https://www.optic-product.fujikura.com/jp/	多心光配線ソリューション
+NK-416a0dd7	電線・ケーブル	フジクラ	https://www.fujikura.co.jp/products/energy/images/lead_img.png	https://www.fujikura.co.jp/products/energy/	エネルギー事業の画像
+NK-416a0dd7	フレキシブルプリント基板	フジクラ	https://www.fujikura.co.jp/products/electronics/images/lead_img.jpg	https://www.fujikura.co.jp/products/electronics/	エレクトロニクス事業の画像
+NK-416a0dd7	ワイヤーハーネス	フジクラ	https://www.fujikura.co.jp/products/automotive/images/img_wireharness.jpg	https://www.fujikura.co.jp/products/automotive/	
+NK-93488bb8	静銀リース	しずおかフィナンシャルグループ	https://www.shizugin-lease.com/assets/images/common/home-slider-1-pc.jpg	https://www.shizugin-lease.com/	公式サイトのトップ画像
+NK-93488bb8	静銀ティーエム証券	しずおかフィナンシャルグループ	https://www.shizugintm.co.jp/brand/assets/ogp2026.jpg	https://www.shizugintm.co.jp/brand/	
+NK-eb0595b2	リクルートエージェント	リクルートホールディングス	https://www.r-agent.com/_next/static/media/logo@3x.6720ea33.png	https://www.r-agent.com/	ロゴ（横長）
+NK-eb0595b2	SUUMO	リクルートホールディングス	https://www.recruit.co.jp/wp-content/themes/rcl-wp-theme/assets/service/img/service_thumb02.jpg	https://www.recruit.co.jp/service/	ロゴ
+NK-eb0595b2	ホットペッパー	リクルートホールディングス	https://www.recruit.co.jp/wp-content/themes/rcl-wp-theme/assets/service/img/service_thumb03.jpg	https://www.recruit.co.jp/service/	ホットペッパーグルメのロゴ
+NK-eb0595b2	じゃらん	リクルートホールディングス	https://www.jalan.net/assets/img/common/img_ogp_jln.png	https://www.jalan.net/	
+NK-eb0595b2	ゼクシィ	リクルートホールディングス	https://zexy.net/contents/images/zexy_logo_forogp.png	https://zexy.net/	ロゴ
+NK-eb0595b2	タウンワーク	リクルートホールディングス	https://www.recruit.co.jp/wp-content/uploads/2025/06/og_townwork.jpg	https://www.recruit.co.jp/newsroom/pressrelease/2024/1203_15277.html	ロゴ（townwork.net はボット確認画面のためリクルートのリリースから）
+NK-eb0595b2	スタディサプリ	リクルートホールディングス	https://studysapuri.jp/lpassets/img/ogp/talent__cmn_2306.jpg	https://studysapuri.jp/	
+NK-479da959	NC旋盤	オークマ	https://www.okuma.co.jp/fbunqyps97zf/wp-content/uploads/2025/09/lb-ex3_list.png	https://www.okuma.co.jp/product/	CNC旋盤 LB3000 EX Ⅲ
+NK-479da959	複合加工機	オークマ	https://www.okuma.co.jp/fbunqyps97zf/wp-content/uploads/2025/09/multus_u_list.png	https://www.okuma.co.jp/product/	複合加工機 MULTUS U3000
+NK-479da959	CNC装置（OSP）	オークマ	https://www.okuma.co.jp/fbunqyps97zf/wp-content/uploads/2025/07/osp-p500_list.jpg	https://www.okuma.co.jp/product/	OSP-P500
+NK-0b93573f	板金加工機械	アマダ	https://www.amada.co.jp/img/ja/products/sheetmetal/index/img_01.jpg	https://www.amada.co.jp/ja/products/sheetmetal/	
+NK-0b93573f	レーザ加工機	アマダ	https://www.amada.co.jp/img/ja/products/sheetmetal/blanking_machines/img_01.jpg	https://www.amada.co.jp/ja/products/sheetmetal/blanking_machines/	
+NK-0b93573f	ベンディングマシン（プレスブレーキ）	アマダ	https://www.amada.co.jp/img/ja/products/sheetmetal/bending_machine/img_01.jpg?update=0713	https://www.amada.co.jp/ja/products/sheetmetal/bending_machine/	
+NK-0b93573f	パンチプレス	アマダ	https://www.amada.co.jp/img/ja/products/sheetmetal/blanking_machines/img_03.jpg	https://www.amada.co.jp/ja/products/sheetmetal/blanking_machines/	パンチングマシン
+NK-0b93573f	切削機械（バンドソー）	アマダ	https://www.amada.co.jp/img/ja/products/metal_cutting_machines/index/img_01.jpg	https://www.amada.co.jp/ja/products/metal_cutting_machines/	鋸盤
+NK-33746b20	ダイシングソー	ディスコ	https://www.disco.co.jp/jp/news/press/img/20181203_1.jpg	https://www.disco.co.jp/jp/news/press/20181203.html	DFD6363（製品ページの画像はボット拒否403のためニュースリリースから）
+NK-33746b20	グラインダ	ディスコ	https://www.disco.co.jp/jp/news/press/img/20181205_1.jpg	https://www.disco.co.jp/jp/news/press/20181205.html	DFG8640
+NK-33746b20	ポリッシャ	ディスコ	https://www.disco.co.jp/jp/news/press/img/musubi_1.jpg	https://www.disco.co.jp/jp/news/press/20191210.html	グラインダ/ポリッシャ DMG8762 を含むクラスターシステム MUSUBI
+NK-33746b20	レーザソー	ディスコ	https://www.disco.co.jp/jp/news/corp/img/20251215_2_2.png?20251215	https://www.disco.co.jp/jp/news/corp/20251215_2.html	DFL7363
+NK-33746b20	精密加工ツール（ダイシングブレード）	ディスコ	https://www.disco.co.jp/jp/news/press/img/20170130_1.jpg	https://www.disco.co.jp/jp/news/press/20170130.html	ZH05 Prime grade（150px）
+NK-c30e8a2f	ゆうちょ銀行	日本郵政	https://www.jp-bank.japanpost.jp/wr_common/parts/images/h_h1.png	https://www.jp-bank.japanpost.jp/	ロゴ（210x36）
+NK-c30e8a2f	かんぽ生命保険	日本郵政	https://www.jp-life.japanpost.jp/commons/img/ogp_kanpo_logo_square.png	https://www.jp-life.japanpost.jp/aboutus/	ロゴ
+NK-c30e8a2f	ゆうメール	日本郵政	https://www.post.japanpost.jp/assets/images/service/send/domestic/delivery/yu-mail/mainimage.png	https://www.post.japanpost.jp/service/send/domestic/delivery/yu-mail/	
+NK-e455336d	空気圧機器	SMC	https://www.smcworld.com/assets/smcimage/common/topix-img-1.jpg	https://www.smcworld.com/webcatalog/ja-jp/	エアマネジメントシステム（空気圧機器）
+NK-e455336d	電磁弁（方向制御機器）	SMC	https://www.smcworld.com/assets/smcimage/products/product-category02.png	https://www.smcworld.com/webcatalog/ja-jp/	方向制御機器
+NK-e455336d	エアシリンダ	SMC	https://www.smcworld.com/assets/smcimage/products/product-category03.png	https://www.smcworld.com/webcatalog/ja-jp/	
+NK-e455336d	真空機器	SMC	https://www.smcworld.com/assets/smcimage/products/product-category06.png	https://www.smcworld.com/webcatalog/ja-jp/	
+NK-e455336d	温調機器（チラー）	SMC	https://www.smcworld.com/assets/smcimage/products/product-category25.png	https://www.smcworld.com/webcatalog/ja-jp/	温調機器
+NK-1602fa3f	油圧ショベル	小松製作所	https://www.komatsu.jp/ja/-/media/home/industries-we-support/construction/construction_05.jpg?h=500&iar=0&w=750&rev=905be511136342299c0e2fa14cf27ab4&hash=403736F5FC52F4BE23F090715FBC4345	https://www.komatsu.jp/ja/industries-we-support/construction	
+NK-1602fa3f	ダンプトラック	小松製作所	https://www.komatsu.jp/ja/-/media/home/industries-we-support/construction/construction_10.jpg?h=507&iar=0&w=750&rev=79d3c4e9e4a1442fb9fead293d1ab84d&hash=16C39490F7697090ADB0681365115632	https://www.komatsu.jp/ja/industries-we-support/construction	
+NK-1602fa3f	ホイールローダー	小松製作所	https://www.komatsu.jp/ja/-/media/home/industries-we-support/construction/construction_07.jpg?h=500&iar=0&w=750&rev=894a901931804005b83366d2f9d8d34b&hash=C4533F73252097CC639692FC52E425BC	https://www.komatsu.jp/ja/industries-we-support/construction	
+NK-1602fa3f	KOMTRAX	小松製作所	https://sanki.komatsu/common/img/product/tanatsu/komtrax/komtrax_image.jpg	https://sanki.komatsu/komtrax/	Komtraxのしくみの図（コマツ産機のプレス機械向け）
+NK-1602fa3f	スマートコンストラクション	小松製作所	https://www.komatsu.jp/ja/-/media/home/industries-we-support/construction/construction_04.jpg?h=956&iar=0&w=1440&rev=b26e46f840bd451ba0a837e839b39792&hash=99E7B3AF971F074F50F400793CDEF076	https://www.komatsu.jp/ja/industries-we-support/construction	スマートコンストラクションの紹介写真
+NK-1602fa3f	鉱山機械	小松製作所	https://www.komatsu.jp/ja/-/media/home/industries-we-support/mining/mining_08.jpg?h=500&iar=0&w=750&rev=8650c6b1eff842b982ab20c14642ce28&hash=C30F6974F4CA7511FA497C8FB2258C97	https://www.komatsu.jp/ja/industries-we-support/mining	鉱山用ダンプトラック
+NK-079d56ee	減速機（サイクロ減速機）	住友重機械工業	https://cyclo.shi.co.jp/assets/ver4.0/images/toppage/product/cyclo6000.png?20240522	https://cyclo.shi.co.jp/	サイクロ減速機のギヤモータ
+NK-079d56ee	射出成形機	住友重機械工業	https://www.shi.co.jp/products/machinery/injection/img/index_im01.jpg	https://www.shi.co.jp/products/machinery/injection/index.html	
+NK-079d56ee	油圧ショベル	住友重機械工業	https://www.shi.co.jp/products/logistics/shovel/img/index_im01.jpg	https://www.shi.co.jp/products/logistics/shovel/index.html	
+NK-079d56ee	極低温冷凍機	住友重機械工業	https://www.shi.co.jp/products/mechatronics/cold/img/index_im01.jpg	https://www.shi.co.jp/products/mechatronics/cold/index.html	
+NK-079d56ee	サイクロトロン（がん診断・治療装置）	住友重機械工業	https://www.shi.co.jp/products/machinery/cyclotron/img/index_im01.jpg	https://www.shi.co.jp/products/machinery/cyclotron/index.html	PET用サイクロトロンシステム
+NK-079d56ee	船舶	住友重機械工業	https://www.shi.co.jp/me/assets/img/product/aframax_now.jpg	https://www.shi.co.jp/me/product_info.html	アフラマックス型タンカー（住友重機械マリンエンジニアリング）
+NK-7345f75f	油圧ショベル（ZAXIS）	日立建機			公式サイト(hitachicm.com)が自動アクセスを拒否(403)
+NK-7345f75f	ホイールローダー	日立建機			公式サイト(hitachicm.com)が自動アクセスを拒否(403)
+NK-7345f75f	超大型油圧ショベル（EXシリーズ）	日立建機			公式サイト(hitachicm.com)が自動アクセスを拒否(403)
+NK-7345f75f	リジッドダンプトラック	日立建機			公式サイト(hitachicm.com)が自動アクセスを拒否(403)
+NK-7345f75f	道路機械	日立建機			公式サイト(hitachicm.com)が自動アクセスを拒否(403)
+NK-7345f75f	ConSite	日立建機			公式サイト(hitachicm.com)が自動アクセスを拒否(403)
+NK-837856d9	コンバイン	クボタ	https://www.kubota.co.jp/assets/images/products/img_combine.jpg	https://www.kubota.co.jp/product/	
+NK-837856d9	ミニバックホー（小型建設機械）	クボタ	https://www.kubota.co.jp/assets/images/products/img_mb.jpg	https://www.kubota.co.jp/product/	
+NK-837856d9	ダクタイル鉄管	クボタ	https://www.kubota.co.jp/assets/images/products/img_ironpipe.jpg	https://www.kubota.co.jp/product/	鉄管
+NK-837856d9	産業用エンジン	クボタ	https://www.kubota.co.jp/assets/images/products/img_engine_industrial.jpg	https://www.kubota.co.jp/product/	
+NK-837856d9	水処理施設	クボタ	https://www.kubota.co.jp/assets/images/products/img_water-t.jpg	https://www.kubota.co.jp/product/	水処理システム
+NK-14e9c96e	コンプレッサ・タービン	荏原製作所	https://www.elliott-turbo.com/Files/User/compressor%2Epng	https://www.elliott-turbo.com/	圧縮機（グループ会社 Ebara Elliott Energy。ebara.com は403）
+NK-14e9c96e	CMP装置（半導体研磨装置）	荏原製作所			公式サイト(ebara.com)が自動アクセスを拒否(403)
+NK-14e9c96e	ドライ真空ポンプ	荏原製作所			公式サイト(ebara.com)が自動アクセスを拒否(403)
+NK-14e9c96e	ごみ焼却プラント	荏原製作所			公式サイト(ebara.com)が自動アクセスを拒否(403)
+NK-37fd32d4	うるるとさらら	ダイキン工業	https://www.ac.daikin.co.jp/-/media/Project/Daikin/ac_daikin_co_jp/roomaircon/products/r_series/images/ser_top/2610/h1_sp%20jpg	https://www.ac.daikin.co.jp/roomaircon/products/r_series	
+NK-37fd32d4	ストリーマ	ダイキン工業	https://www.ac.daikin.co.jp/-/media/Project/Daikin/ac_daikin_co_jp/streamer/images/hero_pc-png.png?rev=1710162211f042bd947b54f252324e65&sc_lang=ja-JP&hash=BCBD5E74940229E04854F248330AC870	https://www.ac.daikin.co.jp/streamer	ストリーマのロゴ入り画像
+NK-37fd32d4	ルームエアコン	ダイキン工業	https://www.ac.daikin.co.jp/-/media/Project/Daikin/ac_daikin_co_jp/roomaircon/images_top/lineup_item_r%20png	https://www.ac.daikin.co.jp/roomaircon	
+NK-37fd32d4	業務用エアコン（スカイエア、ビル用マルチ）	ダイキン工業	https://www.ac.daikin.co.jp/-/media/Project/Daikin/ac_daikin_co_jp/shopoffice/images/202605/h1_pc%20jpg	https://www.ac.daikin.co.jp/shopoffice	
+NK-37fd32d4	フッ素化学製品	ダイキン工業	https://www.daikinchemicals.com/library/pb_common/images/products/banner/Fluoropolymers.png	https://www.daikinchemicals.com/jp.html	フッ素樹脂の画像
+NK-bb0bee80	玉軸受・ころ軸受	日本精工	https://www.nsk.com/adobe/dynamicmedia/deliver/dm-aid--40788e00-a35f-4690-9a27-3e5d9f27a3fe/p-dgbb-3comp.jpg?quality=85&preferwebp=true	https://www.nsk.com/jp-ja/products/	深溝玉軸受の画像
+NK-bb0bee80	自動車用軸受	日本精工	https://www.nsk.com/adobe/dynamicmedia/deliver/dm-aid--8ef545da-5f1f-4504-a9b2-df433d0ca74a/p-hub-hub-unit-bearings.jpg?quality=85&preferwebp=true	https://www.nsk.com/jp-ja/products/automotive/	ハブユニット軸受の画像
+NK-bb0bee80	リニアガイド	日本精工	https://www.nsk.com/adobe/dynamicmedia/deliver/dm-aid--c9584c00-d9ba-4a26-b698-e54d49188c77/p-lg-nh-ns-k1-l-5comp.jpg?preferwebp=true&quality=85	https://www.nsk.com/jp-ja/products/linear/	
+NK-0206e785	軸受（ベアリング）	NTN			公式サイト（ntn.co.jp）が自動アクセスを拒否（Cloudflare 403）
+NK-0206e785	ハブベアリング	NTN			公式サイト（ntn.co.jp）が自動アクセスを拒否（Cloudflare 403）
+NK-0206e785	精密機器	NTN			公式サイト（ntn.co.jp）が自動アクセスを拒否（Cloudflare 403）
+NK-f53bb184	電動パワーステアリング	ジェイテクト	https://www.jtekt.co.jp/products/assets/images/01RP_EPS.png	https://www.jtekt.co.jp/products/steering/	
+NK-f53bb184	軸受（旧Koyoブランド）	ジェイテクト	https://www.jtekt.co.jp/products/assets/images/category_bearing.jpg	https://www.jtekt.co.jp/products/	
+NK-f53bb184	工作機械（旧TOYODAブランド）	ジェイテクト	https://www.jtekt.co.jp/products/machine-tool/assets/images/top/fv_slide_img_03.png	https://www.jtekt.co.jp/products/machine-tool/	CNC円筒研削盤
+NK-f53bb184	駆動部品（トルセンLSD）	ジェイテクト	https://www.jtekt.co.jp/products/assets/images/torsen_type_b.png	https://www.jtekt.co.jp/products/drive/	
+NK-f1edb7f4	ミニチュア・小径ボールベアリング	ミネベアミツミ	https://product.minebeamitsumi.com/product/category/bearing/miniature_small/__icsFiles/afieldfile/2024/10/09/MiniatureSmal_1.png	https://product.minebeamitsumi.com/product/category/bearing/index.html	
+NK-f1edb7f4	小型モーター	ミネベアミツミ	https://product.minebeamitsumi.com/product/category/rotary/steppingmotor/__icsFiles/afieldfile/2024/07/30/steppingmotor.png	https://product.minebeamitsumi.com/product/category/rotary/index.html	ステッピングモーターの画像
+NK-f1edb7f4	LEDバックライト	ミネベアミツミ	https://product.minebeamitsumi.com/product/category/electronic/lcdlightingdevice/__icsFiles/afieldfile/2024/10/25/prd_ph_lcd.png	https://product.minebeamitsumi.com/product/category/electronic/index.html	
+NK-f1edb7f4	アナログ半導体	ミネベアミツミ	https://product.minebeamitsumi.com/product/category/ics/regulate/__icsFiles/afieldfile/2024/07/30/regulate.png	https://product.minebeamitsumi.com/product/category/ics/index.html	電源ICの画像
+NK-f1edb7f4	自動車用ドアハンドル・キーセット	ミネベアミツミ	https://minebea-accesssolutions.com/wp-content/themes/original/images/product_head_img.png	https://minebea-accesssolutions.com/product/	キーセットの写真
+NK-f1edb7f4	コネクタ・スイッチ	ミネベアミツミ	https://product.minebeamitsumi.com/product/category/connector/waterproof/__icsFiles/afieldfile/2024/07/17/waterproof_1.png	https://product.minebeamitsumi.com/product/category/connector/index.html	防水コネクタの画像
+NK-4f917b6e	Lumada	日立製作所	https://www.hitachi.com/adobe/dynamicmedia/deliver/dm-aid--b06e8712-844d-4fd8-a843-323603eff0c9/lumada-concept01.png?preferwebp=true&quality=82	https://www.hitachi.com/ja-jp/products/digital/lumada/	コンセプト図
+NK-4f917b6e	鉄道車両・信号（日立レール）	日立製作所	https://www.hitachirail.com/media/kainv1op/blues-train-01.jpg?width=412&height=412&v=1dd7fd67f38a310&format=webp	https://www.hitachirail.com/products-and-solutions/rolling-stock/	日立レール製の車両の写真（WebP）
+NK-4f917b6e	送配電システム（日立エナジー）	日立製作所	https://dynamicassets.hitachienergy.com/adobe/assets/urn:aaid:aem:c1acb8a6-5b05-4d6e-aa11-77a73482e945/as/hvdc-image.png?width=1422&height=800&smartcrop=16-9	https://www.hitachienergy.com/jp/ja/products-and-solutions/hvdc	高圧直流送電（HVDC）の画像
+NK-4f917b6e	エレベーター・エスカレーター	日立製作所	https://www.hbs.co.jp/products/elevator/images/mitsuimuromachi-hero-2.png	https://www.hbs.co.jp/products/elevator/	日立ビルシステム
+NK-4f917b6e	白物家電（白くまくん、ビートウォッシュ）	日立製作所	https://www.kadenova.global/ja-jp/hitachi/ra/index/img/mainImg01_pc.webp	https://www.kadenova.global/ja-jp/hitachi/ra/	日立家電品サイト（kadenfan.hitachi.co.jp からの転送先）のルームエアコン。WebP
+NK-4f917b6e	ストレージ	日立製作所	https://s7d9.scene7.com/is/image/hitachivantara/vsp-pr-square:mediumvertical?fmt=webp&wid=406&hei=350	https://www.hitachivantara.com/ja-jp/products/storage-platforms	Hitachi Vantara。WebP
+NK-4f917b6e	半導体製造装置・計測装置（日立ハイテク）	日立製作所			日立ハイテクのサイトの画像が自動アクセスを拒否（403）
+NK-69261c4c	霧ヶ峰	三菱電機	https://www.mitsubishielectric.co.jp/home/kirigamine/img/img_ogp.jpg	https://www.mitsubishielectric.co.jp/home/kirigamine/	
+NK-69261c4c	FA機器（シーケンサ MELSEC）	三菱電機	https://www.mitsubishielectric.co.jp/fa/products/cnt/plc/img/img_mv-1.png	https://www.mitsubishielectric.co.jp/fa/products/cnt/plc/index.html	
+NK-69261c4c	エレベーター・エスカレーター	三菱電機	https://www.mebs.co.jp/assets/img/elevator/img/img_kv1.png	https://www.mebs.co.jp/elevator/	三菱電機ビルソリューションズ
+NK-69261c4c	パワー半導体	三菱電機	https://www.mitsubishielectric.co.jp/semiconductors/powerdevices/drawings/images/products_powermodule_1.jpg	https://www.mitsubishielectric.co.jp/semiconductors/powerdevices/	パワーモジュールの画像
+NK-69261c4c	人工衛星	三菱電機	https://www.mitsubishielectric.co.jp/society/space/satellite/images/img_01.jpg	https://www.mitsubishielectric.co.jp/society/space/satellite/	
+NK-69261c4c	鉄道車両用電機品	三菱電機	https://www.mitsubishielectric.co.jp/traffic/products/img/train.jpg	https://www.mitsubishielectric.co.jp/traffic/products/	
+NK-b7bf9864	パワー半導体（IGBT）	富士電機	https://www.fujielectric.co.jp/products/semiconductor/power_modules/__icsFiles/afieldfile/2026/06/01/model_power_modules_2026_5_1.webp	https://www.fujielectric.co.jp/products/semiconductor/power_modules/	パワーモジュール（IGBT）の画像。WebP
+NK-b7bf9864	インバータ	富士電機	https://www.fujielectric.co.jp/products/drive_ctrl_equipment/inverter/__icsFiles/afieldfile/2026/01/22/MV01_inverter.webp	https://www.fujielectric.co.jp/products/drive_ctrl_equipment/inverter/	低圧インバータ。WebP
+NK-b7bf9864	地熱発電設備	富士電機	https://www.fujielectric.co.jp/products/energy/geothermal_power_generation/__icsFiles/afieldfile/2023/10/19/top_02_1.jpg	https://www.fujielectric.co.jp/products/energy/geothermal_power_generation/	
+NK-b7bf9864	受配電・制御機器	富士電機	https://www.fujielectric.co.jp/products/power_distribution_systems/__icsFiles/afieldfile/2024/04/03/card04_2.webp	https://www.fujielectric.co.jp/products/power_distribution_systems/	配電盤・スイッチギアの画像。WebP
+NK-fa84cb3d	サーボモータ（Σシリーズ）	安川電機	https://www.yaskawa.co.jp/wp-content/uploads/2021/09/servomotor_sgmx.png	https://www.yaskawa.co.jp/product/servomotor	Σ-X（SGMX）
+NK-fa84cb3d	インバータ	安川電機	https://www.yaskawa.co.jp/img/inverter/inverter_main.jpg	https://www.yaskawa.co.jp/product/inverter	
+NK-fa84cb3d	産業用ロボット（MOTOMAN）	安川電機	https://www.yaskawa.co.jp/img/robot/motoman-l10.jpg	https://www.yaskawa.co.jp/product/robotics	初代MOTOMAN L10
+NK-d69099b8	成膜装置（バッチ式の縦型成膜装置）	KOKUSAI ELECTRIC	https://www.kokusai-electric.com/sites/default/files/2023-08/Advanced%20Ace-%E2%85%A1.png	https://www.kokusai-electric.com/products	ラージバッチ成膜装置 AdvancedAce-II
+NK-d69099b8	トリートメント装置（膜質改善）	KOKUSAI ELECTRIC	https://www.kokusai-electric.com/sites/default/files/2023-03/photo_products_marora.jpg	https://www.kokusai-electric.com/products	枚葉トリートメント装置 MARORA
+NK-d69099b8	半導体製造装置のサービス	KOKUSAI ELECTRIC	https://www.kokusai-electric.com/sites/default/files/2023-08/c_business_04.png	https://www.kokusai-electric.com/products/support	サービス内容の図（写真ではない）
+NK-21a1eb4b	カスタムSoC（顧客専用のシステムLSI）	ソシオネクスト	https://www.socionext.com/jp/products/customsoc/images/thumb01.jpg	https://www.socionext.com/jp/products/customsoc/	ウェーハのイメージ写真
+NK-21a1eb4b	車載向けSoC	ソシオネクスト	https://www.socionext.com/jp/Our_Business/focus/images/img01.jpg	https://www.socionext.com/jp/Our_Business/focus/	注力領域「オートモーティブ」のイメージ写真
+NK-21a1eb4b	データセンター向けSoC	ソシオネクスト	https://www.socionext.com/jp/Our_Business/focus/images/img02.jpg	https://www.socionext.com/jp/Our_Business/focus/	注力領域「データセンター / ネットワーク」のイメージ写真
+NK-3088f064	総合コンサルティング	ベイカレント			一般的な事業名
+NK-3088f064	DXコンサルティング	ベイカレント			一般的な事業名
+NK-3088f064	戦略コンサルティング	ベイカレント			一般的な事業名
+NK-203810fd	血圧計・体温計（オムロン ヘルスケア）	オムロン			オムロン ヘルスケアのサイトが自動アクセスを拒否（403）
+NK-203810fd	制御機器（PLC、センサー）	オムロン			オムロン制御機器のサイト（fa.omron.co.jp）が画像の自動取得を拒否（403）
+NK-203810fd	リレー・スイッチ	オムロン			オムロン制御機器のサイト（fa.omron.co.jp）が画像の自動取得を拒否（403）
+NK-203810fd	太陽光発電用パワーコンディショナ	オムロン	https://socialsolution.omron.com/jp/ja/products_service/energy/assets/img/energy-renewal/product/img_product-kpk.jpg	https://socialsolution.omron.com/jp/ja/products_service/energy/product/	オムロン ソーシアルソリューションズ。KPKシリーズ
+NK-131876ce	通信インフラ（5G基地局、海底ケーブル）	日本電気	https://jpn.nec.com/submarine/images/submarine-h.jpg	https://jpn.nec.com/submarine/	海底ケーブルシステムの画像
+NK-131876ce	生体認証（顔認証）	日本電気	https://jpn.nec.com/biometrics/face/images/og_face_02.jpg	https://jpn.nec.com/biometrics/face/	
+NK-131876ce	ITサービス・システムインテグレーション	日本電気			一般的な事業名
+NK-131876ce	人工衛星	日本電気	https://group.nec/global/ja/about/business/media_1d73bdda6c41f3067db0dd13abdb1398485b05970.png?width=750&format=png&optimize=medium	https://group.nec/global/ja/about/business/	「宇宙事業」の人工衛星の画像
+NK-131876ce	スーパーコンピュータ（SX-Aurora TSUBASA）	日本電気	https://jpn.nec.com/hpc/sxauroratsubasa/images/sx-aurora_tsubasa.jpg	https://jpn.nec.com/hpc/sxauroratsubasa/	
+NK-f7c1b01f	ITサービス・システムインテグレーション	富士通			一般的な事業名
+NK-f7c1b01f	Fujitsu Uvance	富士通			公式サイト（global.fujitsu）がボット確認画面を返す（Vercel Security Checkpoint）
+NK-fa0b59d0	マイコン（RH850、RX、RA）	ルネサスエレクトロニクス	https://www.renesas.com/sites/default/files/styles/overview_featured_content_image/public/media/images/ra-family-brochure-literature-cover.png?itok=APA1rTAY	https://www.renesas.com/ja/products/microcontrollers-microprocessors/ra-cortex-m-mcus	RAファミリのパンフレット表紙（150x200）
+NK-fa0b59d0	車載SoC（R-Car）	ルネサスエレクトロニクス	https://www.renesas.com/sites/default/files/r-car-v4h-automated-driving-development.jpg	https://www.renesas.com/ja/products/r-car-v4h	R-Car V4H
+NK-fa0b59d0	アナログ半導体	ルネサスエレクトロニクス			一般的な事業名
+NK-fa0b59d0	パワー半導体	ルネサスエレクトロニクス			一般的な事業名
+NK-efdd507f	エコタンク搭載プリンター	セイコーエプソン	https://www.epson.jp/products/ecotank/images/index_202410/kv_main-pc.png	https://www.epson.jp/products/ecotank/	
+NK-efdd507f	プロジェクター（dreamio）	セイコーエプソン	https://www.epson.jp/products/homeprojector/images/top/mv-img-ehls7000.png	https://www.epson.jp/products/homeprojector/	家庭用プロジェクターのページ（現行はEH-LS7000など。dreamioの名は見当たらない）
+NK-efdd507f	水晶デバイス	セイコーエプソン	https://www.epsondevice.com/crystal/ja/img/fv03.png	https://www.epsondevice.com/crystal/ja/	RTCモジュール・水晶振動子などのイメージ図
+NK-efdd507f	産業用ロボット（スカラロボット）	セイコーエプソン	https://www.epson.jp/products/robots/assets/images/scara/img_scara_mv.png	https://www.epson.jp/products/robots/lineup/scara/	
+NK-576fdd14	レッツノート	パナソニック ホールディングス	https://panasonic.jp/cns/pc/img/top/index_main53.jpg	https://panasonic.jp/cns/pc/	
+NK-576fdd14	ナノイー	パナソニック ホールディングス	https://panasonic.jp/content/panasonic/jp/ja/nanoe/_jcr_content/root/main/componentContainer2/c_lay001_copy_176132_788451509/item/c_lay002/c_gen003_copy.coreimg.jpeg/1793331094476/summary-main-v2.jpeg	https://panasonic.jp/nanoe/	ナノイーXのイメージ画像
+NK-576fdd14	ラムダッシュ	パナソニック ホールディングス	https://panasonic.jp/content/panasonic/jp/ja/shaver/_jcr_content/root/main/componentContainer2/c_lay002_copy_copy_c_1113523240/c_lay003_copy_copy/item_1691372935580/item_1681876734565_c.coreimg.jpeg/1795660914656/es-p690u.jpeg	https://panasonic.jp/shaver/	ラムダッシュ パームイン PRO6枚刃
+NK-576fdd14	車載用リチウムイオン電池	パナソニック ホールディングス			パナソニック エナジーのサイト（panasonic.com）が画像の自動取得を拒否（403）
+NK-9779d31c	AQUOS	シャープ	https://jp.sharp/aquos/assets/index/images/77s9a.png	https://jp.sharp/aquos/	AQUOS テレビ（拡張子は .png だが実体は WebP）
+NK-9779d31c	ヘルシオ	シャープ	https://jp.sharp/range/assets/index/images/main-visual-axlsx3d.jpg	https://jp.sharp/range/	ウォーターオーブン ヘルシオ AX-LSX3D（実体は WebP）
+NK-9779d31c	ホットクック	シャープ	https://jp.sharp/hotcook/assets/index/images/main-visual-knhw24k.jpg	https://jp.sharp/hotcook/	KN-HW24K（実体は WebP）
+NK-9779d31c	液晶パネル	シャープ			一般的な事業名（液晶モジュールの製品画像は見当たらない）
+NK-9779d31c	複合機	シャープ	https://jp.sharp/business/print/images/top/slide/ds_bp-32m35_pc.jpg	https://jp.sharp/business/print/	BP-32M35
+NK-9779d31c	dynabook（ノートパソコン）	シャープ	https://dynabook.com/sites/default/files/dynabook-b2c/dynabook-top/2306/images/M64ra_pc_261009.jpg	https://dynabook.com/index.html	dynabook M64/RA
+NK-bfcdf06c	CMOSイメージセンサー	ソニーグループ	https://www.sony-semicon.com/files/62/p-2_thum--01.png	https://www.sony-semicon.com/ja/products/is/industry/index.html	産業用イメージセンサー IMX900 の紹介画像
+NK-bfcdf06c	ソニー・ピクチャーズ（映画）	ソニーグループ			sonypictures.jp の画像が自動取得を拒否（406）
+NK-bfcdf06c	ソニーミュージック（音楽）	ソニーグループ	https://www.sonymusic.co.jp/common/assets/images/favicon/ogp.jpg	https://www.sonymusic.co.jp/	Sony Music のロゴ
+NK-09ecce5e	リチウムポリマー電池（ATL）	TDK	https://www.atlbattery.com/static/images/products/banner.jpg	https://www.atlbattery.com/en/product.html	ATL のパウチ型電池セルの並んだ画像
+NK-09ecce5e	積層セラミックコンデンサ	TDK			TDKのサイト（tdk.com・product.tdk.com）が画像の自動取得を拒否（403）
+NK-09ecce5e	HDD用磁気ヘッド	TDK			TDKのサイト（tdk.com・product.tdk.com）が画像の自動取得を拒否（403）
+NK-09ecce5e	フェライト	TDK			TDKのサイト（tdk.com・product.tdk.com）が画像の自動取得を拒否（403）
+NK-09ecce5e	インダクタ	TDK			TDKのサイト（tdk.com・product.tdk.com）が画像の自動取得を拒否（403）
+NK-09ecce5e	センサ	TDK			TDKのサイト（tdk.com・product.tdk.com）が画像の自動取得を拒否（403）
+NK-09ecce5e	カセットテープ（撤退済み）	TDK			TDKのサイト（tdk.com・product.tdk.com）が画像の自動取得を拒否（403）
+NK-7393e0b5	車載用スイッチ・操作モジュール	アルプスアルパイン	https://tech.alpsalpine.com/assets/images/products-info/module-system/index_img05.webp	https://tech.alpsalpine.com/j/products-info/mobility/	パワーウィンドウスイッチ。WebP
+NK-7393e0b5	カーナビ・カーオーディオ（アルパイン）	アルプスアルパイン	https://tech.alpsalpine.com/assets/images/products-info/module-system/index_img08.webp	https://tech.alpsalpine.com/j/products-info/mobility/	アルパイン プレミアムサウンドシステム。WebP
+NK-7393e0b5	タクトスイッチ	アルプスアルパイン	https://tech.alpsalpine.com/assets/images/products-info/components/index_img08.webp	https://tech.alpsalpine.com/j/products-info/components/	WebP
+NK-7393e0b5	スマートフォンカメラ用アクチュエータ	アルプスアルパイン	https://tech.alpsalpine.com/assets/images/products-info/components/index_img06.webp	https://tech.alpsalpine.com/j/products-info/components/	アクチュエーター。WebP
+NK-7393e0b5	センサ	アルプスアルパイン	https://tech.alpsalpine.com/assets/images/products-info/sensor-communication/index_img02-2.webp	https://tech.alpsalpine.com/j/products-info/sensor-communication/	磁気センサー。WebP
+NK-9bfbe9f3	分散制御システム（CENTUM）	横河電機	https://web-material3.yokogawa.com/19/9682/files/2026_1029_OpreX%20Control%20%20Safety%20Systems_CENTUM.png	https://www.yokogawa.co.jp/solutions/products-and-services/control/control-and-safety-system/distributed-control-systems-dcs/centum/	
+NK-9bfbe9f3	差圧・圧力伝送器	横河電機	https://web-material3.yokogawa.com/19/11657/overview/EJX_S_Series_new.jpg	https://www.yokogawa.co.jp/solutions/products-and-services/measurement/field-instruments-products/pressure-transmitters-j/	EJX-Sシリーズ
+NK-9bfbe9f3	流量計	横河電機	https://web-material3.yokogawa.com/19/11663/overview/flowmeters-all2.jpg	https://www.yokogawa.co.jp/solutions/products-and-services/measurement/field-instruments-products/flow-meters-j/	電磁・コリオリ・渦流量計
+NK-9bfbe9f3	計測器（オシロスコープ、電力計）	横河電機	https://cdn.tmi.yokogawa.com/18/12/files/oscilloscope-TOP_O.png	https://tmi.yokogawa.com/jp/solutions/products/oscilloscopes/	横河計測のオシロスコープ
+NK-9bfbe9f3	共焦点スキャナ	横河電機	https://web-material3.yokogawa.com/aec00919c362a82935f2ca61739bbf68a99eb81e.jp.gif	https://www.yokogawa.co.jp/solutions/products-and-services/life-science/spinning-disk-confocal/csu-w1-confocal-scanner-unit/	CSU-W1。GIF
+NK-4b892093	半導体試験装置（テスタ）	アドバンテスト	https://www.advantest.com/img/products/semiconductor-test-system/img-mv.png	https://www.advantest.com/ja/products/semiconductor-test-system/	
+NK-4b892093	SoCテスタ（V93000）	アドバンテスト	https://www.advantest.com/img/products/semiconductor-test-system/soc/img-mv.png	https://www.advantest.com/ja/products/semiconductor-test-system/soc/	V93000
+NK-4b892093	メモリテスタ	アドバンテスト	https://www.advantest.com/img/products/semiconductor-test-system/memory/img-mv.png	https://www.advantest.com/ja/products/semiconductor-test-system/memory/	
+NK-4b892093	テストハンドラ	アドバンテスト	https://www.advantest.com/img/products/component-test-system/test-handler/img-mv.png	https://www.advantest.com/ja/products/component-test-system/test-handler/	
+NK-0e5cecd1	FAセンサ	キーエンス	https://www.keyence.co.jp/Images/products_lr-z_2112182.png	https://www.keyence.co.jp/products/	判別変位センサ LR-Z
+NK-0e5cecd1	画像処理システム	キーエンス	https://www.keyence.co.jp/Images/products_vs-g_2287490.png	https://www.keyence.co.jp/products/	
+NK-0e5cecd1	測定器	キーエンス	https://www.keyence.co.jp/Images/products_im-x1000_2242379.png	https://www.keyence.co.jp/products/	画像寸法測定機 IM-X1000
+NK-0e5cecd1	マイクロスコープ	キーエンス	https://www.keyence.co.jp/Images/products_vhx-x1_2115719.png	https://www.keyence.co.jp/products/	VHX-X1
+NK-0e5cecd1	レーザマーカ	キーエンス	https://www.keyence.co.jp/Images/products_md-x_2112183.png	https://www.keyence.co.jp/products/	MD-X
+NK-0e5cecd1	PLC	キーエンス	https://www.keyence.co.jp/Images/products_kv-x_sv3_2227939.png	https://www.keyence.co.jp/products/	KV-X
+NK-9281680b	エンジン制御ユニット（ECU）	デンソー			デンソーのサイト（denso.com）が画像の自動取得を拒否（403）
+NK-9281680b	燃料噴射装置	デンソー			デンソーのサイト（denso.com）が画像の自動取得を拒否（403）
+NK-9281680b	電動車用インバータ	デンソー			デンソーのサイト（denso.com）が画像の自動取得を拒否（403）
+NK-9281680b	ミリ波レーダー	デンソー			デンソーのサイト（denso.com）が画像の自動取得を拒否（403）
+NK-9281680b	スパークプラグ	デンソー	https://am.denso.com/plug/wp-content/uploads/sites/5/top_main-slide_01.jpg	https://am.denso.com/plug/	デンソーの補修用スパークプラグのサイト
+NK-9281680b	QRコード（1994年に開発）	デンソー	https://www.qrcode.com/img/aboutIndex/versionImage.png	https://www.qrcode.com/about/	デンソーウェーブのQRコードドットコム。QRコードのバージョンの図（169x132）
+NK-77cb25d8	EUVマスクブランクス欠陥検査装置	レーザーテック	https://www.lasertec.co.jp/products/img/index_im12.jpg	https://www.lasertec.co.jp/products/	ABICS E320
+NK-77cb25d8	EUVマスク欠陥検査装置（ACTIS）	レーザーテック	https://www.lasertec.co.jp/products/img/index_im01.jpg	https://www.lasertec.co.jp/products/	ACTIS A300シリーズ
+NK-77cb25d8	フォトマスク検査装置	レーザーテック	https://www.lasertec.co.jp/products/img/index_im02.jpg	https://www.lasertec.co.jp/products/	MATRICSシリーズ
+NK-77cb25d8	ウェハ検査装置	レーザーテック	https://www.lasertec.co.jp/products/img/index_im18.jpg	https://www.lasertec.co.jp/products/	高感度ウェハエッジ検査装置 CIELシリーズ
+NK-77cb25d8	レーザー顕微鏡	レーザーテック	https://www.lasertec.co.jp/products/img/index_im04.jpg	https://www.lasertec.co.jp/products/	OPTELICS HYBRID+
+NK-3de74312	CNC装置	ファナック	https://www.fanuc.co.jp/ja/product/cnc/image/fs0ifpluscover.jpg	https://www.fanuc.co.jp/ja/product/cnc/	
+NK-3de74312	産業用ロボット	ファナック	https://www.fanuc.co.jp/ja/product/robot/image/model.jpg	https://www.fanuc.co.jp/ja/product/robot/	
+NK-3de74312	ロボドリル	ファナック	https://www.fanuc.co.jp/ja/product/robodrill/image/robodrillalphadibadvplus_cover.jpg	https://www.fanuc.co.jp/ja/product/robodrill/	
+NK-3de74312	ロボショット（電動射出成形機）	ファナック	https://www.fanuc.co.jp/ja/product/roboshot/image/alphas50ib_large.jpg	https://www.fanuc.co.jp/ja/product/roboshot/	
+NK-3de74312	ロボカット（ワイヤ放電加工機）	ファナック	https://www.fanuc.co.jp/ja/product/robocut/image/robocutalphac400ic_large.jpg	https://www.fanuc.co.jp/ja/product/robocut/	
+NK-93e9e675	LSI	ローム			一般的な事業名
+NK-93e9e675	SiCパワー半導体	ローム	https://fscdn.rohm.com/en/products/images/common/discrete/sic/SiC-TRCDRIVE-pack.jpg	https://www.rohm.co.jp/products/sic-power-devices	
+NK-93e9e675	トランジスタ・ダイオード	ローム			一般的な事業名
+NK-93e9e675	LED	ローム			一般的な事業名
+NK-a836b746	ファインセラミック部品	京セラ	https://www.kyocera.co.jp/prdct/fc/img/industries/image_industries02.jpg	https://www.kyocera.co.jp/prdct/fc/	
+NK-a836b746	半導体パッケージ	京セラ	https://www.kyocera.co.jp/prdct/semicon/img/top/hero_sp.jpg	https://www.kyocera.co.jp/prdct/semicon/	
+NK-a836b746	電子部品（コンデンサ、コネクタ）	京セラ	https://ele.kyocera.com/themes/kyocera/img/l_category/avx/AVX-Capacitors.png	https://ele.kyocera.com/ja/	
+NK-a836b746	複合機・プリンター（京セラドキュメントソリューションズ）	京セラ	https://www.kyoceradocumentsolutions.co.jp/products/assets/taskalfa-mz3201i/images/taskalfa-mz3201i_01.jpg	https://www.kyoceradocumentsolutions.co.jp/products/mfp/taskalfa-mz3201i/	
+NK-a836b746	スマートフォン・携帯電話（TORQUE）	京セラ	https://www.kyocera.co.jp/prdct/telecom/consumer/lineup/kyg06/img/kyg06_index_img01.jpg	https://www.kyocera.co.jp/prdct/telecom/consumer/lineup/kyg06/	
+NK-a836b746	セラミック包丁	京セラ	https://www.kyocera.co.jp/prdct/kitchen/images/ogp_fb_1200_630.jpg	https://www.kyocera.co.jp/prdct/kitchen/	
+NK-a836b746	クレサンベール	京セラ	https://www.kyocera.co.jp/prdct/jewelry/images/cv/cv_img01.jpg	https://www.kyocera.co.jp/prdct/jewelry/cv/	
+NK-9eff764d	積層セラミックコンデンサ	太陽誘電	https://www.yuden.co.jp/jp/product/solutions/upload/mlcc.webp	https://www.yuden.co.jp/jp/product/	
+NK-9eff764d	インダクタ	太陽誘電	https://www.yuden.co.jp/jp/product/solutions/upload/inductor.webp	https://www.yuden.co.jp/jp/product/	
+NK-9eff764d	通信用フィルタ（FBAR・SAW）	太陽誘電	https://www.yuden.co.jp/jp/product/solutions/upload/high_frequency_device.webp	https://www.yuden.co.jp/jp/product/	
+NK-9eff764d	CD-R（That's。世界で初めて開発、撤退済み）	太陽誘電	https://www.yuden.co.jp/jp/company/history/upload/img_index_17.webp	https://www.yuden.co.jp/jp/company/history/	
+NK-87846d37	SAWフィルタ	村田製作所	https://www.murata.com/-/media/webrenewal/products/saw/saw_img0001.ashx?la=ja-jp&cvid=20210810055202000000	https://www.murata.com/ja-jp/products/acoustic-wave	
+NK-87846d37	通信モジュール	村田製作所	https://www.murata.com/-/media/webrenewal/products/connectivity/connectivity_img0001.ashx?la=ja-jp&cvid=20210810055439000000	https://www.murata.com/ja-jp/products/connectivitymodule	
+NK-87846d37	インダクタ	村田製作所	https://www.murata.com/-/media/webrenewal/products/inductor/inductor_img0004.ashx?la=ja-jp&cvid=20210810052027000000	https://www.murata.com/ja-jp/products/inductor	
+NK-87846d37	リチウムイオン電池	村田製作所	https://www.murata.com/-/media/webrenewal/products/batteries/lithium/lithium_img0002.ashx?la=ja-jp&cvid=20210810054106000000	https://www.murata.com/ja-jp/products/batteries	
+NK-87846d37	ムラタセイサク君	村田製作所	https://corporate.murata.com/-/media/corporate/more_murata/robots/top/top_mboy.ashx?la=ja-jp&cvid=20251015014828000000	https://corporate.murata.com/ja-jp/company/brand/robots	
+NK-d7438cf9	コロコロ	日東電工	https://www.nitoms.com/assets/img/img_brandsearch_colocolo.png	https://www.nitoms.com/	
+NK-d7438cf9	逆浸透膜	日東電工	https://membranes.com/wp-content/uploads/2015/12/Products.jpg	https://membranes.com/	
+NK-d7438cf9	回路基板（HDD用）	日東電工			nitto.com が自動アクセスに応答しない（接続エラー）
+NK-d7438cf9	核酸医薬の受託製造	日東電工	https://avecia.com/wp-content/uploads/2021/07/banner-image-20.png	https://avecia.com/services/oligonucleotide-drug-substance-manufacturing/	
+NK-d8e997c0	ガスタービン	三菱重工業	https://www.mhi.com/sites/g/files/jwhtju111/files/styles/original_image_style/public/1110-Thermal-Power_r.jpg?itok=eJKjiSbi	https://www.mhi.com/jp/business/products-services/energy-environment/thermal-power	
+NK-d8e997c0	原子力発電プラント	三菱重工業	https://www.mhi.com/sites/g/files/jwhtju111/files/styles/original_image_style/public/1140-Nuclear-Power-Generation.jpg?itok=R6DkbSyL	https://www.mhi.com/jp/business/products-services/energy-environment	
+NK-d8e997c0	護衛艦・潜水艦	三菱重工業	https://www.mhi.com/sites/g/files/jwhtju111/files/styles/original_image_style/public/8340-Surface-Ships.jpg?itok=hUyDzzZN	https://www.mhi.com/jp/business/products-services/space-defense	
+NK-d8e997c0	戦闘機	三菱重工業	https://www.mhi.com/sites/g/files/jwhtju111/files/styles/original_image_style/public/8310-Defense-Aircraft.jpg?itok=IRsQMmwO	https://www.mhi.com/jp/business/products-services/space-defense	
+NK-d8e997c0	ビーバーエアコン	三菱重工業	https://www.mhi-mth.co.jp/customer/room/images/img_room_lineup_s.jpg	https://www.mhi-mth.co.jp/customer/room/	
+NK-d290c112	新幹線などの鉄道車両	川崎重工業	https://www.khi.co.jp/rail/img/index_im01.jpg	https://www.khi.co.jp/rail/	
+NK-d290c112	C-2 (航空機)	川崎重工業	https://www.khi.co.jp/mobility/aero/aircraft/img/xc_2_im01.jpg	https://www.khi.co.jp/mobility/aero/aircraft/xc_2.html	
+NK-d290c112	P-1 (航空機)	川崎重工業	https://www.khi.co.jp/mobility/aero/aircraft/img/xp_1_im01.jpg	https://www.khi.co.jp/mobility/aero/aircraft/xp_1.html	
+NK-d290c112	産業用ロボット	川崎重工業			ロボット事業の公式サイト（kawasakirobotics.com）が自動アクセスを拒否（403）
+NK-d290c112	液化水素運搬船	川崎重工業	https://www.khi.co.jp/mobility/marine/ships/img/other_im03.jpg	https://www.khi.co.jp/mobility/marine/ships/other.html	
+NK-37a064a4	航空機用ジェットエンジン	IHI	https://www.ihi.co.jp/products/aeroengine_space_defense/aircraft_engines/_cms_conf01/_cms_conf01/__icsFiles/afieldfile/2023/06/26/index_img01_02_6.jpg	https://www.ihi.co.jp/products/aeroengine_space_defense/aircraft_engines/	
+NK-37a064a4	橋梁	IHI	https://www.ihi.co.jp/products/infrastructure_offshore/bridge/_cms_conf01/_cms_conf01/__icsFiles/afieldfile/2023/06/20/index_img01_5.jpg	https://www.ihi.co.jp/products/infrastructure_offshore/bridge/	
+NK-37a064a4	LNGタンク	IHI	https://www.ihi.co.jp/products/resources_energy_environment/lng_cryorgenic_strage/_cms_conf01/_cms_conf01/__icsFiles/afieldfile/2023/06/20/index_img01_1.jpg	https://www.ihi.co.jp/products/resources_energy_environment/lng_cryorgenic_strage/	
+NK-37a064a4	原子力機器	IHI	https://www.ihi.co.jp/products/resources_energy_environment/atom/_cms_conf01/_cms_conf01/__icsFiles/afieldfile/2023/06/20/index_img01_4.jpg	https://www.ihi.co.jp/products/resources_energy_environment/atom/	
+NK-7ec225ac	横浜銀行	横浜フィナンシャルグループ	https://www.boy.co.jp/shared/images/og_image.jpg	https://www.boy.co.jp/	
+NK-7ec225ac	東日本銀行	横浜フィナンシャルグループ	https://www.higashi-nipponbank.co.jp/common_v2/images/ogp.png	https://www.higashi-nipponbank.co.jp/	
+NK-7ec225ac	神奈川銀行	横浜フィナンシャルグループ	https://www.kanagawabank.co.jp/assets/images/ogp.png	https://www.kanagawabank.co.jp/	
+NK-7ec225ac	はまPay	横浜フィナンシャルグループ	https://www.boy.co.jp/shared/images/kojin/hamapay_service-end_img_01.png	https://www.boy.co.jp/kojin/hamapay/service-end/	
+NK-7ec225ac	浜銀TT証券	横浜フィナンシャルグループ	https://www.hamagintt.co.jp/common/img/symbol/ogp.png	https://www.hamagintt.co.jp/	
+NK-d809fb5a	インフィニティ	日産自動車	https://www.infiniti-cdn.net/content/dam/Infiniti/Logo/new-logo-2023/infiniti_logo.jpg	https://www.infiniti.com/	
+NK-0e04e5fe	SKYACTIV TECHNOLOGY	マツダ	https://www.mazda.com/content/mazda/corporate/mazda-com/ja/innovation/monozukuri/technology/moving/_jcr_content/root/container/container_539066071/container/container_copy_copy/teaser_copy_copy_649/pcVideo.coreimg.png/1774852954909/g2------------.png	https://www.mazda.com/ja/innovation/monozukuri/technology/moving/	
+NK-bf65b5a2	スーパーカブ	本田技研工業	https://www.honda.co.jp/content/dam/site/www/SUPERCUB/cq_img/ogp.jpg	https://www.honda.co.jp/SUPERCUB/	
+NK-a935b3b6	二輪車（隼・カタナ）	スズキ	https://www1.suzuki.co.jp/motor/lineup/files/images/ogp_gsx1300rrqm6.jpg	https://www1.suzuki.co.jp/motor/lineup/gsx1300rrqm6/	
+NK-a935b3b6	船外機	スズキ	https://www1.suzuki.co.jp/marine/assets/images/ogp.jpg	https://www1.suzuki.co.jp/marine/	
+NK-c70e6166	アイサイト	SUBARU	https://www.subaru.jp/safety/eyesight/images/camera_pc.webp	https://www.subaru.jp/safety/eyesight/	
+NK-c70e6166	航空機部品（ボーイング向け中央翼）	SUBARU	https://www.subaru.co.jp/outline/about/common/aerospace/img/list-aero01.png?v2	https://www.subaru.co.jp/outline/about/aerospace/	
+NK-24cd88c2	船外機	ヤマハ発動機	https://www.yamaha-motor.co.jp/marine/lineup/outboard/img/img_4st.jpg	https://www.yamaha-motor.co.jp/marine/lineup/outboard/	
+NK-24cd88c2	マリンジェット	ヤマハ発動機	https://www.yamaha-motor.co.jp/marine/lineup/waverunner/img/index_key_001.jpg	https://www.yamaha-motor.co.jp/marine/lineup/waverunner/	
+NK-24cd88c2	産業用ロボット（表面実装機）	ヤマハ発動機	https://www.yamaha-motor.co.jp/smt/img/index_key_001.jpg	https://www.yamaha-motor.co.jp/smt/	
+NK-dd3eb5b3	無印良品	良品計画			公式サイト（muji.com・muji.net）が自動アクセスに応答しない（接続エラー・タイムアウト）
+NK-dd3eb5b3	MUJI HOTEL	良品計画	https://hotel.muji.com/wp-content/themes/mujihotel/img/ogimage.jpg	https://hotel.muji.com/ja/	
+NK-dd3eb5b3	Café&Meal MUJI	良品計画			公式サイト（muji.com・muji.net）が自動アクセスに応答しない（接続エラー・タイムアウト）
+NK-dd3eb5b3	MUJI HOUSE（無印良品の家）	良品計画			公式サイト（muji.com・muji.net）が自動アクセスに応答しない（接続エラー・タイムアウト）
+NK-dd3eb5b3	IDÉE	良品計画	https://www.idee-online.com/images/ogp.png	https://www.idee-online.com/shop/	
+NK-dd3eb5b3	無印良品キャンプ場	良品計画			公式サイト（muji.com・muji.net）が自動アクセスに応答しない（接続エラー・タイムアウト）
+NK-661a6e35	ドン・キホーテ	パン・パシフィック・インターナショナルホールディングス	https://ppih.co.jp/social/img/social_discount_img01.jpg	https://ppih.co.jp/social/discount/	
+NK-661a6e35	MEGAドン・キホーテ	パン・パシフィック・インターナショナルホールディングス	https://ppih.co.jp/social/img/social_discount_img02.jpg	https://ppih.co.jp/social/discount/	
+NK-661a6e35	アピタ	パン・パシフィック・インターナショナルホールディングス	https://ppih.co.jp/social/img/social_apita.jpg	https://ppih.co.jp/social/uny/	
+NK-661a6e35	情熱価格	パン・パシフィック・インターナショナルホールディングス	https://ppih.co.jp/social/img/social_pb_logo01.png?2107	https://ppih.co.jp/social/pb/	
+NK-661a6e35	DON DON DONKI	パン・パシフィック・インターナショナルホールディングス	https://ppih.co.jp/social/img/social_discount_img06.jpg	https://ppih.co.jp/social/overseas/	
+NK-2e7070f0	ニコン Zシリーズ（ミラーレスカメラ）	ニコン	https://nij.nikon.com/cms/img/ogp/mirrorless.png	https://nij.nikon.com/products/mirrorless/	
+NK-2e7070f0	NIKKOR	ニコン	https://nij.nikon.com/cms/img/ogp/nikkor.png	https://nij.nikon.com/products/nikkor/	
+NK-2e7070f0	FPD露光装置	ニコン	https://www.business.nikon.com/content/dam/web-assets/nikoncom/business/local/jp/ja/products-and-services/fpd-lithography/systems/lineup_09.jpg	https://www.business.nikon.com/ja/products-and-services/fpd-lithography/systems/	
+NK-2e7070f0	測定機	ニコン	https://industry.nikon.com/ja-jp/wp-content/uploads/sites/8/2026/04/MV5X_reflection-Render.png	https://industry.nikon.com/ja-jp/products/laser-radar/	
+NK-53fe7ce0	外科用内視鏡	オリンパス	https://www.olympus-medical.jp/sites/default/files/2022-12/ch-s700-xz-ea_jp_p01_1_n8602705_082022_1.jpg	https://www.olympus-medical.jp/product/system/ve3	
+NK-53fe7ce0	内視鏡用処置具	オリンパス	https://www.olympus-medical.jp/sites/default/files/2023-05/SutuArt_image17.jpg	https://www.olympus-medical.jp/product/esd/sutuart	
+NK-53fe7ce0	EVIS X1	オリンパス	https://www.olympus-medical.jp/sites/default/files/2023-07/evis_x1_bf_conceptn8602189_032021_003.jpg	https://www.olympus-medical.jp/product/system/evisx1	
+NK-8ce35666	半導体洗浄装置	SCREENホールディングス	https://hdjp-corporateweb-files-spe.screen.co.jp/3317/1513/9992/product_1_main.png	https://www.screen.co.jp/spe/products/su-3200	
+NK-8ce35666	コータ・デベロッパ	SCREENホールディングス	https://hdjp-corporateweb-files-spe.screen.co.jp/3017/1461/9784/product_1_main.png	https://www.screen.co.jp/spe/products/dt-3000	
+NK-8ce35666	ディスプレー製造装置	SCREENホールディングス	https://hdjp-corporateweb-files-ft.screen.co.jp/7217/2450/7811/products_1.jpg	https://www.screen.co.jp/ft/products	
+NK-8ce35666	印刷関連機器（CTP・インクジェット印刷機）	SCREENホールディングス	https://hdjp-corporateweb-files-ga.screen.co.jp/4117/2543/9896/560hdx-main.jpg	https://www.screen.co.jp/ga/product/category/digital_printer/inkjet/truepressjet-560hdx	
+NK-8ce35666	プリント基板用の露光装置	SCREENホールディングス	https://hdjp-corporateweb-files-pe.screen.co.jp/7617/4114/9826/ledia8.png	https://www.screen.co.jp/pe/products	
+NK-2f12f7d9	眼鏡レンズ	HOYA	https://www.hoya.com/wp-content/uploads/2022/02/c851b40f24ece16de94352b016b536e0.jpg	https://www.hoya.com/business/lifecare/	
+NK-2f12f7d9	アイシティ	HOYA	https://www.hoya.com/wp-content/uploads/2026/04/e99fcd2766dfe819a08cbc22945ad5ff-680x453.jpg	https://www.hoya.com/business/lifecare/	
+NK-2f12f7d9	半導体用マスクブランクス	HOYA	https://www.hoya.com/wp-content/uploads/2022/03/IT1.jpg	https://www.hoya.com/business/info-communication/	
+NK-2f12f7d9	HDD用ガラス基板	HOYA	https://www.hoya.com/wp-content/uploads/2022/03/IT4.jpg	https://www.hoya.com/business/info-communication/	
+NK-2f12f7d9	PENTAX Medical（内視鏡）	HOYA	https://www.hoya.com/wp-content/uploads/2022/03/LC3.jpg	https://www.hoya.com/business/lifecare/	
+NK-2f12f7d9	光学レンズ	HOYA	https://www.hoya.com/wp-content/uploads/2022/03/IT5.jpg	https://www.hoya.com/business/info-communication/	
+NK-51b1ec82	EOS	キヤノン	https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/camera/eos/image/r8mark2-webtop-750x464.jpg?sc_lang=ja-JP&hash=9AC2BD39CAC4E584A181CED370AB6738	https://personal.canon.jp/product/camera/eos	
+NK-51b1ec82	PIXUS	キヤノン	https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/printer/pixus/image/index-img-02.png?h=408&iar=0&w=580&sc_lang=ja-JP&hash=0F4F0C601171275967E30C9057D7DF9F	https://personal.canon.jp/product/printer/pixus	
+NK-51b1ec82	imageRUNNER	キヤノン	https://canon.jp/-/media/Project/Canon/CanonJP/Website/business/solution/business-printer/office-mfp/shared/image/keyvisual/c5800s-750x370.jpg?sc_lang=ja-JP&hash=37E0B6170943D7AEF6F3A41DF3C3BA51	https://canon.jp/biz/product/printer/office-mfp/lineup/color/iradvdxc5800	
+NK-51b1ec82	PowerShot	キヤノン	https://personal.canon.jp/-/media/Project/Canon/CanonJP/Personal/product/compact-digital-camera/powershot/g7xmk3/index-product-g7xmk3-silver-DCDCDC.png?sc_lang=ja-JP&hash=C0906CE3D03D1A01569838AAD08B7904	https://personal.canon.jp/product/compact-digital-camera/powershot	
+NK-51b1ec82	半導体露光装置	キヤノン	https://global.canon/ja/product/indtech/semicon/img/3030i6.png	https://global.canon/ja/product/indtech/semicon/	
+NK-51b1ec82	医療機器（CT・MRI）	キヤノン	https://jp.medical.canon/adobe/dynamicmedia/deliver/dm-aid--29cfe852-5390-4abe-a0c4-6e68a581e285/ct-top-aquilion-insight.jpg?preferwebp=true&quality=85	https://jp.medical.canon/products/computed-tomography/	
+NK-f741555f	複合機（RICOH IMシリーズ）	リコー	https://www.ricoh.co.jp/-/media/Ricoh/Sites/co_jp/products/maker/ricoh/multi-function-printer-color/img/image-product-im-c8010.webp?rev=e76411b3cdb14e369d31b43c4787c5b2&sc_lang=ja-JP	https://www.ricoh.co.jp/products/maker/ricoh/multi-function-printer	
+NK-f741555f	GR	リコー	https://www.ricoh-imaging.co.jp/resources/japan/products/gr-4/common/img/ogp.jpg	https://www.ricoh-imaging.co.jp/japan/products/gr-4/	
+NK-f741555f	ScanSnap	リコー	https://www.pfu.ricoh.com/scansnap/common/images/og/og_2026.png	https://www.pfu.ricoh.com/scansnap/	
+NK-86e101be	鉄拳	バンダイナムコホールディングス	https://us-east-1-bandai.graphassets.com/AXzioIclSWilEjFtsMJPwz/TznfIQXuQVPH1W51lOtT	https://tekken.com/	
+NK-7ce32187	商業印刷	TOPPANホールディングス			一般的な事業名
+NK-7ce32187	パッケージ	TOPPANホールディングス	https://www.toppan.com/assets/ja/img/living-industry/living_industry_01@2x.png	https://www.toppan.com/ja/living-industry/	
+NK-7ce32187	ICカード	TOPPANホールディングス			一般的な事業名
+NK-7ce32187	フォトマスク	TOPPANホールディングス			フォトマスク事業の公式サイト（photomask.co.jp）が自動アクセスに応答しない
+NK-7ce32187	建装材	TOPPANホールディングス	https://www.toppan.com/assets/ja/img/living-industry/living_industry_02@2x.png	https://www.toppan.com/ja/living-industry/	
+NK-7ce32187	Shufoo!	TOPPANホールディングス	https://ipqcache2.shufoo.net/contents/images/logo/header_logo.png	https://www.shufoo.net/	
+NK-7ce32187	BookLive!	TOPPANホールディングス	https://res.booklive.jp/resources/a/image/common/img_sns-share1.png?d6855d47	https://booklive.jp/	
+NK-9c40908d	商業印刷	大日本印刷			一般的な事業名
+NK-9c40908d	包装材	大日本印刷			一般的な事業名
+NK-9c40908d	有機EL用メタルマスク	大日本印刷	https://www.global.dnp/adobe/dynamicmedia/deliver/dm-aid--36694d4a-efdd-407b-bfa7-d7aa1d0354f7/img03.jpg?preferwebp=true&quality=85	https://www.global.dnp/en/our-business/global-share/	メタルマスクそのものではなく、それで作る有機ELディスプレイの写真
+NK-9c40908d	リチウムイオン電池用バッテリーパウチ	大日本印刷	https://www.global.dnp/adobe/dynamicmedia/deliver/dm-aid--e3724635-685c-44fb-9180-0a381a7d6813/img01-1.jpg?preferwebp=true&quality=85	https://www.global.dnp/en/our-business/global-share/	
+NK-9c40908d	フォトマスク	大日本印刷			公式サイトに製品を表す画像が見当たらない
+NK-9c40908d	ICカード	大日本印刷	https://www.global.dnp/adobe/dynamicmedia/deliver/dm-aid--3cc45c96-da15-43d9-adbb-274d04e32723/img05-1.png?preferwebp=true&quality=85	https://www.global.dnp/en/our-business/global-share/	
+NK-9c40908d	honto	大日本印刷	https://image.honto.jp/library/img/pc/logo_honto_01.png	https://honto.jp/	
+NK-9c40908d	丸善ジュンク堂書店	大日本印刷	https://www.maruzenjunkudo.co.jp/cdn/shop/files/w1200xh628px_logo_maruzenjunkudo.png?v=1761281971	https://www.maruzenjunkudo.co.jp/	
+NK-a0d564c9	AVレシーバー	ヤマハ	https://jp.yamaha.com/files/01-rx-a8a-bl-ic_tcm143-1676886.jpg?impolicy=resize&imwid=600&imhei=600	https://jp.yamaha.com/audio/home-audio/products/av-receivers-amps/	
+NK-957d7825	コンバース（日本での商標）	伊藤忠商事	https://converse.co.jp/cdn/shop/files/ogp.png?v=1670226982	https://converse.co.jp/	
+NK-957d7825	ほけんの窓口	伊藤忠商事	https://www.hokennomadoguchi.com/hm2024/assets/images/common/ogp.jpg	https://www.hokennomadoguchi.com/	
+NK-957d7825	繊維	伊藤忠商事	https://www.itochu.co.jp/ja/img/2026_bu02_im01.webp	https://www.itochu.co.jp/ja/business/textile/	
+NK-957d7825	食料	伊藤忠商事	https://www.itochu.co.jp/ja/img/2025_bu63_im01.webp	https://www.itochu.co.jp/ja/business/food/	
+NK-40511d2c	電力（発電事業）	丸紅			一般的な事業名
+NK-40511d2c	紙パルプ	丸紅	https://www.marubeni.com/common/images/business/lifestyle/index/08-02.jpg	https://www.marubeni.com/jp/business/lifestyle/	
+NK-40511d2c	農業資材（ヘレナ）	丸紅	https://www.marubeni.com/common/images/business/food_agri/index/08-02.jpg	https://www.marubeni.com/jp/business/food_agri/	
+NK-40511d2c	航空機・船舶	丸紅	https://www.marubeni.com/common/images/business/aero_mobility/index/04-01.jpg	https://www.marubeni.com/jp/business/aero_mobility/	
+NK-40511d2c	銅鉱山	丸紅	https://www.marubeni.com/common/images/business/metal_mineral_resources/index/01-01.jpg	https://www.marubeni.com/jp/business/metal_mineral_resources/	
+NK-663909f8	自動車の販売・物流	豊田通商	https://www.toyota-tsusho.com/company/business/img/mobility_im09.png	https://www.toyota-tsusho.com/company/business/mobility.html	
+NK-663909f8	アフリカ事業（CFAO）	豊田通商	https://www.cfaogroup.com/wp-content/uploads/2025/02/cfao-logo-1-1.png	https://www.cfaogroup.com/	
+NK-663909f8	再生可能エネルギー（ユーラスエナジー）	豊田通商	https://www.eurus-energy.com/app-files/img/symbol/ogp.webp	https://www.eurus-energy.com/	
+NK-663909f8	リチウム・レアアース	豊田通商	https://www.toyota-tsusho.com/company/business/img/circular-economy_im10.jpg	https://www.toyota-tsusho.com/company/business/circular-economy.html	
+NK-c197413d	LNG	三井物産	https://www.mitsui.com/jp/ja/company/business/units/glng/basic_data/__icsFiles/afieldfile/2022/03/25/index_picture_1_3.jpg	https://www.mitsui.com/jp/ja/company/business/units/glng/index.html	
+NK-c197413d	原油・天然ガス	三井物産	https://www.mitsui.com/jp/ja/company/business/units/ies/basic_data/__icsFiles/afieldfile/2026/03/18/integrated_energy_solutions-mv.jpg	https://www.mitsui.com/jp/ja/company/business/units/ies/index.html	
+NK-c197413d	化学品	三井物産	https://www.mitsui.com/jp/ja/company/business/units/bm/basic_data/__icsFiles/afieldfile/2019/03/27/index_picture2_1.jpg	https://www.mitsui.com/jp/ja/company/business/units/bm/index.html	
+NK-c197413d	食料	三井物産	https://www.mitsui.com/jp/ja/company/business/units/food/basic_data/__icsFiles/afieldfile/2026/03/18/food-mv.jpg	https://www.mitsui.com/jp/ja/company/business/units/food/index.html	
+NK-c197413d	ヘルスケア（病院）	三井物産	https://www.mitsui.com/jp/ja/company/business/units/wl/basic_data/__icsFiles/afieldfile/2022/03/25/index_picture_1_2.jpg	https://www.mitsui.com/jp/ja/company/business/units/wl/index.html	
+NK-c197413d	自動車販売	三井物産	https://www.mitsui.com/jp/ja/company/business/units/mobility1/basic_data/__icsFiles/afieldfile/2022/03/30/index_picture_1_6.jpg	https://www.mitsui.com/jp/ja/company/business/units/mobility1/index.html	
+NK-254198a1	コータ・デベロッパ	東京エレクトロン	https://www.tel.co.jp/product/pv8va20000001boh-img/a1670206382213.jpg	https://www.tel.co.jp/product/lithius.html	
+NK-254198a1	エッチング装置	東京エレクトロン	https://www.tel.co.jp/product/pv8va20000001bxe-img/a1670208649650.jpg	https://www.tel.co.jp/product/tactras.html	
+NK-254198a1	成膜装置	東京エレクトロン	https://www.tel.co.jp/product/pv8va20000001bli-img/a1670209242541.jpg	https://www.tel.co.jp/product/triase.html	
+NK-254198a1	洗浄装置	東京エレクトロン	https://www.tel.co.jp/product/pv8va20000001ci7-img/a1669791561193.jpg	https://www.tel.co.jp/product/cellesta.html	
+NK-254198a1	ウェーハプローバ	東京エレクトロン	https://www.tel.co.jp/product/pv8va20000001kxt-img/pv8va20000001kyu_1.jpg	https://www.tel.co.jp/product/prexa.html	
+NK-19feb253	J:COM	住友商事	https://www.jcom.co.jp/resources/images/ogp.png	https://www.jcom.co.jp/	
+NK-19feb253	サミット（スーパー）	住友商事	https://www.summitstore.co.jp/img/top/ogp.jpg	https://www.summitstore.co.jp/	
+NK-19feb253	ショップチャンネル	住友商事	https://www.shopchannel.co.jp/OGP.png	https://www.shopchannel.co.jp/	
+NK-19feb253	鋼管	住友商事	https://www.sumitomocorp.com/jp/-/media/Images/hq/about/company/division-summary/business01/01.jpg?h=281&iar=0&w=500	https://www.sumitomocorp.com/ja/jp/business/business01	
+NK-19feb253	不動産	住友商事	https://www.sumitomocorp.com/jp/-/media/Images/hq/about/company/division-summary/business03/01.jpg?h=281&iar=0&w=500	https://www.sumitomocorp.com/ja/jp/business/business04	
+NK-19feb253	資源（銅・ニッケル）	住友商事	https://www.sumitomocorp.com/jp/-/media/Images/hq/about/company/division-summary/business06/01.jpg?h=450&iar=0&w=800	https://www.sumitomocorp.com/ja/jp/business/business07	
+NK-ddb06ea2	LNG	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/energy-power-solution/assets_r24/images/_eps_project_01.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/energy-power-solution/	
+NK-ddb06ea2	原料炭	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/mineral-resources/assets_r24/images/_mr_project_01.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/mineral-resources/	
+NK-ddb06ea2	ローソン	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/smart-life-creation/assets_r24/images/_slc_project_01.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/smart-life-creation/	
+NK-ddb06ea2	サーモン養殖（セルマック）	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/food-industry/assets_r24/images/_fi_project_01.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/food-industry/	
+NK-ddb06ea2	電力（エネコ）	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/energy-power-solution/assets_r24/images/_eps_02_02.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/energy-power-solution/	
+NK-ddb06ea2	自動車の海外販売	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/mobility/assets_r24/images/_m_01_02.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/mobility/	
+NK-ddb06ea2	食品流通	三菱商事	https://www.mitsubishicorp.com/jp/ja/about/business-group/smart-life-creation/assets_r24/images/_slc_05_02.png	https://www.mitsubishicorp.com/jp/ja/about/business-group/smart-life-creation/	
+NK-c184f6ae	髙島屋（百貨店）	髙島屋	https://www.takashimaya.co.jp/base/corp/top/img/2024/store_img01.jpg	https://www.takashimaya.co.jp/	
+NK-c184f6ae	玉川髙島屋S・C	髙島屋	https://www.takashimaya.co.jp/tamagawa/sc/resources/images/ogp.jpg	https://www.takashimaya.co.jp/tamagawa/sc/	
+NK-c184f6ae	タカシマヤ タイムズスクエア	髙島屋	https://www.takashimaya.co.jp/base/corp/top/img/2024/store_img02.jpg	https://www.takashimaya.co.jp/	
+NK-c184f6ae	シンガポール髙島屋	髙島屋	https://www.takashimaya.co.jp/base/singapore/img/main_img.jpg	https://www.takashimaya.co.jp/singapore/	
+NK-c184f6ae	バラの包装紙	髙島屋	https://www.takashimaya.co.jp/image/26column_0528_%E7%94%BB%E5%83%8F5.jpg	https://www.takashimaya.co.jp/column/post/2753487/	
+NK-aee169cf	マルイ	丸井グループ	https://www.0101.co.jp/assets/img/common/ogp.png	https://www.0101.co.jp/	
+NK-aee169cf	エポスカード	丸井グループ	https://www.eposcard.co.jp/common-files/img/ogimg.jpg	https://www.eposcard.co.jp/	
+NK-aee169cf	tsumiki証券	丸井グループ	https://www.tsumiki-sec.com/img/ogp.png	https://www.tsumiki-sec.com/	
+NK-18c263d3	セゾンカード	クレディセゾン	https://images.saisoncard-assets.com/assets/462949b256274358947c3db996c948d4/c9aadfc16cc54456a31ffeb0a340fd31/og.png	https://www.saisoncard.co.jp/	
+NK-18c263d3	UCカード	クレディセゾン	https://www2.uccard.co.jp/ogp_img_top.png	https://www2.uccard.co.jp/	
+NK-18c263d3	セゾン・アメリカン・エキスプレス・カード	クレディセゾン	https://www.saisoncard.co.jp/amex/saisonamex_ogp_1200x630.png	https://www.saisoncard.co.jp/amex/	
+NK-18c263d3	永久不滅ポイント	クレディセゾン	https://images.saisoncard-assets.com/assets/462949b256274358947c3db996c948d4/2fce80571de84b8d805b16acb5b87eda/bnr_pointsim.jpg	https://www.saisoncard.co.jp/aqf-point/	
+NK-18c263d3	セゾンのふるさと納税	クレディセゾン	https://furusato.saisoncard.co.jp/user_data/s_assets/ogp/bnr_ogp.jpg	https://furusato.saisoncard.co.jp/	
+NK-18c263d3	フラット35	クレディセゾン	https://finance-flat35.creditsaison.jp/common/img/ogp.png	https://finance-flat35.creditsaison.jp/	
+NK-a10cb6ad	トップバリュ	イオン	https://www.topvalu.net/img/img_ogp_topvalu.jpg	https://www.topvalu.net/	
+NK-a10cb6ad	イオンシネマ	イオン	https://www.aeonentertainment.jp/assets/img/index/business_img01_pc.jpg	https://www.aeonentertainment.jp/	
+NK-e7bcaf7e	法人向け融資	あおぞら銀行			一般的な事業名
+NK-e7bcaf7e	不動産ファイナンス	あおぞら銀行			一般的な事業名
+NK-e7bcaf7e	事業再生・M&A金融	あおぞら銀行			一般的な事業名
+NK-e7bcaf7e	BANK（個人向けインターネット支店）	あおぞら銀行	https://www.aozorabank.co.jp/ogp.png	https://www.aozorabank.co.jp/	
+NK-81358b46	三菱UFJカード	三菱UFJフィナンシャル・グループ	https://www.cr.mufg.jp/cmn/img/webp_index_cardface_0002.png	https://www.cr.mufg.jp/	
+NK-81358b46	アコム	三菱UFJフィナンシャル・グループ	https://www.acom.co.jp/img/share/logo-acom.png?20240912	https://www.acom.co.jp/	
+NK-81358b46	エムット	三菱UFJフィナンシャル・グループ	https://www.bk.mufg.jp/kouza/lp/m_brand_2025/imgs/ogp_emtto.jpg	https://www.bk.mufg.jp/kouza/lp/m_brand_2025/	
+NK-81358b46	バンクイック	三菱UFJフィナンシャル・グループ	https://www.bk.mufg.jp/kariru/banquic/imgs/logo_banquic.png	https://www.bk.mufg.jp/kariru/banquic/index.html	
+NK-81358b46	DCカード	三菱UFJフィナンシャル・グループ			DCカードはMUFGカードへ統合済みで、公式サイトにはSVGのマークしかない
+NK-81358b46	三菱UFJダイレクト	三菱UFJフィナンシャル・グループ	https://direct.bk.mufg.jp/imgs/og_image.jpg	https://direct.bk.mufg.jp/index.html	
+NK-20aa5ce2	りそなグループアプリ	りそなホールディングス			公式サイト（りそな銀行・りそなHD・りそなカード）が自動アクセスを拒否（403）
+NK-20aa5ce2	りそなカード	りそなホールディングス			公式サイト（りそな銀行・りそなHD・りそなカード）が自動アクセスを拒否（403）
+NK-20aa5ce2	りそなデビットカード	りそなホールディングス			公式サイト（りそな銀行・りそなHD・りそなカード）が自動アクセスを拒否（403）
+NK-20aa5ce2	年金・信託業務	りそなホールディングス			公式サイト（りそな銀行・りそなHD・りそなカード）が自動アクセスを拒否（403）
+NK-20aa5ce2	中小企業・個人向け融資	りそなホールディングス			公式サイト（りそな銀行・りそなHD・りそなカード）が自動アクセスを拒否（403）
+NK-7546c1c2	三井住友信託銀行	三井住友トラストグループ	https://www.smtb.jp/-/media/tb/img/logo/ogp_smtb.png?rev=4e6b666562bb408e8ac51842f78b8b95&hash=8B37428B0CECDA466545A99081EF3F27	https://www.smtb.jp/	
+NK-7546c1c2	遺言信託	三井住友トラストグループ			一般的な事業名
+NK-7546c1c2	年金信託	三井住友トラストグループ			一般的な事業名
+NK-7546c1c2	不動産仲介	三井住友トラストグループ	https://smtrc.jp/src_pc/images/format/logo.jpg	https://smtrc.jp/	
+NK-7546c1c2	投資信託	三井住友トラストグループ			一般的な事業名
+NK-d0342002	三井住友カード	三井住友フィナンシャルグループ			公式サイト（smbc-card.com）が自動アクセスを拒否（403）。SMFGのグループ紹介のロゴは幅98pxで小さすぎる
+NK-d0342002	Olive	三井住友フィナンシャルグループ	https://www.smbc.co.jp/kojin/olive/imgs/ogp-smbc.png?version=20260901	https://www.smbc.co.jp/kojin/olive/	
+NK-d0342002	プロミス	三井住友フィナンシャルグループ			公式サイト（cyber.promise.co.jp）が自動アクセスを拒否（403）、www.promise.co.jp は応答なし
+NK-d0342002	SMBCモビット	三井住友フィナンシャルグループ	https://www.mobit.ne.jp/assets/images/common/ogp.jpg	https://www.mobit.ne.jp/	
+NK-d0342002	SMBC日興証券	三井住友フィナンシャルグループ	https://www.smbcnikko.co.jp/app-files/img/symbol/ogp.png	https://www.smbcnikko.co.jp/	
+NK-b1bf3da7	ちばぎんアプリ	千葉銀行	https://chiba-bank.imagewave.pictures/7v7x-fhj20OnBDQXVK2v4g/2628cb02-95ed-4b16-2275-29876a17ac00/public	https://www.chibabank.co.jp/kojin/services/account/app/chiba_app	
+NK-b1bf3da7	ちばぎん証券	千葉銀行	https://www.chibagin-sec.co.jp/assets/img/cmn/header_company_logo01.png	https://www.chibagin-sec.co.jp/	
+NK-b1bf3da7	ちばぎんスーパーカード	千葉銀行	https://chiba-bank-prd.imagewave.pictures/8E7EzEPgSGwB9sXJmrzNfB	https://www.chibabank.co.jp/kojin/services/card/credit/supercard	
+NK-b1bf3da7	TSUBASAアライアンス	千葉銀行			公式サイトにアライアンスを表す画像が見当たらない
+NK-07e22216	福岡銀行	ふくおかフィナンシャルグループ			公式サイト（各行・ふくおかFG）が自動アクセスを拒否（403）
+NK-07e22216	熊本銀行	ふくおかフィナンシャルグループ			公式サイト（各行・ふくおかFG）が自動アクセスを拒否（403）
+NK-07e22216	十八親和銀行	ふくおかフィナンシャルグループ			公式サイト（各行・ふくおかFG）が自動アクセスを拒否（403）
+NK-e9b11a75	みずほ銀行	みずほフィナンシャルグループ			公式サイト（みずほ各社・J-Coin Pay）が自動アクセスを拒否（403）
+NK-e9b11a75	みずほ信託銀行	みずほフィナンシャルグループ			公式サイト（みずほ各社・J-Coin Pay）が自動アクセスを拒否（403）
+NK-e9b11a75	みずほ証券	みずほフィナンシャルグループ			公式サイト（みずほ各社・J-Coin Pay）が自動アクセスを拒否（403）
+NK-e9b11a75	みずほダイレクト	みずほフィナンシャルグループ			公式サイト（みずほ各社・J-Coin Pay）が自動アクセスを拒否（403）
+NK-e9b11a75	J-Coin Pay	みずほフィナンシャルグループ			公式サイト（みずほ各社・J-Coin Pay）が自動アクセスを拒否（403）
+NK-d8ee3897	オリックス生命保険	オリックス	https://www.orixlife.co.jp/assets/img/common/meta/img_ogp.jpg	https://www.orixlife.co.jp/	
+NK-d8ee3897	リース	オリックス			一般的な事業名
+NK-d8ee3897	不動産	オリックス	https://www.orix.co.jp/grp/common/images/business/tile-menu-05.png	https://www.orix.co.jp/grp/business/	
+NK-d8ee3897	事業投資	オリックス			一般的な事業名
+NK-c35a9557	大和証券	大和証券グループ本社	https://www.daiwa.jp/content/dam/daiwasecurities/sp/resource/images/ogp.png	https://www.daiwa.jp/	
+NK-c35a9557	大和アセットマネジメント	大和証券グループ本社			公式サイトのロゴはSVGのみで、ラスター画像が見当たらない（一部ページは403）
+NK-c35a9557	大和総研	大和証券グループ本社	https://www.dir.co.jp/common2/img/logo-ogp-dir.png	https://www.dir.co.jp/	
+NK-c35a9557	大和ネクスト銀行	大和証券グループ本社	https://www.bank-daiwa.co.jp/assets_cm/img/ogp.png	https://www.bank-daiwa.co.jp/	
+NK-0ab2d936	野村證券	野村ホールディングス	https://www.nomura.co.jp/assets/wm/img/common/og_image.png	https://www.nomura.co.jp/	
+NK-0ab2d936	野村アセットマネジメント	野村ホールディングス	https://www.nomura-am.co.jp/images2026/og_nomura-am.jpg	https://www.nomura-am.co.jp/corporate/	
+NK-0ab2d936	野村信託銀行	野村ホールディングス	https://www.nomura-trust.co.jp/common/img/ogp.jpg	https://www.nomura-trust.co.jp/	
+NK-0ab2d936	NEXT FUNDS	野村ホールディングス	https://nextfunds.jp/assets_c/2023/11/topbanner-about-thumb-autox187-4610.jpg	https://nextfunds.jp/	
+NK-7f98dbee	損害保険ジャパン	SOMPOホールディングス	https://www.sompo-japan.co.jp/-/media/SJNK/images/top/new_top/ogp_logo_new.png?la=ja-JP&hash=E5CA30E054722B4704488AC5C4AD9906	https://www.sompo-japan.co.jp/	
+NK-7f98dbee	SOMPOひまわり生命保険	SOMPOホールディングス	https://www.himawari-life.co.jp/-/media/himawari/images/common/companyLogo_basic_posi.jpg?la=ja-JP	https://www.himawari-life.co.jp/	
+NK-7f98dbee	SOMPOケア	SOMPOホールディングス	https://www.sompocare.com/common/img/ogimage.png	https://www.sompocare.com/	
+NK-7f98dbee	SOMPOダイレクト損害保険	SOMPOホールディングス	https://d18f657670wm8u.cloudfront.net/ogp.jpg?20241001	https://www.sompo-direct.co.jp/	
+NK-7750f39a	東京証券取引所	日本取引所グループ	https://www.jpx.co.jp/corporate/learning/tour/arrows/tvdivq000001h9o7-img/building-1-2.jpg	https://www.jpx.co.jp/corporate/learning/tour/arrows/02.html	
+NK-7750f39a	東京商品取引所	日本取引所グループ			旧サイト tocom.or.jp は応答なし。JPXの東京商品取引所の会社概要ページに画像がない
+NK-7750f39a	TOPIX	日本取引所グループ	https://www.jpx.co.jp/markets/indices/topix/tvdivq00000030ne-img/TOPIX_ogp.png	https://www.jpx.co.jp/markets/indices/topix/	
+NK-5f6b53dd	三井住友海上火災保険	MS&ADインシュアランスグループ、ホールディングス	https://www.ms-ins.com/shared/img/logo/msins-01.png	https://www.ms-ins.com/	
+NK-5f6b53dd	あいおいニッセイ同和損害保険	MS&ADインシュアランスグループ、ホールディングス			公式サイトのロゴはSVGのみで、og:imageもなく、ブランドを表すラスター画像が見当たらない
+NK-5f6b53dd	三井ダイレクト損害保険	MS&ADインシュアランスグループ、ホールディングス	https://www.mitsui-direct.co.jp/common/md_common/assets/v4/img/img/ogp.jpg	https://www.mitsui-direct.co.jp/	
+NK-5f6b53dd	三井住友海上あいおい生命保険	MS&ADインシュアランスグループ、ホールディングス	https://www.msa-life.co.jp/app-files/img/symbol/ogp.webp	https://www.msa-life.co.jp/	
+NK-5f6b53dd	三井住友海上プライマリー生命保険	MS&ADインシュアランスグループ、ホールディングス	https://www.ms-primary.com/app-files/img/symbol/ogp.png	https://www.ms-primary.com/	
+NK-089a7701	第一生命保険	第一ライフグループ	https://www.dai-ichi-life.co.jp/app-files/img/symbol/ogp.webp	https://www.dai-ichi-life.co.jp/	
+NK-089a7701	第一フロンティア生命保険	第一ライフグループ			ロゴはSVGのみ。トップの写真は社名の入らない汎用のイメージ
+NK-089a7701	ネオファースト生命保険	第一ライフグループ	https://neofirst.co.jp/app-files/img/symbol/ogp.png	https://neofirst.co.jp/	
+NK-089a7701	ベネフィット・ワン	第一ライフグループ	https://corp.benefit-one.co.jp/ogp.png	https://corp.benefit-one.co.jp/	
+NK-089a7701	アイペット損害保険	第一ライフグループ	https://www.ipet-ins.com/wp-content/uploads/2019/05/sns_1200x600.jpg	https://www.ipet-ins.com/	
+NK-99603131	東京海上日動火災保険	東京海上ホールディングス	https://www.tokiomarine-nichido.co.jp/img/top/151211top_ogp.png	https://www.tokiomarine-nichido.co.jp/	
+NK-99603131	東京海上日動あんしん生命保険	東京海上ホールディングス			ロゴはSVGのみで、og:imageもない。トップの画像は個別商品のバナーだけ
+NK-99603131	日新火災海上保険	東京海上ホールディングス	https://www.nisshinfire.co.jp/_assets/img/common/header_logo.png	https://www.nisshinfire.co.jp/	
+NK-99603131	イーデザイン損害保険	東京海上ホールディングス	https://www.e-design.net/assets/img/ogimage.png	https://www.e-design.net/	現在の社名は東京海上ダイレクト（旧イーデザイン損保）
+NK-0344eae4	太陽生命保険	T&Dホールディングス	https://www.taiyo-seimei.co.jp/shared/images/header/img_logo.gif	https://www.taiyo-seimei.co.jp/	
+NK-0344eae4	大同生命保険	T&Dホールディングス	https://www.daido-life.co.jp/common/img/og_image.png	https://www.daido-life.co.jp/	
+NK-0344eae4	T&Dフィナンシャル生命保険	T&Dホールディングス	https://www.tdf-life.co.jp/common/images/logo/logo_01.png	https://www.tdf-life.co.jp/	
+NK-0344eae4	ペット&ファミリー損害保険	T&Dホールディングス	https://www.petfamilyins.co.jp/pf/wp-content/uploads/2020/09/ogp.png	https://www.petfamilyins.co.jp/	
+NK-751558e8	ららぽーと	三井不動産	https://mitsui-shopping-park.com/lalaport/common/image/common/og-lalaport.jpg	https://mitsui-shopping-park.com/lalaport/	
+NK-751558e8	三井のリハウス	三井不動産	https://www.rehouse.co.jp/images/bg_ci.jpg	https://www.rehouse.co.jp/	
+NK-751558e8	コレド室町	三井不動産	https://mitsui-shopping-park.com/urban/muromachi/topics/3638403/image1.jpg	https://mitsui-shopping-park.com/urban/muromachi/	
+NK-751558e8	三井ガーデンホテル	三井不動産	https://www.gardenhotels.co.jp/assets/images/chain/ogp.jpg	https://www.gardenhotels.co.jp/	
+NK-658ccd96	プレミアム・アウトレット	三菱地所	https://www.premiumoutlets.co.jp/_assets/images/common/ogp/po.png	https://www.premiumoutlets.co.jp/	
+NK-658ccd96	ザ・パークハウス	三菱地所	https://www.mecsumai.com/mecsumai/image/tph-monnaka3.webp	https://www.mecsumai.com/	
+NK-13dbbf03	中野セントラルパーク	東京建物	https://www.nakano-centralpark.jp/wp-content/themes/company/images/slideimage01.jpg	https://www.nakano-centralpark.jp/	
+NK-e4b208fb	シティタワー	住友不動産	https://www.sumitomo-rd-mansion.jp/shuto/skyscraper_condo/images/toranomon.webp	https://www.sumitomo-rd-mansion.jp/shuto/skyscraper_condo/	シティタワー虎ノ門の写真
+NK-e4b208fb	ステップ（不動産仲介）	住友不動産	https://www.stepon.co.jp/common2021/img/top/50th_top-banner_pc.webp	https://www.stepon.co.jp/	50周年バナー
+NK-e4b208fb	ベルサール	住友不動産	https://www.bellesalle.co.jp/wp-content/themes/bellesalle-wp/assets/img/ogp/ogp.jpg	https://www.bellesalle.co.jp/	
+NK-611ed094	スペーシア	東武鉄道	https://www.tobu.co.jp/spaciax/assets/img/index/og.png	https://www.tobu.co.jp/spaciax/	スペーシア X 特設サイト
+NK-c1ece85f	東急ホテルズ	東急	https://www.tokyuhotels.co.jp/common-ths/chain/all/img/img-content/icon/ogp_img.gif	https://www.tokyuhotels.co.jp/	
+NK-35c528e6	江ノ島電鉄	小田急電鉄	https://www.enoden.co.jp/wp/wp-content/uploads/2024/04/ogp.png	https://www.enoden.co.jp/	
+NK-35c528e6	Odakyu OX	小田急電鉄	https://www.odakyu-ox.net/common/img/header/logo_header.png	https://www.odakyu-ox.net/	
+NK-35c528e6	新宿ミロード	小田急電鉄			閉館済みで公式サイトはポータルへ転送され、該当ページなし
+NK-7b5827e4	京王バス	京王電鉄	https://www.keio-bus.com/common/img/ogp.jpg	https://www.keio-bus.com/	
+NK-3afb24a4	ビューカード	東日本旅客鉄道			公式サイト(viewsnet.jp)が自動アクセスを拒否(403)
+NK-9c432fbd	新快速	西日本旅客鉄道	https://www.westjr.co.jp/fan/paper/assets/img/local/pict_225_free.jpg	https://www.westjr.co.jp/fan/paper/local/	新快速用225系のペーパークラフト画像（実車写真は見当たらず）
+NK-9c432fbd	ジェイアール京都伊勢丹	西日本旅客鉄道	https://www.isetan.mistore.jp/content/dam/isetan_mitsukoshi/site/wjri/top/ogp/kyoto_ogp.jpg.transform/thumbnail/img.jpg	https://www.mistore.jp/store/kyoto.html	
+NK-c692f9f6	宅急便	ヤマトホールディングス	https://www.kuronekoyamato.co.jp/ytc/customer/send/services/takkyubin/img/index_logo01.png	https://www.kuronekoyamato.co.jp/ytc/customer/send/services/takkyubin/	ロゴ
+NK-c692f9f6	クール宅急便	ヤマトホールディングス	https://www.kuronekoyamato.co.jp/ytc/customer/send/services/cool/img/index_logo01.png	https://www.kuronekoyamato.co.jp/ytc/customer/send/services/cool/	ロゴ
+NK-c692f9f6	クロネコヤマト	ヤマトホールディングス	https://www.kuronekoyamato.co.jp/app-files/img/symbol/ogp.png	https://www.kuronekoyamato.co.jp/	
+NK-c692f9f6	宅急便コンパクト	ヤマトホールディングス	https://www.kuronekoyamato.co.jp/ytc/customer/send/services/compact/img/index_logo01.png	https://www.kuronekoyamato.co.jp/ytc/customer/send/services/compact/	ロゴ
+NK-c692f9f6	クロネコメンバーズ	ヤマトホールディングス	https://www.kuronekoyamato.co.jp/ytc/customer/members/img/index_h1_tx01.png	https://www.kuronekoyamato.co.jp/ytc/customer/members/	ページ見出し画像
+NK-c692f9f6	クロネコゆうパケット	ヤマトホールディングス	https://business.kuronekoyamato.co.jp/assets/corp_service/kuroneko_yu_packet.jpg	https://business.kuronekoyamato.co.jp/service/lineup/kuroneko_yu_packet/index.html	
+NK-cffe632d	コンテナ船	日本郵船	https://www.nyk.com/profile/service/liner/img/index_im02.webp	https://www.nyk.com/profile/service/liner/	ONE大型コンテナ船
+NK-cffe632d	自動車専用船	日本郵船	https://www.nyk.com/profile/service/car/img/index_im01.webp	https://www.nyk.com/profile/service/car/	
+NK-cffe632d	ドライバルク船	日本郵船	https://www.nyk.com/profile/service/dry/img/index_im01.webp	https://www.nyk.com/profile/service/dry/	
+NK-cffe632d	LNG船	日本郵船	https://www.nyk.com/profile/service/energy/img/index_im02.webp	https://www.nyk.com/profile/service/energy/	
+NK-cffe632d	郵船ロジスティクス	日本郵船	https://www.nyk.com/profile/service/logi/img/index_im01.webp	https://www.nyk.com/profile/service/logi/	
+NK-9d6f4f01	ドライバルク船	商船三井	https://www.mol.co.jp/services/bulkshipping/img/ph-capesizevalqua.jpg	https://www.mol.co.jp/services/bulkshipping/	
+NK-9d6f4f01	LNG船	商船三井	https://www.mol.co.jp/services/lngcarrier/img/img-lng.jpg	https://www.mol.co.jp/services/lngcarrier/	
+NK-9d6f4f01	自動車船	商船三井	https://www.mol.co.jp/services/carcarrier/img/ph-cerulean-ace.jpg	https://www.mol.co.jp/services/carcarrier/	
+NK-39807184	自動車船	川崎汽船	https://www.kline.co.jp/ja/service/car/main/0/teaserItems1/0/binaryNodeName/car_mv.jpg	https://www.kline.co.jp/ja/service/car.html	
+NK-39807184	ドライバルク船	川崎汽船	https://www.kline.co.jp/ja/service/drybulk/main/0/teaserItems1/0/binaryNodeName/drybulk_mv.jpg	https://www.kline.co.jp/ja/service/drybulk.html	
+NK-39807184	LNG船	川崎汽船	https://www.kline.co.jp/ja/service/lng/main/0/teaserItems1/0/binaryNodeName/lng_mv.jpg	https://www.kline.co.jp/ja/service/lng.html	
+NK-39807184	コンテナ船	川崎汽船	https://www.kline.co.jp/ja/service/container/main/0/teaserItems1/0/binaryNodeName/container_mv.jpg	https://www.kline.co.jp/ja/service/container.html	
+NK-39807184	"K" LINE	川崎汽船	https://www.kline.co.jp/resources/apple-touch-icon.png	https://www.kline.co.jp/ja/	サイトのアイコン（Kマーク、128px）
+NK-b2f7cdea	日本通運	NIPPON EXPRESSホールディングス	https://www.nipponexpress.com/jp/ja/themes/custom/nx_olivero/assets/img/ogp.png	https://www.nipponexpress.com/jp/ja/	
+NK-b2f7cdea	国際物流（航空・海運フォワーディング）	NIPPON EXPRESSホールディングス	https://www.nipponexpress.com/jp/ja/sites/country/jp/files/2026-07/img_visual.webp	https://www.nipponexpress.com/jp/ja/service/international/	国際輸送ページの主画像
+NK-b2f7cdea	引越し	NIPPON EXPRESSホールディングス	https://www.nipponexpress.com/jp/ja/sites/country/jp/files/2026-07/img_special_01.webp	https://www.nipponexpress.com/jp/ja/service/special/	
+NK-b2f7cdea	重量品輸送	NIPPON EXPRESSホールディングス			一般的な事業名
+NK-b2f7cdea	ペリカン便（かつての宅配便）	NIPPON EXPRESSホールディングス			サービス終了済みで公式サイトに該当画像なし
+NK-87621654	JALカード	日本航空			公式サイト(jal.co.jp)が自動アクセスを拒否(403)
+NK-87621654	JALパック	日本航空	https://jalpak.jp/assets/top/img/JALPAK60th%20Logo_02.jpg	https://jalpak.jp/	60周年ロゴ（ジャルパック会社サイト）
+NK-87621654	日本トランスオーシャン航空	日本航空	https://jta-okinawa.com/cms/wp-content/uploads/2022/10/official.jpg	https://jta-okinawa.com/	
+NK-87621654	スプリング・ジャパン	日本航空	https://ajax.springairlines.com/cache/style/site/img/home/slide_jp_ij_1200_springjapan_brandrenewal_261026.jpg	https://jp.ch.com/	ブランドリニューアルのスライド画像
+NK-e78704d4	Peach	ANAホールディングス			公式サイト(flypeach.com)が自動アクセスに応答しない（接続拒否・タイムアウト）
+NK-e78704d4	ANAトラベラーズ	ANAホールディングス	https://www.ana.co.jp/brand/travel/assets/images/slide01.jpg	https://www.ana.co.jp/ja/jp/brand/travel/	ANAの旅のブランドページの写真（ロゴはSVGのみ）
+NK-e78704d4	ANA Pay	ANAホールディングス	https://www.ana.co.jp/amc/ana-pay/img/image_tag-search/link_tmb_top_231107.jpg	https://www.ana.co.jp/ja/jp/amc/ana-pay/	
+NK-18dc173d	NTTドコモ	NTT	https://www.docomo.ne.jp/corporate/images/common/img_corporate_ogp.png?ver=1751324416	https://www.docomo.ne.jp/corporate/	
+NK-18dc173d	フレッツ光	NTT	https://flets.com/flets-hikari/priceplan/images/logo_next.png	https://flets.com/flets-hikari/next/	「フレッツ 光ネクスト」のロゴ（130px）
+NK-18dc173d	ドコモ光	NTT	https://www.docomo.ne.jp/flcache_data/internet/hikari/mv.png?ver=1796086886	https://www.docomo.ne.jp/internet/hikari/	キャンペーンのメイン画像
+NK-18dc173d	dポイント	NTT	https://www.docomo.ne.jp/assets/content/dam/corp/jp/ja/home/images/bnr/service/bnr_finance.webp?ver=1788483621	https://www.docomo.ne.jp/	dポイント・d払いなど4つのロゴを並べたバナー（dポイントの専用サイトは応答なし）
+NK-18dc173d	d払い	NTT	https://www.docomo.ne.jp/assets/content/dam/corp/jp/ja/home/images/bnr/service/bnr_finance.webp?ver=1788483621	https://www.docomo.ne.jp/	dポイント・d払いなど4つのロゴを並べたバナー（d払いの専用サイトは応答なし）
+NK-18dc173d	NTTデータ	NTT	https://www.nttdata.com/jp/ja/-/media/assets/images/sns_share.png?rev=583d5951ace649c08be7a88679328a3b	https://www.nttdata.com/jp/ja/	
+NK-18dc173d	IOWN	NTT	https://group.ntt/jp/group/iown/assets/img/kv_index_pc.png	https://group.ntt/jp/group/iown/	
+NK-2ab1de50	au	KDDI	https://www.au.com/adobe/dynamicmedia/deliver/dm-aid--4cdb48de-4176-4301-bc9f-e57af18db5d4/au_logo_400x400.gif?quality=90&preferwebp=false	https://www.au.com/	
+NK-2ab1de50	auひかり	KDDI	https://www.au.com/adobe/dynamicmedia/deliver/dm-aid--4bd22032-f337-4a35-969d-e554ef8e47b9/in_auhikari_1g_bnr_hikari01.jpg?quality=90&preferwebp=true	https://www.au.com/internet/auhikari_1g/	「auひかり ホーム1ギガ」のロゴ画像
+NK-2ab1de50	au PAY	KDDI	https://aupay.auone.jp/aupayweb/pc_webcontent/img/top/aupay_top.png	https://aupay.auone.jp/	
+NK-2ab1de50	auじぶん銀行	KDDI	https://www.jibunbank.co.jp/assets/img/og_01.png	https://www.jibunbank.co.jp/	
+NK-2ab1de50	J:COM	KDDI	https://www.jcom.co.jp/resources/images/ogp.png	https://www.jcom.co.jp/	
+NK-507a1665	PayPay	（2代目）ソフトバンク	https://paypay.ne.jp/uploads/top/bnr_ogp_17.png	https://paypay.ne.jp/	
+NK-507a1665	ZOZOTOWN	（2代目）ソフトバンク	https://corp.zozo.com/service/files/images/logo_zozotown.gif	https://corp.zozo.com/service/	ロゴ（zozo.jp は403のため運営会社サイトから）
+NK-507a1665	SoftBank 光	（2代目）ソフトバンク	https://www.softbank.jp/internet/set/data/sbhikari/img/p/fy22/img-main.jpg?20241003	https://www.softbank.jp/internet/sbhikari/	
+NK-58d93cfb	TEPCO	東京電力ホールディングス	https://www.tepco.co.jp/hd/shared_files/images/logo_header_group_hd.png	https://www.tepco.co.jp/index-j.html	東京電力ホールディングスのロゴ（159px）
+NK-5ad20ec2	中部電力パワーグリッド	中部電力	https://powergrid.chuden.co.jp/common/img/ogp.png	https://powergrid.chuden.co.jp/	
+NK-5ad20ec2	カテエネ	中部電力	https://www.chuden.co.jp/img/banner_img_05.png	https://www.chuden.co.jp/	中部電力サイトのカテエネのバナー（カテエネのサイトは403）
+NK-bf1643cb	はぴeみる電	関西電力			公式サイト(kepco.co.jp)が自動アクセスを拒否(403)
+NK-bf1643cb	関電ガス	関西電力			公式サイト(kepco.co.jp)が403、kanden-gas.jp は応答なし
+NK-bf1643cb	eo光	関西電力	https://eonet.jp/share/img/eo-og-image-2601.jpg	https://eonet.jp/	
+NK-bf1643cb	mineo	関西電力	https://mineo.jp/asset/img/mineo_ogp_v2.png	https://mineo.jp/	
+NK-48ee3f92	都市ガス	東京瓦斯	https://www.tokyo-gas.co.jp/about/business/et9lfj0000000jb3-img/business06.png	https://www.tokyo-gas.co.jp/about/business/index.html	事業紹介の東京ガスネットワーク（ガス導管）の写真
+NK-48ee3f92	東京ガスの電気	東京瓦斯			専用の画像が見当たらない（料金説明の図と素材写真のみ）
+NK-48ee3f92	エネファーム	東京瓦斯	https://home.tokyo-gas.co.jp/housing/eco_equipment/enefarm/d1c6tj00000038dj-img/index_img_main.jpg	https://home.tokyo-gas.co.jp/housing/eco_equipment/enefarm/index.html	
+NK-48ee3f92	LNG	東京瓦斯	https://www.tokyo-gas.co.jp/about/business/p31hg900000039mn-img/business01.png	https://www.tokyo-gas.co.jp/about/business/index.html	事業紹介のLNG船の写真
+NK-48ee3f92	パッチョ	東京瓦斯	https://www.tokyo-gas.co.jp/letter/2019/10/vcrhf80000001lmm-img/maxresdefault.jpg	https://www.tokyo-gas.co.jp/letter/2019/10/20191018.html	CMの画像
+NK-1042d114	都市ガス	大阪瓦斯	https://www.daigasgroup.com/files/img/about/businesses/index/domestic_img01.webp	https://www.daigasgroup.com/about/businesses/	事業紹介の「ガス製造」の写真
+NK-1042d114	大阪ガスの電気	大阪瓦斯	https://home.osakagas.co.jp/energy/electricity/assets/img/photo_h1_ele_talent.webp	https://home.osakagas.co.jp/energy/electricity/	ページ見出しの画像
+NK-1042d114	エネファーム	大阪瓦斯	https://home.osakagas.co.jp/housing/enefarm/assets/img/pa/photo_enefarm_07.png	https://home.osakagas.co.jp/housing/enefarm/	エネファーム type S の製品写真
+NK-1042d114	Daigasグループ	大阪瓦斯	https://www.daigasgroup.com/files/img/ogp.jpg	https://www.daigasgroup.com/	
+NK-1042d114	オージス総研	大阪瓦斯	https://www.ogis-ri.co.jp/_asset/_common/img/logo-ogis.png	https://www.ogis-ri.co.jp/	
+NK-7baa2d27	TOHOシネマズ	東宝	https://www.tohotheater.jp/responsive/images/icon/TClogo_main.png	https://www.tohotheater.jp/	ロゴ（152px）
+NK-7baa2d27	日比谷シャンテ	東宝	https://www.hibiya-chanter.com/touchicon.png	https://www.hibiya-chanter.com/	サイトのアイコン（ロゴ、180px）
+NK-d791d06a	ストリートファイター	カプコン			公式サイト(capcom.co.jp・streetfighter.com)が自動アクセスを拒否(403/202)
+NK-d791d06a	デビル メイ クライ	カプコン			公式サイト(capcom.co.jp・devilmaycry.com)が自動アクセスを拒否(403/202)
+NK-323217be	セコム・ホームセキュリティ	セコム	https://www.secom.co.jp/homesecurity/img_v5/img_2506_kv_lg_01.webp	https://www.secom.co.jp/homesecurity/	メインビジュアルのロゴ文字画像
+NK-323217be	ココセコム	セコム	https://www.855756.com/common_v5/img/og-image.png	https://www.855756.com/	
+NK-323217be	オンライン・セキュリティシステム	セコム	https://www.secom.co.jp/business/security/online/img_v4/img_kv_01.webp	https://www.secom.co.jp/business/security/online/	システムセキュリティAZの画像
+NK-323217be	セコム損害保険	セコム	https://www.secom-sonpo.co.jp/ogp.png	https://www.secom-sonpo.co.jp/	
+NK-323217be	AED	セコム	https://www.secom.co.jp/business/medical/aed/img_v4/img_kv-pc.webp	https://www.secom.co.jp/business/medical/aed/	
+NK-f7090f31	実況パワフルプロ野球	コナミグループ	https://www.konami.com/pawa/app/facebookimage.jpg	https://www.konami.com/pawa/app/	パワプロアプリ
+NK-f7090f31	桃太郎電鉄	コナミグループ	https://www.konami.com/games/momotetsu/teiban/img/share_img.jpg	https://www.konami.com/games/momotetsu/teiban/	
+NK-f7090f31	プロ野球スピリッツ	コナミグループ	https://www.konami.com/games/prospi/2024-2025/s/images/og_img.png?v=136	https://www.konami.com/games/prospi/2024-2025/	
+NK-df0bc57f	ニトリ	ニトリホールディングス	https://www.nitori-net.jp/ecstatic/nitori/common/icon/logo/ogimage-1200x630.png	https://www.nitori-net.jp/ec/	
+NK-df0bc57f	Nクール	ニトリホールディングス	https://www.nitori-net.jp/ecstatic/include/feature/img26/ncool/kanban_14w.jpg	https://www.nitori-net.jp/ec/feature/ncool/	特集ページの看板画像
+NK-df0bc57f	Nウォーム	ニトリホールディングス	https://www.nitori-net.jp/ecstatic/include/feature/img26/nwarmbedding/blk_nw01.jpg	https://www.nitori-net.jp/ec/feature/nwarmbedding/	
+NK-df0bc57f	N+	ニトリホールディングス	https://www.nitori-net.jp/ec/assets/images/nplus_round_logo.png	https://www.nitori-net.jp/ec/brands/nplus/	ロゴ
+NK-df0bc57f	ニトリモール	ニトリホールディングス	https://www.nitori.co.jp/division/nitorimall/img/nitorimall_p01.jpg	https://www.nitori.co.jp/division/nitorimall/	ショッピングモール事業ページの写真
+NK-6133883c	ヒートテック	ファーストリテイリング	https://www.uniqlo.com/lab/heattech/jp/images/logo.jpg	https://www.uniqlo.com/lab/heattech/jp/	UNIQLO LAB HEATTECH の題字画像（ユニクロ本サイトは403）
+NK-6133883c	エアリズム	ファーストリテイリング			公式サイト(uniqlo.com)が自動アクセスを拒否(403)
+NK-6133883c	ウルトラライトダウン	ファーストリテイリング			公式サイト(uniqlo.com)が自動アクセスを拒否(403)
+NK-6133883c	セオリー	ファーストリテイリング	https://www.fastretailing.com/jp/group/theory/images/intro_theory.jpg	https://www.fastretailing.com/jp/group/theory/	ファーストリテイリングのブランド紹介ページ
+NK-6133883c	PLST	ファーストリテイリング	https://www.fastretailing.com/jp/group/plst/images/intro_plst.jpg	https://www.fastretailing.com/jp/group/plst/	ファーストリテイリングのブランド紹介ページ（plst.com は403）
+NK-6133883c	コントワー・デ・コトニエ	ファーストリテイリング	https://www.fastretailing.com/jp/group/comptoir/images/intro_cdc.jpg	https://www.fastretailing.com/jp/group/comptoir/	ファーストリテイリングのブランド紹介ページ
+NK-21efd315	ソフトバンク・ビジョン・ファンド	ソフトバンクグループ	https://visionfund.com/assets/share-image-visionfund-(2).png	https://visionfund.com/	
+NK-21efd315	アーム	ソフトバンクグループ	https://www.arm.com/-/media/global/homepage/heroes/arm.com-agentic-cpu-social.png?rev=f14cb3cc86cb40359fb87efc7591f134&revision=f14cb3cc-86cb-4035-9fb8-7efc7591f134	https://www.arm.com/	トップページのog:image（キャンペーン画像）
+NK-21efd315	ソフトバンク	ソフトバンクグループ	https://www.softbank.jp/site/set/common/shared/img/icon_softbank.gif	https://www.softbank.jp/	ロゴ（200px）
+NK-21efd315	PayPay	ソフトバンクグループ	https://paypay.ne.jp/uploads/top/bnr_ogp_17.png	https://paypay.ne.jp/	
+NK-21efd315	LINEヤフー	ソフトバンクグループ	https://www.lycorp.co.jp/assets/images/ogp_ly_jp_bk_1200_628.png	https://www.lycorp.co.jp/ja/	
+NK-21efd315	スターゲート計画	ソフトバンクグループ			公式の発表ページに固有の画像なし（グループのロゴのみ）
