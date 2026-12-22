@@ -1,4 +1,5 @@
-"""市町村の一覧（municipalities.tsv）を、公的な表から作る・埋める。
+"""市区町村の一覧（municipalities.tsv）を、公的な表から作る・埋める。
+東京23区のほか、政令指定都市の区（行政区。名前は「札幌市中央区」）も入れる（2026-12-22 から）。
 
     .venv/bin/python decks/municipalities/sync.py
 
@@ -90,10 +91,16 @@ def sheets(path):
 
 
 def load_codes():
-    """{団体コード: 行}。都道府県の行と、政令指定都市の区は入れない。"""
+    """{団体コード: 行}。都道府県の行は入れない。政令指定都市の区は2枚目の表から（種別は「行政区」）。"""
     main, designated = sheets(fetch(CODES_URL, "codes.xlsx"))[:2]
     cities = {str(r[0]) for r in designated[1:] if r[0] and r[2] and not str(r[2]).endswith("区")}
     out = {}
+    for code, pref, name, _, kana, *_ in designated[1:]:
+        if not code or not name or not str(name).endswith("区"):
+            continue
+        code = str(code).zfill(6)
+        out[code] = {"code": code, "skip": "", "pref": pref, "name": str(name).strip(),
+                     "kana": KANA_FIX.get(code) or hiragana(kana), "kind": "行政区", "designated": "", "capital": ""}
     for code, pref, name, _, kana, *_ in main[1:]:
         if not code or not name:
             continue
@@ -209,7 +216,9 @@ def main():
     rows = {r["code"]: r for r in data.read_tsv(path)}
     codes, population, area = load_codes(), load_population(), load_area()
     subprefs = jpmaps.subprefectures()
-    emblems = load_emblems([c for c in codes if c not in NORTHERN])
+    ward_city = jpmaps.wards().city.to_dict()   # 区のコード5桁 → 市のコード5桁（北海道の区の振興局は市のもの）
+    # 政令指定都市の区は区章の無いものが多く、記事の表に市の章が入っていることもあるので、章を取らない
+    emblems = load_emblems([c for c in codes if c not in NORTHERN and codes[c]["kind"] != "行政区"])
     added = filled = 0
     for code, official in codes.items():
         if code not in rows:
@@ -222,7 +231,8 @@ def main():
         people, long_name = population.get(code, ("", ""))
         if long_name.endswith(official["name"]) and long_name[:-len(official["name"])].endswith("郡"):
             values["county"] = long_name[:-len(official["name"])]
-        values["subpref"] = subprefs.get(code[:5], "") or (district if district.endswith("支庁") else "")
+        values["subpref"] = (subprefs.get(ward_city.get(code[:5], code[:5]), "")
+                             or (district if district.endswith("支庁") else ""))
         if people:
             values.update(population=people, population_date=POP_DATE)
         if km2:
@@ -236,11 +246,11 @@ def main():
             elif k in ("pref", "name", "kana") and r[k] != v:
                 print(f"[違い] {code}: {k} が {r[k]}（表は {v}）")
         for k in ("population", "area", "emblem"):
-            if not r.get(k) and r.get("skip") != "1":
+            if not r.get(k) and r.get("skip") != "1" and not (k == "emblem" and r["kind"] == "行政区"):
                 print(f"[warn] {code} {r['pref']}{r['name']}: {k} が取れない")
     for code in sorted(set(rows) - set(codes)):
         print(f"[warn] {code} {rows[code]['name']}: 総務省の表に無い（合併や改称があれば直す）")
-    missing = [c for c in rows if c[:5] not in jpmaps.shapes().index]
+    missing = [c for c in rows if c[:5] not in jpmaps.mixed().index and c[:5] not in jpmaps.shapes().index]
     if missing:
         print(f"[warn] 境界データに無い市町村: {missing}")
     ordered = [rows[c] for c in sorted(rows)]

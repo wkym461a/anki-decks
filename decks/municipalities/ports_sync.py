@@ -1,4 +1,4 @@
-"""日本の港湾の一覧（ports.tsv）を作る。人文地理の地形の地図に、港の錨の印と名前を描くのに使う。
+"""日本の港湾の一覧（ports.tsv）を作る。市区町村デッキの地形の地図に、港の錨の印を描くのに使う（名前は出さない）。
 
     .venv/bin/python decks/municipalities/ports_sync.py
 

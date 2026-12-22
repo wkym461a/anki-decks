@@ -1,15 +1,16 @@
-"""日本の地形の地図を描く（人文地理デッキの市町村の地図）。
+"""日本の地形の地図を描く（市区町村デッキの地図）。
 
 都道府県の図に、標高の色と陰影、川と湖、市町村の境、鉄道と主な駅、港、空港を描き、
-問いの市町村を黄色く塗る。下地（問いの市町村より下のもの）と文字は視野ごとに1回だけ描き、
+問いの市町村（政令指定都市の区でもよい）を黄色く塗る。下地（問いの市町村より下のもの）と文字は視野ごとに1回だけ描き、
 市町村ごとには黄色の塗りだけを替えて保存する。問いの市町村の中にある駅・港・空港・路線の名前は出さない（答えの手がかりになるため）。
 
 描き方（2026-12-22 に利用者と決めた）:
 - 市町村の境は黒に寄せた線に白い縁取り。県の外は白っぽく覆う。
 - 鉄道は主役ではないので、会社の色を白と灰色に寄せた落ち着いた色にし、破線・点線は使わない
   （JR と新幹線は縁取りつきの線に白い縞、私鉄は枕木のような短い横線、地下鉄は細い線）。
-- 港は錨の印（日本の港湾一覧の港と、航路の端にある乗り場。航路の線そのものは描かない）。重要港湾以上は必ず名前を出す。
+- 港は錨の印だけで、名前は出さない（日本の港湾一覧の港と、航路の端にある乗り場。航路の線そのものは描かない）。
   空港は灰色の敷地に飛行機の印。
+- 政令指定都市の区の境は、市町村の境より細く薄く（縁取りなし）。区の問いの図は、その市を映した図にする。
 
 データ:
 - 標高: Mapzen Terrain Tiles（AWS のオープンデータ）。cache/geography_dem/ に取り置く。
@@ -55,9 +56,11 @@ FERRY, PORT = "#2f5f8a", "#1f4a70"
 OUTLIER_DEG = jpmaps.OUTLIER_DEG
 SMALL_RATIO = 0.03                  # 塗りが視野のこの割合より小さければ、輪で囲む
 WARD_PREFIX = "131"                 # 東京23区。都の図では小さすぎるので、23区を映した図に描く
+WARD_PAD = 0.15                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
+WARD_LINE = "#6f6c66"               # 政令指定都市の区の境（白の縁取りなし。市町村の境は黒に白の縁取り）
 RIVERS_MAX = 14                     # 1枚に描く川の数（長い順）
 STATIONS_MAX = 25                   # 名前を出す駅の数
-FERRY_MIN_KM, PORT_LABEL_KM = 1.5, 10.0
+FERRY_MIN_KM = 1.5
 
 # ---- 標高 ----
 
@@ -248,7 +251,6 @@ def _osm(name):
 # ---- 港の一覧 ----
 
 PORTS_TSV = ROOT / "decks" / "municipalities" / "ports.tsv"
-MAJOR_PORTS = ("国際戦略港湾", "国際拠点港湾", "重要港湾")   # 名前を必ず出す港
 
 
 def ports():
@@ -440,6 +442,9 @@ class Prefecture:
         self.core_bounds = tuple(core.total_bounds)
         wards = self.own[self.own.index.str.startswith(WARD_PREFIX)] if pref == "東京都" else self.own.iloc[:0]
         self.ward_bounds = tuple(wards.total_bounds) if len(wards) else None
+        ws = jpmaps.wards()
+        self.wards = ws[ws.pref == pref]          # 政令指定都市の区
+        self.mixed = jpmaps.mixed()
         self.figs = {}
 
     def close(self):
@@ -448,6 +453,11 @@ class Prefecture:
         self.figs = {}
 
     def view(self, code):
+        if code in self.wards.index:
+            city = self.wards.city[code]
+            x0, y0, x1, y1 = self.own.geometry[city].bounds
+            px, py = (x1 - x0) * WARD_PAD, (y1 - y0) * WARD_PAD
+            return _fit(x0 - px, x1 + px, y0 - py, y1 + py)
         if self.ward_bounds and code.startswith(WARD_PREFIX):
             x0, y0, x1, y1 = self.ward_bounds
         else:
@@ -539,7 +549,10 @@ class Prefecture:
             top = seen.sort_values(ascending=False).index[:RIVERS_MAX]
             rivers.loc[top].plot(ax=ax, color=RIVER, linewidth=1.3, zorder=3, aspect=None)
 
-        # 市町村の境と県境
+        # 市町村の境と県境。政令指定都市の区の境は、市町村の境の下に細く薄く
+        wl = self.wards[self.wards.geometry.intersects(vbox)]
+        if len(wl):
+            wl.boundary.plot(ax=ax, color=WARD_LINE, linewidth=0.7, alpha=0.75, zorder=3.9, aspect=None)
         if len(other):
             other.boundary.plot(ax=ax, color="#9a968c", linewidth=0.6, zorder=4, aspect=None)
         own.boundary.plot(ax=ax, color="white", linewidth=2.2, alpha=0.85, zorder=4, aspect=None)
@@ -621,69 +634,48 @@ class Prefecture:
         return self.figs[key]
 
     def _ports(self, ax, lab, vbox, own_buf):
-        """港を錨の印で描く。
+        """港を錨の印で描く。名前は出さない（2026-12-22 に利用者の指示。問いの地図では印だけ）。
 
-        - 「日本の港湾一覧」の港（ports.tsv）: 印はその都道府県の港すべて（位置が分かるもの）。
-          国際戦略港湾・国際拠点港湾・重要港湾は必ず名前を出す（2026-12-22 に利用者の指示）。
-        - 地方港湾以下の名前は、航路（OpenStreetMap）の長さ10km以上の端にある港だけ。
-        - 一覧に無い、航路の端の乗り場（OpenStreetMap）も印を描く。名前は同じく10km以上の航路の端だけ。
+        - 「日本の港湾一覧」の港（ports.tsv）: その都道府県の港すべて（位置が分かるもの）。
+        - 一覧に無い、航路（OpenStreetMap）の長さ FERRY_MIN_KM 以上の端にある乗り場（OpenStreetMap）。
+          一覧の港から2km 以内なら同じ港とみなす。
         """
         area = own_buf.buffer(0.03)
-        listed = [r for r in ports() if r["lat"]]
-        listed = [(r["name"], r["class"], Point(float(r["lon"]), float(r["lat"]))) for r in listed]
-        listed = [t for t in listed if vbox.contains(t[2]) and area.contains(t[2])]
+        pts = [Point(float(r["lon"]), float(r["lat"])) for r in ports() if r["lat"]]
+        listed = [pt for pt in pts if vbox.contains(pt) and area.contains(pt)]
         # 航路の端の乗り場（航路の線そのものは描かない。2026-12-22 に利用者の指示でやめた）
         fer = _osm("ferries")
         fer = fer[fer.geometry.intersects(vbox) & (fer["km"] >= FERRY_MIN_KM)
                   & ~fer["name"].fillna("").str.contains("|".join(NG_FERRY))]
-        ferry_ports = {}
+        ferry = []
         if len(fer):
             terms = _osm("terminals")
             terms = terms[terms.geometry.intersects(vbox.buffer(0.05)) & terms["name"].notna()]
             terms = terms[terms["name"].str.contains(r"[ぁ-んァ-ン一-龥]")
                           & ~terms["name"].str.fullmatch(GENERIC_PORT.pattern)]
-            terms = terms.assign(name=terms["name"].map(port_name))
-            terms = terms[terms["name"].notna()]
-            for km, ln in zip(fer["km"], fer.geometry):
+            terms = terms[terms["name"].map(port_name).notna()]
+            for ln in fer.geometry:
                 for line in getattr(ln, "geoms", [ln]):
                     for end in (Point(line.coords[0]), Point(line.coords[-1])):
                         if not vbox.contains(end):
                             continue
                         d = terms.geometry.distance(end)
-                        near = terms[d < 0.02]
-                        if not len(near):
-                            continue
-                        best = near.loc[d[near.index].idxmin()]
-                        old = ferry_ports.get(best["name"])
-                        ferry_ports[best["name"]] = (best.geometry, max(km, old[1] if old else 0))
-        # 一覧の港と、航路の端の乗り場を合わせる（2km 以内なら同じ港とみなし、一覧の名前と位置を使う）
-        items = []   # (順番, 名前, 位置, 名前を出すか, 必ず出すか)
-        used = set()
-        for name, cls, pt in listed:
-            km = max((v[1] for n, v in ferry_ports.items() if v[0].distance(pt) < 0.02), default=0)
-            used |= {n for n, v in ferry_ports.items() if v[0].distance(pt) < 0.02}
-            major = cls in MAJOR_PORTS
-            items.append((0 if major else 1, name, pt, major or km >= PORT_LABEL_KM, major))
-        names = {t[0] for t in listed}
-        own_strict = self.pref_geom.buffer(0.005)
-        for name, (pt, km) in ferry_ports.items():
-            if name not in used and name not in names and area.contains(pt):
-                # 一覧に無い乗り場の名前は、その都道府県の中のものだけ（隣の県の桟橋の名前を出さない）
-                items.append((2, name, pt, km >= PORT_LABEL_KM and own_strict.contains(pt), False))
+                        if (d < 0.02).any():
+                            ferry.append(terms.geometry[d.idxmin()])
+        ferry = [pt for pt in ferry if area.contains(pt) and not any(pt.distance(q) < 0.02 for q in listed)]
         anchors = []
-        for _, name, p, show, must in sorted(items, key=lambda t: t[0]):
+        for p in listed + ferry:
             if any(p.distance(q) < 0.008 for q in anchors):
                 continue                      # 同じ港のいくつもの乗り場は印を1つに
             anchors.append(p)
             ax.text(p.x, p.y, "⚓", fontfamily="DejaVu Sans", fontsize=10.5, color=PORT, ha="center", va="center",
                     path_effects=[pe.withStroke(linewidth=2.4, foreground="white")], zorder=9.4)
             lab.block(p.x, p.y, 7)
-            if show:
-                lab.beside(p.x, p.y, name, 8.5 if must else 8, PORT, gap=8, anchor=p, force=must)
 
     def save(self, code, out_path):
-        """都道府県の図。code の市町村を黄色く塗り、WebP で保存する。"""
-        target = self.own.geometry[code]
+        """都道府県の図。code の市町村（政令指定都市の区でもよい）を黄色く塗り、WebP で保存する。"""
+        layer = self.mixed if code in self.wards.index else self.all
+        target = layer.geometry[code]
         view = self.view(code)
         fig, ax, lab = self._base(view, self._corner(view, target))
         x0, x1, y0, y1 = view
@@ -692,7 +684,7 @@ class Prefecture:
         n = len(ax.collections)
         tg.plot(ax=ax, color=YELLOW, alpha=0.5, linewidth=0, zorder=5, aspect=None)
         # 陸の境は太く、海岸線は細く（小さな島が多い市町村で、島が黒くつぶれないように）
-        others = self.all.geometry[self.all.geometry.intersects(target.buffer(0.01)) & (self.all.index != code)]
+        others = layer.geometry[layer.geometry.intersects(target.buffer(0.01)) & (layer.index != code)]
         land = unary_union(others.tolist()).buffer(0.0008) if len(others) else Point(0, 0).buffer(1e-9)
         border, coast = target.boundary.intersection(land), target.boundary.difference(land)
         for geom, halo, w in ((coast, 2.6, 1.2), (border, 4.5, 2.4)):

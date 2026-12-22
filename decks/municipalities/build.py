@@ -1,4 +1,8 @@
-"""人文地理デッキの市町村（もとの「日本の市町村」デッキ）を作る。
+"""市区町村デッキ（もとの「日本の市町村」デッキ）を作る。
+
+全国の市町村と東京23区、政令指定都市の区（行政区。「札幌市中央区」のように市の名前から書く）。
+区の問いの地図は、その市を映した図に区の境を薄く描いたもの。区は「市区町村名→都道府県」の問いを作らない
+（名前に市が入っていて問いにならないため。AskPref の欄を空にする）。
 
     .venv/bin/python decks/municipalities/build.py             # 足りない地図だけ描いて .apkg を作る
     .venv/bin/python decks/municipalities/build.py --maps      # 地図をすべて描き直す（30分ほどかかる）
@@ -26,13 +30,13 @@ from ankigen import commons, data, deck, jpmaps, jpterrain  # noqa: E402
 REGIONS = [(1, "北海道"), (7, "東北"), (14, "関東"), (23, "中部"), (30, "近畿"), (35, "中国"), (39, "四国"), (47, "九州・沖縄")]
 SOURCE = ("名前・読み: 総務省「全国地方公共団体コード」　人口: 総務省「住民基本台帳に基づく人口」　"
           "面積: 国土地理院「全国都道府県市区町村別面積調」　"
-          "地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したもの、"
+          "地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したもの（浜松市の区は国土数値情報 2024年）、"
           "「国土数値情報（鉄道データ・空港データ）」（国土交通省）、標高は Mapzen Terrain Tiles、"
-          "川・湖・港の乗り場は © OpenStreetMap contributors（ODbL）、港の一覧は日本語版ウィキペディア「日本の港湾一覧」を使って作成")
+          "川・湖・港の乗り場は © OpenStreetMap contributors（ODbL）、港の位置は日本語版ウィキペディア「日本の港湾一覧」を使って作成")
 
 
 EMBLEM_WIDTH = 250  # Commons が用意している標準の幅。カードでは小さく出す
-EMBLEM_NAMES = {"市": "市章", "町": "町章", "村": "村章", "特別区": "区章"}
+EMBLEM_NAMES = {"市": "市章", "町": "町章", "村": "村章", "特別区": "区章", "行政区": "区章"}
 
 
 def region(code):
@@ -95,7 +99,8 @@ def main():
     rows = [r for r in data.read_tsv(DECK_DIR / "municipalities.tsv") if r.get("skip") != "1"]
     media_dir = DECK_DIR / "media"
     media_dir.mkdir(exist_ok=True)
-    shapes = jpmaps.shapes()
+    known = set(jpmaps.shapes().index) | set(jpmaps.wards().index)
+    ward_city = jpmaps.wards().city.to_dict()     # 区のコード5桁 → 市のコード5桁
     by_code = {r["code"][:5]: r for r in rows}
 
     # 地図（無いものだけ。都道府県ごとにまとめて、並行して描く）
@@ -104,7 +109,7 @@ def main():
         if only and r["code"] not in only:
             continue
         code = r["code"][:5]
-        if code not in shapes.index:
+        if code not in known:
             print(f"[warn] {r['code']} {r['name']}: 境界データに無いので地図なし")
             continue
         wide, zoom = media_dir / f"muni_{r['code']}_terrain.webp", media_dir / f"muni_{r['code']}_zoom.png"
@@ -132,13 +137,19 @@ def main():
         media.save()
 
     # 順位と隣の市町村は、--only で一部だけ作るときも、全部の市町村の中で数える
-    pop_rank = ranks([r for r in rows if r["population"]], "population")
-    area_rank = ranks([r for r in rows if r["area"]], "area")
-    in_pref = Counter(r["pref"] for r in rows)
+    # 区は市町村と別に、同じ市の区の中で数える
+    munis = [r for r in rows if r["kind"] != "行政区"]
+    wards = [dict(r, pref=ward_city[r["code"][:5]]) for r in rows if r["kind"] == "行政区"]   # pref の代わりに市で数える
+    pop_rank = ranks([r for r in munis if r["population"]], "population")
+    area_rank = ranks([r for r in munis if r["area"]], "area")
+    ward_pop = {c: v[1] for c, v in ranks([r for r in wards if r["population"]], "population").items()}
+    ward_area = {c: v[1] for c, v in ranks([r for r in wards if r["area"]], "area").items()}
+    in_pref = Counter(r["pref"] for r in munis)
+    in_city = Counter(r["pref"] for r in wards)
     same = defaultdict(list)
     for r in rows:
         same[r["name"]].append(r)
-    neighbors = jpmaps.neighbors()
+    neighbors, ward_neighbors = jpmaps.neighbors(), jpmaps.neighbors(with_wards=True)
     order = {r["code"][:5]: i for i, r in enumerate(rows)}
 
     notes = []
@@ -148,26 +159,37 @@ def main():
         code, pref = r["code"], r["pref"]
         wide, zoom = media_dir / f"muni_{code}_terrain.webp", media_dir / f"muni_{code}_zoom.png"
         has_maps = wide.exists() and zoom.exists()
-        local = f"{pref}の{in_pref[pref]}市町村中"
+        is_ward = r["kind"] == "行政区"
+        if is_ward:
+            city = ward_city[code[:5]]
+            rank_html = lambda k: f'<span class="rank">{by_code[city]["name"]}の{in_city[city]}区中 {k}位</span>'  # noqa: E731
+            pop_html = rank_html(ward_pop[code]) if r["population"] else ""
+            area_html = rank_html(ward_area[code]) if r["area"] else ""
+        else:
+            local = f"{pref}の{in_pref[pref]}市町村中"
+            whole = f"全国{len(munis):,}市町村中"
+            if r["population"]:
+                nat, loc = pop_rank[code]
+                pop_html = f'<span class="rank">{whole} {nat:,}位</span><span class="rank">{local} {loc}位</span>'
+            if r["area"]:
+                nat, loc = area_rank[code]
+                area_html = f'<span class="rank">{whole} {nat:,}位</span><span class="rank">{local} {loc}位</span>'
 
         population = area = density = ""
         if r["population"]:
             n = int(r["population"])
-            nat, loc = pop_rank[code]
-            population = (f'<span class="num">{people(n)}</span>'
-                          f'<span class="rank">全国{len(rows):,}市町村中 {nat:,}位</span><span class="rank">{local} {loc}位</span>'
+            population = (f'<span class="num">{people(n)}</span>{pop_html}'
                           f'<div class="s-small">{n:,}人（{ymd(r["population_date"])}。住民基本台帳）</div>')
         if r["area"]:
-            nat, loc = area_rank[code]
             note = "。境界が決まっていない所があるため参考値" if r.get("area_note") else ""
-            area = (f'<span class="num">{float(r["area"]):,.2f} km²</span>'
-                    f'<span class="rank">全国{len(rows):,}市町村中 {nat:,}位</span><span class="rank">{local} {loc}位</span>'
+            area = (f'<span class="num">{float(r["area"]):,.2f} km²</span>{area_html}'
                     f'<div class="s-small">{ymd(r["area_date"])}{note}</div>')
         if r["population"] and r["area"]:
             d = int(r["population"]) / float(r["area"])
             density = f'{d:,.0f}人/km²' if d >= 10 else f'{d:.1f}人/km²'
 
-        near = sorted((c for c in neighbors.get(code[:5], []) if c in by_code), key=lambda c: order[c])
+        near = sorted((c for c in (ward_neighbors if is_ward else neighbors).get(code[:5], []) if c in by_code),
+                      key=lambda c: order[c])
         inside = [by_code[c]["name"] for c in near if by_code[c]["pref"] == pref]
         outside = defaultdict(list)
         for c in near:
@@ -186,16 +208,17 @@ def main():
 
         emblem = emblems.get(f"muni_{code}_emblem")
         emblem_name = EMBLEM_NAMES[r["kind"]]
-        if not emblem:
+        if not emblem and not is_ward:
             print(f"[warn] {code} {r['name']}: {emblem_name}なし")
 
         tags = [f"都道府県::{pref}", f"地方::{region(code)}", f"種別::{r['kind']}"]
         tags += ["政令指定都市"] if r["designated"] else []
         tags += ["都道府県庁の所在地"] if r["capital"] else []
         tags += ["難読"] if r["hard"] == "1" else []
+        tags += [f"政令指定都市の区::{by_code[city]['name']}"] if is_ward else []
         short = pref if pref == "北海道" else pref[:-1]   # デッキの名前は「東京」「大阪」（都・府・県を付けない）
         notes.append({
-            # 「人文地理::市町村::地図::関東::東京」。北海道だけは地方と同じ名前なので「地図::北海道」の1段
+            # 「市区町村::地図::関東::東京」。北海道だけは地方と同じ名前なので「地図::北海道」の1段
             "subdeck": {"地図→名前": short if short == region(code) else f"{region(code)}::{short}"},
             "id": code,
             "fields": {
@@ -220,6 +243,7 @@ def main():
                 "EmblemName": emblem_name,
                 "EmblemDate": f'{ymd(r["emblem_date"])}制定' if emblem and r.get("emblem_date") else "",
                 "EmblemCredit": media.credit_line(emblem) if emblem else "",
+                "AskPref": "" if is_ward else "1",
             },
             "media": ([wide, zoom] if has_maps else []) + ([media.dir / emblem] if emblem else []),
             "tags": tags,

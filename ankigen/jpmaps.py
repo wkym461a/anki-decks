@@ -7,6 +7,8 @@
 境界は、スマートニュース メディア研究所「市区町村・選挙区 地形データ」（国土交通省 国土数値情報
 （行政区域）2021年1月1日時点を軽くしたもの。政令指定都市は区をまとめた版）。cache/municipalities/ に取り置く。
 市町村は団体コードの先頭5桁で見分ける。
+政令指定都市の区（行政区）は、同じデータの区を分けた版から取る。2021年より後に区を分け直した浜松市
+（2024年1月に7区→3区）だけは、国土数値情報（行政区域）2024年1月1日時点の静岡県の版から取る。
 """
 import json
 import math
@@ -15,6 +17,7 @@ from pathlib import Path
 
 import geopandas as gpd
 import matplotlib
+import pandas as pd
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -25,13 +28,19 @@ from shapely.ops import unary_union  # noqa: E402
 from ankigen import maps  # noqa: E402
 from ankigen.maps import BORDER, SEA, TARGET  # noqa: E402
 
-# 拡大図の問いの市町村（人文地理デッキの地形の地図にそろえて黄色。2026-12-22 に赤から替えた）
+# 拡大図の問いの市町村（市区町村デッキの地形の地図にそろえて黄色。2026-12-22 に赤から替えた）
 TARGET_PALE, TARGET_EDGE = "#fbe39a", "#6b5200"
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "municipalities"
 GEO_URL = "https://raw.githubusercontent.com/smartnews-smri/japan-topography/main/data/municipality/geojson/s0010/"
 SHAPES_FILE = "N03-21_210101_designated_city.json"
+WARDS_FILE = "N03-21_210101.json"           # 政令指定都市の区を分けた版
+WARD_FIX = {  # 2021年より後に区を分け直した市: (市のコード, 国土数値情報の zip の URL, zip の中のファイル)
+    "浜松市": ("22130", "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2024/N03-20240101_22_GML.zip",
+             "N03-20240101_22.geojson"),
+}
+WARD_EDGE = "#d8d4ca"       # 拡大図の区の境（市町村の境 BORDER より細く薄く）
 PREFS_FILE = "prefectures.json"
 
 OWN = "#f8f5ec"             # その都道府県の市町村
@@ -49,7 +58,8 @@ INSET_VIEW = (122.5, 149.0, 24.0, 46.0)   # 隅の日本全体の図の視野
 INSET_H = 0.27              # その高さ（図に対する割合）
 COLORS = 96                 # 保存するときの色数（色を減らしてファイルを小さくする）
 
-_shapes = _prefs = None
+_shapes = _prefs = _wards = _mixed = None
+_neighbors = {}
 
 
 def _fetch(name):
@@ -87,6 +97,61 @@ def shapes():
     return _shapes
 
 
+def wards():
+    """政令指定都市の区（東京23区は含めない。23区は shapes() に市町村として入っている）。
+
+    索引は区の団体コードの先頭5桁、列は pref・name（「札幌市中央区」）・ward（「中央区」）・city（市のコード5桁）・geometry。
+    """
+    global _wards
+    if _wards is None:
+        gdf = gpd.read_file(_fetch(WARDS_FILE))
+        gdf = gdf[gdf["N03_003"].fillna("").str.endswith("市") & gdf["N03_004"].fillna("").str.endswith("区")]
+        gdf = gdf[~gdf["N03_003"].isin(WARD_FIX)]
+        parts = [gdf.assign(city_name=gdf["N03_003"], ward=gdf["N03_004"])]
+        for city, (_, url, inner) in WARD_FIX.items():
+            g = gpd.read_file(_ksj_member(url, inner))
+            g = g[(g["N03_004"] == city) & g["N03_005"].fillna("").str.endswith("区")]
+            g = g.assign(city_name=g["N03_004"], ward=g["N03_005"])
+            # ほかの区と同じくらいに軽くする（約100m）
+            g["geometry"] = g.geometry.simplify(0.001, preserve_topology=True)
+            parts.append(g)
+        gdf = gpd.GeoDataFrame(pd.concat(parts, ignore_index=True), crs=parts[0].crs)
+        gdf["pref"] = gdf["N03_001"]
+        gdf["name"] = gdf["city_name"] + gdf["ward"]
+        gdf["code"] = gdf["N03_007"]
+        gdf["geometry"] = gdf.geometry.make_valid()
+        cities = shapes()
+        gdf["city"] = [cities.index[(cities.pref == p) & (cities.name == c)][0]
+                       for p, c in zip(gdf["pref"], gdf["city_name"])]
+        _wards = gdf[["code", "pref", "name", "ward", "city", "geometry"]].dissolve(by="code", aggfunc="first")
+    return _wards
+
+
+def mixed():
+    """市町村の形のうち、政令指定都市だけを区に分けたもの（区の問いの地図と、区の隣を数えるのに使う）。"""
+    global _mixed
+    if _mixed is None:
+        w = wards()
+        cities = shapes()
+        _mixed = pd.concat([cities[~cities.index.isin(set(w.city))], w[["pref", "name", "geometry"]]])
+    return _mixed
+
+
+def _ksj_member(url, inner):
+    """国土数値情報の zip を取り置き、中の1つのファイルを取り出してパスを返す。"""
+    import zipfile
+    d = CACHE / Path(url).stem
+    path = d / inner
+    if not path.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        z = d / "src.zip"
+        if not z.exists():
+            req = urllib.request.Request(url, headers={"User-Agent": "anki-decks-build"})
+            z.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+        zipfile.ZipFile(z).extract(inner, d)
+    return path
+
+
 def prefectures():
     """都道府県の形。索引は都道府県名。"""
     global _prefs
@@ -97,9 +162,14 @@ def prefectures():
     return _prefs
 
 
-def neighbors():
-    """{コード: [境界を接する市町村のコード]}。海をはさむだけの市町村は入らない。"""
-    gdf = shapes()
+def neighbors(with_wards=False):
+    """{コード: [境界を接する市町村のコード]}。海をはさむだけの市町村は入らない。
+
+    with_wards なら、政令指定都市を区に分けて数える（区の隣は、同じ市のほかの区と、周りの市町村）。
+    """
+    if with_wards in _neighbors:
+        return _neighbors[with_wards]
+    gdf = mixed() if with_wards else shapes()
     gdf = gdf[~gdf.index.str.endswith("?")]
     left, right = gdf.sindex.query(gdf.geometry, predicate="intersects")
     out = {c: [] for c in gdf.index}
@@ -108,6 +178,7 @@ def neighbors():
         if a < b and geoms[a].intersection(geoms[b]).length > 1e-4:  # 点で触れるだけのものは除く
             out[codes[a]].append(codes[b])
             out[codes[b]].append(codes[a])
+    _neighbors[with_wards] = out
     return out
 
 
@@ -241,8 +312,18 @@ class Prefecture:
     # ---- 拡大図 ----
 
     def save_zoom(self, code, out_path, label=None):
-        """拡大図。code の市町村と周りの市町村を、名前付きで描く。label は { コード: 図に出す名前 }。"""
-        target = self.own.geometry[code]
+        """拡大図。code の市町村と周りの市町村を、名前付きで描く。label は { コード: 図に出す名前 }。
+
+        code が政令指定都市の区なら、政令指定都市を区に分けた形で描く（同じ市のほかの区は「北区」のように区の名前だけ）。
+        どちらの図でも、政令指定都市の区の境を、市町村の境より細く薄く描く。
+        """
+        ws = wards()
+        is_ward = code in ws.index
+        layer = mixed() if is_ward else self.all
+        target = layer.geometry[code]
+        if is_ward:
+            city = ws.city[code]
+            label = {**{c: ws.ward[c] for c in ws.index[ws.city == city] if c != code}, **(label or {})}
         x0, y0, x1, y1 = target.bounds
         px = max((x1 - x0) * ZOOM_PAD, 0.01)
         py = max((y1 - y0) * ZOOM_PAD, 0.01)
@@ -255,17 +336,22 @@ class Prefecture:
         for scale in (1.0, 1.6, 2.5, 4.0, 6.0):
             view = maps._fit(cx - w * scale / 2, cx + w * scale / 2, cy - h * scale / 2, cy + h * scale / 2)[:4]
             vbox = box(view[0], view[2], view[1], view[3])
-            seen = self.all.geometry[self.all.geometry.intersects(vbox) & (self.all.index != code)]
+            seen = layer.geometry[layer.geometry.intersects(vbox) & (layer.index != code)]
             if sum(g.intersection(vbox).area for g in seen) >= vbox.area * ZOOM_CONTEXT:
                 x0, x1, y0, y1 = view
                 break
         fig, ax, extent = maps._figure(x0, x1, y0, y1)
         vbox = box(extent[0], extent[2], extent[1], extent[3])
-        near = self.all[self.all.geometry.intersects(vbox)]
+        near = layer[layer.geometry.intersects(vbox)]
         own, others = near[near.pref == self.pref], near[near.pref != self.pref]
         if len(others):
             others.plot(ax=ax, facecolor=OTHER, edgecolor=OTHER_EDGE, linewidth=0.7, aspect=None)
-        own.plot(ax=ax, facecolor=OWN, edgecolor=BORDER, linewidth=0.6, aspect=None)
+        cities = self.all[self.all.geometry.intersects(vbox) & (self.all.pref == self.pref)]
+        cities.plot(ax=ax, facecolor=OWN, edgecolor="none", aspect=None)
+        w_near = ws[ws.geometry.intersects(vbox) & (ws.pref == self.pref)]
+        if len(w_near):
+            w_near.boundary.plot(ax=ax, color=WARD_EDGE, linewidth=0.5, zorder=1.5, aspect=None)
+        cities.boundary.plot(ax=ax, color=BORDER, linewidth=0.6, zorder=1.6, aspect=None)
         prefs = prefectures()
         lines = [g.boundary.intersection(vbox) for g in prefs.geometry[prefs.geometry.intersects(vbox)]]
         # 都道府県境（海岸線は除く: 2つの都道府県が共有する線だけ）
@@ -281,7 +367,7 @@ class Prefecture:
             return max(_polygons(geom.intersection(vbox)), key=lambda g: g.area).representative_point()
 
         p = spot(target)
-        lab.put(p.x, p.y, label.get(code, self.own.name[code]), 12.5, TARGET_EDGE)
+        lab.put(p.x, p.y, label.get(code, layer.name[code]), 12.5, TARGET_EDGE)
         rest = [(c, g) for c, g in near.geometry.items() if c != code and not c.endswith("?")]
         for c, geom in sorted(rest, key=lambda cg: -cg[1].intersection(vbox).area):
             seen = geom.intersection(vbox)
