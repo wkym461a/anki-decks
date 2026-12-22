@@ -57,10 +57,11 @@ OUTLIER_DEG = jpmaps.OUTLIER_DEG
 SMALL_RATIO = 0.03                  # 塗りが視野のこの割合より小さければ、輪で囲む
 WARD_PREFIX = "131"                 # 東京23区。都の図では小さすぎるので、23区を映した図に描く
 WARD_PAD = 0.04                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
-# 境の線（線の太さ, 白い縁取りの太さ）。2026-12-22 に利用者の指示で、市町村の境を問いの縁取りと同じくらいの黒い線にした
-MUNI_LINE = (2.2, 4.0)              # 市町村の境
-WARD_LINE = (1.3, 2.8)              # 政令指定都市の区の境（市町村の境より細く）
-TARGET_LINE = (3.2, 5.8)            # 問いの市区町村の縁（市町村の境より太く）
+# 境の線（線の太さ, 白い縁取りの太さ）。2026-12-22 に利用者と決めた: 黒い線で、太さは細め
+# （いったん問いの縁と同じくらいの太さにしたが、細くした）
+MUNI_LINE = (1.1, 2.4)              # 市町村の境
+WARD_LINE = (0.7, 1.6)              # 政令指定都市の区の境（市町村の境より細く）
+TARGET_LINE = (2.4, 4.5)            # 問いの市区町村の縁（市町村の境より太く）
 AREA_WASH = 0.5                     # 北海道の図で、問いの市町村の連携地域の外を白く覆う濃さ
 SAPPORO = "01100"
 CITY_WASH = 0.4                     # 区の問いの図で、その市の外を白く覆う濃さ
@@ -101,7 +102,7 @@ def elevation(lon, lat, z):
     return out
 
 
-SHADE_STRENGTH = 1.0                # 陰影の強さ（1 でもとのまま。下げると市町村の境と塗りが目立つ）
+SHADE_STRENGTH = 0.25               # 陰影の強さ（1 で計算どおり）。2026-12-22 に利用者と決めた（市町村の境と塗りを目立たせる）
 LAND_SATURATION = 1.0               # 土地の色の彩度（1 で STOPS のまま）
 STOPS = [(0, "#9cc98a"), (50, "#b5d596"), (150, "#d6e2a2"), (400, "#e9dca3"), (800, "#d9bd8b"),
          (1300, "#bf9d7a"), (2000, "#a88c80"), (3000, "#f2f0ee")]
@@ -324,7 +325,18 @@ def _style(row):
 ORDER = {"shin": 4, "jr": 3, "sub": 2, "pri": 1}
 
 
+RAIL_ALPHA = 1.0                    # 鉄道の線の不透明度（下げると下の市町村の境が透けて見える）
+
+
 def _draw_rails(ax, rail):
+    before = set(ax.collections) | set(ax.lines)
+    _draw_rails_(ax, rail)
+    if RAIL_ALPHA < 1:
+        for a in (set(ax.collections) | set(ax.lines)) - before:
+            a.set_alpha(RAIL_ALPHA)
+
+
+def _draw_rails_(ax, rail):
     rail = rail.copy()
     rail["style"], rail["color"] = zip(*rail.apply(_style, axis=1)) if len(rail) else ((), ())
     for (style, color), sub in rail.groupby(["style", "color"]):

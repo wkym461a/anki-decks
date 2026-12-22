@@ -217,9 +217,12 @@ def main():
         tags += ["難読"] if r["hard"] == "1" else []
         tags += [f"政令指定都市の区::{by_code[city]['name']}"] if is_ward else []
         short = pref if pref == "北海道" else pref[:-1]   # デッキの名前は「東京」「大阪」（都・府・県を付けない）
+        # 「市区町村::地図::関東::東京」。北海道は地方と同じ名前なので1段で、その下を6つの連携地域に分ける
+        # （「地図::北海道::道央」。2026-12-22 に利用者と決めた。札幌市とその区は道央）
+        under = f"北海道::{jpmaps.hokkaido_area(r['subpref'])}" if pref == "北海道" else f"{region(code)}::{short}"
+        tags += [f"北海道の地域::{jpmaps.hokkaido_area(r['subpref'])}"] if pref == "北海道" else []
         notes.append({
-            # 「市区町村::地図::関東::東京」。北海道だけは地方と同じ名前なので「地図::北海道」の1段
-            "subdeck": {"地図→名前": short if short == region(code) else f"{region(code)}::{short}"},
+            "subdeck": {"地図→名前": under},
             "id": code,
             "fields": {
                 "Code": code,
