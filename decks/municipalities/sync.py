@@ -43,11 +43,13 @@ AREA_URL = "https://www.gsi.go.jp/KOKUJYOHO/MENCHO/backnumber/R8_07_mencho.csv" 
 AREA_DATE = "2026-07-01"
 
 COLUMNS = ["code", "skip", "pref", "name", "kana", "kind", "county", "subpref", "designated", "capital",
-           "population", "population_date", "area", "area_date", "area_note", "emblem", "emblem_date", "hard", "points", "checked"]
+           "population", "population_date", "area", "area_date", "area_note", "emblem", "emblem_date", "hard", "points", "checked",
+           "emblem_label"]
 COMMENT = """市町村の生データ（正本）。直すのはこのファイル。
 code（総務省の団体コード6桁）がカードの ID。変えない。
 sync.py が公的な表から埋める欄: pref, name, kana, kind, county（郡）, subpref（北海道の振興局）, designated（政令指定都市は 1）, capital（都道府県庁の所在地は 1）, population, area, emblem（市章。Wikimedia Commons のファイル名）, emblem_date（市章を制定した日。年だけ・年月だけのこともある）
 skip が 1 の行はデッキに入れない（北方領土の6村は 1 にしてある。入れるなら 0 と書く）
+emblem_label（政令指定都市の区の章の呼び名。「区章」「区のシンボルマーク」「区のロゴ」など。空なら種別から「市章」「区章」など）
 手で書く欄: hard（読みが難しいものに 1。「難読地名」のカードになる）, points（覚えておきたいこと。<br> 区切りの箇条書き）, checked（確かめた日付）"""
 
 # 都道府県庁の所在地（団体コードの先頭5桁）。東京都は新宿区
@@ -211,14 +213,51 @@ def load_emblems(codes):
     return out
 
 
+def load_ward_emblems(codes):
+    """政令指定都市の区: {団体コード: (章の Commons のファイル名, 制定の日付, 呼び名)}。
+
+    区章の無い区が多いので、日本語版ウィキペディアの区の記事の基礎情報の表に章があるものだけ取る。
+    Wikidata は使わない（合併前の旧い市の章が入っているものがあるため。大宮区・浦和区など）。
+    load_emblems が取り置いた記事の冒頭を使う。呼び名は表の説明の欄から決める。
+    """
+    titles = {}
+    for b in json.loads((CACHE / "wikidata_emblems.json").read_bytes())["results"]["bindings"]:
+        if b["code"]["value"] in codes and "title" in b:
+            titles[b["code"]["value"]] = b["title"]["value"]
+    path = CACHE / "jawiki_infobox.json"
+    texts = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    need = sorted(set(titles.values()) - set(texts))
+    for i in range(0, len(need), 50):
+        query = urllib.parse.urlencode({
+            "action": "query", "format": "json", "formatversion": 2, "prop": "revisions", "rvprop": "content",
+            "rvslots": "main", "rvsection": 0, "titles": "|".join(need[i:i + 50])})
+        for page in json.loads(commons._get(f"{JAWIKI}?{query}"))["query"]["pages"]:
+            texts[page["title"]] = page["revisions"][0]["slots"]["main"]["content"] if "revisions" in page else ""
+        path.write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
+        time.sleep(3)
+    out = {}
+    for code in codes:
+        text = texts.get(titles.get(code, ""), "")
+        files = [f.strip() for f in FILE_LINK.findall(infobox(text, "区章", "紋章", "市章"))]
+        if not files:
+            continue
+        desc = infobox(text, "区章の説明", "紋章の説明")
+        label = ("区のロゴ" if "ロゴ" in desc else "区のシンボルマーク" if "シンボルマーク" in desc
+                 else "区章" if "区章" in desc or "Emblem of" in files[0] else "区のマーク")
+        out[code] = (commons.normalize(files[0]), emblem_date(desc), label)
+    return out
+
+
 def main():
     path = DECK_DIR / "municipalities.tsv"
     rows = {r["code"]: r for r in data.read_tsv(path)}
     codes, population, area = load_codes(), load_population(), load_area()
     subprefs = jpmaps.subprefectures()
     ward_city = jpmaps.wards().city.to_dict()   # 区のコード5桁 → 市のコード5桁（北海道の区の振興局は市のもの）
-    # 政令指定都市の区は区章の無いものが多く、記事の表に市の章が入っていることもあるので、章を取らない
+    # 市町村の章。政令指定都市の区は別に取る（区章の無い区が多く、Wikidata には旧い市の章が入っているものがあるため）
     emblems = load_emblems([c for c in codes if c not in NORTHERN and codes[c]["kind"] != "行政区"])
+    # 区は、記事の表に章があるものだけ（171区のうち56区。2026-12-22 に利用者の依頼で足した）
+    ward_emblems = load_ward_emblems({c for c in codes if codes[c]["kind"] == "行政区"})
     added = filled = 0
     for code, official in codes.items():
         if code not in rows:
@@ -239,6 +278,9 @@ def main():
             values.update(area=km2, area_date=AREA_DATE, area_note=note)
         if code in emblems and not r.get("emblem"):   # 章を手で入れた行には、日付も足さない
             values.update(emblem=emblems[code][0], emblem_date=emblems[code][1])
+        if code in ward_emblems and not r.get("emblem"):
+            name, date, label = ward_emblems[code]
+            values.update(emblem=name, emblem_date=date, emblem_label=label)
         for k, v in values.items():
             if not r.get(k) and v:
                 r[k] = v

@@ -207,7 +207,7 @@ def main():
             ("政令指定都市", r["designated"]), ("都道府県庁の所在地", r["capital"])) if on)
 
         emblem = emblems.get(f"muni_{code}_emblem")
-        emblem_name = EMBLEM_NAMES[r["kind"]]
+        emblem_name = r.get("emblem_label") or EMBLEM_NAMES[r["kind"]]   # 区は「区のロゴ」などもある
         if not emblem and not is_ward:
             print(f"[warn] {code} {r['name']}: {emblem_name}なし")
 
