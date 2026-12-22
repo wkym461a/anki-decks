@@ -7,7 +7,7 @@
     和音        重ねた音符 → 和音名（chords.tsv の種類 × 12の根音。いちばん下の音が根音）
                 転回形（長三和音・短三和音・7・M7 だけ。答えは C/E の形）と、通称のある変わった和音
                 （ブラックアダー・コード、special_chords.tsv）も同じサブデッキに混ぜる
-    主音        調号（♯・♭の並び）→ 長調・短調の主音
+    主音        調号（♯・♭の並び）→ 長調と短調の主音（同じ調号の長調と短調は1枚にまとめ、両方を答える）
     音階        ドから並べた音 → 音階名（scales.tsv）
     コード進行  ハ長調で書いた和音の並びと度数 → 進行名（progressions.tsv）
 図は score.py が描く（自作）。
@@ -23,6 +23,7 @@ DECK_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(DECK_DIR))
 
 from ankigen import data, deck  # noqa: E402
+import circle  # noqa: E402
 import score  # noqa: E402
 from score import Note, spell  # noqa: E402
 
@@ -80,16 +81,18 @@ def main():
     MEDIA.mkdir(exist_ok=True)
     notes = []
 
-    def add(nid, kind, flag, image, draw, fields, tags):
+    def add(nid, kind, flag, image, draw, fields, tags, extra=()):
         out = MEDIA / image
         if args.draw or not out.exists():
             draw(out)
         base = {"ID": nid, "Kind": kind, "Score": deck.img(image), "Source": SOURCE, "Ask": "", "Notes": "",
                 "Formula": "", "Related": "", "Memo": "", "Sub": "",
-                "IsChord": "", "IsKey": "", "IsScale": "", "IsProg": "", "Feel": "", "Songs": "", "IsInv": ""}
+                "IsChord": "", "IsKey": "", "IsScale": "", "IsProg": "", "Feel": "", "Songs": "", "IsInv": "",
+                "Circle": ""}
         base.update(fields)
         base[flag] = "1"
-        notes.append({"id": nid, "fields": base, "media": [out], "tags": [f"種類::{kind}"] + tags})
+        media = [out] + [MEDIA / f for f in extra]
+        notes.append({"id": nid, "fields": base, "media": media, "tags": [f"種類::{kind}"] + tags})
 
     # 和音: 種類 × 根音
     kinds = data.read_tsv(DECK_DIR / "chords.tsv")
@@ -143,21 +146,28 @@ def main():
                      "Formula": f"第{i}転回形（{['', '第3音', '第5音', '第7音'][i]}がいちばん下）"},
                     [f"和音::{k['reading'].replace('・', '')}", f"根音::{root.name()}", f"転回::第{i}転回形"])
 
-    # 主音: 調号 × 長調・短調
+    # 主音: 調号ごとに1枚。同じ調号の長調と短調（平行調）は図が同じなので、まとめて両方の主音を答える
+    # （2026-12-22 に利用者の指示で、長調と短調の2枚から1枚にした。ノートの ID は長調のものを使い続ける。
+    # 短調の ID「key-…-minor」は使い回さない）。裏面に五度圏の図（circle.py）を添える
     for count in range(-7, 8):
         sign = "調号なし" if not count else f"{'♯' if count > 0 else '♭'} {abs(count)}つ"
         which = [Note(l) for l in (FIFTHS[:count] if count > 0 else FIFTHS[::-1][:-count])]
         if which:
             sign += f"（{'・'.join(n.name(True) for n in which)}）"
-        for minor in (False, True):
-            t, other = tonic(count, minor), tonic(count, not minor)
-            slug = f"{'s' if count > 0 else 'f' if count < 0 else 'n'}{abs(count)}"
-            add(f"key-{slug}-{'minor' if minor else 'major'}", "主音", "IsKey", f"music_key_{slug}.png",
-                lambda out, count=count: score.key_image(count, out),
-                {"Name": f"{t.name(True)}（{'短調' if minor else '長調'}）", "Ask": "短調" if minor else "長調", "Notes": sign,
-                 "Sub": f"{key_name(t, minor)}（{t.name()} {'minor' if minor else 'major'}）",
-                 "Related": f"{key_name(other, not minor)}（主音は{other.name(True)}）"},
-                ["調::短調" if minor else "調::長調"])
+        major, minor = tonic(count, False), tonic(count, True)
+        slug = f"{'s' if count > 0 else 'f' if count < 0 else 'n'}{abs(count)}"
+        wheel = f"music_circle_{slug}.png"
+        if args.draw or not (MEDIA / wheel).exists():
+            circle.circle_image(count, tonic, MEDIA / wheel)
+        # 五度圏のとなり（属調と下属調）。調号の数が ±7 を超える側は書かない
+        near = [f"{label}: {key_name(tonic(c, False), False)}・{key_name(tonic(c, True), True)}"
+                for label, c in (("♯ 側（属調）", count + 1), ("♭ 側（下属調）", count - 1)) if -7 <= c <= 7]
+        add(f"key-{slug}-major", "主音", "IsKey", f"music_key_{slug}.png",
+            lambda out, count=count: score.key_image(count, out),
+            {"Name": f"{major.name(True)}（長調）・{minor.name(True)}（短調）", "Notes": sign,
+             "Sub": f"{key_name(major, False)}（{major.name()} major）・{key_name(minor, True)}（{minor.name()} minor）",
+             "Related": deck.listing("、".join(near)), "Circle": deck.img(wheel)},
+            [], extra=[wheel])
 
     # 音階: ドから並べる
     for r in data.read_tsv(DECK_DIR / "scales.tsv"):
