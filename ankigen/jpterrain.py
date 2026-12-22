@@ -305,6 +305,8 @@ METRO_COLOR = "#5f6f86"
 
 def _mute(c, k=0.45):
     """原色を、白と灰色に寄せて落ち着いた色にする（市町村の地図では鉄道は主役ではないため）。"""
+    if not RAIL_MUTE:
+        return to_rgb(c)
     r, g, b = to_rgb(c)
     m = (r + g + b) / 3
     r, g, b = [x * 0.7 + m * 0.3 for x in (r, g, b)]
@@ -325,6 +327,7 @@ def _style(row):
 ORDER = {"shin": 4, "jr": 3, "sub": 2, "pri": 1}
 
 
+RAIL_MUTE = True                    # 鉄道の会社の色を白と灰色に寄せるか（False なら会社の色のまま）
 RAIL_ALPHA = 1.0                    # 鉄道の線の不透明度（下げると下の市町村の境が透けて見える）
 
 
