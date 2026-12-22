@@ -61,6 +61,8 @@ WARD_PAD = 0.04                     # 政令指定都市の区は、その市を
 MUNI_LINE = (2.2, 4.0)              # 市町村の境
 WARD_LINE = (1.3, 2.8)              # 政令指定都市の区の境（市町村の境より細く）
 TARGET_LINE = (3.2, 5.8)            # 問いの市区町村の縁（市町村の境より太く）
+AREA_WASH = 0.5                     # 北海道の図で、問いの市町村の連携地域の外を白く覆う濃さ
+SAPPORO = "01100"
 CITY_WASH = 0.4                     # 区の問いの図で、その市の外を白く覆う濃さ
 RIVERS_MAX = 14                     # 1枚に描く川の数（長い順）
 STATIONS_MAX = 25                   # 名前を出す駅の数
@@ -449,6 +451,8 @@ class Prefecture:
         ws = jpmaps.wards()
         self.wards = ws[ws.pref == pref]          # 政令指定都市の区
         self.mixed = jpmaps.mixed()
+        self.subprefs = jpmaps.subprefectures() if pref == "北海道" else {}
+        self.outside = {}                         # {連携地域: その外の北海道}
         self.figs = {}
 
     def close(self):
@@ -675,6 +679,19 @@ class Prefecture:
                     path_effects=[pe.withStroke(linewidth=2.4, foreground="white")], zorder=9.4)
             lab.block(p.x, p.y, 7)
 
+    def _area(self, code):
+        """北海道の市町村なら、その連携地域の名前。札幌市とその区、ほかの都府県は空。"""
+        if self.pref != "北海道" or code in self.wards.index or code == SAPPORO:
+            return ""
+        return jpmaps.hokkaido_area(self.subprefs.get(code, ""))
+
+    def _outside(self, area):
+        if area not in self.outside:
+            others = [g for c, g in self.own.geometry.items()
+                      if jpmaps.hokkaido_area(self.subprefs.get(c, "")) != area]
+            self.outside[area] = unary_union(others)
+        return self.outside[area]
+
     def save(self, code, out_path):
         """都道府県の図。code の市町村（政令指定都市の区でもよい）を黄色く塗り、WebP で保存する。"""
         layer = self.mixed if code in self.wards.index else self.all
@@ -690,6 +707,11 @@ class Prefecture:
         others = layer.geometry[layer.geometry.intersects(target.buffer(0.01)) & (layer.index != code)]
         land = unary_union(others.tolist()).buffer(0.0008) if len(others) else Point(0, 0).buffer(1e-9)
         border, coast = target.boundary.intersection(land), target.boundary.difference(land)
+        area = self._area(code)
+        if area:
+            # 北海道: 問いの市町村の連携地域の外を白く覆う（札幌市とその区は覆わない）
+            gpd.GeoSeries([self._outside(area)]).plot(ax=ax, color="white", alpha=AREA_WASH, linewidth=0,
+                                                     zorder=4.4, aspect=None)
         if layer is self.mixed:
             # 区の問いの図: その市の外を白く覆い、市の全体が分かるようにする
             city = self.own.geometry[self.wards.city[code]]

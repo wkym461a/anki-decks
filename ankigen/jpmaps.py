@@ -75,6 +75,23 @@ def _raw():
     return json.loads(_fetch(SHAPES_FILE).read_text(encoding="utf-8"))["features"]
 
 
+# 北海道の6つの連携地域（地域生活経済圏。北海道総合計画）と、それぞれの振興局
+HOKKAIDO_AREAS = {
+    "道南": ("渡島", "檜山"),
+    "道央": ("石狩", "後志", "空知", "胆振", "日高"),
+    "道北": ("上川", "留萌", "宗谷"),
+    "オホーツク": ("オホーツク",),
+    "十勝": ("十勝",),
+    "釧路・根室": ("釧路", "根室"),
+}
+
+
+def hokkaido_area(subpref):
+    """振興局の名前（「石狩振興局」「上川総合振興局」）→ 連携地域の名前（「道央」）。"""
+    head = subpref.replace("総合振興局", "").replace("振興局", "")
+    return next((a for a, subs in HOKKAIDO_AREAS.items() if head in subs), "")
+
+
 def subprefectures():
     """{団体コードの先頭5桁: 北海道の振興局}。"""
     return {f["properties"]["N03_007"]: f["properties"]["N03_002"] for f in _raw()
