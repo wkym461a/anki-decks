@@ -552,8 +552,10 @@ class Prefecture:
             sp.set_edgecolor("#888")
             sp.set_linewidth(0.8)
 
-    def _base(self, view, corner):
-        key = (view, corner)
+    def _base(self, view, corner, ward_q=False):
+        """ward_q: 問いが政令指定都市の区のとき。区の境を市町村の境と同じ太さで描く
+        （ほかの問いの図では、区の境は細いまま。2026-12-22 に利用者の指示）。"""
+        key = (view, corner, ward_q)
         if key in self.figs:
             return self.figs[key]
         x0, x1, y0, y1 = view
@@ -596,7 +598,8 @@ class Prefecture:
         wl = self.wards[self.wards.geometry.intersects(vbox)]
         if len(other):
             other.boundary.plot(ax=ax, color="#9a968c", linewidth=0.6, zorder=4, aspect=None)
-        for lines, (w, halo) in ((wl.boundary if len(wl) else None, WARD_LINE), (own.boundary, MUNI_LINE)):
+        for lines, (w, halo) in ((wl.boundary if len(wl) else None, MUNI_LINE if ward_q else WARD_LINE),
+                                 (own.boundary, MUNI_LINE)):
             if lines is not None:
                 f = line_scale(view)
                 lines.plot(ax=ax, color="white", linewidth=halo * f, zorder=4, aspect=None)
@@ -733,7 +736,7 @@ class Prefecture:
         layer = self.mixed if code in self.wards.index else self.all
         target = layer.geometry[code]
         view = self.view(code)
-        fig, ax, lab = self._base(view, self._corner(view, target))
+        fig, ax, lab = self._base(view, self._corner(view, target), ward_q=code in self.wards.index)
         x0, x1, y0, y1 = view
         added = []
         tg = gpd.GeoSeries([target])
