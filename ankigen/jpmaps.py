@@ -23,7 +23,10 @@ from shapely.geometry import box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
 from ankigen import maps  # noqa: E402
-from ankigen.maps import BORDER, SEA, TARGET, TARGET_EDGE, TARGET_PALE  # noqa: E402
+from ankigen.maps import BORDER, SEA, TARGET  # noqa: E402
+
+# 拡大図の問いの市町村（人文地理デッキの地形の地図にそろえて黄色。2026-12-22 に赤から替えた）
+TARGET_PALE, TARGET_EDGE = "#fbe39a", "#6b5200"
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "municipalities"

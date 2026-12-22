@@ -1,0 +1,673 @@
+"""日本の地形の地図を描く（人文地理デッキの市町村の地図）。
+
+都道府県の図に、標高の色と陰影、川と湖、市町村の境、鉄道と主な駅、港、空港を描き、
+問いの市町村を黄色く塗る。下地（問いの市町村より下のもの）と文字は視野ごとに1回だけ描き、
+市町村ごとには黄色の塗りだけを替えて保存する。問いの市町村の中にある駅・港・空港・路線の名前は出さない（答えの手がかりになるため）。
+
+描き方（2026-12-22 に利用者と決めた）:
+- 市町村の境は黒に寄せた線に白い縁取り。県の外は白っぽく覆う。
+- 鉄道は主役ではないので、会社の色を白と灰色に寄せた落ち着いた色にし、破線・点線は使わない
+  （JR と新幹線は縁取りつきの線に白い縞、私鉄は枕木のような短い横線、地下鉄は細い線）。
+- 港は錨の印（航路の端にある乗り場。航路の線そのものは描かない）、空港は灰色の敷地に飛行機の印。
+
+データ:
+- 標高: Mapzen Terrain Tiles（AWS のオープンデータ）。cache/geography_dem/ に取り置く。
+- 鉄道と駅: 国土数値情報（鉄道データ）N02 2023年（CC BY 4.0 互換の「国土数値情報利用約款」）。cache/ksj/ に取り置く。
+- 空港: 国土数値情報（空港データ）C28 2021年（商用可）。
+- 川・湖・航路・港: OpenStreetMap（© OpenStreetMap contributors、ODbL）。Geofabrik の日本の抜き出しから取り出す。
+  （国土数値情報の河川 W05・港湾 C02・旅客航路 N09 は「非商用」なので使わない）
+- 市町村の境: ankigen/jpmaps.py と同じもの。
+"""
+import io
+import json
+import math
+import re
+import urllib.request
+import zipfile
+from pathlib import Path
+
+import geopandas as gpd
+import matplotlib
+import numpy as np
+import shapely
+
+matplotlib.use("Agg")
+import matplotlib.patheffects as pe  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap, to_rgb  # noqa: E402
+from PIL import Image  # noqa: E402
+from shapely.geometry import LineString, Point, box  # noqa: E402
+from shapely.ops import linemerge, unary_union  # noqa: E402
+
+from ankigen import jpmaps, maps  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+UA = {"User-Agent": "anki-deck-builder/0.1 (study deck generator)"}
+
+W, H, DPI = 1000, 800, 100          # 図の大きさ（ピクセル）
+WEBP_QUALITY = 75                   # 地形の色の濃淡が多く JPEG では大きくなるので WebP（JPEG より約3割小さい）
+
+YELLOW, INK = "#ffd400", "#262421"  # 問いの市町村の塗りと、その縁
+SEA = (0.73, 0.85, 0.93)
+RIVER, LAKE_EDGE = "#3f86c6", "#5d93c4"
+FERRY, PORT = "#2f5f8a", "#1f4a70"
+OUTLIER_DEG = jpmaps.OUTLIER_DEG
+SMALL_RATIO = 0.03                  # 塗りが視野のこの割合より小さければ、輪で囲む
+WARD_PREFIX = "131"                 # 東京23区。都の図では小さすぎるので、23区を映した図に描く
+RIVERS_MAX = 14                     # 1枚に描く川の数（長い順）
+STATIONS_MAX = 25                   # 名前を出す駅の数
+FERRY_MIN_KM, PORT_LABEL_KM = 1.5, 10.0
+
+# ---- 標高 ----
+
+DEM_DIR = ROOT / "cache" / "geography_dem"
+DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+_tiles = {}
+
+
+def _tile(z, x, y):
+    if (z, x, y) not in _tiles:
+        path = DEM_DIR / f"{z}_{x}_{y}.png"
+        if not path.exists():
+            DEM_DIR.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(DEM_URL.format(z=z, x=x, y=y), headers=UA)
+            path.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+        a = np.asarray(Image.open(path).convert("RGB"), dtype=np.float64)
+        _tiles[(z, x, y)] = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+    return _tiles[(z, x, y)]
+
+
+def elevation(lon, lat, z):
+    n = 2 ** z
+    fx = (lon + 180) / 360 * n
+    fy = (1 - np.arcsinh(np.tan(np.radians(lat))) / math.pi) / 2 * n
+    tx, ty = np.floor(fx).astype(int), np.floor(fy).astype(int)
+    px = np.clip(((fx - tx) * 256).astype(int), 0, 255)
+    py = np.clip(((fy - ty) * 256).astype(int), 0, 255)
+    out = np.zeros(lon.shape)
+    for x, y in set(zip(tx.ravel().tolist(), ty.ravel().tolist())):
+        m = (tx == x) & (ty == y)
+        out[m] = _tile(z, x, y)[py[m], px[m]]
+    return out
+
+
+STOPS = [(0, "#9cc98a"), (50, "#b5d596"), (150, "#d6e2a2"), (400, "#e9dca3"), (800, "#d9bd8b"),
+         (1300, "#bf9d7a"), (2000, "#a88c80"), (3000, "#f2f0ee")]
+CMAP = LinearSegmentedColormap.from_list("hyps", [(h / STOPS[-1][0], c) for h, c in STOPS])
+
+
+def relief(extent, land):
+    """標高の色と陰影の画像（H×W×3）。海は水色。標高は陸の画素だけ取る（海の上のタイルは取らない）。"""
+    x0, x1, y0, y1 = extent
+    LO, LA = np.meshgrid(np.linspace(x0, x1, W), np.linspace(y1, y0, H))
+    on = shapely.contains_xy(land, LO, LA)
+    deg_px = (x1 - x0) / W
+    z = int(min(11, max(7, math.ceil(math.log2(360 / (256 * deg_px))))))
+    E = np.zeros(LO.shape)
+    if on.any():
+        # 陸の近くの画素だけ標高を取る（陰影の計算のため、陸から少し外まで）
+        near = on.copy()
+        for _ in range(3):
+            near[1:] |= near[:-1]; near[:-1] |= near[1:]; near[:, 1:] |= near[:, :-1]; near[:, :-1] |= near[:, 1:]
+        E[near] = elevation(LO[near], LA[near], z)
+    ky = 1 / math.cos(math.radians((y0 + y1) / 2))
+    dx = deg_px * 111000 / ky
+    dy = (y1 - y0) / H * 111000
+    gy, gx = np.gradient(E, dy, dx)
+    exag = 1.6 * max(1.0, deg_px / 0.0015) ** 0.5     # 広い図ほど起伏を強めに見せる
+    slope = np.arctan(np.hypot(gx, gy) * exag)
+    aspect = np.arctan2(-gx, gy)
+    az, alt = math.radians(315), math.radians(45)
+    shade = np.clip(np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect), 0, 1)
+    rgb = CMAP(np.clip(E, 0, STOPS[-1][0]) / STOPS[-1][0])[..., :3]
+    rgb = rgb * (0.62 + 0.45 * shade[..., None])
+    rgb[~on] = SEA
+    return np.clip(rgb, 0, 1)
+
+
+# ---- 国土数値情報（鉄道・空港） ----
+
+KSJ_DIR = ROOT / "cache" / "ksj"
+KSJ = {  # 名前: (zip の URL, zip の中のファイル)
+    "rail": ("https://nlftp.mlit.go.jp/ksj/gml/data/N02/N02-23/N02-23_GML.zip", "UTF-8/N02-23_RailroadSection.geojson"),
+    "station": ("https://nlftp.mlit.go.jp/ksj/gml/data/N02/N02-23/N02-23_GML.zip", "UTF-8/N02-23_Station.geojson"),
+    "airport": ("https://nlftp.mlit.go.jp/ksj/gml/data/C28/C28-21/C28-21_GML.zip", "UTF-8/C28-21_Airport.geojson"),
+}
+_data = {}
+
+
+def _ksj(name):
+    url, member = KSJ[name]
+    path = KSJ_DIR / Path(url).stem / member
+    if not path.exists():
+        zpath = KSJ_DIR / Path(url).name
+        if not zpath.exists():
+            KSJ_DIR.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(url, headers=UA)
+            zpath.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+        with zipfile.ZipFile(zpath) as z:
+            hit = next(n for n in z.namelist() if n.endswith(member))   # Shift-JIS 版と UTF-8 版があるので、フォルダまで見る
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(z.read(hit))
+    return gpd.read_file(path)
+
+
+def rails():
+    if "rail" not in _data:
+        r = _ksj("rail").rename(columns={"N02_001": "rtype", "N02_002": "kind", "N02_003": "line", "N02_004": "op"})
+        r["line"] = r["line"].map(lambda s: re.sub(r"^\d+号線", "", s))  # 「8号線有楽町線」→「有楽町線」
+        _data["rail"] = r
+    return _data["rail"]
+
+
+def stations():
+    if "station" not in _data:
+        s = _ksj("station").rename(columns={"N02_001": "rtype", "N02_002": "kind", "N02_003": "line",
+                                            "N02_004": "op", "N02_005": "name"})
+        s["geometry"] = s.geometry.centroid
+        _data["station"] = s
+    return _data["station"]
+
+
+def airports():
+    if "airport" not in _data:
+        a = _ksj("airport")
+        a = a[a["C28_004"].astype(str).str.contains("供用")]
+        _data["airport"] = a.rename(columns={"C28_005": "name"})[["name", "geometry"]]
+    return _data["airport"]
+
+
+# ---- OpenStreetMap（川・湖・航路・港） ----
+
+OSM_DIR = ROOT / "cache" / "osm_japan"
+OSM_URL = "https://download.geofabrik.de/asia/japan-latest.osm.pbf"
+
+
+def _pbf():
+    path = OSM_DIR / "japan-latest.osm.pbf"
+    if not path.exists():
+        OSM_DIR.mkdir(parents=True, exist_ok=True)
+        print(f"OpenStreetMap の日本のデータを取ってくる（約2.6GB）: {OSM_URL}")
+        tmp = path.with_suffix(".part")
+        req = urllib.request.Request(OSM_URL, headers=UA)
+        with urllib.request.urlopen(req, timeout=600) as res, open(tmp, "wb") as f:
+            while chunk := res.read(1 << 22):
+                f.write(chunk)
+        tmp.rename(path)
+    return path
+
+
+def _osm(name):
+    """OpenStreetMap から取り出したもの（cache/osm_japan/<name>.geojson）。無ければ日本のデータから取り出す（数十分かかる）。"""
+    if name in _data:
+        return _data[name]
+    path = OSM_DIR / f"{name}.geojson"
+    if not path.exists():
+        import pyogrio
+        pbf = str(_pbf())
+        print(f"OpenStreetMap から {name} を取り出す")
+        if name == "rivers":
+            g = pyogrio.read_dataframe(pbf, layer="lines", where="waterway = 'river' AND name IS NOT NULL",
+                                       columns=["name"])
+            out = []
+            for nm, sub in g.groupby("name"):
+                merged = unary_union([g for g in sub.geometry if g is not None])
+                if merged.geom_type == "MultiLineString":
+                    merged = linemerge(merged)
+                for part in getattr(merged, "geoms", [merged]):
+                    km = part.length * 100
+                    if km >= 3:
+                        out.append((nm, round(km, 1), part.simplify(0.0003)))
+            g = gpd.GeoDataFrame({"name": [o[0] for o in out], "km": [o[1] for o in out]},
+                                 geometry=[o[2] for o in out], crs="EPSG:4326")
+        elif name == "lakes":
+            g = pyogrio.read_dataframe(pbf, layer="multipolygons", where="natural = 'water'",
+                                       columns=["name", "natural", "other_tags"])
+            g = g[g["other_tags"].fillna("").str.contains('"water"=>"(lake|reservoir|lagoon)"', regex=True)]
+            g = g[g.geometry.area > 0.0002]          # 約2km²より広いものだけ
+            g["geometry"] = g.geometry.simplify(0.0003)
+            g = g[["name", "geometry"]]
+        elif name == "ferries":
+            g = pyogrio.read_dataframe(pbf, layer="lines", where="other_tags LIKE '%\"route\"=>\"ferry\"%'",
+                                       columns=["name"])
+            g["km"] = g.geometry.length * 100
+        elif name == "terminals":
+            pts = pyogrio.read_dataframe(pbf, layer="points", where="other_tags LIKE '%\"amenity\"=>\"ferry_terminal\"%'",
+                                         columns=["name"])
+            polys = pyogrio.read_dataframe(pbf, layer="multipolygons", where="amenity = 'ferry_terminal'",
+                                           columns=["name"])
+            polys["geometry"] = polys.geometry.representative_point()
+            g = gpd.GeoDataFrame(gpd.pd.concat([pts, polys], ignore_index=True), crs="EPSG:4326")
+        g = g[g.geometry.notna() & ~g.geometry.is_empty]
+        g.to_file(path, driver="GeoJSON")
+    _data[name] = gpd.read_file(path)
+    return _data[name]
+
+
+# ---- 鉄道の色と描き方 ----
+
+# 会社と路線の色（AI が知識で当てたもの。未確認）。無い会社は灰色。どれも mute() で落ち着いた色にして描く
+COMPANY = {
+    "北海道旅客鉄道": "#03c13d", "東日本旅客鉄道": "#2e8b3e", "東海旅客鉄道": "#f77321", "西日本旅客鉄道": "#0072bc",
+    "四国旅客鉄道": "#00acd1", "九州旅客鉄道": "#e60012",
+    "名古屋鉄道": "#d7001d", "近畿日本鉄道": "#c4002b", "豊橋鉄道": "#e85a8c", "愛知環状鉄道": "#1a9a5a",
+    "名古屋臨海高速鉄道": "#1f6fb8", "愛知高速交通": "#8a5cc2", "天竜浜名湖鉄道": "#2e9e3e", "遠州鉄道": "#c8102e",
+    "養老鉄道": "#6a8f2f", "三岐鉄道": "#e5a100",
+    "東急電鉄": "#da0442", "京浜急行電鉄": "#e5171f", "京王電鉄": "#dd0077", "小田急電鉄": "#1d6fc0",
+    "西武鉄道": "#2a5caa", "東武鉄道": "#16418f", "京成電鉄": "#1a3b8f", "東京臨海高速鉄道": "#00418e",
+    "ゆりかもめ": "#1a88c9", "東京モノレール": "#00398f", "首都圏新都市鉄道": "#c22c2f", "埼玉高速鉄道": "#1a7a46",
+    "相模鉄道": "#1f3e8c", "新京成電鉄": "#e4007f",
+    "南海電気鉄道": "#f08300", "阪急電鉄": "#8b1c32", "阪神電気鉄道": "#00a0de", "京阪電気鉄道": "#0e6e3a",
+    "山陽電気鉄道": "#c5003e", "神戸電鉄": "#e95504", "西日本鉄道": "#d7000f", "広島電鉄": "#2d7a3c",
+}
+SUBWAY = {
+    "東山線": "#f4b400", "名城線": "#7e59a8", "名港線": "#7e59a8", "鶴舞線": "#1e88d1", "桜通線": "#e73b3c",
+    "上飯田線": "#e46ea7",
+    "銀座線": "#ff9500", "丸ノ内線": "#f62e36", "日比谷線": "#9a9a90", "東西線": "#009bbf", "千代田線": "#00bb85",
+    "有楽町線": "#c1a470", "半蔵門線": "#8f76d6", "南北線": "#00ac9b", "副都心線": "#9c5e31",
+    "浅草線": "#e85298", "三田線": "#0079c2", "新宿線": "#6cbb5a", "大江戸線": "#b6007a",
+    "御堂筋線": "#e5171f", "谷町線": "#522886", "四つ橋線": "#0078ba", "中央線": "#019a66", "千日前線": "#e44d93",
+    "堺筋線": "#814721", "長堀鶴見緑地線": "#a9cc51", "今里筋線": "#ee7b1a",
+}
+METRO = {"名古屋市", "東京地下鉄", "東京都", "大阪市高速電気軌道", "札幌市", "仙台市", "横浜市", "京都市",
+         "神戸市", "福岡市"}
+METRO_COLOR = "#5f6f86"
+
+
+def _mute(c, k=0.45):
+    """原色を、白と灰色に寄せて落ち着いた色にする（市町村の地図では鉄道は主役ではないため）。"""
+    r, g, b = to_rgb(c)
+    m = (r + g + b) / 3
+    r, g, b = [x * 0.7 + m * 0.3 for x in (r, g, b)]
+    return tuple(x * (1 - k) + 0.92 * k for x in (r, g, b))
+
+
+def _style(row):
+    """(描き方, 色)。描き方は shin（新幹線）・jr・sub（地下鉄）・pri（そのほか）。"""
+    if row["kind"] == "1":
+        return "shin", "#1d3f99"
+    if row["op"] in METRO and row["kind"] == "3" or row["op"] in ("東京地下鉄", "大阪市高速電気軌道"):
+        return "sub", next((c for k, c in SUBWAY.items() if k in row["line"]), COMPANY.get(row["op"], METRO_COLOR))
+    if row["kind"] == "2":
+        return "jr", COMPANY.get(row["op"], "#555555")
+    return "pri", COMPANY.get(row["op"], "#6b6b6b")
+
+
+ORDER = {"shin": 4, "jr": 3, "sub": 2, "pri": 1}
+
+
+def _draw_rails(ax, rail):
+    rail = rail.copy()
+    rail["style"], rail["color"] = zip(*rail.apply(_style, axis=1)) if len(rail) else ((), ())
+    for (style, color), sub in rail.groupby(["style", "color"]):
+        mc = _mute(color)
+        z = 7 + ORDER[style] * 0.01
+        if style in ("shin", "jr"):
+            # 縁取りつきの線に白い縞（線は切れないので道筋は追える）
+            w = 3.4 if style == "shin" else 2.6
+            sub.plot(ax=ax, color="#3a3a3a", linewidth=w + 1.2, zorder=z, aspect=None)
+            sub.plot(ax=ax, color=mc, linewidth=w, zorder=z + 0.001, aspect=None)
+            sub.plot(ax=ax, color="white", linewidth=w * 0.45, linestyle=(0, (3, 3)), zorder=z + 0.002, aspect=None)
+        elif style == "pri":
+            # 細い線に、枕木のような短い横線
+            sub.plot(ax=ax, color=mc, linewidth=1.5, zorder=z, aspect=None,
+                     path_effects=[pe.Stroke(linewidth=1.5, foreground=mc),
+                                   pe.TickedStroke(spacing=9, length=0.45, angle=90, linewidth=0.9),
+                                   pe.TickedStroke(spacing=9, length=0.45, angle=-90, linewidth=0.9)])
+        else:
+            sub.plot(ax=ax, color=mc, linewidth=1.6, zorder=z, aspect=None)
+
+
+# ---- 文字の置き場所 ----
+
+class Labels:
+    """文字を、先に置いたものと重ならない所にだけ置く。置いた文字は、地図の上の位置と一緒に覚えておく
+    （問いの市町村の中にある名前を、市町村ごとに隠すため）。"""
+
+    def __init__(self, fig, ax, avoid=()):
+        self.fig, self.ax = fig, ax
+        self.renderer = fig.canvas.get_renderer()
+        self.boxes = list(avoid)
+        self.items = []        # (地図の上の位置, 文字の部品)
+        self.font = maps.jp_font()
+
+    def block(self, x, y, r):
+        px, py = self.ax.transData.transform((x, y))
+        self.boxes.append((px - r, py - r, px + r, py + r))
+
+    def put(self, x, y, text, size, color, anchor=None, rotation=0, dx=0, dy=0, ha="center", va="center",
+            halo="white"):
+        t = self.ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", annotation_clip=False,
+                             fontproperties=self.font, fontsize=size, color=color, ha=ha, va=va, zorder=10,
+                             rotation=rotation, rotation_mode="anchor",
+                             path_effects=[pe.withStroke(linewidth=2.6, foreground=halo)])
+        bb = t.get_window_extent(self.renderer)
+        r = (bb.x0 - 2, bb.y0 - 1, bb.x1 + 2, bb.y1 + 1)
+        inside = r[0] >= 4 and r[1] >= 4 and r[2] <= W - 4 and r[3] <= H - 4
+        if not inside or any(r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3] for o in self.boxes):
+            t.remove()
+            return False
+        self.boxes.append(r)
+        self.items.append((anchor or Point(x, y), t))
+        return True
+
+    def beside(self, x, y, text, size, color, gap=5, anchor=None):
+        for ha, va, dx, dy in (("left", "center", gap, 0), ("right", "center", -gap, 0),
+                               ("center", "bottom", 0, gap), ("center", "top", 0, -gap),
+                               ("left", "bottom", gap * 0.7, gap * 0.7), ("left", "top", gap * 0.7, -gap * 0.7)):
+            if self.put(x, y, text, size, color, anchor=anchor, dx=dx, dy=dy, ha=ha, va=va):
+                return True
+        return False
+
+
+# ---- 都道府県の図 ----
+
+def _polygons(geom):
+    return [g for g in getattr(geom, "geoms", [geom]) if g.geom_type == "Polygon"]
+
+
+def _fit(x0, x1, y0, y1):
+    """図の縦横比（W:H）に合うように、足りない側の視野を広げる。"""
+    ky = 1 / math.cos(math.radians((y0 + y1) / 2))
+    w, h = x1 - x0, (y1 - y0) * ky
+    if w / h < W / H:
+        cx, w = (x0 + x1) / 2, h * W / H
+        x0, x1 = cx - w / 2, cx + w / 2
+    else:
+        cy, h = (y0 + y1) / 2, w * H / W / ky
+        y0, y1 = cy - h / 2, cy + h / 2
+    return round(x0, 5), round(x1, 5), round(y0, 5), round(y1, 5)
+
+
+NG_FERRY = ("ディズニー", "Disney", "ジャングル", "Jungle", "Splash", "マークトウェイン", "ゴンドラ", "いかだ", "カヌー")
+GENERIC_PORT = re.compile(r"(高速船|水上バス|フェリー)?(のりば|乗り場|乗船場|待合所|ターミナル)")
+
+
+def port_name(name):
+    """OpenStreetMap の乗り場の名前を、港の名前に縮める（「香深港フェリーターミナル」→「香深港」、
+    「津軽海峡フェリー函館ターミナル」→「函館」）。会社の名前だけのもの・一般的な呼び名だけのものは None（名前を出さない）。
+    機械的に縮めるだけなので、正式な港の名前とは限らない。"""
+    s = re.sub(r"[（(].*?[)）]", "", name).strip()
+    words = s.split()
+    s = next((w for w in words if re.search("港|フェリー|ターミナル|桟橋|乗り?場|のりば", w)), words[0] if words else s)
+    if "港" in s:
+        s = s[:s.rindex("港") + 1]
+    else:
+        s = re.sub(r"(フェリー|高速船|旅客船|ジェットフォイル|水上バス)?(ターミナル|乗り?場|のりば|乗船場|発着所|待合所)$", "", s)
+    rest = re.sub(r"^.*フェリー", "", s)
+    if len(rest) >= 2 and not re.match(r"(埠頭|ターミナル|乗り?場)", rest):
+        s = rest
+    if len(s) < 2 or re.search(r"(汽船|フェリー|海運|観光|旅客船|埠頭)$", s):
+        return None
+    return s
+
+
+class Prefecture:
+    """1つの都道府県の地形の地図を描く。"""
+
+    def __init__(self, pref):
+        self.pref = pref
+        self.all = jpmaps.shapes()
+        self.own = self.all[self.all.pref == pref]
+        self.pref_geom = jpmaps.prefectures().geometry[pref]
+        main = max(_polygons(self.pref_geom), key=lambda g: g.area)
+        self.outliers = {c for c, g in self.own.geometry.items() if g.distance(main) > OUTLIER_DEG}
+        core = self.own[~self.own.index.isin(self.outliers) & ~self.own.index.str.endswith("?")]
+        self.core_bounds = tuple(core.total_bounds)
+        wards = self.own[self.own.index.str.startswith(WARD_PREFIX)] if pref == "東京都" else self.own.iloc[:0]
+        self.ward_bounds = tuple(wards.total_bounds) if len(wards) else None
+        self.figs = {}
+
+    def close(self):
+        for fig, *_ in self.figs.values():
+            plt.close(fig)
+        self.figs = {}
+
+    def view(self, code):
+        if self.ward_bounds and code.startswith(WARD_PREFIX):
+            x0, y0, x1, y1 = self.ward_bounds
+        else:
+            x0, y0, x1, y1 = self.core_bounds
+            if code in self.outliers:
+                tx0, ty0, tx1, ty1 = self.own.geometry[code].bounds
+                x0, y0, x1, y1 = min(x0, tx0), min(y0, ty0), max(x1, tx1), max(y1, ty1)
+        px, py = (x1 - x0) * 0.05, (y1 - y0) * 0.05
+        return _fit(x0 - px, x1 + px, y0 - py, y1 + py)
+
+    # 隅の日本の図
+    INSET = (122.5, 149.0, 24.0, 46.0)
+
+    def _inset_rect(self, corner, view):
+        ix0, ix1, iy0, iy1 = self.INSET
+        h = 0.25
+        w = h * (ix1 - ix0) * math.cos(math.radians(35)) / (iy1 - iy0) * H / W
+        left = 0.012 if "w" in corner else 1 - w - 0.012
+        bottom = 0.015 if "s" in corner else 1 - h - 0.015
+        x0, x1, y0, y1 = view
+        hidden = box(x0 + left * (x1 - x0), y0 + bottom * (y1 - y0),
+                     x0 + (left + w) * (x1 - x0), y0 + (bottom + h) * (y1 - y0))
+        return (left, bottom, w, h), hidden
+
+    def _corner(self, view, target):
+        best = None
+        for corner in ("se", "nw", "sw", "ne"):
+            _, hidden = self._inset_rect(corner, view)
+            score = self.pref_geom.intersection(hidden).area + (1e6 if target.intersects(hidden) else 0)
+            if best is None or score < best[0]:
+                best = (score, corner)
+        return best[1]
+
+    def _inset(self, fig, rect):
+        ax = fig.add_axes(list(rect))
+        ax.set_facecolor("#ffffff")
+        prefs = jpmaps.prefectures()
+        prefs.plot(ax=ax, facecolor="#cfcbbf", edgecolor="none", aspect=None)
+        prefs[prefs.index == self.pref].plot(ax=ax, facecolor="#e0a800", edgecolor="#e0a800", linewidth=0.6, aspect=None)
+        x0, x1, y0, y1 = self.INSET
+        ax.set_xlim(x0, x1)
+        ax.set_ylim(y0, y1)
+        ax.set_aspect(1 / math.cos(math.radians((y0 + y1) / 2)), adjustable="box")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlabel("")  # geopandas が軸の説明を付けることがあるので消す
+        ax.set_ylabel("")
+        for sp in ax.spines.values():
+            sp.set_edgecolor("#888")
+            sp.set_linewidth(0.8)
+
+    def _base(self, view, corner):
+        key = (view, corner)
+        if key in self.figs:
+            return self.figs[key]
+        x0, x1, y0, y1 = view
+        ky = 1 / math.cos(math.radians((y0 + y1) / 2))
+        vbox = box(x0, y0, x1, y1)
+        near = self.all[self.all.geometry.intersects(vbox)]
+        own = near[near.pref == self.pref]
+        land = unary_union(near.geometry.tolist())
+        own_geom = unary_union(own.geometry.tolist())
+
+        fig = plt.figure(figsize=(W / DPI, H / DPI), dpi=DPI)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.imshow(relief(view, land), extent=(x0, x1, y0, y1), aspect=ky, interpolation="bilinear", zorder=0)
+        ax.set_xlim(x0, x1)
+        ax.set_ylim(y0, y1)
+        ax.set_aspect(ky)
+        ax.set_autoscale_on(False)
+        ax.axis("off")
+        rect, _ = self._inset_rect(corner, view)
+        lab = Labels(fig, ax, avoid=[(rect[0] * W - 4, rect[1] * H - 4, (rect[0] + rect[2]) * W + 4,
+                                      (rect[1] + rect[3]) * H + 4)])
+
+        # 湖、ほかの都道府県の覆い、川
+        lakes = _osm("lakes")
+        lakes = lakes[lakes.geometry.intersects(vbox)]
+        if len(lakes):
+            lakes.plot(ax=ax, facecolor=SEA, edgecolor=LAKE_EDGE, linewidth=0.5, zorder=1, aspect=None)
+        other = near[near.pref != self.pref]
+        if len(other):
+            gpd.GeoSeries([unary_union(other.geometry.tolist())]).plot(
+                ax=ax, color="white", alpha=0.45, linewidth=0, zorder=2, aspect=None)
+        rivers = _osm("rivers")
+        rivers = rivers[rivers.geometry.intersects(vbox)]
+        if len(rivers):
+            seen = rivers.geometry.intersection(vbox).length
+            top = seen.sort_values(ascending=False).index[:RIVERS_MAX]
+            rivers.loc[top].plot(ax=ax, color=RIVER, linewidth=1.3, zorder=3, aspect=None)
+
+        # 市町村の境と県境
+        if len(other):
+            other.boundary.plot(ax=ax, color="#9a968c", linewidth=0.6, zorder=4, aspect=None)
+        own.boundary.plot(ax=ax, color="white", linewidth=2.2, alpha=0.85, zorder=4, aspect=None)
+        own.boundary.plot(ax=ax, color="#2e2c29", linewidth=0.9, zorder=4, aspect=None)
+        gpd.GeoSeries([own_geom]).boundary.plot(ax=ax, color="#5c5a55", linewidth=1.4, zorder=4, aspect=None)
+
+        # 鉄道
+        rail = rails()
+        rail = rail[rail.geometry.intersects(vbox)]
+        _draw_rails(ax, rail)
+
+        # 空港（敷地と飛行機の印）。名前は駅より先に置く
+        ap = airports()
+        ap = ap[ap.geometry.intersects(vbox)]
+        if len(ap):
+            ap.plot(ax=ax, color="#d9d5cf", edgecolor="#6d6a66", linewidth=0.8, zorder=4.5, aspect=None)  # 黄色の塗りの下
+        own_buf = own_geom.buffer(0.02)
+        for nm, g in ap.groupby("name"):
+            c = unary_union(g.geometry.tolist()).centroid
+            ax.text(c.x, c.y, "✈", fontfamily="DejaVu Sans", fontsize=13, color="#333", ha="center", va="center",
+                    path_effects=[pe.withStroke(linewidth=2.6, foreground="white")], zorder=9.5)
+            lab.block(c.x, c.y, 9)
+            if own_buf.contains(c):
+                lab.beside(c.x, c.y, nm, 8.5, "#333", gap=9)
+
+        # 航路と港
+        self._ferries(ax, lab, vbox, own_buf)
+
+        # 駅: 3路線以上が通る駅と新幹線の駅のうち、多い順に
+        st = stations()
+        st = st.cx[x0:x1, y0:y1]
+        st = st[st.geometry.within(own_buf)]
+        lines_at = st.groupby("name")["line"].nunique()
+        shin = set(st[st["kind"] == "1"]["name"])
+        cand = [n for n in lines_at.index if lines_at[n] >= 3 or n in shin]
+        cand = sorted(cand, key=lambda n: (-(n in shin), -lines_at[n]))
+        placed = []
+        span = x1 - x0
+        for name in cand:
+            if len(placed) >= STATIONS_MAX:
+                break
+            # 同じ名前の駅が離れて2つあることがある（会社ごとに別の場所）: いちばん大きいかたまりの中心
+            pts = st[st["name"] == name].geometry
+            p = unary_union(pts.tolist()).centroid
+            if p.distance(pts.iloc[0]) > 0.05:
+                p = pts.iloc[0]
+            if any(p.distance(q) < span * 0.025 for q in placed):
+                continue
+            placed.append(p)
+            ax.plot(p.x, p.y, "o", ms=5.5, mfc="white", mec="#222", mew=1.3, zorder=9)
+            lab.block(p.x, p.y, 5)
+            lab.beside(p.x, p.y, name, 8.5, "#222", gap=5)
+
+        # 路線名（各路線のいちばん長い部分の中ほど）。地下鉄は名前を出さない
+        cand = []
+        for (op, line, kind), g in rail[rail["kind"].isin(["1", "2", "4", "5"])].groupby(["op", "line", "kind"]):
+            if op in METRO:
+                continue
+            geom = unary_union(g.geometry.tolist()).intersection(own_buf).intersection(vbox)
+            if geom.is_empty or geom.geom_type not in ("LineString", "MultiLineString"):
+                continue
+            geom = linemerge(geom) if geom.geom_type == "MultiLineString" else geom
+            parts = list(getattr(geom, "geoms", [geom]))
+            longest = max(parts, key=lambda ln: ln.length)
+            if longest.length >= span * 0.08:
+                cand.append((longest.length, line, longest))
+        for _, line, longest in sorted(cand, key=lambda t: -t[0]):
+            for frac in (0.5, 0.35, 0.65, 0.2, 0.8):
+                p = longest.interpolate(frac, normalized=True)
+                a = longest.interpolate(max(0, frac - 0.03), normalized=True)
+                b = longest.interpolate(min(1, frac + 0.03), normalized=True)
+                ang = math.degrees(math.atan2((b.y - a.y) * ky, b.x - a.x))
+                ang = ang - 180 if ang > 90 else ang + 180 if ang < -90 else ang
+                if lab.put(p.x, p.y, line, 7.5, "#222", anchor=p, rotation=ang, halo="#fffbe8"):
+                    break
+
+        self._inset(fig, rect)
+        self.figs[key] = (fig, ax, lab)
+        return self.figs[key]
+
+    def _ferries(self, ax, lab, vbox, own_buf):
+        fer = _osm("ferries")
+        fer = fer[fer.geometry.intersects(vbox) & (fer["km"] >= FERRY_MIN_KM)
+                  & ~fer["name"].fillna("").str.contains("|".join(NG_FERRY))]
+        if not len(fer):
+            return
+        # 航路の線は描かない（2026-12-22 に利用者の指示でやめた）。港は航路の端から探して錨の印で示す
+        terms = _osm("terminals")
+        terms = terms[terms.geometry.intersects(vbox.buffer(0.05)) & terms["name"].notna()]
+        terms = terms[terms["name"].str.contains(r"[ぁ-んァ-ン一-龥]") & ~terms["name"].str.fullmatch(GENERIC_PORT.pattern)]
+        ports = {}
+        terms = terms.assign(name=terms["name"].map(port_name))
+        terms = terms[terms["name"].notna()]
+        for km, ln in zip(fer["km"], fer.geometry):
+            for line in getattr(ln, "geoms", [ln]):
+                for end in (Point(line.coords[0]), Point(line.coords[-1])):
+                    if not vbox.contains(end):
+                        continue
+                    d = terms.geometry.distance(end)
+                    near = terms[d < 0.02]
+                    if not len(near):
+                        continue
+                    best = near.loc[d[near.index].idxmin()]
+                    p, old = best.geometry, ports.get(best["name"])
+                    ports[best["name"]] = (p, max(km, old[1] if old else 0))
+        anchors = []
+        for nm, (p, km) in sorted(ports.items(), key=lambda kv: -kv[1][1]):
+            if any(p.distance(q) < 0.01 for q in anchors) or not own_buf.buffer(0.03).contains(p):
+                continue                      # 同じ港のいくつもの乗り場は印を1つに。ほかの都道府県の港は描かない
+            anchors.append(p)
+            ax.text(p.x, p.y, "⚓", fontfamily="DejaVu Sans", fontsize=10.5, color=PORT, ha="center", va="center",
+                    path_effects=[pe.withStroke(linewidth=2.4, foreground="white")], zorder=9.4)
+            lab.block(p.x, p.y, 7)
+            if km >= PORT_LABEL_KM and own_buf.contains(p):
+                lab.beside(p.x, p.y, nm, 8, PORT, gap=8, anchor=p)
+
+    def save(self, code, out_path):
+        """都道府県の図。code の市町村を黄色く塗り、WebP で保存する。"""
+        target = self.own.geometry[code]
+        view = self.view(code)
+        fig, ax, lab = self._base(view, self._corner(view, target))
+        x0, x1, y0, y1 = view
+        added = []
+        tg = gpd.GeoSeries([target])
+        n = len(ax.collections)
+        tg.plot(ax=ax, color=YELLOW, alpha=0.5, linewidth=0, zorder=5, aspect=None)
+        # 陸の境は太く、海岸線は細く（小さな島が多い市町村で、島が黒くつぶれないように）
+        others = self.all.geometry[self.all.geometry.intersects(target.buffer(0.01)) & (self.all.index != code)]
+        land = unary_union(others.tolist()).buffer(0.0008) if len(others) else Point(0, 0).buffer(1e-9)
+        border, coast = target.boundary.intersection(land), target.boundary.difference(land)
+        for geom, halo, w in ((coast, 2.6, 1.2), (border, 4.5, 2.4)):
+            if not geom.is_empty:
+                g = gpd.GeoSeries([geom])
+                g.plot(ax=ax, color="white", linewidth=halo, zorder=6, aspect=None)
+                g.plot(ax=ax, color=INK, linewidth=w, zorder=6.1, aspect=None)
+        added += ax.collections[n:]
+        main = max(_polygons(target), key=lambda g: g.area)
+        mx0, my0, mx1, my1 = main.bounds
+        if (mx1 - mx0) < (x1 - x0) * SMALL_RATIO and (my1 - my0) < (y1 - y0) * SMALL_RATIO:
+            p = main.representative_point()
+            added += ax.plot(p.x, p.y, marker="o", markersize=22, markerfacecolor="none",
+                             markeredgecolor="white", markeredgewidth=4.5, zorder=6.2)
+            added += ax.plot(p.x, p.y, marker="o", markersize=22, markerfacecolor="none",
+                             markeredgecolor=INK, markeredgewidth=2.2, zorder=6.3)
+        hide = target.buffer(0.004)
+        hidden = [t for p, t in lab.items if hide.contains(p) and t.get_visible()]
+        for t in hidden:
+            t.set_visible(False)
+        buf = io.BytesIO()
+        fig.savefig(buf, dpi=DPI, format="png")
+        Image.open(buf).convert("RGB").save(out_path, "WEBP", quality=WEBP_QUALITY, method=6)
+        for a in added:
+            a.remove()
+        for t in hidden:
+            t.set_visible(True)

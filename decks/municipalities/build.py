@@ -1,13 +1,15 @@
-"""市町村デッキを作る。
+"""人文地理デッキの市町村（もとの「日本の市町村」デッキ）を作る。
 
     .venv/bin/python decks/municipalities/build.py             # 足りない地図だけ描いて .apkg を作る
-    .venv/bin/python decks/municipalities/build.py --maps      # 地図をすべて描き直す（数分かかる）
+    .venv/bin/python decks/municipalities/build.py --maps      # 地図をすべて描き直す（30分ほどかかる）
+    .venv/bin/python decks/municipalities/build.py --terrain   # 地形の地図（問いの面）だけを描き直す
     .venv/bin/python decks/municipalities/build.py --only 112232,131041   # 一部の市町村だけ（見た目の確認用）
 
 生データ: municipalities.tsv、templates/（カードの HTML）。公的な表から取れる欄は sync.py が埋める。
 市章は municipalities.tsv の emblem 列（Wikimedia Commons のファイル名）から取り、credits.tsv に出どころを残す
 （初回は1,741枚を1秒おきに取るので30分ほどかかる。2回目からは足りないものだけ）。
-地図は都道府県ごとに並行して描く（ankigen/jpmaps.py）。
+地図は都道府県ごとに並行して描く。問いの面の都道府県の図は地形の地図（ankigen/jpterrain.py）、
+裏面の拡大図は白地図（ankigen/jpmaps.py）。
 """
 import argparse
 import sys
@@ -18,13 +20,15 @@ from pathlib import Path
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import commons, data, deck, jpmaps  # noqa: E402
+from ankigen import commons, data, deck, jpmaps, jpterrain  # noqa: E402
 
 # 地方（タグ「地方::関東」など。都道府県コードの範囲で決める）
 REGIONS = [(1, "北海道"), (7, "東北"), (14, "関東"), (23, "中部"), (30, "近畿"), (35, "中国"), (39, "四国"), (47, "九州・沖縄")]
 SOURCE = ("名前・読み: 総務省「全国地方公共団体コード」　人口: 総務省「住民基本台帳に基づく人口」　"
           "面積: 国土地理院「全国都道府県市区町村別面積調」　"
-          "地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したものを使って作成")
+          "地図: 「国土数値情報（行政区域データ）」（国土交通省）をスマートニュース メディア研究所が加工したもの、"
+          "「国土数値情報（鉄道データ・空港データ）」（国土交通省）、標高は Mapzen Terrain Tiles、"
+          "川・湖・航路・港は © OpenStreetMap contributors（ODbL）を使って作成")
 
 
 EMBLEM_WIDTH = 250  # Commons が用意している標準の幅。カードでは小さく出す
@@ -61,10 +65,13 @@ def ranks(rows, key):
 def draw(job):
     """1つの都道府県の地図を描く（別のプロセスで動く）。job は (都道府県, [(コード5桁, 都道府県の図, 拡大図)])。"""
     pref, items = job
-    p = jpmaps.Prefecture(pref)
+    t, p = jpterrain.Prefecture(pref), jpmaps.Prefecture(pref)
     for code, wide, zoom in items:
-        p.save_wide(code, wide)
-        p.save_zoom(code, zoom)
+        if wide:
+            t.save(code, wide)
+        if zoom:
+            p.save_zoom(code, zoom)
+    t.close()
     p.close()
     return pref, len(items)
 
@@ -77,6 +84,7 @@ def bullets(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
+    ap.add_argument("--terrain", action="store_true", help="地形の地図（問いの面）だけを描き直す")
     ap.add_argument("--only", default="", help="この団体コードだけ作る（カンマ区切り）")
     args = ap.parse_args()
     only = {c.strip() for c in args.only.split(",") if c.strip()}
@@ -99,9 +107,10 @@ def main():
         if code not in shapes.index:
             print(f"[warn] {r['code']} {r['name']}: 境界データに無いので地図なし")
             continue
-        wide, zoom = media_dir / f"muni_{r['code']}_wide.png", media_dir / f"muni_{r['code']}_zoom.png"
-        if args.maps or not wide.exists() or not zoom.exists():
-            jobs[r["pref"]].append((code, wide, zoom))
+        wide, zoom = media_dir / f"muni_{r['code']}_terrain.webp", media_dir / f"muni_{r['code']}_zoom.png"
+        if args.maps or args.terrain or not wide.exists() or not zoom.exists():
+            jobs[r["pref"]].append((code, wide if args.maps or args.terrain or not wide.exists() else None,
+                                    zoom if args.maps or not zoom.exists() else None))
     if jobs:
         print(f"地図を描く: {sum(len(v) for v in jobs.values())} 件")
         with ProcessPoolExecutor() as pool:
@@ -137,7 +146,7 @@ def main():
         if only and r["code"] not in only:
             continue
         code, pref = r["code"], r["pref"]
-        wide, zoom = media_dir / f"muni_{code}_wide.png", media_dir / f"muni_{code}_zoom.png"
+        wide, zoom = media_dir / f"muni_{code}_terrain.webp", media_dir / f"muni_{code}_zoom.png"
         has_maps = wide.exists() and zoom.exists()
         local = f"{pref}の{in_pref[pref]}市町村中"
 
@@ -186,7 +195,7 @@ def main():
         tags += ["難読"] if r["hard"] == "1" else []
         short = pref if pref == "北海道" else pref[:-1]   # デッキの名前は「東京」「大阪」（都・府・県を付けない）
         notes.append({
-            # 「日本の市町村::地図::関東::東京」。北海道だけは地方と同じ名前なので「地図::北海道」の1段
+            # 「人文地理::市町村::地図::関東::東京」。北海道だけは地方と同じ名前なので「地図::北海道」の1段
             "subdeck": {"地図→名前": short if short == region(code) else f"{region(code)}::{short}"},
             "id": code,
             "fields": {
