@@ -129,7 +129,9 @@ def traits(r, codes, u):
     later = sorted(y for y in set(u.get("dates", [])) if y > r["year"])
     if later:
         out.append(("拡大登録", "・".join(f"{y}年" for y in later)))
-    # 「最初の12件」「基準(vi)のみ」のような印は付けない（登録年と登録基準を見れば分かる）
+    if str(r["year"]) == "1978":
+        out.append(("最初の世界遺産", "最初の世界遺産"))  # 1978年に最初に登録された12件
+    # 「基準(vi)のみ」のような印は付けない（登録基準を見れば分かる）
     return out
 
 
