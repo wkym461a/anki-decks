@@ -8,7 +8,8 @@
 - 市町村の境は黒に寄せた線に白い縁取り。県の外は白っぽく覆う。
 - 鉄道は主役ではないので、会社の色を白と灰色に寄せた落ち着いた色にし、破線・点線は使わない
   （JR と新幹線は縁取りつきの線に白い縞、私鉄は枕木のような短い横線、地下鉄は細い線）。
-- 港は錨の印（航路の端にある乗り場。航路の線そのものは描かない）、空港は灰色の敷地に飛行機の印。
+- 港は錨の印（日本の港湾一覧の港と、航路の端にある乗り場。航路の線そのものは描かない）。重要港湾以上は必ず名前を出す。
+  空港は灰色の敷地に飛行機の印。
 
 データ:
 - 標高: Mapzen Terrain Tiles（AWS のオープンデータ）。cache/geography_dem/ に取り置く。
@@ -244,6 +245,20 @@ def _osm(name):
     return _data[name]
 
 
+# ---- 港の一覧 ----
+
+PORTS_TSV = ROOT / "decks" / "municipalities" / "ports.tsv"
+MAJOR_PORTS = ("国際戦略港湾", "国際拠点港湾", "重要港湾")   # 名前を必ず出す港
+
+
+def ports():
+    """日本の港湾一覧（decks/municipalities/ports.tsv。ports_sync.py が作る）。"""
+    if "ports" not in _data:
+        from ankigen import data
+        _data["ports"] = data.read_tsv(PORTS_TSV)
+    return _data["ports"]
+
+
 # ---- 鉄道の色と描き方 ----
 
 # 会社と路線の色（AI が知識で当てたもの。未確認）。無い会社は灰色。どれも mute() で落ち着いた色にして描く
@@ -336,7 +351,7 @@ class Labels:
         self.boxes.append((px - r, py - r, px + r, py + r))
 
     def put(self, x, y, text, size, color, anchor=None, rotation=0, dx=0, dy=0, ha="center", va="center",
-            halo="white"):
+            halo="white", overlap=False):
         t = self.ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", annotation_clip=False,
                              fontproperties=self.font, fontsize=size, color=color, ha=ha, va=va, zorder=10,
                              rotation=rotation, rotation_mode="anchor",
@@ -344,19 +359,28 @@ class Labels:
         bb = t.get_window_extent(self.renderer)
         r = (bb.x0 - 2, bb.y0 - 1, bb.x1 + 2, bb.y1 + 1)
         inside = r[0] >= 4 and r[1] >= 4 and r[2] <= W - 4 and r[3] <= H - 4
-        if not inside or any(r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3] for o in self.boxes):
+        if not overlap and (not inside or any(r[0] < o[2] and o[0] < r[2] and r[1] < o[3] and o[1] < r[3]
+                                              for o in self.boxes)):
             t.remove()
             return False
         self.boxes.append(r)
         self.items.append((anchor or Point(x, y), t))
         return True
 
-    def beside(self, x, y, text, size, color, gap=5, anchor=None):
-        for ha, va, dx, dy in (("left", "center", gap, 0), ("right", "center", -gap, 0),
-                               ("center", "bottom", 0, gap), ("center", "top", 0, -gap),
-                               ("left", "bottom", gap * 0.7, gap * 0.7), ("left", "top", gap * 0.7, -gap * 0.7)):
-            if self.put(x, y, text, size, color, anchor=anchor, dx=dx, dy=dy, ha=ha, va=va):
-                return True
+    def beside(self, x, y, text, size, color, gap=5, anchor=None, force=False):
+        """点のまわりの空いている所に置く。force なら、空いていなくても（ほかの文字に重なっても）置く。"""
+        spots = (("left", "center", gap, 0), ("right", "center", -gap, 0),
+                 ("center", "bottom", 0, gap), ("center", "top", 0, -gap),
+                 ("left", "bottom", gap * 0.7, gap * 0.7), ("left", "top", gap * 0.7, -gap * 0.7),
+                 ("right", "bottom", -gap * 0.7, gap * 0.7), ("right", "top", -gap * 0.7, -gap * 0.7))
+        for g in ((1, 2, 3) if force else (1,)):
+            for ha, va, dx, dy in spots:
+                if self.put(x, y, text, size, color, anchor=anchor, dx=dx * g, dy=dy * g, ha=ha, va=va):
+                    return True
+        if force:
+            ha = "right" if self.ax.transData.transform((x, y))[0] > W * 0.75 else "left"
+            return self.put(x, y, text, size, color, anchor=anchor, dx=gap if ha == "left" else -gap, ha=ha,
+                            overlap=True)
         return False
 
 
@@ -542,7 +566,7 @@ class Prefecture:
                 lab.beside(c.x, c.y, nm, 8.5, "#333", gap=9)
 
         # 航路と港
-        self._ferries(ax, lab, vbox, own_buf)
+        self._ports(ax, lab, vbox, own_buf)
 
         # 駅: 3路線以上が通る駅と新幹線の駅のうち、多い順に
         st = stations()
@@ -596,41 +620,66 @@ class Prefecture:
         self.figs[key] = (fig, ax, lab)
         return self.figs[key]
 
-    def _ferries(self, ax, lab, vbox, own_buf):
+    def _ports(self, ax, lab, vbox, own_buf):
+        """港を錨の印で描く。
+
+        - 「日本の港湾一覧」の港（ports.tsv）: 印はその都道府県の港すべて（位置が分かるもの）。
+          国際戦略港湾・国際拠点港湾・重要港湾は必ず名前を出す（2026-12-22 に利用者の指示）。
+        - 地方港湾以下の名前は、航路（OpenStreetMap）の長さ10km以上の端にある港だけ。
+        - 一覧に無い、航路の端の乗り場（OpenStreetMap）も印を描く。名前は同じく10km以上の航路の端だけ。
+        """
+        area = own_buf.buffer(0.03)
+        listed = [r for r in ports() if r["lat"]]
+        listed = [(r["name"], r["class"], Point(float(r["lon"]), float(r["lat"]))) for r in listed]
+        listed = [t for t in listed if vbox.contains(t[2]) and area.contains(t[2])]
+        # 航路の端の乗り場（航路の線そのものは描かない。2026-12-22 に利用者の指示でやめた）
         fer = _osm("ferries")
         fer = fer[fer.geometry.intersects(vbox) & (fer["km"] >= FERRY_MIN_KM)
                   & ~fer["name"].fillna("").str.contains("|".join(NG_FERRY))]
-        if not len(fer):
-            return
-        # 航路の線は描かない（2026-12-22 に利用者の指示でやめた）。港は航路の端から探して錨の印で示す
-        terms = _osm("terminals")
-        terms = terms[terms.geometry.intersects(vbox.buffer(0.05)) & terms["name"].notna()]
-        terms = terms[terms["name"].str.contains(r"[ぁ-んァ-ン一-龥]") & ~terms["name"].str.fullmatch(GENERIC_PORT.pattern)]
-        ports = {}
-        terms = terms.assign(name=terms["name"].map(port_name))
-        terms = terms[terms["name"].notna()]
-        for km, ln in zip(fer["km"], fer.geometry):
-            for line in getattr(ln, "geoms", [ln]):
-                for end in (Point(line.coords[0]), Point(line.coords[-1])):
-                    if not vbox.contains(end):
-                        continue
-                    d = terms.geometry.distance(end)
-                    near = terms[d < 0.02]
-                    if not len(near):
-                        continue
-                    best = near.loc[d[near.index].idxmin()]
-                    p, old = best.geometry, ports.get(best["name"])
-                    ports[best["name"]] = (p, max(km, old[1] if old else 0))
+        ferry_ports = {}
+        if len(fer):
+            terms = _osm("terminals")
+            terms = terms[terms.geometry.intersects(vbox.buffer(0.05)) & terms["name"].notna()]
+            terms = terms[terms["name"].str.contains(r"[ぁ-んァ-ン一-龥]")
+                          & ~terms["name"].str.fullmatch(GENERIC_PORT.pattern)]
+            terms = terms.assign(name=terms["name"].map(port_name))
+            terms = terms[terms["name"].notna()]
+            for km, ln in zip(fer["km"], fer.geometry):
+                for line in getattr(ln, "geoms", [ln]):
+                    for end in (Point(line.coords[0]), Point(line.coords[-1])):
+                        if not vbox.contains(end):
+                            continue
+                        d = terms.geometry.distance(end)
+                        near = terms[d < 0.02]
+                        if not len(near):
+                            continue
+                        best = near.loc[d[near.index].idxmin()]
+                        old = ferry_ports.get(best["name"])
+                        ferry_ports[best["name"]] = (best.geometry, max(km, old[1] if old else 0))
+        # 一覧の港と、航路の端の乗り場を合わせる（2km 以内なら同じ港とみなし、一覧の名前と位置を使う）
+        items = []   # (順番, 名前, 位置, 名前を出すか, 必ず出すか)
+        used = set()
+        for name, cls, pt in listed:
+            km = max((v[1] for n, v in ferry_ports.items() if v[0].distance(pt) < 0.02), default=0)
+            used |= {n for n, v in ferry_ports.items() if v[0].distance(pt) < 0.02}
+            major = cls in MAJOR_PORTS
+            items.append((0 if major else 1, name, pt, major or km >= PORT_LABEL_KM, major))
+        names = {t[0] for t in listed}
+        own_strict = self.pref_geom.buffer(0.005)
+        for name, (pt, km) in ferry_ports.items():
+            if name not in used and name not in names and area.contains(pt):
+                # 一覧に無い乗り場の名前は、その都道府県の中のものだけ（隣の県の桟橋の名前を出さない）
+                items.append((2, name, pt, km >= PORT_LABEL_KM and own_strict.contains(pt), False))
         anchors = []
-        for nm, (p, km) in sorted(ports.items(), key=lambda kv: -kv[1][1]):
-            if any(p.distance(q) < 0.01 for q in anchors) or not own_buf.buffer(0.03).contains(p):
-                continue                      # 同じ港のいくつもの乗り場は印を1つに。ほかの都道府県の港は描かない
+        for _, name, p, show, must in sorted(items, key=lambda t: t[0]):
+            if any(p.distance(q) < 0.008 for q in anchors):
+                continue                      # 同じ港のいくつもの乗り場は印を1つに
             anchors.append(p)
             ax.text(p.x, p.y, "⚓", fontfamily="DejaVu Sans", fontsize=10.5, color=PORT, ha="center", va="center",
                     path_effects=[pe.withStroke(linewidth=2.4, foreground="white")], zorder=9.4)
             lab.block(p.x, p.y, 7)
-            if km >= PORT_LABEL_KM and own_buf.contains(p):
-                lab.beside(p.x, p.y, nm, 8, PORT, gap=8, anchor=p)
+            if show:
+                lab.beside(p.x, p.y, name, 8.5 if must else 8, PORT, gap=8, anchor=p, force=must)
 
     def save(self, code, out_path):
         """都道府県の図。code の市町村を黄色く塗り、WebP で保存する。"""

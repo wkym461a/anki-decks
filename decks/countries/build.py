@@ -69,7 +69,7 @@ def main():
         if not flag:
             print(f"[skip] {code}: 国旗なし")
             continue
-        wide, zoom, quiz = (f"country_{code}_{kind}.png" for kind in ("wide", "zoom", "quiz"))
+        wide, zoom, quiz = (f"country_{code}_{kind}.webp" for kind in ("wide", "zoom", "quiz"))
         if args.maps or not all((media.dir / f).exists() for f in (wide, zoom, quiz)):
             capital = None
             if r["capital_ja"] and r.get("capital_lat") and r.get("capital_lon"):
@@ -96,7 +96,7 @@ def main():
                 "MapZoom": deck.img(zoom) if has_maps else "",
                 "Note": r["note"],
                 "FlagCredit": media.credit_line(flag),
-                "Source": "地図: Natural Earth　基本情報: ウィキペディア日本語版、世界銀行、Wikidata",
+                "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles）　基本情報: ウィキペディア日本語版、世界銀行、Wikidata",
                 "NativeName": deck.listing(r.get("name_native", "")),
                 "LargestCity": r.get("largest_city", ""),
                 "Population": population_text(r["population"], r.get("population_year", ""),

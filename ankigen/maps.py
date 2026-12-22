@@ -1,4 +1,10 @@
-"""白地図を描く（Natural Earth 1:50m の国境データから）。
+"""世界の地図を描く（Natural Earth 1:50m の国境データから）。
+
+- 国の地図（世界の国デッキ）は地形の地図: Natural Earth の地形の画像（Cross Blended Hypso with Shaded Relief and Water、
+  パブリックドメイン。乾いた所は茶、湿った所は緑、高い所は白）に、Mapzen Terrain Tiles の標高から作った細かい陰影を軽く重ね、
+  国境を黒い線で描く。問いの国は黄色く塗って囲む（2026-12-22 に白地図から替えた。人文地理の日本の地図とそろえる）。
+  小さな島国の広域図だけは、島を大きくして描くので地形の画像を使わず、陸を平らな色で塗る。
+- 遺産の位置図は白地図のまま。
 
 - 遺産用: 国を薄く塗り、位置に点を打つ。隅に世界全体の小さい図を入れる。
 - 国用: 広域図（隅に世界全体の小さい図）と、拡大図（首都の位置の印付き）。広域図は、国名ありと国名なし（問いの面用）の2枚。
@@ -38,6 +44,14 @@ LAND_NEAR = "#e2d9c0"       # 隣接国の色（ほかの国より少し濃く�
 WATER_TEXT, RIVER, PEAK = "#2f6592", "#7fb0d6", "#7a4a1e"
 PHYS_URL = "https://naciscdn.org/naturalearth/50m/physical/"
 TARGET, TARGET_EDGE, TARGET_PALE = "#d1362f", "#7a1f1a", "#f3c9a8"
+# 国の地形の地図の色
+T_SEA = "#bad9ed"           # 海と湖（地形の画像の海に近い色）
+T_INK = "#262421"           # 国境
+T_YELLOW = "#ffd400"        # 問いの国の塗り（半透明で重ねる）
+T_RING = "#e0a800"          # 小さい国の輪と、隅の世界図の塗り
+T_ISLE_LAND = "#c2d9a4"     # 小さな島国の広域図の陸
+HYP_URL = "https://naciscdn.org/naturalearth/50m/raster/HYP_50M_SR_W.zip"
+DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 FIG_W, FIG_H, DPI = 5.0, 4.0, 170  # 850×680px。スマホで拡大しても文字が読める細かさ
 
 OUTLIER_DEG = 20.0          # 主要部分からこれ以上離れた部分は飛び地とみなし、視野の計算から外す
@@ -180,7 +194,10 @@ def _figure(x0, x1, y0, y1, height=FIG_H):
 
 
 def _save(fig, out_path):
-    fig.savefig(out_path, facecolor=SEA)
+    if str(out_path).endswith(".webp"):   # 地形の地図は WebP（PNG だと大きい）
+        fig.savefig(out_path, facecolor=SEA, pil_kwargs={"quality": 75, "method": 6})
+    else:
+        fig.savefig(out_path, facecolor=SEA)
     plt.close(fig)
 
 
@@ -263,7 +280,7 @@ def _inset_world(fig, rect, lon, lat, highlight=None):
     if highlight is not None:
         # 経度をずらす前の元の形を使う（3つ並べるので、どこで切っても全部の部分が映る）
         row = world()[world()[CODE_COL].str.upper() == highlight.upper()]
-        _wrapped(row.geometry).plot(ax=ax, facecolor=TARGET, edgecolor="none", aspect=None, zorder=3)
+        _wrapped(row.geometry).plot(ax=ax, facecolor=T_RING, edgecolor="none", aspect=None, zorder=3)
         main = max(_parts(row.geometry.iloc[0]), key=lambda g: g.area)
         bx0, by0, bx1, by1 = main.bounds
         small = (bx1 - bx0) < 8 and (by1 - by0) < 8  # 世界図は1度が約1ピクセル
@@ -276,7 +293,7 @@ def _inset_world(fig, rect, lon, lat, highlight=None):
     elif small:
         # 小さい国は塗りだけだと見えないので、輪で囲んで場所を示す
         ax.plot(wlon, lat, marker="o", markersize=11, markerfacecolor="none",
-                markeredgecolor=TARGET, markeredgewidth=1.3, zorder=5)
+                markeredgecolor=T_INK, markeredgewidth=1.3, zorder=5)
     ax.set_xticks([])
     ax.set_yticks([])
     ax.set_xlabel("")  # geopandas が軸の説明を付けることがあるので消す
@@ -514,17 +531,15 @@ def _annotate(fig, ax, plot_gdf, code, names_ja, extent, target, ref_x, detail, 
     near = target.buffer(0.15)
     seen = set()
 
-    # 隣接国を色で見分ける
+    # 隣接国は塗り分けない（地形の地図では、国境の線で見分ける。2026-12-22 に白地図から替えた）。名前を置く順番には使う
     others = plot_gdf[(plot_gdf[CODE_COL].str.lower() != code.lower()) & plot_gdf.geometry.intersects(view)]
     is_neighbor = others.geometry.intersects(near)
-    if is_neighbor.any():
-        others[is_neighbor].plot(ax=ax, facecolor=LAND_NEAR, edgecolor=BORDER, linewidth=0.5, aspect=None, zorder=1.5)
 
     # 湖は海と同じ色で抜く（国の形の上にも重ねる）
     lakes = _in_view(layer("ne_50m_lakes"), view, ref_x)
     lakes = _keep(lakes, [c.area > view_area * 0.0002 for c in lakes["clip"]])
     if not lakes.empty:
-        lakes.plot(ax=ax, facecolor=SEA, edgecolor=RIVER, linewidth=0.3, aspect=None, zorder=3.5)
+        lakes.plot(ax=ax, facecolor=T_SEA, edgecolor=RIVER, linewidth=0.3, aspect=None, zorder=3.5)
 
     # 川
     rivers = _in_view(layer("ne_50m_rivers_lake_centerlines"), view, ref_x)
@@ -707,13 +722,131 @@ def _size_px(ax, geom):
     return max((x1 - x0) * dx, (y1 - y0) * dy)
 
 
+_hyp = None
+_dem = {}
+
+
+def _hyp_image():
+    """Natural Earth の地形の画像（10800×5400、経度・緯度そのままの図法）。無ければ取ってくる（約100MB）。"""
+    global _hyp
+    if _hyp is None:
+        d = ROOT / "cache" / "ne_hyp"
+        tif = d / "HYP_50M_SR_W.tif"
+        if not tif.exists():
+            d.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(HYP_URL, headers={"User-Agent": "anki-deck-builder/0.1"})
+            with urllib.request.urlopen(req, timeout=600) as res:
+                (d / "src.zip").write_bytes(res.read())
+            zipfile.ZipFile(d / "src.zip").extractall(d)
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        _hyp = np.asarray(Image.open(tif).convert("RGB"), dtype=np.float32) / 255
+    return _hyp
+
+
+def _dem_tile(z, x, y):
+    x %= 2 ** z
+    if (z, x, y) not in _dem:
+        path = ROOT / "cache" / "geography_dem" / f"{z}_{x}_{y}.png"
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(DEM_URL.format(z=z, x=x, y=y), headers={"User-Agent": "anki-deck-builder/0.1"})
+            for attempt in range(5):
+                try:
+                    data = urllib.request.urlopen(req, timeout=120).read()
+                    break
+                except OSError:
+                    if attempt == 4:
+                        raise
+                    import time
+                    time.sleep(10 * (attempt + 1))
+            path.write_bytes(data)
+        from PIL import Image
+        a = np.asarray(Image.open(path).convert("RGB"), dtype=np.float64)
+        _dem[(z, x, y)] = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+    return _dem[(z, x, y)]
+
+
+def _elevation(lon, lat, z):
+    n = 2 ** z
+    lat = np.clip(lat, -85, 85)
+    fx = (lon + 180) / 360 * n
+    fy = (1 - np.arcsinh(np.tan(np.radians(lat))) / math.pi) / 2 * n
+    tx, ty = np.floor(fx).astype(int), np.clip(np.floor(fy).astype(int), 0, n - 1)
+    px = np.clip(((fx - tx) * 256).astype(int), 0, 255)
+    py = np.clip(((fy - ty) * 256).astype(int), 0, 255)
+    out = np.zeros(lon.shape)
+    for x, y in set(zip(tx.ravel().tolist(), ty.ravel().tolist())):
+        m = (tx == x) & (ty == y)
+        out[m] = _dem_tile(z, x, y)[py[m], px[m]]
+    return out
+
+
+def _terrain(ax, plot_gdf):
+    """視野いっぱいに地形の画像を敷く。陸は国境データの陸地だけ（海は T_SEA）。"""
+    import shapely
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    w, h = int(FIG_W * DPI), int(FIG_H * DPI)
+    LO, LA = np.meshgrid(np.linspace(x0, x1, w), np.linspace(y1, y0, h))
+    lon = ((LO + 180) % 360) - 180
+    vb = box(x0, y0, x1, y1)
+    land = unary_union([g.intersection(vb) for g in plot_gdf.geometry if g is not None and g.intersects(vb)])
+    on = shapely.contains_xy(land, LO, LA)
+    # 細かい陰影（Mapzen の標高から。広い図ほど起伏を強めに）
+    deg_px = (x1 - x0) / w
+    z = int(max(2, min(8, round(math.log2(360 / (256 * deg_px))))))
+    E = _elevation(lon, LA, z)
+    ky = _lat_stretch(y0, y1)
+    gy, gx = np.gradient(E, (y1 - y0) / h * 111000, deg_px * 111000 / ky)
+    slope = np.arctan(np.hypot(gx, gy) * (3.0 if (x1 - x0) > 20 else 2.0))
+    aspect = np.arctan2(-gx, gy)
+    az, alt = math.radians(315), math.radians(45)
+    shade = np.clip(np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect), 0, 1)
+    A = _hyp_image()
+    ah, aw = A.shape[:2]
+    fx = (lon + 180) / 360 * aw - 0.5
+    fy = (90 - np.clip(LA, -90, 90)) / 180 * ah - 0.5
+    ix, iy = np.clip(np.floor(fx).astype(int), 0, aw - 2), np.clip(np.floor(fy).astype(int), 0, ah - 2)
+    wx, wy = np.clip(fx - ix, 0, 1)[..., None], np.clip(fy - iy, 0, 1)[..., None]
+    rgb = (A[iy, ix] * (1 - wx) * (1 - wy) + A[iy, ix + 1] * wx * (1 - wy)
+           + A[iy + 1, ix] * (1 - wx) * wy + A[iy + 1, ix + 1] * wx * wy)
+    rgb = rgb * (0.80 + 0.28 * shade[..., None])
+    rgb[~on] = [int(T_SEA[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    ax.imshow(np.clip(rgb, 0, 1), extent=(x0, x1, y0, y1), aspect=ax.get_aspect(), interpolation="bilinear",
+              zorder=0.5)
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+
+
+def _outline_target(ax, plot_gdf, full, wide=1.8):
+    """問いの国を黄色く塗り、陸の国境は太く、海岸線は細く囲む（フィヨルドや島の多い国で、海岸が黒くつぶれないように）。"""
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    vb = box(x0, y0, x1, y1).buffer(1)
+    gpd.GeoSeries([full]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.5, edgecolor="none", zorder=3, aspect=None)
+    others = [g.intersection(vb) for g in plot_gdf.geometry
+              if g is not None and g.intersects(vb) and not g.equals(full)]
+    land = unary_union(others).buffer((x1 - x0) / 2000) if others else None
+    border = full.boundary.intersection(land) if land is not None else None
+    coast = full.boundary.difference(land) if land is not None else full.boundary
+    if coast is not None and not coast.is_empty:
+        gpd.GeoSeries([coast]).plot(ax=ax, color=T_INK, linewidth=0.9, zorder=3.2, aspect=None)
+    if border is not None and not border.is_empty:
+        gpd.GeoSeries([border]).plot(ax=ax, color="white", linewidth=wide + 1.6, zorder=3.1, aspect=None)
+        gpd.GeoSeries([border]).plot(ax=ax, color=T_INK, linewidth=wide, zorder=3.2, aspect=None)
+
+
 def _draw_country(ax, plot_gdf, full):
-    plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
-    gpd.GeoSeries([full]).plot(ax=ax, facecolor=TARGET, edgecolor=TARGET_EDGE, linewidth=0.8, zorder=3, aspect=None)
+    """国の地図の下地: 地形の画像、国境、黄色く塗った問いの国。"""
+    _terrain(ax, plot_gdf)
+    plot_gdf.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
+    plot_gdf.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
+    _outline_target(ax, plot_gdf, full)
 
 
 def _mark_small(ax, full, lab=None):
-    """塗っただけでは見えない小さい部分（島や極小国）だけを、赤い輪で囲む。形が見えている部分と、そのすぐそばの小島には付けない。"""
+    """塗っただけでは見えない小さい部分（島や極小国）だけを、輪で囲む。形が見えている部分と、そのすぐそばの小島には付けない。"""
     parts = _parts(full)
     seen = [q for q in parts if _size_px(ax, q) >= SMALL_PX]
     reach = 30 / _px_per_deg(ax)[0]  # 形が見えている部分のすぐそばの小島は、どの国のものか分かるので囲まない
@@ -722,8 +855,9 @@ def _mark_small(ax, full, lab=None):
     if not small:
         return
     halo = unary_union(small).buffer(9 / _px_per_deg(ax)[0])
-    gpd.GeoSeries([halo]).plot(ax=ax, facecolor=TARGET, alpha=0.22, edgecolor="none", aspect=None, zorder=2.5)
-    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color=TARGET, linewidth=1.3, aspect=None, zorder=2.6)
+    gpd.GeoSeries([halo]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.3, edgecolor="none", aspect=None, zorder=2.5)
+    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color="white", linewidth=3.0, aspect=None, zorder=2.6)
+    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color=T_INK, linewidth=1.4, aspect=None, zorder=2.7)
     if lab is not None:  # 赤い輪の上には文字を置かない
         for hp in _parts(halo):
             lab.boxes.append(tuple(ax.transData.transform(hp.bounds[:2])) + tuple(ax.transData.transform(hp.bounds[2:])))
@@ -900,7 +1034,7 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
     view_area = (x1 - x0) * (y1 - y0)
     inner = box(x0 + (x1 - x0) * 0.01, y0 + (y1 - y0) * 0.01, x1 - (x1 - x0) * 0.01, y1 - (y1 - y0) * 0.01)
     r = (x1 - x0) * 0.013
-    gpd.GeoSeries([full]).plot(ax=ax, facecolor=TARGET, edgecolor=TARGET_EDGE, linewidth=0.6, zorder=3, aspect=None)
+    gpd.GeoSeries([full]).plot(ax=ax, facecolor="#f2cf3a", edgecolor=T_INK, linewidth=0.8, zorder=3, aspect=None)
     _mark_small(ax, full, lab)
     if names_ja is None:
         return  # 問いの面には、ほかの国の輪を描かない（どこに国があるかが手がかりになる）
@@ -967,7 +1101,8 @@ def render_country_wide(code, names_ja, out_path, names=True):
         fig, ax, extent = _figure(*base)
         plot_gdf = _exaggerate(ax, plot_gdf, extent)
         full = plot_gdf[plot_gdf[CODE_COL].str.upper() == code.upper()].geometry.iloc[0]
-        plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor="#9c9685", linewidth=0.4, aspect=None)
+        ax.set_facecolor(T_SEA)
+        plot_gdf.plot(ax=ax, facecolor=T_ISLE_LAND, edgecolor="#6f7a62", linewidth=0.4, aspect=None)
         cy = (extent[2] + extent[3]) / 2
         inset = _inset_rect(cx, cy, extent)
         lab = _Labeler(fig, ax, avoid=inset)
