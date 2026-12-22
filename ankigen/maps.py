@@ -782,8 +782,12 @@ def _elevation(lon, lat, z):
     return out
 
 
-def _terrain(ax, plot_gdf):
-    """視野いっぱいに地形の画像を敷く。陸は国境データの陸地だけ（海は T_SEA）。"""
+def _terrain(ax, plot_gdf, fill_sea_color=False):
+    """視野いっぱいに地形の画像を敷く。陸は国境データの陸地だけ（海は T_SEA）。
+
+    fill_sea_color: 小さな島国の図のように、島を大きく描いて陸の形が地形の画像とずれるとき。
+    陸なのに画像では海の色の所を、低地の色（T_ISLE_LAND）にする。
+    """
     import shapely
     x0, x1 = ax.get_xlim()
     y0, y1 = ax.get_ylim()
@@ -811,6 +815,9 @@ def _terrain(ax, plot_gdf):
     wx, wy = np.clip(fx - ix, 0, 1)[..., None], np.clip(fy - iy, 0, 1)[..., None]
     rgb = (A[iy, ix] * (1 - wx) * (1 - wy) + A[iy, ix + 1] * wx * (1 - wy)
            + A[iy + 1, ix] * (1 - wx) * wy + A[iy + 1, ix + 1] * wx * wy)
+    if fill_sea_color:
+        watery = (rgb[..., 2] > rgb[..., 1] + 0.02) & (rgb[..., 2] > rgb[..., 0] + 0.06)
+        rgb[on & watery] = [int(T_ISLE_LAND[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     rgb = rgb * (0.80 + 0.28 * shade[..., None])
     rgb[~on] = [int(T_SEA[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     ax.imshow(np.clip(rgb, 0, 1), extent=(x0, x1, y0, y1), aspect=ax.get_aspect(), interpolation="bilinear",
@@ -1034,7 +1041,9 @@ def _draw_islands(ax, lab, plot_gdf, code, full, extent, names_ja):
     view_area = (x1 - x0) * (y1 - y0)
     inner = box(x0 + (x1 - x0) * 0.01, y0 + (y1 - y0) * 0.01, x1 - (x1 - x0) * 0.01, y1 - (y1 - y0) * 0.01)
     r = (x1 - x0) * 0.013
-    gpd.GeoSeries([full]).plot(ax=ax, facecolor="#f2cf3a", edgecolor=T_INK, linewidth=0.8, zorder=3, aspect=None)
+    # 問いの国は、ほかの国の図と同じ半透明の黄色（下の地形が透ける）
+    gpd.GeoSeries([full]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.5, edgecolor="none", zorder=3, aspect=None)
+    gpd.GeoSeries([full.boundary]).plot(ax=ax, color=T_INK, linewidth=0.9, zorder=3.2, aspect=None)
     _mark_small(ax, full, lab)
     if names_ja is None:
         return  # 問いの面には、ほかの国の輪を描かない（どこに国があるかが手がかりになる）
@@ -1102,7 +1111,10 @@ def render_country_wide(code, names_ja, out_path, names=True):
         plot_gdf = _exaggerate(ax, plot_gdf, extent)
         full = plot_gdf[plot_gdf[CODE_COL].str.upper() == code.upper()].geometry.iloc[0]
         ax.set_facecolor(T_SEA)
-        plot_gdf.plot(ax=ax, facecolor=T_ISLE_LAND, edgecolor="#6f7a62", linewidth=0.4, aspect=None)
+        # ほかの国と同じ地形の地図にする（2026-12-22 に利用者の指示。前は陸を1色で塗っていた）
+        _terrain(ax, plot_gdf, fill_sea_color=True)
+        plot_gdf.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
+        plot_gdf.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
         cy = (extent[2] + extent[3]) / 2
         inset = _inset_rect(cx, cy, extent)
         lab = _Labeler(fig, ax, avoid=inset)
