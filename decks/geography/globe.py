@@ -3,7 +3,8 @@
 - 画像は NASA の Blue Marble Next Generation（地形と海底地形つき、2004年7月。北半球の雪が少ない月。パブリックドメイン）。
   初回に cache/geography_bm/ へ取ってくる（約30MB）。
 - 地物を画面の中心に置いた正射図法で描くので、南極や高緯度の形がゆがまない。広い地物は地球全体が丸く見える。
-- 問いの面は衛星画像と地物の印だけ。答えの面には国境と国名を重ねる。
+- 問いの面は衛星画像と地物の印に、国境（日本の地物は県境も）を重ねる（名前は出さない。2026-12-22 に利用者の指示）。
+  答えの面には、さらに国名（日本の地物は県名）を重ねる。
 """
 import urllib.request
 from pathlib import Path
@@ -193,7 +194,7 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
     for out_path, names in ((out_quiz, False), (out_answer, True)):
         big = img.resize((view.w * SS, view.h * SS), Image.Resampling.BICUBIC)
         d = ImageDraw.Draw(big, "RGBA")
-        if names:   # 国境
+        if True:   # 国境と県境は、問いの面にも答えの面にも描く（名前は答えの面だけ）
             world = maps.world()
             for g in world.geometry:
                 _lines(d, view, g, (255, 255, 255, 150), 2)
