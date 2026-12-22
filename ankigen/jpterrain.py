@@ -64,6 +64,16 @@ WARD_LINE = (0.7, 1.6)              # 政令指定都市の区の境（市町村
 TARGET_LINE = (2.4, 4.5)            # 問いの市区町村の縁（市町村の境より太く）
 AREA_WASH = 0.5                     # 北海道の図で、問いの市町村の連携地域の外を白く覆う濃さ
 SAPPORO = "01100"
+LINE_REF_DEG = 1.0                  # 境の線を MUNI_LINE などの太さのままで描く図の横幅（経度。神奈川県の図くらい）
+LINE_POWER, LINE_MIN, LINE_MAX = 0.35, 0.65, 1.5
+
+
+def line_scale(view):
+    """境の線の太さの倍率。引きの図（北海道など、線が多い）は細く、寄りの図（政令指定都市の区など）は太く。"""
+    x0, x1 = view[0], view[1]
+    return float(np.clip((LINE_REF_DEG / (x1 - x0)) ** LINE_POWER, LINE_MIN, LINE_MAX))
+
+
 CITY_WASH = 0.4                     # 区の問いの図で、その市の外を白く覆う濃さ
 RIVERS_MAX = 14                     # 1枚に描く川の数（長い順）
 STATIONS_MAX = 25                   # 名前を出す駅の数
@@ -588,8 +598,9 @@ class Prefecture:
             other.boundary.plot(ax=ax, color="#9a968c", linewidth=0.6, zorder=4, aspect=None)
         for lines, (w, halo) in ((wl.boundary if len(wl) else None, WARD_LINE), (own.boundary, MUNI_LINE)):
             if lines is not None:
-                lines.plot(ax=ax, color="white", linewidth=halo, zorder=4, aspect=None)
-                lines.plot(ax=ax, color=INK, linewidth=w, zorder=4.01, aspect=None)
+                f = line_scale(view)
+                lines.plot(ax=ax, color="white", linewidth=halo * f, zorder=4, aspect=None)
+                lines.plot(ax=ax, color=INK, linewidth=w * f, zorder=4.01, aspect=None)
 
         # 鉄道
         rail = rails()
@@ -742,7 +753,8 @@ class Prefecture:
             city = self.own.geometry[self.wards.city[code]]
             wash = box(x0, y0, x1, y1).difference(city)
             gpd.GeoSeries([wash]).plot(ax=ax, color="white", alpha=CITY_WASH, linewidth=0, zorder=4.4, aspect=None)
-        for geom, halo, w in ((coast, 2.6, 1.2), (border, TARGET_LINE[1], TARGET_LINE[0])):
+        f = line_scale(view)
+        for geom, halo, w in ((coast, 2.6 * f, 1.2 * f), (border, TARGET_LINE[1] * f, TARGET_LINE[0] * f)):
             if not geom.is_empty:
                 g = gpd.GeoSeries([geom])
                 g.plot(ax=ax, color="white", linewidth=halo, zorder=6, aspect=None)
