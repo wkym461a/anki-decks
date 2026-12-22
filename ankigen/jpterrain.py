@@ -304,12 +304,13 @@ METRO_COLOR = "#5f6f86"
 
 
 def _mute(c, k=0.45):
-    """原色を、白と灰色に寄せて落ち着いた色にする（市町村の地図では鉄道は主役ではないため）。"""
-    if not RAIL_MUTE:
-        return to_rgb(c)
+    """原色を、白と灰色に寄せて落ち着いた色にする（市町村の地図では鉄道は主役ではないため）。
+    寄せ方の強さは RAIL_MUTE（1 でいっぱいに寄せる、0 で会社の色のまま）。"""
+    t = float(RAIL_MUTE)
     r, g, b = to_rgb(c)
     m = (r + g + b) / 3
-    r, g, b = [x * 0.7 + m * 0.3 for x in (r, g, b)]
+    r, g, b = [x * (1 - 0.3 * t) + m * 0.3 * t for x in (r, g, b)]
+    k *= t
     return tuple(x * (1 - k) + 0.92 * k for x in (r, g, b))
 
 
@@ -327,7 +328,10 @@ def _style(row):
 ORDER = {"shin": 4, "jr": 3, "sub": 2, "pri": 1}
 
 
-RAIL_MUTE = True                    # 鉄道の会社の色を白と灰色に寄せるか（False なら会社の色のまま）
+RAIL_MUTE = 1.0                     # 鉄道の会社の色を白と灰色に寄せる強さ（1 でいっぱいに、0 で会社の色のまま）
+RAIL_Z = 7                          # 鉄道を描く層（7 は境の線と問いの縁の上。3.9 なら境の線の下）
+RAIL_WIDTH = 1.0                    # 鉄道の線の太さの倍率
+RAIL_CASING = "#3a3a3a"             # JR・新幹線の線の縁取りの色
 RAIL_ALPHA = 1.0                    # 鉄道の線の不透明度（下げると下の市町村の境が透けて見える）
 
 
@@ -344,21 +348,22 @@ def _draw_rails_(ax, rail):
     rail["style"], rail["color"] = zip(*rail.apply(_style, axis=1)) if len(rail) else ((), ())
     for (style, color), sub in rail.groupby(["style", "color"]):
         mc = _mute(color)
-        z = 7 + ORDER[style] * 0.01
+        z = RAIL_Z + ORDER[style] * 0.01
+        k = RAIL_WIDTH
         if style in ("shin", "jr"):
             # 縁取りつきの線に白い縞（線は切れないので道筋は追える）
-            w = 3.4 if style == "shin" else 2.6
-            sub.plot(ax=ax, color="#3a3a3a", linewidth=w + 1.2, zorder=z, aspect=None)
+            w = (3.4 if style == "shin" else 2.6) * k
+            sub.plot(ax=ax, color=RAIL_CASING, linewidth=w + 1.2 * k, zorder=z, aspect=None)
             sub.plot(ax=ax, color=mc, linewidth=w, zorder=z + 0.001, aspect=None)
             sub.plot(ax=ax, color="white", linewidth=w * 0.45, linestyle=(0, (3, 3)), zorder=z + 0.002, aspect=None)
         elif style == "pri":
             # 細い線に、枕木のような短い横線
-            sub.plot(ax=ax, color=mc, linewidth=1.5, zorder=z, aspect=None,
-                     path_effects=[pe.Stroke(linewidth=1.5, foreground=mc),
-                                   pe.TickedStroke(spacing=9, length=0.45, angle=90, linewidth=0.9),
-                                   pe.TickedStroke(spacing=9, length=0.45, angle=-90, linewidth=0.9)])
+            sub.plot(ax=ax, color=mc, linewidth=1.5 * k, zorder=z, aspect=None,
+                     path_effects=[pe.Stroke(linewidth=1.5 * k, foreground=mc),
+                                   pe.TickedStroke(spacing=9, length=0.45, angle=90, linewidth=0.9 * k),
+                                   pe.TickedStroke(spacing=9, length=0.45, angle=-90, linewidth=0.9 * k)])
         else:
-            sub.plot(ax=ax, color=mc, linewidth=1.6, zorder=z, aspect=None)
+            sub.plot(ax=ax, color=mc, linewidth=1.6 * k, zorder=z, aspect=None)
 
 
 # ---- 文字の置き場所 ----
