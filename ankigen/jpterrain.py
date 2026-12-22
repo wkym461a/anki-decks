@@ -56,8 +56,12 @@ FERRY, PORT = "#2f5f8a", "#1f4a70"
 OUTLIER_DEG = jpmaps.OUTLIER_DEG
 SMALL_RATIO = 0.03                  # 塗りが視野のこの割合より小さければ、輪で囲む
 WARD_PREFIX = "131"                 # 東京23区。都の図では小さすぎるので、23区を映した図に描く
-WARD_PAD = 0.15                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
-WARD_LINE = "#6f6c66"               # 政令指定都市の区の境（白の縁取りなし。市町村の境は黒に白の縁取り）
+WARD_PAD = 0.04                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
+# 境の線（線の太さ, 白い縁取りの太さ）。2026-12-22 に利用者の指示で、市町村の境を問いの縁取りと同じくらいの黒い線にした
+MUNI_LINE = (2.2, 4.0)              # 市町村の境
+WARD_LINE = (1.3, 2.8)              # 政令指定都市の区の境（市町村の境より細く）
+TARGET_LINE = (3.2, 5.8)            # 問いの市区町村の縁（市町村の境より太く）
+CITY_WASH = 0.4                     # 区の問いの図で、その市の外を白く覆う濃さ
 RIVERS_MAX = 14                     # 1枚に描く川の数（長い順）
 STATIONS_MAX = 25                   # 名前を出す駅の数
 FERRY_MIN_KM = 1.5
@@ -551,13 +555,12 @@ class Prefecture:
 
         # 市町村の境と県境。政令指定都市の区の境は、市町村の境の下に細く薄く
         wl = self.wards[self.wards.geometry.intersects(vbox)]
-        if len(wl):
-            wl.boundary.plot(ax=ax, color=WARD_LINE, linewidth=0.7, alpha=0.75, zorder=3.9, aspect=None)
         if len(other):
             other.boundary.plot(ax=ax, color="#9a968c", linewidth=0.6, zorder=4, aspect=None)
-        own.boundary.plot(ax=ax, color="white", linewidth=2.2, alpha=0.85, zorder=4, aspect=None)
-        own.boundary.plot(ax=ax, color="#2e2c29", linewidth=0.9, zorder=4, aspect=None)
-        gpd.GeoSeries([own_geom]).boundary.plot(ax=ax, color="#5c5a55", linewidth=1.4, zorder=4, aspect=None)
+        for lines, (w, halo) in ((wl.boundary if len(wl) else None, WARD_LINE), (own.boundary, MUNI_LINE)):
+            if lines is not None:
+                lines.plot(ax=ax, color="white", linewidth=halo, zorder=4, aspect=None)
+                lines.plot(ax=ax, color=INK, linewidth=w, zorder=4.01, aspect=None)
 
         # 鉄道
         rail = rails()
@@ -687,7 +690,12 @@ class Prefecture:
         others = layer.geometry[layer.geometry.intersects(target.buffer(0.01)) & (layer.index != code)]
         land = unary_union(others.tolist()).buffer(0.0008) if len(others) else Point(0, 0).buffer(1e-9)
         border, coast = target.boundary.intersection(land), target.boundary.difference(land)
-        for geom, halo, w in ((coast, 2.6, 1.2), (border, 4.5, 2.4)):
+        if layer is self.mixed:
+            # 区の問いの図: その市の外を白く覆い、市の全体が分かるようにする
+            city = self.own.geometry[self.wards.city[code]]
+            wash = box(x0, y0, x1, y1).difference(city)
+            gpd.GeoSeries([wash]).plot(ax=ax, color="white", alpha=CITY_WASH, linewidth=0, zorder=4.4, aspect=None)
+        for geom, halo, w in ((coast, 2.6, 1.2), (border, TARGET_LINE[1], TARGET_LINE[0])):
             if not geom.is_empty:
                 g = gpd.GeoSeries([geom])
                 g.plot(ax=ax, color="white", linewidth=halo, zorder=6, aspect=None)
