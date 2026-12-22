@@ -2,6 +2,16 @@
 # file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
 file	commons_title	author	license	license_url	source_url
 muni_011002_emblem.png	Symbol of Sapporo, Hokkaido.svg	Lexicon	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Sapporo,_Hokkaido.svg
+muni_011011_emblem.png	Emblem of Chuo, Sapporo, Hokkaido.svg	Original author unknownVectorized by ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Chuo,_Sapporo,_Hokkaido.svg
+muni_011029_emblem.png	Emblem of Kita, Sapporo, Hokkaido.svg	UnknownUnknown	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kita,_Sapporo,_Hokkaido.svg
+muni_011037_emblem.png	Emblem of Higashi, Sapporo, Hokkaido.svg	Original: Unknown author Vector: Fvasconcellos	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Higashi,_Sapporo,_Hokkaido.svg
+muni_011045_emblem.png	Emblem of Shiroishi, Sapporo, Hokkaido.svg	Original: Unknown author Vector: Strenatos	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Shiroishi,_Sapporo,_Hokkaido.svg
+muni_011053_emblem.png	Emblem of Toyohira, Sapporo, Hokkaido.svg	Original author unknownVectorized by Strenatos	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Toyohira,_Sapporo,_Hokkaido.svg
+muni_011061_emblem.png	Emblem of Minami, Sapporo, Hokkaido.svg	Original author unknownVectorized by ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Minami,_Sapporo,_Hokkaido.svg
+muni_011070_emblem.png	Emblem of Nishi, Sapporo, Hokkaido.svg	Original: Unknown author Vector: Strenatos	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nishi,_Sapporo,_Hokkaido.svg
+muni_011088_emblem.png	Emblem of Atsubetsu, Sapporo, Hokkaido.svg	Original author unknownVectorized by ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Atsubetsu,_Sapporo,_Hokkaido.svg
+muni_011096_emblem.png	Emblem of Teine, Sapporo, Hokkaido.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Teine,_Sapporo,_Hokkaido.svg
+muni_011100_emblem.png	Emblem of Kiyota, Sapporo, Hokkaido.svg	Original: Unknown author Vector: Strenatos	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kiyota,_Sapporo,_Hokkaido.svg
 muni_012025_emblem.png	Emblem of Hakodate, Hokkaido.svg	Fred the Oyster	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Hakodate,_Hokkaido.svg
 muni_012033_emblem.png	Symbol of Otaru Hokkaido.svg	Life of Riley	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Otaru,_Hokkaido.svg
 muni_012041_emblem.png	Emblem of Asahikawa, Hokkaido.svg	Life of Riley	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Asahikawa,_Hokkaido.svg
@@ -512,6 +522,16 @@ muni_105236_emblem.png	Emblem of Chiyoda, Gunma.svg	Life of Riley, Wrightbus, Xe
 muni_105244_emblem.png	Emblem of Oizumi, Gunma.svg	Jkr2255 , Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Oizumi,_Gunma.svg
 muni_105252_emblem.png	Emblem of Oura, Gunma.svg	Life of Riley, Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Oura,_Gunma.svg
 muni_111007_emblem.png	Emblem of Saitama, Saitama.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Saitama,_Saitama.svg
+muni_111015_emblem.png	西区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111023_emblem.png	北区.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%8C%BA.svg
+muni_111031_emblem.png	大宮区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%AE%AE%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111040_emblem.png	見沼区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E8%A6%8B%E6%B2%BC%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111058_emblem.png	中央区.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%A4%AE%E5%8C%BA.svg
+muni_111066_emblem.png	桜区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E6%A1%9C%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111074_emblem.png	浦和区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E6%B5%A6%E5%92%8C%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111082_emblem.png	南区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E5%8D%97%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111091_emblem.png	緑区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E7%B7%91%E5%8C%BA%E3%83%AD%E3%82%B4.svg
+muni_111104_emblem.png	岩槻区ロゴ.svg	さいたま市	Public domain		https://commons.wikimedia.org/wiki/File:%E5%B2%A9%E6%A7%BB%E5%8C%BA%E3%83%AD%E3%82%B4.svg
 muni_112011_emblem.png	Emblem of Kawagoe, Saitama.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kawagoe,_Saitama.svg
 muni_112020_emblem.png	埼玉県熊谷市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E5%9F%BC%E7%8E%89%E7%9C%8C%E7%86%8A%E8%B0%B7%E5%B8%82%E5%B8%82%E7%AB%A0.svg
 muni_112038_emblem.png	埼玉県川口市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E5%9F%BC%E7%8E%89%E7%9C%8C%E5%B7%9D%E5%8F%A3%E5%B8%82%E5%B8%82%E7%AB%A0.svg
@@ -575,6 +595,12 @@ muni_114421_emblem.png	Emblem of Miyashiro, Saitama.svg	宮代町	Public domain	
 muni_114642_emblem.png	Emblem of Sugito, Saitama.svg	Ocdp	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Emblem_of_Sugito,_Saitama.svg
 muni_114651_emblem.png	Emblem of Matsubushi, Saitama.svg	Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Matsubushi,_Saitama.svg
 muni_121002_emblem.png	Emblem of Chiba, Chiba.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Chiba,_Chiba.svg
+muni_121011_emblem.png	Emblem of Chuo, Chiba.svg	Original: Unknown author Vector: ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Chuo,_Chiba.svg
+muni_121029_emblem.png	Emblem of Hanamigawa, Chiba.svg	Unknown	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Hanamigawa,_Chiba.svg
+muni_121037_emblem.png	Emblem of Inage, Chiba.svg	Unknown	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Inage,_Chiba.svg
+muni_121045_emblem.png	Emblem of Wakaba, Chiba.svg	Unknown	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Wakaba,_Chiba.svg
+muni_121053_emblem.png	Emblem of Midori, Chiba.svg	Unknown	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Midori,_Chiba.svg
+muni_121061_emblem.png	Emblem of Mihama, Chiba.svg	Mitsutoshi Kayano	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Mihama,_Chiba.svg
 muni_122025_emblem.png	千葉県銚子市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E5%8D%83%E8%91%89%E7%9C%8C%E9%8A%9A%E5%AD%90%E5%B8%82%E5%B8%82%E7%AB%A0.svg
 muni_122033_emblem.png	千葉県市川市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E5%8D%83%E8%91%89%E7%9C%8C%E5%B8%82%E5%B7%9D%E5%B8%82%E5%B8%82%E7%AB%A0.svg
 muni_122041_emblem.png	Emblem of Funabashi, Chiba.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Funabashi,_Chiba.svg
@@ -691,8 +717,13 @@ muni_134015_emblem.png	Emblem of Hachijo, Tokyo.svg	Jkr2255 (talk)	Public domain
 muni_134023_emblem.png	Emblem of Aogashima, Tokyo.svg	mti	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Aogashima,_Tokyo.svg
 muni_134210_emblem.png	Emblem of Ogasawara, Tokyo.svg	Ch1902, Nardog	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Ogasawara,_Tokyo.svg
 muni_141003_emblem.png	Emblem of Yokohama, Kanagawa.svg	User:Zscout370 (Return Fire), Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Yokohama,_Kanagawa.svg
+muni_141186_emblem.png	Emblem of Tsuzuki-ku, Yokohama.png	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Tsuzuki-ku,_Yokohama.png
 muni_141305_emblem.png	神奈川県川崎市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B7%9D%E5%B4%8E%E5%B8%82%E5%B8%82%E7%AB%A0.svg
+muni_141356_emblem.png	Emblem of Tama-ku, Kawasaki.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Tama-ku,_Kawasaki.svg
 muni_141500_emblem.png	神奈川県相模原市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E7%9B%B8%E6%A8%A1%E5%8E%9F%E5%B8%82%E5%B8%82%E7%AB%A0.svg
+muni_141518_emblem.png	Symbol of Midori, Sagamihara.svg	OatCookies	Public domain		https://commons.wikimedia.org/wiki/File:Symbol_of_Midori,_Sagamihara.svg
+muni_141526_emblem.png	Symbol of Chuo, Sagamihara.svg	OatCookies	Public domain		https://commons.wikimedia.org/wiki/File:Symbol_of_Chuo,_Sagamihara.svg
+muni_141534_emblem.png	Symbol of Minami, Sagamihara.svg	OatCookies	Public domain		https://commons.wikimedia.org/wiki/File:Symbol_of_Minami,_Sagamihara.svg
 muni_142018_emblem.png	神奈川県横須賀市市章.svg	横須賀市	Public domain		https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E9%A0%88%E8%B3%80%E5%B8%82%E5%B8%82%E7%AB%A0.svg
 muni_142034_emblem.png	神奈川県平塚市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E5%B9%B3%E5%A1%9A%E5%B8%82%E5%B8%82%E7%AB%A0.svg
 muni_142042_emblem.png	神奈川県鎌倉市市章.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kamakura,_Kanagawa.svg
@@ -724,6 +755,7 @@ muni_143847_emblem.png	Emblem of Yugawara, Kanagawa.svg	Jkr2255, Mike Rohsopht	P
 muni_144011_emblem.png	Emblem of Aikawa, Kanagawa.svg	データは投稿者が作成	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Aikawa,_Kanagawa.svg
 muni_144029_emblem.png	Emblem of Kiyokawa, Kanagawa.svg	Gregors, Xeror	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kiyokawa,_Kanagawa.svg
 muni_151009_emblem.png	Emblem of Niigata, Niigata.svg	mti (original raster), Zhanglide	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Niigata,_Niigata.svg
+muni_151033_emblem.png	Chuo Ward, Niigata City.png	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Chuo_Ward,_Niigata_City.png
 muni_152021_emblem.png	Emblem of Nagaoka Niigata chapter.svg	Wgn	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nagaoka,_Niigata.svg
 muni_152048_emblem.png	Emblem of Sanjo, Niigata.svg	DiKnK8713	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Sanjo,_Niigata.svg
 muni_152056_emblem.png	Emblem of Kashiwazaki, Niigata.svg	mti	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kashiwazaki,_Niigata.svg
@@ -987,6 +1019,21 @@ muni_224294_emblem.png	Emblem of Kawanehon, Shizuoka.svg	Original: Unknown Vecto
 muni_224618_emblem.png	Emblem of Mori, Shizuoka.svg	Original author unknownVectorized by ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Mori,_Shizuoka.svg
 muni_231002_emblem.png	Emblem of Nagoya, Aichi.svg	Nagoya_CitySymbol.png: User:Nihonjin derivative work: WilliamTheaker (talk)	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nagoya,_Aichi.svg
 muni_231011_emblem.png	Emblem of Chikusa, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Chikusa,_Nagoya,_Aichi.svg
+muni_231029_emblem.png	Emblem of Higashi, Nagoya, Aichi.svg	Original: Unknown author Vector: Ле Лой	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Higashi,_Nagoya,_Aichi.svg
+muni_231037_emblem.png	Emblem of Kita, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kita,_Nagoya,_Aichi.svg
+muni_231045_emblem.png	Emblem of Nishi, Nagoya, Aichi.svg	Ле Лой	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nishi,_Nagoya,_Aichi.svg
+muni_231053_emblem.png	Emblem of Nakamura, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nakamura,_Nagoya,_Aichi.svg
+muni_231061_emblem.png	Emblem of Naka, Nagoya, Aichi.svg	Ле Лой	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Naka,_Nagoya,_Aichi.svg
+muni_231070_emblem.png	Emblem of Showa, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Showa,_Nagoya,_Aichi.svg
+muni_231088_emblem.png	Emblem of Mizuho, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Mizuho,_Nagoya,_Aichi.svg
+muni_231096_emblem.png	Emblem of Atsuta, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Atsuta,_Nagoya,_Aichi.svg
+muni_231100_emblem.png	Emblem of Nakagawa, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nakagawa,_Nagoya,_Aichi.svg
+muni_231118_emblem.png	Emblem of Minato, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Minato,_Nagoya,_Aichi.svg
+muni_231126_emblem.png	Emblem of Minami, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Minami,_Nagoya,_Aichi.svg
+muni_231134_emblem.png	Emblem of Moriyama, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Moriyama,_Nagoya,_Aichi.svg
+muni_231142_emblem.png	Emblem of Midori, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Midori,_Nagoya,_Aichi.svg
+muni_231151_emblem.png	Emblem of Meito, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Meito,_Nagoya,_Aichi.svg
+muni_231169_emblem.png	Emblem of Tenpaku, Nagoya, Aichi.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Tenpaku,_Nagoya,_Aichi.svg
 muni_232017_emblem.png	Emblem of Toyohashi, Aichi.svg	vectorized by Los688, 2014, Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Toyohashi,_Aichi.svg
 muni_232025_emblem.png	Emblem of Okazaki, Aichi.svg	Blibla	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Okazaki,_Aichi.svg
 muni_232033_emblem.png	Emblem of Ichinomiya, Aichi.svg	Life of Riley, Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Ichinomiya,_Aichi.svg
@@ -1089,6 +1136,7 @@ muni_254410_emblem.png	Emblem of Toyosato, Shiga.svg	Original author unknownVect
 muni_254428_emblem.png	Emblem of Kōra, Shiga.svg	Life of Riley	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_K%C5%8Dra,_Shiga.svg
 muni_254436_emblem.png	Emblem of Taga, Shiga.svg	vectorized by Los688,2014	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Taga,_Shiga.svg
 muni_261009_emblem.png	Emblem of Kyoto, Kyoto.svg	Kzaral (original raster), Ch1902,Shizhao	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kyoto,_Kyoto.svg
+muni_261068_emblem.jpg	京都市下京区章.jpg	延岡	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%AB%A0.jpg
 muni_262013_emblem.png	Emblem of Fukuchiyama, Kyoto.svg	DiKnK8713	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Fukuchiyama,_Kyoto.svg
 muni_262021_emblem.png	Emblem of Maizuru, Kyoto.svg	DiKnK8713	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Maizuru,_Kyoto.svg
 muni_262030_emblem.png	Emblem of Ayabe, Kyoto.svg	Zscout370, Wasabi215	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Ayabe,_Kyoto.svg
@@ -1471,6 +1519,13 @@ muni_394271_emblem.png	Emblem of Mihara, Kochi.svg	Original author unknownVector
 muni_394289_emblem.png	Emblem of Kuroshio, Kochi.svg	vectorized by Los688, 2014	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kuroshio,_Kochi.svg
 muni_401005_emblem.png	Symbol of Kitakyushu, Fukuoka.svg	Kzaral (original raster), Ch1902 and http://commons.wikimedia.org/wiki/File:Flag_of_Kitakyushu,_Fukuoka.svg	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kitakyushu,_Fukuoka.svg
 muni_401307_emblem.png	Emblem of Fukuoka, Fukuoka.svg	Life of Riley	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Fukuoka,_Fukuoka.svg
+muni_401315_emblem.png	Emblem of Higashi, Fukuoka.svg	Original: Unknown Vector: ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Higashi,_Fukuoka.svg
+muni_401323_emblem.png	Emblem of Hakata, Fukuoka.svg	Original: Unknown Vector: ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Hakata,_Fukuoka.svg
+muni_401331_emblem.png	Emblem of Chuo, Fukuoka.svg	Original: Unknown Vector: ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Chuo,_Fukuoka.svg
+muni_401340_emblem.png	Emblem of Minami, Fukuoka.svg	Original: Unknown Vector: ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Minami,_Fukuoka.svg
+muni_401358_emblem.png	Emblem of Nishi, Fukuoka.svg	Original: Unknown Vector: macOS Weed	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nishi,_Fukuoka.svg
+muni_401366_emblem.png	Emblem of Jonan, Fukuoka.svg	Original: Unknown Vector: macOS Weed	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Jonan,_Fukuoka.svg
+muni_401374_emblem.png	Emblem of Sawara, Fukuoka.svg	Original: Unknown Vector: ReneeWrites	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Sawara,_Fukuoka.svg
 muni_402028_emblem.png	Emblem of Omuta, Fukuoka.svg	Life of Riley	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Omuta,_Fukuoka.svg
 muni_402036_emblem.png	Emblem of Kurume, Fukuoka.svg	Life of Riley	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Kurume,_Fukuoka.svg
 muni_402044_emblem.png	Emblem of Nogata, Fukuoka.svg	Wrightbus (SVG code)	Public domain		https://commons.wikimedia.org/wiki/File:Emblem_of_Nogata,_Fukuoka.svg
