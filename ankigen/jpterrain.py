@@ -119,12 +119,17 @@ STOPS = [(0, "#9cc98a"), (50, "#b5d596"), (150, "#d6e2a2"), (400, "#e9dca3"), (8
 CMAP = LinearSegmentedColormap.from_list("hyps", [(h / STOPS[-1][0], c) for h, c in STOPS])
 
 
-def relief(extent, land):
-    """標高の色と陰影の画像（H×W×3）。海は水色。標高は陸の画素だけ取る（海の上のタイルは取らない）。"""
+def relief(extent, land, size=None, shade_strength=None):
+    """標高の色と陰影の画像（H×W×3）。海は水色。標高は陸の画素だけ取る（海の上のタイルは取らない）。
+
+    size は (幅, 高さ) のピクセル数（省くと W, H）。shade_strength は陰影の強さ（省くと SHADE_STRENGTH）。
+    """
     x0, x1, y0, y1 = extent
-    LO, LA = np.meshgrid(np.linspace(x0, x1, W), np.linspace(y1, y0, H))
+    w, h = size or (W, H)
+    strength = SHADE_STRENGTH if shade_strength is None else shade_strength
+    LO, LA = np.meshgrid(np.linspace(x0, x1, w), np.linspace(y1, y0, h))
     on = shapely.contains_xy(land, LO, LA)
-    deg_px = (x1 - x0) / W
+    deg_px = (x1 - x0) / w
     z = int(min(11, max(7, math.ceil(math.log2(360 / (256 * deg_px))))))
     E = np.zeros(LO.shape)
     if on.any():
@@ -135,7 +140,7 @@ def relief(extent, land):
         E[near] = elevation(LO[near], LA[near], z)
     ky = 1 / math.cos(math.radians((y0 + y1) / 2))
     dx = deg_px * 111000 / ky
-    dy = (y1 - y0) / H * 111000
+    dy = (y1 - y0) / h * 111000
     gy, gx = np.gradient(E, dy, dx)
     exag = 1.6 * max(1.0, deg_px / 0.0015) ** 0.5     # 広い図ほど起伏を強めに見せる
     slope = np.arctan(np.hypot(gx, gy) * exag)
@@ -146,7 +151,7 @@ def relief(extent, land):
     if LAND_SATURATION != 1:   # 土地の色の彩度（下げると市町村の境と黄色の塗りが目立つ）
         gray = rgb @ np.array([0.299, 0.587, 0.114])
         rgb = gray[..., None] + LAND_SATURATION * (rgb - gray[..., None])
-    rgb = rgb * (1 + SHADE_STRENGTH * (0.62 + 0.45 * shade[..., None] - 1))
+    rgb = rgb * (1 + strength * (0.62 + 0.45 * shade[..., None] - 1))
     rgb[~on] = SEA
     return np.clip(rgb, 0, 1)
 

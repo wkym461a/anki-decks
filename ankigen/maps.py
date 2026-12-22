@@ -15,6 +15,7 @@
 
 経度180度またぎ・海外領土・極小国は、素直に外接する四角を取ると破綻するので個別に扱う。
 """
+import io
 import math
 import urllib.request
 import zipfile
@@ -29,7 +30,7 @@ import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager as fm  # noqa: E402
 from shapely.affinity import scale, translate  # noqa: E402
-from shapely.geometry import MultiPolygon, box  # noqa: E402
+from shapely.geometry import MultiPolygon, Point, box  # noqa: E402
 from shapely.ops import transform, unary_union  # noqa: E402
 from shapely.prepared import prep  # noqa: E402
 
@@ -78,6 +79,25 @@ def world():
             zipfile.ZipFile(zpath).extractall(NE_DIR)
         _world = gpd.read_file(shp)
     return _world
+
+
+_world10 = None
+NE10_URL = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip"
+
+
+def world10():
+    """縮尺1:1000万の国境データ（寄った図用。形が細かい）。無ければ取ってくる。"""
+    global _world10
+    if _world10 is None:
+        d = ROOT / "cache" / "ne10" / "ne_10m_admin_0_countries"
+        shp = d / "ne_10m_admin_0_countries.shp"
+        if not shp.exists():
+            d.mkdir(parents=True, exist_ok=True)
+            req = urllib.request.Request(NE10_URL, headers={"User-Agent": "anki-deck-builder/0.1 (study deck generator)"})
+            with urllib.request.urlopen(req, timeout=300) as res:
+                zipfile.ZipFile(io.BytesIO(res.read())).extractall(d)
+        _world10 = gpd.read_file(shp)
+    return _world10
 
 
 def jp_font():
@@ -303,8 +323,8 @@ def _inset_world(fig, rect, lon, lat, highlight=None):
         sp.set_linewidth(0.8)
 
 
-def render_site(points, codes, names_ja, out_path):
-    """遺産の位置図。points は [(経度, 緯度)]、codes は所在国の ISO コード。"""
+def _site_view(points, codes):
+    """遺産の位置図の視野。(plot_gdf, 所在国の行, 経度をそろえた points, 視野, 図の高さ, 経度の基準) を返す。"""
     gdf = world()
     codes = [c.lower() for c in codes]
     lon0, lat0 = points[0]
@@ -336,7 +356,15 @@ def render_site(points, codes, names_ja, out_path):
             extent, height = (-170, 190, -58, 84), 2.2  # 世界図は横長にする
         else:
             extent = _widen(*_padded((min(xs), min(ys), max(xs), max(ys))), min_width=30)
+    ref_x = plot_gdf is not gdf and zoom.centroid.x or None
+    return plot_gdf, countries, points, extent, height, ref_x
 
+
+def render_site(points, codes, names_ja, out_path):
+    """遺産の位置図（白地図。2026-12-22 まで使っていたもの）。points は [(経度, 緯度)]、codes は所在国の ISO コード。"""
+    codes = [c.lower() for c in codes]
+    plot_gdf, countries, points, extent, height, _ = _site_view(points, codes)
+    lon0, lat0 = points[0]
     fig, ax, extent = _figure(*extent, height=height)
     plot_gdf.plot(ax=ax, facecolor=LAND, edgecolor=BORDER, linewidth=0.4, aspect=None)
     if not countries.empty:
@@ -1149,3 +1177,141 @@ def render_country_wide(code, names_ja, out_path, names=True):
     _inset_world(fig, inset, main.centroid.x, main.centroid.y, highlight=code)
     _save(fig, out_path)
     return True
+
+
+SITE_JP_MIN_DEG = 2.2       # 日本の遺産の図（都道府県を塗る）の、最小の横幅
+SITE_NEAR_DEG = 8.0         # 所在国のうち、遺産の点からこれより遠い部分（海外領土など）は塗らない
+SITE_JP_NEAR_DEG = 0.6      # 都道府県のうち、遺産の点からこれより遠い部分（小笠原諸島に対する東京の本土など）は塗らない
+
+
+def _near_parts(geom, points, deg):
+    """形のうち、どれかの点から deg 度以内にある部分だけを返す（どれも無ければ形のまま）。"""
+    pts = [Point(x, y) for x, y in points]
+    keep = [q for q in _parts(geom) if min(q.distance(p) for p in pts) < deg]
+    if not keep:
+        return geom
+    return keep[0] if len(keep) == 1 else MultiPolygon(keep)
+
+
+SITE_TINY_DEG = 1.0         # 差し渡しがこれより小さい国は、寄った図にする
+SITE_SMALL_PX = 30          # 所在の範囲（塗った国や都道府県）の差し渡しがこれより小さいと、全体を輪で囲む
+
+
+def _site_inset_rect(points, extent):
+    """隅の世界図の場所。遺産の点がいちばん少ない隅を選ぶ（同じなら、最初の点から遠い隅）。"""
+    x0, x1, y0, y1 = extent
+    first = _inset_rect(points[0][0], points[0][1], extent)
+    w, h = first[2], first[3]
+    cands = [first] + [(l, b, w, h) for l in (0.015, 1 - w - 0.015) for b in (0.02, 1 - h - 0.02)]
+
+    def hits(r):
+        l, b = r[0] - 0.03, r[1] - 0.03
+        return sum(1 for x, y in points
+                   if l < (x - x0) / (x1 - x0) < r[0] + w + 0.03 and b < (y - y0) / (y1 - y0) < r[1] + h + 0.03)
+    return min(cands, key=hits)
+
+
+def _ring_whole(ax, geom, lab):
+    """塗っても見えないほど小さい範囲を、まとめて1つの輪で囲む。"""
+    halo = geom.convex_hull.buffer(14 / _px_per_deg(ax)[0])
+    gpd.GeoSeries([halo]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.3, edgecolor="none", aspect=None, zorder=2.5)
+    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color="white", linewidth=3.0, aspect=None, zorder=2.6)
+    gpd.GeoSeries([halo.boundary]).plot(ax=ax, color=T_INK, linewidth=1.4, aspect=None, zorder=2.7)
+    lab.boxes.append(tuple(ax.transData.transform(halo.bounds[:2])) + tuple(ax.transData.transform(halo.bounds[2:])))
+
+
+def render_site_terrain(points, codes, names_ja, out_path, prefs=None):
+    """遺産の位置図（地形の地図。世界の国デッキの国の図と同じ下地）。
+
+    points は [(経度, 緯度)]、codes は所在国の ISO コード。所在国を半透明の黄色で塗り、遺産の位置に赤い点を打つ。
+    所在国のうち、遺産から遠い部分（海外領土など）は塗らない。
+    prefs（都道府県名のリスト）を渡すと（日本だけにある遺産。答えが都道府県なので）、日本全体ではなく、
+    その都道府県を塗った寄りの図にする。陸の形と境は都道府県のデータで描く。
+    """
+    codes = [c.lower() for c in codes]
+    gdf = world()
+    if prefs:
+        from ankigen import jpmaps
+        pg = jpmaps.prefectures()
+        target = _near_parts(unary_union(list(pg.loc[list(prefs)].geometry)), points, SITE_JP_NEAR_DEG)
+        xs = [p[0] for p in points] + [target.bounds[0], target.bounds[2]]
+        ys = [p[1] for p in points] + [target.bounds[1], target.bounds[3]]
+        extent = _widen(*_padded((min(xs), min(ys), max(xs), max(ys)), min_pad_x=0.4, min_pad_y=0.3),
+                        min_width=SITE_JP_MIN_DEG)
+        abroad = gdf[gdf[CODE_COL].str.lower() != "jp"]
+        lines = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.geometry), crs=gdf.crs)
+        rest = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.drop(index=list(prefs)).geometry),
+                                crs=gdf.crs)
+        plot_gdf, height, ref_x = gdf, FIG_H, None
+    else:
+        plot_gdf, countries, points, extent, height, ref_x = _site_view(points, codes)
+        target = (_near_parts(unary_union(list(countries.geometry)), points, SITE_NEAR_DEG)
+                  if not countries.empty else None)
+        if target is not None and len(codes) == 1:
+            tx0, ty0, tx1, ty1 = target.bounds
+            if max(tx1 - tx0, ty1 - ty0) < SITE_TINY_DEG:
+                # 小さな国（マルタ、バチカンなど）は、まわりの陸が入るまで広げず、国の形が見えるまで寄る
+                xs = [p[0] for p in points] + [tx0, tx1]
+                ys = [p[1] for p in points] + [ty0, ty1]
+                extent = _widen(*_padded((min(xs), min(ys), max(xs), max(ys)), min_pad_x=0.3, min_pad_y=0.25),
+                                min_width=SITE_JP_MIN_DEG)
+                # 寄った図では 1:5000万の形は粗いので、1:1000万の国境データで描き直す
+                plot_gdf = world10()
+                countries = plot_gdf[plot_gdf[CODE_COL].str.lower().isin(codes)]
+                if not countries.empty:
+                    target = _near_parts(unary_union(list(countries.geometry)), points, SITE_NEAR_DEG)
+        lines = plot_gdf
+        rest = plot_gdf[~plot_gdf[CODE_COL].str.lower().isin(codes)]  # 所在国どうしの境も太く描く
+    fig, ax, extent = _figure(*extent, height=height)
+    world_view = extent[1] - extent[0] >= 200
+    if prefs:
+        # 日本の図は、市区町村デッキと同じ標高の段彩と陰影（Mapzen の標高。陰影は国の図に近い強さ）
+        from ankigen import jpterrain
+        vb = box(extent[0], extent[2], extent[1], extent[3])
+        land = unary_union([g.intersection(vb) for g in lines.geometry if g is not None and g.intersects(vb)])
+        img = jpterrain.relief(extent, land, size=(int(FIG_W * DPI), int(FIG_H * DPI)), shade_strength=0.7)
+        ax.imshow(img, extent=extent, aspect=ax.get_aspect(), interpolation="bilinear", zorder=0.5)
+        ax.set_xlim(extent[0], extent[1])
+        ax.set_ylim(extent[2], extent[3])
+    else:
+        _terrain(ax, lines, fill_sea_color=True)  # 小さな島が画像では海の色になっていても、陸の色で見せる
+    lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
+    lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
+    inset = None if world_view else _site_inset_rect(points, extent)
+    lab = _Labeler(fig, ax, inset)
+    if target is not None:
+        _outline_target(ax, rest, target)
+        if _size_px(ax, target) < SITE_SMALL_PX:
+            _ring_whole(ax, target, lab)
+        elif not world_view:  # 世界図では輪だらけになるので付けない
+            _mark_small(ax, target, lab)
+    size = 8 if len(points) <= 3 else 5.5
+    for x, y in points:
+        ax.plot(x, y, marker="o", markersize=size, markerfacecolor=TARGET,
+                markeredgecolor="#fff", markeredgewidth=1.0, zorder=9)
+        lab.block(x, y, size / 2 + 3)
+    if prefs:
+        for name in prefs:  # 塗った都道府県の名前（裏面に出す図なので、答えを書いてよい）
+            g = _near_parts(pg.loc[name].geometry, points, SITE_JP_NEAR_DEG)
+            big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
+            p = big.representative_point()
+            lab.put(p.x, p.y, name, 10, "#3a3a3a") or lab.put_beside(p.x, p.y, name, 9, "#3a3a3a", gap=6)
+        _annotate(fig, ax, plot_gdf, "jp", names_ja, extent, target, None, detail=True, labeler=lab)
+    elif target is not None and not world_view:
+        wide = extent[1] - extent[0] > 60
+        for c in codes:  # 所在国の名前（裏面に出す図なので、答えを書いてよい）
+            row = countries[countries[CODE_COL].str.lower() == c]
+            if row.empty or c not in names_ja:
+                continue
+            g = _near_parts(row.geometry.iloc[0], points, SITE_NEAR_DEG)
+            vb = box(extent[0], extent[2], extent[1], extent[3])
+            g = g.intersection(vb)
+            if g.is_empty:
+                continue
+            big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
+            p = big.representative_point()
+            lab.put(p.x, p.y, names_ja[c], 10, "#3a3a3a") or lab.put_beside(p.x, p.y, names_ja[c], 9, "#3a3a3a", gap=6)
+        _annotate(fig, ax, plot_gdf, codes[0], names_ja, extent, target, ref_x, detail=not wide, labeler=lab)
+    if inset:
+        _inset_world(fig, inset, points[0][0], points[0][1])
+    _save(fig, out_path)

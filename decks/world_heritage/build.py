@@ -191,13 +191,16 @@ def main():
                         public.append(figures[-1])
 
         codes = [c for c in r["countries"].split(",") if c]
-        map_name = f"wh_{sid}_map.png"
+        # 地図は地形の地図（2026-12-22 に白地図から替えた。世界の国デッキの国の図と同じ下地）。
+        # 日本だけにある遺産は、答えが都道府県なので、その都道府県を塗った寄りの図
+        map_name = f"wh_{sid}_map.webp"
         if args.maps or not (media.dir / map_name).exists():
             points = unesco.get(sid, {}).get("components") or []
             if r["lat"] and r["lon"]:
                 points = points or [(float(r["lon"]), float(r["lat"]))]
             if points:
-                maps.render_site(points, codes, names_ja, media.dir / map_name)
+                pref_list = r["prefectures"].split("・") if r.get("prefectures") else None
+                maps.render_site_terrain(points, codes, names_ja, media.dir / map_name, prefs=pref_list)
         if (media.dir / map_name).exists():
             files.append(media.dir / map_name)
         else:
