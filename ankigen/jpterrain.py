@@ -101,6 +101,7 @@ def elevation(lon, lat, z):
     return out
 
 
+LAND_SATURATION = 1.0               # 土地の色の彩度（1 で STOPS のまま）
 STOPS = [(0, "#9cc98a"), (50, "#b5d596"), (150, "#d6e2a2"), (400, "#e9dca3"), (800, "#d9bd8b"),
          (1300, "#bf9d7a"), (2000, "#a88c80"), (3000, "#f2f0ee")]
 CMAP = LinearSegmentedColormap.from_list("hyps", [(h / STOPS[-1][0], c) for h, c in STOPS])
@@ -130,6 +131,9 @@ def relief(extent, land):
     az, alt = math.radians(315), math.radians(45)
     shade = np.clip(np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect), 0, 1)
     rgb = CMAP(np.clip(E, 0, STOPS[-1][0]) / STOPS[-1][0])[..., :3]
+    if LAND_SATURATION != 1:   # 土地の色の彩度（下げると市町村の境と黄色の塗りが目立つ）
+        gray = rgb @ np.array([0.299, 0.587, 0.114])
+        rgb = gray[..., None] + LAND_SATURATION * (rgb - gray[..., None])
     rgb = rgb * (0.62 + 0.45 * shade[..., None])
     rgb[~on] = SEA
     return np.clip(rgb, 0, 1)
