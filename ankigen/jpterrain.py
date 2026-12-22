@@ -338,10 +338,11 @@ def _style(row):
 ORDER = {"shin": 4, "jr": 3, "sub": 2, "pri": 1}
 
 
-RAIL_MUTE = 1.0                     # 鉄道の会社の色を白と灰色に寄せる強さ（1 でいっぱいに、0 で会社の色のまま）
-RAIL_Z = 7                          # 鉄道を描く層（7 は境の線と問いの縁の上。3.9 なら境の線の下）
-RAIL_WIDTH = 1.0                    # 鉄道の線の太さの倍率
-RAIL_CASING = "#3a3a3a"             # JR・新幹線の線の縁取りの色
+# 鉄道の描き方（2026-12-22 に利用者と決めた: 境の線の下に不透明で、色は灰色に寄せ、細め）
+RAIL_MUTE = 0.75                    # 鉄道の会社の色を白と灰色に寄せる強さ（1 でいっぱいに、0 で会社の色のまま）
+RAIL_Z = 3.9                        # 鉄道を描く層（境の線 4 と問いの縁 6 の下、川 3 の上）
+RAIL_WIDTH = 0.65                   # 鉄道の線の太さの倍率
+RAIL_CASING = "#6a6a6a"             # JR・新幹線の線の縁取りの色（黒い境とまぎれないよう灰色）
 RAIL_ALPHA = 1.0                    # 鉄道の線の不透明度（下げると下の市町村の境が透けて見える）
 
 
@@ -648,7 +649,8 @@ class Prefecture:
             if any(p.distance(q) < span * 0.025 for q in placed):
                 continue
             placed.append(p)
-            ax.plot(p.x, p.y, "o", ms=5.5, mfc="white", mec="#222", mew=1.3, zorder=9)
+            # 駅の点は問いの市区町村の黄色の塗り（zorder 5）の下に描く（2026-12-22 に利用者の指示）
+            ax.plot(p.x, p.y, "o", ms=5.5, mfc="white", mec="#222", mew=1.3, zorder=4.8)
             lab.block(p.x, p.y, 5)
             lab.beside(p.x, p.y, name, 8.5, "#222", gap=5)
 
