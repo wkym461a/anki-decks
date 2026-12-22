@@ -1,0 +1,135 @@
+"""世界の主要都市デッキを作る。
+
+    .venv/bin/python decks/world_cities/build.py            # 足りない地図だけ描いて .apkg を作る
+    .venv/bin/python decks/world_cities/build.py --maps     # 地図をすべて描き直す
+    .venv/bin/python decks/world_cities/build.py --only Q90,Q1490   # 一部の都市だけ（見た目の確認用）
+
+生データ: cities.tsv（都市。sync.py が作る）、heritage_names.tsv（世界遺産の日本語名）、
+../countries/countries.tsv（国名・地域）、templates/（カードの HTML）。
+"""
+import argparse
+import html
+import sys
+from pathlib import Path
+
+DECK_DIR = Path(__file__).resolve().parent
+ROOT = DECK_DIR.parent.parent
+sys.path.insert(0, str(ROOT))
+from ankigen import data, deck, flags, maps  # noqa: E402
+
+MEDIA = DECK_DIR / "media"
+REASON_ORDER = ["人口", "観光", "首都", "古都", "世界遺産"]
+# 選んだ理由（選び方のどれに当てはまったか）。スライドの札と、Anki のタグ「選出::…」になる。当てはまるものはすべて付ける
+REASON_LABEL = {"人口": "人口TOP100", "観光": "観光地", "首都": "首都", "古都": "古都", "世界遺産": "世界遺産関連"}
+
+
+def people(n):
+    """人数を「約1,396万人」の形にする。"""
+    n = int(float(n))
+    if n >= 100_000_000:
+        oku, man = divmod(round(n / 10_000), 10_000)
+        return f"約{oku}億{man:,}万人" if man else f"約{oku}億人"
+    if n >= 100_000:
+        return f"約{round(n / 10_000):,}万人"
+    if n >= 10_000:
+        return f"約{n / 10_000:.1f}万人"
+    return f"{n:,}人"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
+    ap.add_argument("--only", default="", help="この Q番号の都市だけ作る（カンマ区切り）")
+    args = ap.parse_args()
+    only = {c.strip() for c in args.only.split(",") if c.strip()}
+
+    config = deck.load_config(DECK_DIR)
+    if only:
+        config["output"] = "sample-" + config["output"]
+    MEDIA.mkdir(exist_ok=True)
+    rows = data.read_tsv(DECK_DIR / "cities.tsv")
+    countries = {r["code"]: r for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
+    names_ja = {c: r["name_ja"] for c, r in countries.items()}
+    hnames = {r["id"]: r["name_ja"] for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
+    # 答えの地図に描く、まわりの都市（デッキに入る全都市）
+    others = [(r["name_ja"], float(r["lon"]), float(r["lat"])) for r in rows if r["lat"] and r["lon"]]
+    # 同じ日本語名の都市（コルドバ、クエンカなど）。所在地の問いに「すべて答える」と添え、裏面にほかの所在地を出す
+    same = {}
+    for r in rows:
+        same.setdefault(r["name_ja"], []).append(r)
+    notes = []
+    for r in rows:
+        q = r["id"]
+        if only and q not in only:
+            continue
+        if not (r["lat"] and r["lon"] and r["name_ja"]):
+            print(f"[skip] {q} {r['name_en']}: 座標か日本語名が無い")
+            continue
+        code = r["country"]
+        lon, lat = float(r["lon"]), float(r["lat"])
+        is_jp = code == "jp" and r["pref"]
+        country_name = names_ja.get(code, "") if code else ""
+        location = r["pref"] if is_jp else (country_name or r["location"])
+        if not location:
+            print(f"[skip] {q} {r['name_ja']}: 所在地が無い")
+            continue
+
+        quiz, answer = f"city_{q}_quiz.webp", f"city_{q}_map.webp"
+        if args.maps or not all((MEDIA / f).exists() for f in (quiz, answer)):
+            # 国が決まらない都市（エルサレム）は、どの国も塗らずに描く
+            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"])
+            maps.render_city(lon, lat, code, names_ja, MEDIA / quiz, names=False, **kw)
+            maps.render_city(lon, lat, code, names_ja, MEDIA / answer, names=True, others=others, **kw)
+        has_maps = all((MEDIA / f).exists() for f in (quiz, answer))
+        files = [MEDIA / f for f in (quiz, answer)] if has_maps else []
+
+        icon = flags.icon(MEDIA, code, "city_flag_") if code else None
+        if icon:
+            files.append(MEDIA / icon)
+        flagged = flags.listing([flags.item(country_name, icon)]) if country_name else html.escape(r["location"])
+        if is_jp:
+            flagged = f'{html.escape(r["pref"])}<span class="s-small">（{flagged}）</span>'
+
+        reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
+        heritage = [hnames.get(h, "") or f"登録番号 {h}" for h in r["heritage"].split(",") if h]
+        metro = ""
+        if r["metro_pop"] and "人口" in reasons:
+            metro = (f'{people(r["metro_pop"])}<span class="s-small">（国連の推計、2025年。世界{r["metro_rank"]}位）</span>')
+        pop = ""
+        if r["population"]:
+            year = f'、{r["population_year"]}年' if r["population_year"] else ""
+            pop = f'{people(r["population"])}<span class="s-small">（市域{year}）</span>'
+        fields = {
+            "ID": q,
+            "Name": r["name_ja"],
+            "NameEn": r["name_en"],
+            "Location": location,
+            "LocationFlags": flagged,
+            # 都市名と国名が同じ都市国家（シンガポールなど）は、所在地を問わない
+            "AskLocation": "" if r["name_ja"] == country_name else "1",
+            "Reasons": "".join(f'<span class="tag">{REASON_LABEL[x]}</span>' for x in reasons),
+            "Population": pop,
+            "MetroPop": metro,
+            "Visitors": f'Euromonitor の順位で世界{r["visitors_rank"]}位<span class="s-small">（2018年）</span>'
+                        if r["visitors_rank"] else "",
+            "Capital": html.escape(r["note"]),
+            # 遺産の名前には読点が入るものがあるので、区切りには使わない記号で並べる
+            "Heritage": deck.listing("|||".join(html.escape(h) for h in heritage), "|||") if heritage else "",
+            "MapQuiz": deck.img(quiz) if has_maps else "",
+            "MapAnswer": deck.img(answer) if has_maps else "",
+            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報）　"
+                      "名前・人口・座標: Wikidata、ウィキペディア日本語版　都市圏人口: 国連の推計（Natural Earth 経由）",
+            "IsJapan": "1" if is_jp else "",
+            "SameName": deck.listing("、".join(
+                (o["pref"] if o["country"] == "jp" and o["pref"] else names_ja.get(o["country"], o["location"]))
+                for o in same[r["name_ja"]] if o is not r)),
+            "Region": countries.get(code, {}).get("region", "") if code else "",
+        }
+        tags = [f"選出::{REASON_LABEL[x]}" for x in reasons] + ([country_name.replace(" ", "_")] if country_name else [])
+        notes.append({"id": q, "fields": fields, "tags": tags, "media": files,
+                      "warn": "" if has_maps else "地図なし"})
+    deck.build(config, notes)
+
+
+if __name__ == "__main__":
+    main()

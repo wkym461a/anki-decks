@@ -1315,3 +1315,93 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None):
     if inset:
         _inset_world(fig, inset, points[0][0], points[0][1])
     _save(fig, out_path)
+
+
+# ---- 世界の主要都市（decks/world_cities） ----
+
+CITY_VIEW_DEG = 22.0        # 都市の図の横幅（度）
+CITY_JP_VIEW_DEG = 4.5      # 日本の都市の図の横幅（度）
+CITY_RING_PX = 13           # 都市の点のまわりの輪の半径（ピクセル）
+
+
+def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_name="", others=()):
+    """都市の位置図（地形の地図）。所在国（日本の都市は都道府県）を薄い黄色で塗り、都市に赤い点と輪を描く。
+
+    names が False なら問いの面の図: 文字は海の名前だけで、答え（都市名）を含む海の名前は出さない。
+    names が True なら答えの面の図: 国・海・川・山の名前と、都市の名前。others（[(名前, 経度, 緯度)]）を渡すと、
+    視野に入るほかの都市を小さい点と名前で描く（位置関係を覚えるため）。
+    """
+    code = code.lower()
+    gdf = world()
+    if pref:
+        from ankigen import jpmaps, jpterrain
+        pg = jpmaps.prefectures()
+        w = CITY_JP_VIEW_DEG
+        extent = (lon - w / 2, lon + w / 2, lat - w * 0.4, lat + w * 0.4)
+        abroad = gdf[gdf[CODE_COL].str.lower() != "jp"]
+        lines = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.geometry), crs=gdf.crs)
+        target = pg.loc[pref].geometry
+        rest = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.drop(index=[pref]).geometry), crs=gdf.crs)
+        plot_gdf = gdf
+    else:
+        w = CITY_VIEW_DEG
+        extent = (lon - w / 2, lon + w / 2, lat - w * 0.4, lat + w * 0.4)
+        plot_gdf = gdf
+        row = gdf[gdf[CODE_COL].str.lower() == code]
+        target = _near_parts(row.geometry.iloc[0], [(lon, lat)], SITE_NEAR_DEG) if not row.empty else None
+        lines = plot_gdf
+        rest = plot_gdf[plot_gdf[CODE_COL].str.lower() != code]
+    fig, ax, extent = _figure(*extent)
+    if pref:
+        vb = box(extent[0], extent[2], extent[1], extent[3])
+        land = unary_union([g.intersection(vb) for g in lines.geometry if g is not None and g.intersects(vb)])
+        img = jpterrain.relief(extent, land, size=(int(FIG_W * DPI), int(FIG_H * DPI)), shade_strength=0.7)
+        ax.imshow(img, extent=extent, aspect=ax.get_aspect(), interpolation="bilinear", zorder=0.5)
+        ax.set_xlim(extent[0], extent[1])
+        ax.set_ylim(extent[2], extent[3])
+    else:
+        _terrain(ax, lines, fill_sea_color=True)
+    lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
+    lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
+    if target is not None:
+        gpd.GeoSeries([target]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.3, edgecolor="none", zorder=3, aspect=None)
+    inset = _site_inset_rect([(lon, lat)], extent)
+    lab = _Labeler(fig, ax, inset)
+    if names:
+        for name, ox, oy in others:
+            if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
+                continue
+            ax.plot(ox, oy, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
+                    markeredgewidth=1.0, zorder=8)
+    r_deg = CITY_RING_PX / _px_per_deg(ax)[0]
+    ring = Point(lon, lat).buffer(r_deg)
+    gpd.GeoSeries([ring.boundary]).plot(ax=ax, color="white", linewidth=3.2, aspect=None, zorder=9)
+    gpd.GeoSeries([ring.boundary]).plot(ax=ax, color=T_INK, linewidth=1.6, aspect=None, zorder=9.1)
+    ax.plot(lon, lat, marker="o", markersize=8, markerfacecolor=TARGET, markeredgecolor="#fff",
+            markeredgewidth=1.2, zorder=9.2)
+    lab.block(lon, lat, CITY_RING_PX + 3)
+    if names:
+        lab.put_beside(lon, lat, city_name, 12, "#111", gap=CITY_RING_PX + 2)
+        for name, ox, oy in others:
+            if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
+                continue
+            lab.block(ox, oy, 4)
+            lab.put_beside(ox, oy, name, 7.5, "#333", gap=4)
+        if pref:
+            for name in pg.index:
+                g = pg.loc[name].geometry
+                if not g.intersects(box(extent[0], extent[2], extent[1], extent[3])):
+                    continue
+                g = g.intersection(box(extent[0], extent[2], extent[1], extent[3]))
+                big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
+                p = big.representative_point()
+                lab.put(p.x, p.y, name, 9 if name == pref else 7.5, "#3a3a3a" if name == pref else "#777")
+    if target is not None:
+        if names:
+            _annotate(fig, ax, plot_gdf, "jp" if pref else code, names_ja, extent, target, None,
+                      detail=True, labeler=lab)
+        else:  # 問いの面: 海の名前だけ。都市名を含む海の名前（リガ湾など）は出さない
+            _annotate(fig, ax, plot_gdf, "jp" if pref else code, {("jp" if pref else code): city_name},
+                      extent, target, None, detail=True, labeler=lab, names=False)
+    _inset_world(fig, inset, lon, lat)
+    _save(fig, out_path)

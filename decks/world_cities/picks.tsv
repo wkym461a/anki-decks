@@ -1,0 +1,176 @@
+# 手で選んだ都市（歴史上の都・世界遺産）。直すのはこのファイル。sync.py が Wikidata で突き合わせて cities.tsv に足す。
+# enwiki=英語版ウィキペディアの記事名 / reason=古都・世界遺産 / note=古都はどの国・王朝の都か（世界遺産は heritage 列に遺産の登録番号を「,」区切り）
+# 人口上位（国連の都市圏人口の推計）と観光（Euromonitor の訪問者数の上位）は sync.py が機械的に選ぶので、ここには書かない
+enwiki	reason	note	heritage
+Xi'an	古都	長安。前漢・隋・唐などの都	1442
+Luoyang	古都	洛陽。後漢・北魏（後期）などの都
+Nanjing	古都	建康・南京。東晋・南朝・明（初期）・中華民国の都
+Kaifeng	古都	開封。北宋の都
+Hangzhou	古都	臨安。南宋の都
+Beijing	古都	大都・北京。元・明・清の都	1714
+Anyang	古都	殷（商）の後期の都があった（殷墟）	1114
+Datong	古都	平城。北魏（前期）の都	1039
+Gyeongju	古都	新羅の都	736
+Kaesong	古都	開京。高麗の都
+Seoul	古都	漢城。朝鮮王朝の都
+Pyongyang	古都	高句麗（後期）の都
+Kyoto	古都	平安京。794年から明治の東京遷都までの都	688
+Nara, Nara	古都	平城京。奈良時代の都	870
+Kamakura	古都	鎌倉幕府が置かれた
+Naha	古都	首里。琉球王国の都	972
+Huế	古都	阮朝の都
+Hanoi	古都	タンロン（昇竜）。李朝・陳朝・黎朝の都
+Luang Prabang	古都	ラーンサーン王国の都	479
+Ayutthaya (city)	古都	アユタヤ朝の都	576
+Sukhothai (city)	古都	スコータイ朝の都
+Mandalay	古都	コンバウン朝の最後の都
+Phnom Penh	古都	ポスト・アンコール期以降のカンボジアの都
+Yogyakarta	古都	マタラム王国の流れをくむスルタン国の都	1671
+Malacca City	古都	マラッカ王国の都
+Delhi	古都	デリー・スルタン朝・ムガル帝国（後期）の都
+Agra	古都	ムガル帝国（前期）の都
+Kolkata	古都	カルカッタ。英領インドの首都（1911年まで）
+Patna	古都	パータリプトラ。マウリヤ朝・グプタ朝の都
+Samarkand	古都	ティムール朝の都
+Bukhara	古都	サーマーン朝・ブハラ・ハン国の都
+Herat	古都	ティムール朝（後期）の都
+Isfahan	古都	サファヴィー朝（アッバース1世以降）の都	115
+Tabriz	古都	イル・ハン国・サファヴィー朝（初期）の都
+Shiraz	古都	ザンド朝の都
+Baghdad	古都	アッバース朝の都
+Damascus	古都	ウマイヤ朝の都	20
+Cairo	古都	ファーティマ朝・マムルーク朝などの都	89
+Istanbul	古都	コンスタンティノープル。東ローマ帝国・オスマン帝国の都
+Bursa	古都	オスマン帝国の最初の都
+Edirne	古都	アドリアノープル。オスマン帝国の都（イスタンブール攻略前）
+Konya	古都	ルーム・セルジューク朝の都
+Jerusalem	古都	古代イスラエル王国・ユダ王国の都	148
+Córdoba, Spain	古都	後ウマイヤ朝の都	1560
+Granada	古都	ナスル朝の都	314
+Toledo, Spain	古都	西ゴート王国の都、のちカスティーリャ王国の中心
+Fez, Morocco	古都	イドリース朝・マリーン朝などの都
+Marrakesh	古都	ムラービト朝・ムワッヒド朝の都	331
+Meknes	古都	アラウィー朝（ムーレイ・イスマーイール）の都
+Kairouan	古都	アグラブ朝の都	499
+Tunis	古都	ハフス朝の都
+Rome	古都	古代ローマ帝国の都	91
+Ravenna	古都	西ローマ帝国（末期）・東ゴート王国の都	788
+Milan	古都	メディオラヌム。西ローマ帝国の都（4世紀末）
+Trier	古都	アウグスタ・トレウェロルム。ローマ帝国の西方の都
+Aachen	古都	カール大帝が宮廷を置いた	3
+Turin	古都	サルデーニャ王国の都、イタリア王国の最初の首都
+Florence	古都	トスカーナ大公国の都、イタリア王国の首都（1865〜71年）	174
+Naples	古都	ナポリ王国（両シチリア王国）の都
+Palermo	古都	シチリア王国の都
+Venice	古都	ヴェネツィア共和国の都	394
+Athens	古都	古代ギリシャのポリス、アテナイ	404
+Kraków	古都	ポーランド王国の都（1596年頃まで）	29
+Vilnius	古都	リトアニア大公国の都
+Prague	古都	ボヘミア王国の都。カール4世の神聖ローマ帝国の中心	616
+Vienna	古都	ハプスブルク家（オーストリア帝国）の都	1033
+Budapest	古都	ハンガリー王国の都	400
+Moscow	古都	モスクワ大公国・ロシア・ツァーリ国の都
+Saint Petersburg	古都	ロシア帝国の首都（1712〜1918年）	540
+Kyiv	古都	キエフ・ルーシの都	527
+Veliko Tarnovo	古都	第二次ブルガリア帝国の都
+Mtskheta	古都	イベリア王国（古代ジョージア）の都
+Trondheim	古都	ニーダロス。中世ノルウェー王国の都
+Roskilde	古都	中世デンマーク王国の都
+Turku	古都	フィンランドの旧首都（1812年まで）
+Bonn	古都	西ドイツの首都
+Paris	古都	フランク王国（カペー朝以降）・フランス王国の都	600
+London	古都	イングランド王国の都	426
+Lisbon	古都	ポルトガル王国の都	263
+Madrid	古都	スペイン王国の都（フェリペ2世以降）
+Luxor	古都	テーベ。古代エジプト新王国の都	87
+Axum	古都	アクスム王国の都
+Gondar	古都	ゴンダール朝の都	19
+Kumasi	古都	アシャンティ王国の都
+Abomey	古都	ダホメ王国の都
+Antananarivo	古都	メリナ王国の都
+Cusco	古都	インカ帝国の都	273
+Mexico City	古都	テノチティトラン。アステカ王国の都
+Lima	古都	ペルー副王領の首都
+Salvador, Bahia	古都	ポルトガル領ブラジルの最初の首都
+Rio de Janeiro	古都	ブラジルの首都（1763〜1960年）	1100
+Philadelphia	古都	アメリカ独立宣言の地。合衆国の首都（1790〜1800年）
+Antigua Guatemala	古都	グアテマラ総督領の首都
+Sucre	古都	ボリビアの憲法上の首都
+Melbourne	古都	オーストラリアの臨時首都（1901〜27年）
+Oświęcim	世界遺産		31
+Asmara	世界遺産		1550
+Acre, Israel	世界遺産		1042
+Amsterdam	世界遺産		1349
+Arles	世界遺産		164
+Aleppo	世界遺産		21
+Ivrea	世界遺産		1538
+Bethlehem	世界遺産		1433
+Ilulissat	世界遺産		1149
+Wieliczka	世界遺産		32
+Versailles, Yvelines	世界遺産		83
+Buenos Aires	世界遺産		1681
+Vagharshapat	世界遺産		1011
+Essen	世界遺産		975
+Odesa	世界遺産		1703
+Kazan	世界遺産		980
+Kampala	世界遺産		1022
+Kathmandu	世界遺産		121
+Quito	世界遺産		2
+Guanajuato (city)	世界遺産		482
+Quebec City	世界遺産		300
+Kutaisi	世界遺産		710
+Cologne	世界遺産		292
+Brussels	世界遺産		1005,857
+Xiamen	世界遺産		1541
+Sanaa	世界遺産		385
+Zamość	世界遺産		564
+San Antonio	世界遺産		1466
+Santiago de Compostela	世界遺産		347
+Siena	世界遺産		717
+Djenné	世界遺産		116
+Sighișoara	世界遺産		902
+Jeddah	世界遺産		1361
+Santo Domingo	世界遺産		526
+Singapore	世界遺産		1483
+Stockholm	世界遺産		558,559
+Strasbourg	世界遺産		495
+Split, Croatia	世界遺産		97
+Kandy	世界遺産		450
+Seville	世界遺産		383
+Sergiev Posad	世界遺産		657
+Quanzhou	世界遺産		1561
+Mumbai	世界遺産		945
+Târgu Jiu	世界遺産		1473
+Tomar	世界遺産		265
+Bayreuth	世界遺産		1379
+Weimar	世界遺産		729
+Dessau	世界遺産		729
+Valletta	世界遺産		131
+Brasília	世界遺産		445
+Bodh Gaya	世界遺産		1056
+Bergen	世界遺産		59
+Potsdam	世界遺産		532
+Berlin	世界遺産		532
+Potosí	世界遺産		420
+Porto	世界遺産		755
+Macau	世界遺産		1110
+Malbork	世界遺産		847
+Mostar	世界遺産		946
+Mérida, Spain	世界遺産		664
+Lhasa	世界遺産		707
+Jaipur	世界遺産		1605
+Rabat	世界遺産		1401
+Riga	世界遺産		852
+Ljubljana	世界遺産		1643
+Le Havre	世界遺産		1181
+Lunenburg, Nova Scotia	世界遺産		741
+Lijiang	世界遺産		811
+Rhodes (city)	世界遺産		493
+Kigali	世界遺産		1586
+Haifa	世界遺産		1220
+Nikkō, Tochigi	世界遺産		913
+Hiroshima	世界遺産		775
+Himeji	世界遺産		661
+Nagasaki	世界遺産		1495
+Hiraizumi, Iwate	世界遺産		1277
+Hangzhou	世界遺産		1443

@@ -1,0 +1,22 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en"><span>{{NameEn}}</span></div>
+  <div class="s-sub"><span class="s-small">選出:</span>{{Reasons}}</div>
+  <div class="s-figs">
+    {{#MapAnswer}}<div class="s-fig map">{{MapAnswer}}</div>{{/MapAnswer}}
+  </div>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>所在地</dt><dd><div class="s-big a-location">{{LocationFlags}}</div></dd></div>
+      {{#SameName}}<div class="s-row"><dt>同じ名前</dt><dd>{{SameName}}</dd></div>{{/SameName}}
+      {{#Capital}}<div class="s-row"><dt>古都</dt><dd>{{Capital}}</dd></div>{{/Capital}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#Population}}<div class="s-row"><dt>人口</dt><dd>{{Population}}</dd></div>{{/Population}}
+      {{#MetroPop}}<div class="s-row"><dt>都市圏人口</dt><dd>{{MetroPop}}</dd></div>{{/MetroPop}}
+      {{#Visitors}}<div class="s-row"><dt>外国人訪問者</dt><dd>{{Visitors}}</dd></div>{{/Visitors}}
+    </dl>
+  </div>
+  {{#Heritage}}<div class="s-notes"><div class="s-notes-h">名前が出てくる世界遺産</div>{{Heritage}}</div>{{/Heritage}}
+  <div class="s-foot">{{Source}}</div>
+</div>
