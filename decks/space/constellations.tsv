@@ -1,0 +1,94 @@
+# 88星座。sync.py が作る。機械的に取れる欄は毎回書き直される。
+# abbr=略符（カードの ID にも使う。変えない）。ra・dec=星図の中心（赤経は時、赤緯は度）。
+# season=中心の赤経から決めた季節の目安（夜8時ごろ南の空に来るころ）。中心が赤緯 −50° より南なら「南天」。
+# ptolemy=トレミーの48星座（1）か、アルゴ座から分かれた星座（argo）。brightest=いちばん明るい星の日本語の名前（固有名が無ければ空）。
+# 手で直してよい欄: season_fix（季節）、brightest_fix（いちばん明るい星の名前）、memo。
+abbr	name	latin	genitive	ra	dec	season	zodiac	ptolemy	brightest	brightest_desig	brightest_mag	season_fix	brightest_fix	memo
+And	アンドロメダ座	Andromeda	Andromedae	0.7	37	秋		1	アルフェラッツ	α	2.07			
+Ant	ポンプ座	Antlia	Antliae	10.3	-32	春				α	4.28			
+Aps	ふうちょう座	Apus	Apodis	16.1	-75	南天				α	3.83			
+Aqr	みずがめ座	Aquarius	Aquarii	22.3	-11	秋	1	1	サダルスウド	β	2.90			
+Aql	わし座	Aquila	Aquilae	19.7	3	夏		1	アルタイル	α	0.76			
+Ara	さいだん座	Ara	Arae	17.4	-57	南天		1		β	2.84			
+Ari	おひつじ座	Aries	Arietis	2.6	21	秋	1	1	ハマル	α	2.01			
+Aur	ぎょしゃ座	Auriga	Aurigae	6.1	42	冬		1	カペラ	α	0.08			
+Boo	うしかい座	Bootes	Boötis	14.7	31	春		1	アルクトゥルス	α	-0.05			
+Cae	ちょうこくぐ座	Caelum	Caeli	4.7	-38	冬				α	4.44			
+Cam	きりん座	Camelopardalis	Camelopardalis	5.3	70	冬				β	4.03			
+Cnc	かに座	Cancer	Cancri	8.6	20	春	1	1		β	3.53			
+CVn	りょうけん座	Canes Venatici	Canum Venaticorum	13.1	40	春			コルカロリ	α2	2.89			
+CMa	おおいぬ座	Canis Maior	Canis Majoris	6.8	-22	冬		1	シリウス	α	-1.44			
+CMi	こいぬ座	Canis Minor	Canis Minoris	7.7	6	冬		1	プロキオン	α	0.40			
+Cap	やぎ座	Capricornus	Capricorni	21.0	-18	秋	1	1	デネブ・アルゲディ	δ	2.85			
+Car	りゅうこつ座	Carina	Carinae	8.7	-63	南天		argo	カノープス	α	-0.62			
+Cas	カシオペヤ座	Cassiopeia	Cassiopeiae	1.3	62	秋		1		γ	2.15			
+Cen	ケンタウルス座	Centaurus	Centauri	13.1	-47	春		1	リギル・ケンタウルス	α1	-0.01			
+Cep	ケフェウス座	Cepheus	Cephei	22.8	73	秋		1	アルデラミン	α	2.45			
+Cet	くじら座	Cetus	Ceti	1.7	-7	秋		1	ディフダ	β	2.04			
+Cha	カメレオン座	Chamaeleon	Chamaeleontis	10.7	-79	南天				α	4.05			
+Cir	コンパス座	Circinus	Circini	14.6	-63	南天				α	3.18			
+Col	はと座	Columba	Columbae	5.9	-35	冬			ファクト	α	2.65			
+Com	かみのけ座	Coma Berenices	Comae Berenices	12.8	23	春				β	4.23			
+CrA	みなみのかんむり座	Corona Australis	Coronae Austrini	18.6	-41	夏		1		β	4.10			
+CrB	かんむり座	Corona Borealis	Coronae Borealis	15.8	33	夏		1	アルフェッカ	α	2.22			
+Crv	からす座	Corvus	Corvi	12.4	-18	春		1	ギエナ	γ	2.58			
+Crt	コップ座	Crater	Crateris	11.4	-16	春		1		δ	3.56			
+Cru	みなみじゅうじ座	Crux	Crux	12.4	-60	南天			アクルックス	α1	0.77			
+Cyg	はくちょう座	Cygnus	Cygni	20.6	45	夏		1	デネブ	α	1.25			
+Del	いるか座	Delphinus	Delphini	20.7	12	夏		1	ロタネブ	β	3.64			
+Dor	かじき座	Dorado	Doradus	5.2	-59	南天				α	3.30			
+Dra	りゅう座	Draco	Draconis	15.1	67	夏		1	エルタニン	γ	2.24			
+Equ	こうま座	Equuleus	Equulei	21.2	8	秋		1	キタルファ	α	3.92			
+Eri	エリダヌス座	Eridanus	Eridani	3.3	-28	秋		1	アケルナル	α	0.45	冬		中心の赤経では秋になるが、ふつう冬の星座とされる
+For	ろ座	Fornax	Fornacis	2.8	-32	秋				α	3.80			
+Gem	ふたご座	Gemini	Geminorum	7.1	23	冬	1	1	ポルックス	β	1.16			
+Gru	つる座	Grus	Gruis	22.5	-46	秋			アルナイル	α	1.73			
+Her	ヘルクレス座	Hercules	Herculis	17.4	27	夏		1	コルネポロス	β	2.78			
+Hor	とけい座	Horologium	Horologii	3.3	-53	南天				α	3.85			
+Hya	うみへび座	Hydra	Hydrae	11.6	-14	春		1	アルファルド	α	1.99			
+Hyi	みずへび座	Hydrus	Hydri	2.3	-70	南天				β	2.82			
+Ind	インディアン座	Indus	Indi	21.3	-63	南天				α	3.11			
+Lac	とかげ座	Lacerta	Lacertae	22.5	46	秋				α	3.76			
+Leo	しし座	Leo	Leonis	10.7	13	春	1	1	レグルス	α	1.36			
+LMi	こじし座	Leo Minor	Leonis Minoris	10.2	32	春			プラエキプア	46	3.79			
+Lep	うさぎ座	Lepus	Leporis	5.6	-19	冬		1	アルネブ	α	2.58			
+Lib	てんびん座	Libra	Librae	15.2	-15	夏	1	1	ズベネスカマリ	β	2.61			
+Lup	おおかみ座	Lupus	Lupi	15.2	-43	夏		1		α	2.30			
+Lyn	やまねこ座	Lynx	Lyncis	8.0	47	冬				α	3.14			
+Lyr	こと座	Lyra	Lyrae	18.9	37	夏		1	ベガ	α	0.03			
+Men	テーブルさん座	Mensa	Mensae	5.4	-78	南天				α	5.08			
+Mic	けんびきょう座	Microscopium	Microscopii	21.0	-36	夏				γ	4.67			
+Mon	いっかくじゅう座	Monoceros	Monocerotis	7.0	0	冬				β	3.76			
+Mus	はえ座	Musca	Muscae	12.6	-70	南天				α	2.69			
+Nor	じょうぎ座	Norma	Normae	15.9	-51	南天				γ2	4.01			
+Oct	はちぶんぎ座	Octans	Octantis	22.0	-83	南天				ν	3.73			
+Oph	へびつかい座	Ophiuchus	Ophiuchi	17.4	-7	夏		1	ラスアルハゲ	α	2.08			
+Ori	オリオン座	Orion	Orionis	5.5	6	冬		1	リゲル	β	0.18			
+Pav	くじゃく座	Pavo	Pavonis	19.6	-66	南天			ピーコック	α	1.94			
+Peg	ペガスス座	Pegasus	Pegasi	22.7	19	秋		1	エニフ	ε	2.38			
+Per	ペルセウス座	Perseus	Persei	3.2	45	秋		1	ミルファク	α	1.79			
+Phe	ほうおう座	Phoenix	Phoenicis	0.9	-49	秋				α	2.40			
+Pic	がか座	Pictor	Pictoris	5.7	-53	南天				α	3.24			
+Psc	うお座	Pisces	Piscium	0.5	14	秋	1	1		η	3.62			
+PsA	みなみのうお座	Piscis Austrinus	Piscis Austrini	22.3	-31	秋		1	フォーマルハウト	α	1.17			
+Pup	とも座	Puppis	Puppis	7.3	-31	冬		argo	ナオス	ζ	2.21			
+Pyx	らしんばん座	Pyxis	Pyxidis	9.0	-27	春				α	3.68			
+Ret	レチクル座	Reticulum	Reticuli	3.9	-60	南天				α	3.33			
+Sge	や座	Sagitta	Sagittae	19.7	19	夏		1		γ	3.51			
+Sgr	いて座	Sagittarius	Sagittarii	19.1	-28	夏	1	1	カウス・アウストラリス	ε	1.79			
+Sco	さそり座	Scorpius	Scorpii	16.9	-32	夏	1	1	アンタレス	α	1.06			
+Scl	ちょうこくしつ座	Sculptor	Sculptoris	0.4	-32	秋				α	4.30			
+Sct	たて座	Scutum	Scuti	18.7	-10	夏				α	3.85			
+Ser	へび座	Serpens	Serpentis	17.1	5	夏		1	ウヌカルハイ	α	2.63			
+Sex	ろくぶんぎ座	Sextans	Sextantis	10.3	-3	春				α	4.48			
+Tau	おうし座	Taurus	Tauri	4.7	15	冬	1	1	アルデバラン	α	0.87			
+Tel	ぼうえんきょう座	Telescopium	Telescopii	19.3	-51	南天				α	3.49			
+Tri	さんかく座	Triangulum	Trianguli	2.2	31	秋		1		β	3.00			
+TrA	みなみのさんかく座	Triangulum Australe	Trianguli Australis	16.1	-65	南天			アトリア	α	1.91			
+Tuc	きょしちょう座	Tucana	Tucanae	23.8	-66	南天				α	2.87			
+UMa	おおぐま座	Ursa Maior	Ursae Majoris	11.3	51	春		1	アリオト	ε	1.76			
+UMi	こぐま座	Ursa Minor	Ursae Minoris	14.7	78	春		1	北極星	α	1.97			
+Vel	ほ座	Vela	Velorum	9.6	-47	春		argo		γ2	1.75			
+Vir	おとめ座	Virgo	Virginis	13.5	-4	春	1	1	スピカ	α	0.98			
+Vol	とびうお座	Volans	Volantis	7.8	-70	南天				β	3.77			
+Vul	こぎつね座	Vulpecula	Vulpeculae	20.2	24	夏				α	4.44			

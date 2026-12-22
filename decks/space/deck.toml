@@ -1,0 +1,59 @@
+# 宇宙デッキの「星座」の設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+# 宇宙デッキは、まとまりごとに設定を分ける（星座はこのファイル。太陽系・恒星などを足すときは別の .toml で、
+# deck_id と deck_name は同じにし、key・model_id・output・slug は別にする。消防法危険物と同じやり方）。
+key = "space-constellations"
+deck_id = 1766700001
+model_id = 1766700002
+deck_name = "宇宙"
+model_name = "宇宙・星座（スライド）"
+output = "space-constellations.apkg"
+back = "back.html"
+fields = [
+  "ID", "Name", "Latin", "Abbr", "Genitive",
+  "ChartQuiz",    # 問いの面の星図（名前なし）
+  "Chart",        # 答えの面の星図（星の名前つき）
+  "Season",       # 見ごろの季節の目安（春・夏・秋・冬・南天）
+  "Brightest",    # いちばん明るい星（固有名と等級）
+  "AskBright",    # いちばん明るい星を問うカードを作るか（1。1等星と北極星だけ）
+  "Stars",        # 名前のある主な星（箇条書き）
+  "Groups",       # 黄道12星座・トレミーの48星座
+  "Source",
+  "Retired",      # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
+]
+
+# サブデッキは「宇宙::星座::星図」のように、まとまりの下に問い方を置く。
+[[templates]]
+name = "星座 星図→名前"
+front = "front_chart.html"
+deck = "星座::星図"
+answer = ["name"]
+deck_id = 1766700011
+
+[[templates]]
+name = "星座 名前→いちばん明るい星"
+front = "front_bright.html"
+deck = "星座::いちばん明るい星"
+answer = ["bright"]
+deck_id = 1766700012
+
+[[templates]]
+name = "星座 名前→季節"
+front = "front_season.html"
+deck = "星座::季節"
+answer = ["season"]
+deck_id = 1766700013
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+section = "星座"
+slug = "space-constellations"
+name = "宇宙・星座"
+order = 12
+lead = "全天の88星座。星図から星座の名前、星座からいちばん明るい星（1等星と北極星）と見ごろの季節を答える。裏面に学名・略符・名前のある主な星・黄道12星座とトレミーの48星座の別。"
+status = "星の位置・星座線・境界と、星座と星の日本語名は d3-celestial のデータによります。季節は星座の中心の赤経から機械的に決めた目安（夜8時ごろ南の空に来る季節。中心が赤緯 −50° より南の星座は「南天」）で、本によって違うことがあります。"
+mode = "slide"
+group = "Season"
+group_sort = false
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "Latin", "Abbr", "Brightest", "Stars", "Season"]

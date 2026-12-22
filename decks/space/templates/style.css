@@ -1,0 +1,6 @@
+/* ---- 宇宙デッキだけの見た目 ---- */
+.sp-chart { margin: 12px 0; text-align: center; }
+.sp-chart img, .q-map img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 6px; }
+.sp-cap { margin-top: 2px; font-size: 0.72em; color: #8a8e95; }
+.s-sub .tag.a-season { font-weight: 700; }
+.ans-season .s-sub .tag.a-season { background: var(--ans); color: #fff; }
