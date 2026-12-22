@@ -208,6 +208,12 @@ def main():
 
         emblem = emblems.get(f"muni_{code}_emblem")
         emblem_name = r.get("emblem_label") or EMBLEM_NAMES[r["kind"]]   # 区は「区のロゴ」などもある
+        emblem_row = r
+        if is_ward and not emblem:
+            # 章の無い区は、代わりに市の市章を出す（2026-12-22 に利用者の指示）
+            emblem_row = by_code[city]
+            emblem = emblems.get(f"muni_{emblem_row['code']}_emblem")
+            emblem_name = f"{emblem_row['name']}の市章"
         if not emblem and not is_ward:
             print(f"[warn] {code} {r['name']}: {emblem_name}なし")
 
@@ -244,7 +250,7 @@ def main():
                 "Source": SOURCE,
                 "Emblem": deck.img(emblem, media.dir / emblem) if emblem else "",
                 "EmblemName": emblem_name,
-                "EmblemDate": f'{ymd(r["emblem_date"])}制定' if emblem and r.get("emblem_date") else "",
+                "EmblemDate": f'{ymd(emblem_row["emblem_date"])}制定' if emblem and emblem_row.get("emblem_date") else "",
                 "EmblemCredit": media.credit_line(emblem) if emblem else "",
                 "AskPref": "" if is_ward else "1",
             },
