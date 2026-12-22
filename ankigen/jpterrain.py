@@ -2,7 +2,7 @@
 
 都道府県の図に、標高の色と陰影、川と湖、市町村の境、鉄道と主な駅、港、空港を描き、
 問いの市町村（政令指定都市の区でもよい）を黄色く塗る。下地（問いの市町村より下のもの）と文字は視野ごとに1回だけ描き、
-市町村ごとには黄色の塗りだけを替えて保存する。問いの市町村の中にある駅・港・空港・路線の名前は出さない（答えの手がかりになるため）。
+市町村ごとには黄色の塗りだけを替えて保存する。駅・港・空港・路線の名前は出さない（印と線だけ）。
 
 描き方（2026-12-22 に利用者と決めた）:
 - 市町村の境は太い黒い線に白い縁取り（区の境は少し細く、問いの縁はさらに太く）。県の外は白っぽく覆う。
@@ -621,9 +621,7 @@ class Prefecture:
             c = unary_union(g.geometry.tolist()).centroid
             ax.text(c.x, c.y, "✈", fontfamily="DejaVu Sans", fontsize=13, color="#333", ha="center", va="center",
                     path_effects=[pe.withStroke(linewidth=2.6, foreground="white")], zorder=9.5)
-            lab.block(c.x, c.y, 9)
-            if own_buf.contains(c):
-                lab.beside(c.x, c.y, nm, 8.5, "#333", gap=9)
+            lab.block(c.x, c.y, 9)   # 空港の名前は出さない（小さくて読めないため。2026-12-22 に利用者の指示）
 
         # 航路と港
         self._ports(ax, lab, vbox, own_buf)
@@ -651,31 +649,9 @@ class Prefecture:
             placed.append(p)
             # 駅の点は問いの市区町村の黄色の塗り（zorder 5）の下に描く（2026-12-22 に利用者の指示）
             ax.plot(p.x, p.y, "o", ms=5.5, mfc="white", mec="#222", mew=1.3, zorder=4.8)
-            lab.block(p.x, p.y, 5)
-            lab.beside(p.x, p.y, name, 8.5, "#222", gap=5)
+            lab.block(p.x, p.y, 5)   # 駅の名前は出さない（小さくて読めないため。2026-12-22 に利用者の指示）
 
-        # 路線名（各路線のいちばん長い部分の中ほど）。地下鉄は名前を出さない
-        cand = []
-        for (op, line, kind), g in rail[rail["kind"].isin(["1", "2", "4", "5"])].groupby(["op", "line", "kind"]):
-            if op in METRO:
-                continue
-            geom = unary_union(g.geometry.tolist()).intersection(own_buf).intersection(vbox)
-            if geom.is_empty or geom.geom_type not in ("LineString", "MultiLineString"):
-                continue
-            geom = linemerge(geom) if geom.geom_type == "MultiLineString" else geom
-            parts = list(getattr(geom, "geoms", [geom]))
-            longest = max(parts, key=lambda ln: ln.length)
-            if longest.length >= span * 0.08:
-                cand.append((longest.length, line, longest))
-        for _, line, longest in sorted(cand, key=lambda t: -t[0]):
-            for frac in (0.5, 0.35, 0.65, 0.2, 0.8):
-                p = longest.interpolate(frac, normalized=True)
-                a = longest.interpolate(max(0, frac - 0.03), normalized=True)
-                b = longest.interpolate(min(1, frac + 0.03), normalized=True)
-                ang = math.degrees(math.atan2((b.y - a.y) * ky, b.x - a.x))
-                ang = ang - 180 if ang > 90 else ang + 180 if ang < -90 else ang
-                if lab.put(p.x, p.y, line, 7.5, "#222", anchor=p, rotation=ang, halo="#fffbe8"):
-                    break
+        # 路線名は出さない（小さくて読めないため。2026-12-22 に利用者の指示）
 
         self._inset(fig, rect)
         self.figs[key] = (fig, ax, lab)
