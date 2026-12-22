@@ -101,6 +101,7 @@ def elevation(lon, lat, z):
     return out
 
 
+SHADE_STRENGTH = 1.0                # 陰影の強さ（1 でもとのまま。下げると市町村の境と塗りが目立つ）
 LAND_SATURATION = 1.0               # 土地の色の彩度（1 で STOPS のまま）
 STOPS = [(0, "#9cc98a"), (50, "#b5d596"), (150, "#d6e2a2"), (400, "#e9dca3"), (800, "#d9bd8b"),
          (1300, "#bf9d7a"), (2000, "#a88c80"), (3000, "#f2f0ee")]
@@ -134,7 +135,7 @@ def relief(extent, land):
     if LAND_SATURATION != 1:   # 土地の色の彩度（下げると市町村の境と黄色の塗りが目立つ）
         gray = rgb @ np.array([0.299, 0.587, 0.114])
         rgb = gray[..., None] + LAND_SATURATION * (rgb - gray[..., None])
-    rgb = rgb * (0.62 + 0.45 * shade[..., None])
+    rgb = rgb * (1 + SHADE_STRENGTH * (0.62 + 0.45 * shade[..., None] - 1))
     rgb[~on] = SEA
     return np.clip(rgb, 0, 1)
 
