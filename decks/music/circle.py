@@ -52,9 +52,8 @@ def circle_image(count, tonic, out):
     a = 90 - here * 30
     ax.add_patch(Wedge((0, 0), 1.0, a - 15, a + 15, width=0.6, facecolor="none", edgecolor=MARK_EDGE, linewidth=2.2))
     # 真ん中には図の名前と読み方（どの調かは塗りで分かるので、主音は書かない。2026-12-22 に利用者の指示で改めた）
-    ax.text(0, 0.17, "五度圏", fontproperties=font, fontsize=14, fontweight="bold", color="#222", ha="center", va="center")
-    ax.text(0, -0.08, "時計回りに\n♯ が1つ増える\n（完全5度上）", fontproperties=font, fontsize=7.5, color="#555",
+    ax.text(0, 0.13, "五度圏", fontproperties=font, fontsize=14, fontweight="bold", color="#222", ha="center", va="center")
+    ax.text(0, -0.12, "時計回りに\n♯ が1つ増える\n（完全5度上）", fontproperties=font, fontsize=7.5, color="#555",
             ha="center", va="center", linespacing=1.15)
-    ax.text(0, -0.29, "外側は長調、内側は短調", fontproperties=font, fontsize=6.5, color="#555", ha="center", va="center")
     fig.savefig(out, facecolor="white")
     plt.close(fig)
