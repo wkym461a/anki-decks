@@ -50,7 +50,7 @@ def main():
     rows = data.read_tsv(DECK_DIR / "cities.tsv")
     countries = {r["code"]: r for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     names_ja = {c: r["name_ja"] for c, r in countries.items()}
-    hnames = {r["id"]: r["name_ja"] for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
+    hnames = {r["id"]: r["name"] for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
     # 答えの地図に描く、まわりの都市（デッキに入る全都市）
     others = [(r["name_ja"], float(r["lon"]), float(r["lat"])) for r in rows if r["lat"] and r["lon"]]
     # 同じ日本語名の都市（コルドバ、クエンカなど）。所在地の問いに「すべて答える」と添え、裏面にほかの所在地を出す
@@ -91,7 +91,7 @@ def main():
             flagged = f'{html.escape(r["pref"])}<span class="s-small">（{flagged}）</span>'
 
         reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
-        heritage = [hnames.get(h, "") or f"登録番号 {h}" for h in r["heritage"].split(",") if h]
+        heritage = [hnames[h] for h in r["heritage"].split(",") if h in hnames]
         metro = ""
         if r["metro_pop"] and "人口" in reasons:
             metro = (f'{people(r["metro_pop"])}<span class="s-small">（国連の推計、2025年。世界{r["metro_rank"]}位）</span>')
@@ -114,7 +114,9 @@ def main():
                         if r["visitors_rank"] else "",
             "Capital": html.escape(r["note"]),
             # 遺産の名前には読点が入るものがあるので、区切りには使わない記号で並べる
-            "Heritage": deck.listing("|||".join(html.escape(h) for h in heritage), "|||") if heritage else "",
+            # 1件でも箇条書きにする（登録名は長く、読点を含むものもある）
+            "Heritage": ('<ul class="flag-list">' + "".join(f"<li>{html.escape(h)}</li>" for h in heritage)
+                         + "</ul>") if heritage else "",
             "MapQuiz": deck.img(quiz) if has_maps else "",
             "MapAnswer": deck.img(answer) if has_maps else "",
             "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報）　"

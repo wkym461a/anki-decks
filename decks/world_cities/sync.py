@@ -20,6 +20,7 @@
 - 座標・人口（その年）・国は Wikidata。日本の都市は都道府県も（P131 をたどる）。
 - cities.tsv は毎回作り直す。名前・国の直しは NAME_FIX・COUNTRY_FIX・LOCATION_FIX・MERGE に書く（表を手で直さない）。
 """
+import html
 import json
 import re
 import sys
@@ -245,15 +246,22 @@ def capitals():
 
 
 def heritage_names(ids):
-    """{登録番号: 日本語名}。世界遺産デッキにある遺産はその名前、無い遺産は Wikidata の日本語ラベル。"""
-    own = {r["id"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "world_heritage" / "sites.tsv")}
-    out = {i: own[i] for i in ids if i in own}
-    rest = [i for i in ids if i not in out]
-    for i in range(0, len(rest), 150):
-        vals = " ".join(f'"{x}"' for x in rest[i:i + 150])
-        for b in sparql("""SELECT ?whs ?label WHERE { VALUES ?whs { %s } ?item wdt:P757 ?whs .
-          ?item rdfs:label ?label . FILTER(LANG(?label) = "ja") }""" % vals):
-            out.setdefault(b["whs"]["value"], b["label"]["value"])
+    """{登録番号: 登録名}。世界遺産デッキにある遺産はその日本語名（検定の公式テキストの表記）、
+    無い遺産はユネスコの英語の登録名。
+
+    2026-12-22 に Wikidata の日本語ラベルをやめた（遺産を構成する都市の項目の名前まで拾い、都市名が出ていた）。
+    """
+    sys.path.insert(0, str(ROOT / "decks" / "world_heritage"))
+    import sync as wh
+    own = {r["id"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "world_heritage" / "sites.tsv") if r["name_ja"]}
+    unesco = wh.load_unesco()
+    out = {}
+    for i in ids:
+        name = own.get(i) or unesco.get(i, {}).get("name_en", "")
+        if name:
+            out[i] = html.unescape(name)
+        else:
+            print(f"[warn] 登録番号 {i}: 登録名が見つからない")
     return out
 
 
@@ -370,10 +378,10 @@ def main():
         r["heritage"] = ",".join(dict.fromkeys(merged))
     hnames = heritage_names(sorted({h for r in rows.values() for h in r["heritage"].split(",") if h}, key=int))
     data.write_tsv(DECK_DIR / "heritage_names.tsv",
-                   [{"id": k, "name_ja": v} for k, v in sorted(hnames.items(), key=lambda t: int(t[0]))],
-                   ["id", "name_ja"],
-                   "都市に関わる世界遺産の日本語名（sync.py が作る）。世界遺産デッキにある遺産はその名前、"
-                   "無い遺産は Wikidata の日本語ラベル")
+                   [{"id": k, "name": v} for k, v in sorted(hnames.items(), key=lambda t: int(t[0]))],
+                   ["id", "name"],
+                   "都市に関わる世界遺産の登録名（sync.py が作る）。世界遺産デッキにある遺産はその日本語名、"
+                   "無い遺産はユネスコの英語の登録名")
 
     ents = entities(list(rows))
     # 国（P17）の ISO コード

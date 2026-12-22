@@ -450,6 +450,7 @@ class _Labeler:
         self.limit = (5, 5, w - 5, h - 5)
         self.boxes = []
         self.dark = None  # 濃い色で塗った範囲（対象の国）
+        self.hide = None  # 文字を受け取り、真なら置かない（問いの地図で、答えを含む名前を出さない）
         if avoid:  # 隅の世界図の下には置かない
             l, b, aw, ah = avoid
             self.boxes.append((l * w - 4, b * h - 4, (l + aw) * w + 4, (b + ah) * h + 4))
@@ -464,7 +465,7 @@ class _Labeler:
 
         keep_off（地図の座標の形）を渡すと、それに重なる場所には置かない。
         """
-        if self.font is None:
+        if self.font is None or (self.hide is not None and self.hide(text)):
             return False
         # 赤く塗った国の上では色文字が読みにくいので、白い文字を色でふち取る
         on_dark = self.dark is not None and self.dark.intersects(box(x - 1e-6, y - 1e-6, x + 1e-6, y + 1e-6))
@@ -1322,17 +1323,76 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None):
 CITY_VIEW_DEG = 22.0        # 都市の図の横幅（度）
 CITY_JP_VIEW_DEG = 4.5      # 日本の都市の図の横幅（度）
 CITY_RING_PX = 13           # 都市の点のまわりの輪の半径（ピクセル）
+CITY_TINY_AREA = 0.6        # 陸の面積（度の2乗）がこれより小さく、陸で国境を接しない国は「小さな島国」
+EEZ_KM = 370.4              # 排他的経済水域の幅（200海里）
+
+_tiny_cache = {}
+
+
+def _tiny_island(code):
+    """陸がほとんど見えない島国か（ツバル、モルディブなど）。"""
+    if code not in _tiny_cache:
+        w10 = world10()
+        row = w10[w10[CODE_COL].str.lower() == code]
+        ok = False
+        if not row.empty:
+            g = row.geometry.iloc[0]
+            if g.area < CITY_TINY_AREA:
+                near = w10[(w10[CODE_COL].str.lower() != code) & w10.geometry.intersects(g.buffer(0.05))]
+                ok = near.empty
+        _tiny_cache[code] = ok
+    return _tiny_cache[code]
+
+
+def _eez_grid(plot_gdf, code, extent, lon0, lat0, n=(300, 240)):
+    """およその排他的経済水域（陸から200海里以内で、ほかの国の陸より近い海）を、格子の 0/1 で返す。
+
+    公式の境界ではなく、国境データの陸から機械的に描いたもの（中間線の考え方）。
+    """
+    import shapely
+    x0, x1, y0, y1 = extent
+    pad = 6.0
+    view = box(x0 - pad, max(-89, y0 - pad), x1 + pad, min(89, y1 + pad))
+    rows = [(c.lower() if c else "", g.intersection(view)) for c, g in zip(plot_gdf[CODE_COL], plot_gdf.geometry)
+            if g is not None and g.intersects(view)]
+    rows = [(c, g) for c, g in rows if not g.is_empty]
+    X, Y = np.meshgrid(np.linspace(x0, x1, n[0]), np.linspace(y0, y1, n[1]))
+    if not rows:
+        return X, Y, np.zeros_like(X)
+    # 都市を中心にした正距方位図法（km）で距離を測る
+    crs = f"+proj=aeqd +lat_0={lat0} +lon_0={lon0} +units=km"
+    land = gpd.GeoSeries([g for _, g in rows], crs=plot_gdf.crs).to_crs(crs)
+    pts = gpd.GeoSeries(shapely.points(X.ravel(), Y.ravel()), crs=plot_gdf.crs).to_crs(crs)
+    tree = shapely.STRtree(list(land))
+    (pi, li), dist = tree.query_nearest(list(pts), return_distance=True, all_matches=False)
+    owner = np.array([c for c, _ in rows])[li]
+    M = np.zeros(X.size)
+    M[pi] = ((owner == code) & (dist <= EEZ_KM)).astype(float)
+    return X, Y, M.reshape(X.shape)
+
+
+def _hint_of(city_name):
+    """問いの地図で出さない名前（答えの都市名を含むもの、都市名に含まれるもの）を見分ける関数。"""
+    def hide(text):
+        t = text.split(" ")[0]
+        return bool(city_name) and (city_name in t or (len(t) >= 2 and t in city_name))
+    return hide
 
 
 def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_name="", others=()):
     """都市の位置図（地形の地図）。所在国（日本の都市は都道府県）を薄い黄色で塗り、都市に赤い点と輪を描く。
 
-    names が False なら問いの面の図: 文字は海の名前だけで、答え（都市名）を含む海の名前は出さない。
-    names が True なら答えの面の図: 国・海・川・山の名前と、都市の名前。others（[(名前, 経度, 緯度)]）を渡すと、
+    names が False なら問いの面の図: 国（日本の都市は都道府県）・海・川・山の名前を出すが、答えの都市名を含む名前
+    （クウェート市の問いの「クウェート」など）は出さない。2026-12-22 に利用者の求めで国名を出すようにした
+    （島国は点だけでは、どの国か判断できないため）。
+    names が True なら答えの面の図: 都市の名前も出す。others（[(名前, 経度, 緯度)]）を渡すと、
     視野に入るほかの都市を小さい点と名前で描く（位置関係を覚えるため）。
+    陸がほとんど見えない島国は、1:1000万の国境データで描き、およその排他的経済水域を点線で囲む。
     """
-    code = code.lower()
+    code = (code or "").lower()
     gdf = world()
+    tiny = False
+    ref_x = None
     if pref:
         from ankigen import jpmaps, jpterrain
         pg = jpmaps.prefectures()
@@ -1341,16 +1401,19 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
         abroad = gdf[gdf[CODE_COL].str.lower() != "jp"]
         lines = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.geometry), crs=gdf.crs)
         target = pg.loc[pref].geometry
-        rest = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.drop(index=[pref]).geometry), crs=gdf.crs)
         plot_gdf = gdf
     else:
         w = CITY_VIEW_DEG
         extent = (lon - w / 2, lon + w / 2, lat - w * 0.4, lat + w * 0.4)
-        plot_gdf = gdf
-        row = gdf[gdf[CODE_COL].str.lower() == code]
+        tiny = bool(code) and _tiny_island(code)
+        plot_gdf = world10() if tiny else gdf
+        if extent[0] < -180 or extent[1] > 180:  # 日付変更線をまたぐ図は、経度をそろえる
+            ref_x = lon
+            plot_gdf = _shifted_world(plot_gdf, lon)
+            plot_gdf = _keep(plot_gdf, [g is not None and g.bounds[2] - g.bounds[0] <= 300 for g in plot_gdf.geometry])
+        row = plot_gdf[plot_gdf[CODE_COL].str.lower() == code] if code else plot_gdf.iloc[0:0]
         target = _near_parts(row.geometry.iloc[0], [(lon, lat)], SITE_NEAR_DEG) if not row.empty else None
         lines = plot_gdf
-        rest = plot_gdf[plot_gdf[CODE_COL].str.lower() != code]
     fig, ax, extent = _figure(*extent)
     if pref:
         vb = box(extent[0], extent[2], extent[1], extent[3])
@@ -1363,10 +1426,23 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
         _terrain(ax, lines, fill_sea_color=True)
     lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
     lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
+    eez = False
+    if tiny:
+        X, Y, M = _eez_grid(plot_gdf, code, extent, lon, lat)
+        if M.any():
+            eez = True
+            ax.contourf(X, Y, M, levels=[0.5, 1.5], colors=[T_YELLOW], alpha=0.12, zorder=2.6)
+            ax.contour(X, Y, M, levels=[0.5], colors=["#4a4a4a"], linewidths=1.0, linestyles="dashed", zorder=2.7)
     if target is not None:
         gpd.GeoSeries([target]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.3, edgecolor="none", zorder=3, aspect=None)
+        if tiny:  # 小さな島は塗っただけでは見えないので、ふちを濃くする
+            gpd.GeoSeries([target]).plot(ax=ax, facecolor="none", edgecolor="#6b5a10", linewidth=0.9, zorder=3.1,
+                                         aspect=None)
     inset = _site_inset_rect([(lon, lat)], extent)
     lab = _Labeler(fig, ax, inset)
+    if not names:
+        lab.hide = _hint_of(city_name)
+    vb = box(extent[0], extent[2], extent[1], extent[3])
     if names:
         for name, ox, oy in others:
             if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
@@ -1382,26 +1458,38 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     lab.block(lon, lat, CITY_RING_PX + 3)
     if names:
         lab.put_beside(lon, lat, city_name, 12, "#111", gap=CITY_RING_PX + 2)
+    # 所在国（日本の都市は都道府県）の名前。問いの面にも出す（答えの都市名を含むものは除く）
+    if pref:
+        for name in pg.index:
+            g = pg.loc[name].geometry
+            if not g.intersects(vb):
+                continue
+            g = g.intersection(vb)
+            big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
+            p = big.representative_point()
+            lab.put(p.x, p.y, name, 9 if name == pref else 7.5, "#3a3a3a" if name == pref else "#777")
+    elif target is not None and names_ja.get(code):
+        name = names_ja[code]
+        g = target.intersection(vb)
+        placed = False
+        if not g.is_empty and _size_px(ax, g) > 60:
+            big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
+            p = big.representative_point()
+            placed = lab.put(p.x, p.y, name, 10, "#222")
+        if not placed:
+            lab.put_beside(lon, lat, name, 10, "#222", gap=CITY_RING_PX + 4 + (16 if names else 0))
+    if names:
         for name, ox, oy in others:
             if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
                 continue
             lab.block(ox, oy, 4)
             lab.put_beside(ox, oy, name, 7.5, "#333", gap=4)
-        if pref:
-            for name in pg.index:
-                g = pg.loc[name].geometry
-                if not g.intersects(box(extent[0], extent[2], extent[1], extent[3])):
-                    continue
-                g = g.intersection(box(extent[0], extent[2], extent[1], extent[3]))
-                big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
-                p = big.representative_point()
-                lab.put(p.x, p.y, name, 9 if name == pref else 7.5, "#3a3a3a" if name == pref else "#777")
-    if target is not None:
-        if names:
-            _annotate(fig, ax, plot_gdf, "jp" if pref else code, names_ja, extent, target, None,
-                      detail=True, labeler=lab)
-        else:  # 問いの面: 海の名前だけ。都市名を含む海の名前（リガ湾など）は出さない
-            _annotate(fig, ax, plot_gdf, "jp" if pref else code, {("jp" if pref else code): city_name},
-                      extent, target, None, detail=True, labeler=lab, names=False)
+    focus = target if target is not None else Point(lon, lat).buffer(0.05)
+    _annotate(fig, ax, plot_gdf, "jp" if pref else code, names_ja, extent, focus, ref_x, detail=True, labeler=lab)
+    if eez:
+        note = "点線: 排他的経済水域のおよその範囲（200海里と中間線で描いたもの）"
+        for x, ha in ((extent[0], "left"), (extent[1], "right")):
+            if lab.put(x, extent[2], note, 6.5, "#444", ha=ha, va="bottom", dx=6 if ha == "left" else -6, dy=5):
+                break
     _inset_world(fig, inset, lon, lat)
     _save(fig, out_path)

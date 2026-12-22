@@ -1,271 +1,379 @@
-# 都市に関わる世界遺産の日本語名（sync.py が作る）。世界遺産デッキにある遺産はその名前、無い遺産は Wikidata の日本語ラベル
-id	name_ja
+# 都市に関わる世界遺産の登録名（sync.py が作る）。世界遺産デッキにある遺産はその日本語名、無い遺産はユネスコの英語の登録名
+id	name
 2	キトの市街
 3	アーヘンの大聖堂
-15	アクスム
+15	Aksum
 19	ファジル・ゲビ、ゴンダールの遺跡群
 20	ダマスカスの旧市街
 21	アレッポの旧市街
+22	Ancient City of Bosra
 29	クラクフの歴史地区
-30	ワルシャワ歴史地区
+30	Historic Centre of Warsaw
 31	アウシュヴィッツ・ビルケナウ：ナチス・ドイツの強制絶滅収容所（1940-1945）
 32	ヴィエリチカとボフニャの王立岩塩坑
+36	Medina of Tunis
 37	カルタゴの考古遺跡
-44	カザンラクのトラキア人の墳墓
+44	Thracian Tomb of Kazanlak
 59	ベルゲンのブリッゲン地区
-81	シャルトル大聖堂
+65	Antigua Guatemala
+79	Paphos
+81	Chartres Cathedral
 83	ヴェルサイユ宮殿と庭園
 86	メンフィスのピラミッド地帯
 87	古代都市テーベと墓地遺跡
 89	カイロの歴史地区
 91	ローマの歴史地区と教皇領、サン・パオロ・フォーリ・レ・ムーラ聖堂
+95	Old City of Dubrovnik
 97	スプリトのディオクレティアヌス帝の宮殿と歴史的建造物群
 115	イスファハーンのイマーム広場
 116	ジェンネの旧市街
+119	Timbuktu
 121	カトマンズの谷
+124	Historic Town of Ouro Preto
 131	バレッタの市街
 148	エルサレムの旧市街とその城壁群
-160	フォンテーヌブロー宮殿
-162	ノートルダム大聖堂
+160	Palace and Park of Fontainebleau
+162	Amiens Cathedral
+163	Roman Theatre and its Surroundings and the "Triumphal Arch" of Orange
 164	アルルのローマ遺跡とロマネスク建築
-169	ヴュルツブルクのレジデンツ
-170	フェズ旧市街
-171	ラホールの城塞とシャーリマール庭園
+166	Sydney Opera House
+169	Würzburg Residence with the Court Gardens and Residence Square
+170	Medina of Fez
+171	Fort and Shalamar Gardens in Lahore
+173	Stone Town of Zanzibar
 174	フィレンツェの歴史地区
-187	ヒルデスハイムの聖マリア大聖堂と聖ミカエル聖堂
-189	オリンダ歴史地区
-200	アヌラダープラ
-232	フマーユーン廟
-233	クトゥブ・ミナールと周辺遺跡群
+187	St Mary's Cathedral and St Michael's Church at Hildesheim
+189	Historic Centre of the Town of Olinda
+200	Sacred City of Anuradhapura
+204	Old Havana and its Fortification System
+206	Central Zone of the Town of Angra do Heroismo in the Azores
+229	Place Stanislas, Place de la Carrière and Place d'Alliance in Nancy
+232	Humayun's Tomb, Delhi
+233	Qutb Minar and its Monuments, Delhi
 240	カジュラーホの寺院群
-251	アーグラ城塞
-255	ファテープル・シークリー
+251	Agra Fort
+255	Fatehpur Sikri
 263	リスボンのジェロニモス修道院とベレンの塔
-264	バターリャ修道院
+264	Monastery of Batalha
 265	トマールのキリスト騎士団の修道院
-266	プエルト・リコのラ・フォルタレサとサン・ファン国定史跡
+266	La Fortaleza and San Juan National Historic Site in Puerto Rico
+272	Hanseatic City of Lübeck
 273	クスコの市街
-276	サーマッラー
-285	カルタヘナの港、要塞、歴史的建造物群
-288	ブリュールのアウグストゥスブルク城と別邸ファルケンルスト
+276	Samarra Archaeological City
+285	Port, Fortresses and Group of Monuments, Cartagena
+288	Castles of Augustusburg and Falkenlust at Brühl
 292	ケルンの大聖堂
+299	Tyre
 300	ケベック旧市街の歴史地区
-309	サルヴァドール・デ・バイア歴史地区
-313	コルドバ歴史地区
+309	Historic Centre of Salvador de Bahia
+311	Old Town of Segovia and its Aqueduct
+312	Monuments of Oviedo and the Kingdom of the Asturias
+313	Historic Centre of Cordoba
 314	グラナダのアルハンブラ宮殿、ヘネラリーフェ離宮、アルバイシン地区
-316	ブルゴス大聖堂
+316	Burgos Cathedral
 318	マドリードのエル・エスコリアール修道院と王立施設
-323	アボメイの王宮群
+323	Royal Palaces of Abomey
 331	マラケシュの旧市街
-334	ボン・ジェズス・デ・マトジーニョス聖堂
-345	歴史的城塞都市カルカソンヌ
+334	Sanctuary of Bom Jesus do Congonhas
+345	Historic Fortified City of Carcassonne
 347	サンティアゴ・デ・コンポステーラ（旧市街）
-352	アルタの岩絵
-356	アヤソフィア
-358	ディヴリーイの大モスクと病院
-367	トリーアのローマ遺跡群、聖ペテロ大聖堂、聖母聖堂
-381	サラマンカの旧市街
+348	Old Town of Ávila with its Extra-Muros Churches
+352	Rock Art of Alta
+356	Historic Areas of Istanbul
+358	Great Mosque and Hospital of Divriği
+361	Historic Centre of Évora
+367	Roman Monuments, Cathedral of St Peter and Church of Our Lady in Trier
+379	Historic City of Toledo
+381	Old City of Salamanca
 383	セビーリャの大聖堂、アルカサル、インディアス古文書館
+384	Old Town of Cáceres
 385	サナアの旧市街
 394	ヴェネツィアとその潟
-395	ピサのドゥオモ広場
+395	Piazza del Duomo, Pisa
 400	ブダペスト：ドナウ河岸とブダ城地区、アンドラーシ通り
 404	アテネのアクロポリス
+412	Historic Centre of Mexico City and Xochimilco
+415	Historic Centre of Oaxaca and Archaeological Site of Monte Albán
+416	Historic Centre of Puebla
 420	ポトシの市街
 426	ウェストミンスター宮殿、ウェストミンスター・アビーとセント・マーガレット教会
-428	バース
-439	北京と瀋陽の明・清王朝皇宮
-442	シャーロッツヴィルのモンティセロとヴァージニア大学
+428	City of Bath
+439	Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang
+442	Monticello and the University of Virginia in Charlottesville
 445	ブラジリア
 450	聖地キャンディ
-451	ゴールの旧市街と要塞
+451	Old Town of Galle and its Fortifications
+460	Trinidad and the Valley de los Ingenios
 479	古都ルアン・パバン
 482	グアナフアトの歴史地区と鉱山
-488	ロンドン塔
+488	Tower of London
 493	ロドス島の中世都市
 495	ストラスブール：グラン・ディルからヌースタットのヨーロッパの都市景観
+496	Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church
+498	Medina of Sousse
 499	聖都カイラワーン
-502	ビガン
-505	アルコバッサ修道院
-515	ロルシュ修道院
-522	ウベダとバエサのルネサンス様式の記念碑的建造物群
+500	Historic Centre of Lima
+502	Historic City of Vigan
+505	Monastery of Alcobaça
+515	Abbey and Altenmünster of Lorsch
+522	Renaissance Monumental Ensembles of Úbeda and Baeza
 526	植民都市サント・ドミンゴ
 527	キーウ：聖ソフィア聖堂と関連修道院群、キーウ・ペチェルーシク大修道院
 532	ポツダムとベルリンの宮殿と庭園
+535	Collegiate Church, Castle and Old Town of Quedlinburg
 540	サンクト・ペテルブルクの歴史地区と関連建造物群
-541	ヴィリニュス旧市街
-545	赤の広場
+541	Vilnius Historic Centre
+545	Kremlin and Red Square, Moscow
+549	18th-Century Royal Palace at Caserta with the Park, the Aqueduct of Vanvitelli, and the San Leucio Complex
 558	スクーグスシルコゴーデンの森林墓地
 559	ドロットニングホルムの王領地
 564	ザモシチの旧市街
-565	アルジェのカスバ
-566	古都スクレ
-574	スコータイの歴史上の町と関連の歴史上の町
+565	Kasbah of Algiers
+566	Historic City of Sucre
+569	Historic Centres of Berat and Gjirokastra
+574	Historic Town of Sukhothai and Associated Historic Towns
 576	アユタヤの歴史都市
-582	ラウマ旧市街
+582	Old Rauma
+585	Historic Centre of Morelia
 600	パリのセーヌ河岸
-603	サマルカンド─文化交差路
-611	ザビード
+601	Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims
+602	Historic Centre of Bukhara
+603	Samarkand – Crossroad of Cultures
+611	Historic Town of Zabid
+613	Ruins of León Viejo
+614	City of Safranbolu
 616	プラハの歴史地区
-620	レヴォチャ歴史地区、スピシュスキー城及びその関連する文化財
-633	ウラジーミルとスーズダリの白亜の建造物群
-635	サン＝テチエンヌ大聖堂
+617	Historic Centre of Český Krumlov
+620	Levoča, Spišský Hrad and the Associated Cultural Monuments
+624	Town of Bamberg
+633	White Monuments of Vladimir and Suzdal
+635	Bourges Cathedral
 657	セルギエフ・ポサドのトロイツェ・セルギエフ大修道院
+658	Coro and its Port
 661	姫路城
 664	メリダの考古遺跡群
 669	サンティアゴ・デ・コンポステーラの巡礼路：カミノ・フランセスとスペイン北部の道
-687	フェルクリンゲン製鉄所
+670	The Sassi and the Park of the Rupestrian Churches of Matera
+676	Historic Centre of Zacatecas
+678	Complex of Hué Monuments
+687	Völklingen Ironworks
 688	古都京都の文化財
-695	ロスキレ大聖堂
-700	ナスカの地上絵
-703	避暑山荘
+695	Roskilde Cathedral
+699	City of Luxembourg: its Old Quarters and Fortifications
+700	Lines and Geoglyphs of Nasca and Palpa
+703	Mountain Resort and its Outlying Temples, Chengde
 707	ラサのポタラ宮歴史地区
 710	ゲラティ修道院
-712	ヴィチェンツァ市街とヴェネト地方のパッラーディオのヴィッラ
+712	City of Vicenza and the Palladian Villas of the Veneto
 717	シエナの歴史地区
-726	ナポリ歴史地区
+723	Cultural Landscape of Sintra
+726	Historic Centre of Naples
+728	Old and New Towns of Edinburgh
 729	バウハウス関連遺産群：ヴァイマールとデッサウ、ベルナウ
-732	クトナー・ホラの聖バルボラ教会のある歴史地区とセドレツの聖母マリア大聖堂
+731	Hanseatic Town of Visby
+732	Kutná Hora: Historical Town Centre with the Church of St Barbara and the Cathedral of Our Lady at Sedlec
+733	Ferrara, City of the Renaissance, and its Po Delta
 736	石窟庵と仏国寺
 741	ルーネンバーグの旧市街
-747	コロニア・デル・サクラメントの歴史的街並み
-750	ウアダン、シンゲッティ、ティシット、ウアラタの古いクスール
+747	Historic Quarter of the City of Colonia del Sacramento
+750	Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata
+753	Medina of Essaouira (formerly Mogador)
 755	ポルトの歴史地区、ルイス1世橋とセラ・ド・ピラール修道院
-762	ガンメルスタードの教会街
+762	Church Town of Gammelstad, Luleå
 775	広島平和記念碑（原爆ドーム）
-781	歴史的城塞都市クエンカ
-782	ラ・ロンハ・デ・ラ・セダ
-783	アイスレーベンとヴィッテンベルクにあるルター記念建造物群
-784	ザルツブルク市街の歴史地区
+779	Mount Emei Scenic Area, including Leshan Giant Buddha Scenic Area
+781	Historic Walled Town of Cuenca
+782	La Lonja de la Seda de Valencia
+783	Luther Memorials in Eisleben and Wittenberg
+784	Historic Centre of the City of Salzburg
 788	ラヴェンナの初期キリスト教建造物群
-797	ヴェローナ
-809	エウフラシウス聖堂
+793	Historic City of Meknes
+797	City of Verona
+804	Palau de la Música Catalana and Hospital de Sant Pau, Barcelona
+809	Episcopal Complex of the Euphrasian Basilica in the Historic Centre of Poreč
+810	Historic City of Trogir
 811	麗江の旧市街
-813	蘇州古典園林
-815	オスピシオ・カバーニャス
-819	キュラソー島の港町ウィレムスタット市内の歴史地区
-822	タリン歴史地区
-824	パドヴァの植物園
+813	Classical Gardens of Suzhou
+815	Hospicio Cabañas, Guadalajara
+819	Historic Area of Willemstad, Inner City and Harbour, Curaçao
+821	Historic Centre of São Luís
+822	Historic Centre (Old Town) of Tallinn
+824	Botanical Garden (Orto Botanico), Padua
+827	Cathedral, Torre Civica and Piazza Grande, Modena
+828	Historic Centre of Urbino
 829	ポンペイ、エルコラーノ、トッレ・アヌンツィアータの考古地区
-831	神殿の谷
-835	中世都市トルン
-841	サン・ペドロ・デ・ラ・ロカ城
-846	古典主義の都ヴァイマル
+831	Archaeological Area of Agrigento
+835	Medieval Town of Toruń
+837	Medina of Tétouan (formerly known as Titawin)
+841	San Pedro de la Roca Castle, Santiago de Cuba
+846	Classical Weimar
 847	マルボルクのドイツ騎士修道会の城
 852	リガの歴史地区
-853	ペーチの初期キリスト教墓所
-856	ラ・ルヴィエールとル・ルーにあるサントル運河の4つのリフトとその周辺
+853	Early Christian Necropolis of Pécs (Sopianae)
+856	The Four Lifts on the Canal du Centre and their Environs, La Louvière and Le Roeulx (Hainaut)
 857	ブリュッセルのグラン・プラス
-863	サンタ・アナ・デ・ロス・リオス・デ・クエンカ歴史地区
+859	Holy Trinity Column in Olomouc
+860	Gardens and Castle at Kroměříž
+863	Historic Centre of Santa Ana de los Ríos de Cuenca
 870	古都奈良の文化財
-872	リヨン歴史地区
-880	頤和園
-881	天壇
-884	ベッリンツォーナ旧市街の3つの城と防壁・城壁群
-896	ムゼウムスインゼル
-901	リトミシュル城
+871	Naval Port of Karlskrona
+872	Historic Site of Lyon
+873	Provins, Town of Medieval Fairs
+876	University and Historic Precinct of Alcalá de Henares
+880	Summer Palace, an Imperial Garden in Beijing
+881	Temple of Heaven: an Imperial Sacrificial Altar in Beijing
+884	Three Castles, Defensive Wall and Ramparts of the Market-Town of Bellinzona
+890	Historic Centre of the Town of Diamantina
+896	Museumsinsel (Museum Island), Berlin
+901	Litomyšl Castle
 902	シギショアラの歴史地区
-907	ヴィッラ・アドリアーナ
+907	Villa Adriana (Tivoli)
 913	日光の社寺
-940	パラマリボ市街歴史地区
+931	City of Graz – Historic Centre and Schloss Eggenberg
+940	Historic Inner City of Paramaribo
 945	チャトラパティ・シヴァージー・ターミナス駅（旧名ヴィクトリア・ターミナス）
 946	モスタル旧市街の石橋と周辺
-948	ホイアンの古い町並み
-958	城壁都市バクー、シルヴァンシャー宮殿、及び乙女の塔
-963	シベニクの聖ヤコブ大聖堂
+948	Hoi An Ancient Town
+956	Island of Saint-Louis
+958	Walled City of Baku with the Shirvanshah's Palace and Maiden Tower
+959	Historic Quarter of the Seaport City of Valparaíso
+963	The Cathedral of St James in Šibenik
 972	琉球王国のグスク及び関連遺産群
+973	Bardejov Town Conservation Reserve
 975	エッセンのツォルフェライン炭鉱業遺産群
-976	慶州歴史地域
+976	Gyeongju Historic Areas
 980	カザン・クレムリンの歴史的関連建造物群
-986	カラカスの大学都市
-990	アッシージ、聖フランチェスコ聖堂と関連遺跡群
-995	コルドバのイエズス会伝道所とエスタンシア群
-996	ブルッヘ歴史地区
+986	Ciudad Universitaria de Caracas
+987	Roman Walls of Lugo
+990	Assisi, the Basilica of San Francesco and Other Franciscan Sites
+993	Historic Centre of the Town of Goiás
+995	Jesuit Block and Estancias of Córdoba
+996	Historic Centre of Brugge
 1005	建築家ヴィクトール・オルタによる主な邸宅（ブリュッセル）
-1006	モンス市スピエンヌの新石器時代の火打石採掘地
-1009	ノートルダム大聖堂
+1006	Neolithic Flint Mines at Spiennes (Mons)
+1009	Notre-Dame Cathedral in Tournai
 1011	エチミアジンの大聖堂と教会群、およびズヴァルトノツの考古遺跡
+1016	Historical Centre of the City of Arequipa
 1022	カスビのブガンダ王国の王墓
-1025	ティヴォリのエステ家別荘
-1027	大銅山
+1025	Villa d'Este, Tivoli
+1027	Mining Area of the Great Copper Mountain in Falun
+1031	Historic Centre of Guimarães and Couros Zone
 1033	ウィーンの歴史地区
 1039	雲岡石窟
 1042	アッコの旧市街
-1052	トゥーゲントハット邸
+1044	Aranjuez Cultural Landscape
+1052	Tugendhat Villa in Brno
 1054	ヤヴォルとシフィドニツァの平和教会
-1055	ラム
+1055	Lamu Old Town
 1056	ブッダガヤの大菩提寺
-1067	シュトラールズント歴史地区とヴィスマール歴史地区
-1087	ブレーメン市庁舎
+1058	Portuguese City of Mazagan (El Jadida)
+1067	Historic Centres of Stralsund and Wismar
+1070	Citadel, Ancient City and Fortress Buildings of Derbent
+1078	Jewish Quarter and St Procopius' Basilica in Třebíč
+1087	Town Hall and Roland on the Marketplace of Bremen
 1100	リオ・デ・ジャネイロ：山と海に囲まれたカリオカの景観
 1110	マカオの歴史地区
 1114	殷墟
-1116	ウマワカ峡谷
-1118	オシュン＝オショグボの聖なる木立
+1116	Quebrada de Humahuaca
+1118	Osun-Osogbo Sacred Grove
 1149	イルリサット・アイスフィヨルド
-1155	レーゲンスブルクの旧市街とシュタットアムホーフ
-1165	百周年記念ホール
+1155	Old town of Regensburg with Stadtamhof
+1158	Etruscan Necropolises of Cerveteri and Tarquinia
+1165	Centennial Hall in Wrocław
+1170	Historical Centre of the City of Yaroslavl
 1181	ル・アーヴル：オーギュスト・ペレにより再建された街
+1189	Harar Jugol, the Fortified Historic Town
+1200	Syracuse and the Rocky Necropolis of Pantalica
+1202	Urban Historic Centre of Cienfuegos
+1211	Genoa: Le Strade Nuove and the system of the Palazzi dei Rolli
 1220	ハイファと西ガリラヤのバハイ教聖所群
-1239	ベルリンのモダニズム集合住宅群
-1256	月の港ボルドー
+1223	Melaka and George Town, Historic Cities of the Straits of Malacca
+1236	León Cathedral
+1239	Berlin Modernism Housing Estates
+1245	San Marino Historic Centre and Mount Titano
+1256	Bordeaux, Port of the Moon
 1264	済州火山島と溶岩洞窟群
+1268	Historic Centre of Agadez
+1270	Historic Centre of Camagüey
 1277	平泉─仏国土（浄土）を表す建築・庭園及び考古学的遺跡群─
-1287	マントヴァとサッビオネータ
-1322	グラン・バッサムの歴史都市
-1328	タンロン遺跡
-1337	アルビの司教都市
-1338	ジャンタル・マンタル
-1343	アル・アインの文化的遺跡群
-1345	アルダビールのシェイフ・サフィー・ユッディーンの修道院と聖者廟複合体
-1346	タブリーズのバザール
+1278	Historic Monuments and Sites in Kaesong
+1287	Mantua and Sabbioneta
+1295	Fort Jesus, Mombasa
+1322	Historic Town of Grand-Bassam
+1328	Central Sector of the Imperial Citadel of Thang Long - Hanoi
+1334	West Lake Cultural Landscape of Hangzhou
+1337	Episcopal City of Albi
+1338	The Jantar Mantar, Jaipur
+1343	Cultural Sites of Al Ain (Hafit, Hili, Bidaa Bint Saud and Oases Areas)
+1345	Sheikh Safi al-din Khānegāh and Shrine Ensemble in Ardabil
+1346	Tabriz Historic Bazaar Complex
 1349	アムステルダム中心部：ジンフェルグラハト内部の17世紀の環状運河地区
+1352	Prehistoric Caves of Yagul and Mitla in the Central Valley of Oaxaca
 1361	ジッダの歴史地区：メッカの入口
-1367	国境防備の町エルヴァスとその要塞群
-1368	ファグス工場
-1376	ブリッジタウン
+1367	Garrison Border Town of Elvas and its Fortifications
+1368	Fagus Factory in Alfeld
+1376	Historic Bridgetown and its Garrison
 1379	バイロイトの辺境伯オペラハウス
-1387	コインブラ大学-アルタとソフィア
-1397	エスファハーンのジャーメ・モスク
+1387	University of Coimbra – Alta and Sofia
+1397	Masjed-e Jāmé of Isfahan
 1401	ラバト：近代の首都と歴史都市の側面を併せもつ都市
 1433	イエス生誕の地：ベツレヘムの聖誕教会と巡礼路
-1437	アルビールの城塞
+1437	Erbil Citadel
 1442	シルク・ロード：長安から天山回廊の交易網
 1443	京杭大運河
 1449	富岡製糸場と絹産業遺産群
-1464	フライ・ベントスの産業景観
+1452	Bursa and Cumalıkızık: the Birth of the Ottoman Empire
+1464	Fray Bentos Industrial Landscape
 1466	サン・アントニオ・ミッションズ
-1472	サウジアラビアのハーイル州の岩絵
+1472	Rock Art in the Hail Region of Saudi Arabia
 1473	トゥルグジウにあるブランクーシの彫刻作品群
-1480	ムンバイのヴィクトリア朝とアール・デコの遺産群
+1480	Victorian Gothic and Art Deco Ensembles of Mumbai
 1483	シンガポール植物園
-1487	パレルモのアラブ・ノルマン様式建造物群およびチェファル大聖堂、モンレアーレ大聖堂
-1488	へヴセル庭園
+1487	Arab-Norman Palermo and the Cathedral Churches of Cefalú and Monreale
+1488	Diyarbakır Fortress and Hevsel Gardens Cultural Landscape
 1495	長崎と天草地方の潜伏キリシタン関連遺産
-1523	プスコフ建築派の聖堂群
+1501	Antequera Dolmens Site
+1523	Churches of the Pskov School of Architecture
+1534	Tehuacán-Cuicatlán Valley: originary habitat of Mesoamerica
 1535	「神宿る島」宗像・沖ノ島と関連遺産群
 1538	イヴレーア：20世紀の産業都市
+1539	Tarnowskie Góry Lead-Silver-Zinc Mine and its Underground Water Management System
 1541	鼓浪嶼（コロンス島）：歴史的共同租界
+1544	Historic City of Yazd
 1550	アスマラ：アフリカのモダニズム都市
+1558	Žatec and the Landscape of Saaz Hops
 1560	メディナ・アサーラのカリフ都市
 1561	泉州：宋・元時代の中国における世界的な商業の中心地
-1565	ヘブロン/アル＝ハリール旧市街
-1569	メゾン・カレ
-1580	アウクスブルクの水管理システム
+1565	Hebron/Al-Khalil Old Town
+1569	The Maison Carrée of Nîmes
+1573	Royal Building of Mafra – Palace, Basilica, Convent, Cerco Garden and Hunting Park (Tapada)
+1580	Water Management System of Augsburg
 1586	ルワンダ虐殺の記憶の場：ニャマタ、ムランビ、ギソジ、ビセセロ
-1590	ボン・ジェズス・ド・モンテ
+1590	Sanctuary of Bom Jesus do Monte in Braga
 1605	ラジャスタン州のジャイプール市街
-1610	オンビリン炭鉱
-1614	ダルムシュタット芸術家村
-1623	パドヴァの14世紀のフレスコ画群
-1634	チンチョーロのミイラ
+1610	Ombilin Coal Mining Heritage of Sawahlunto
+1614	Mathildenhöhe Darmstadt
+1623	Padua’s fourteenth-century fresco cycles
+1634	Settlement and Artificial Mummification of the Chinchorro Culture in the Arica and Parinacota Region
+1635	Nice, Winter Resort Town of the Riviera
+1636	ShUM Sites of Speyer, Worms and Mainz
 1643	リュブリャナにあるヨジェ・プレチニクの作品群：人間中心の都市デザイン
-1650	ボローニャのポルチコ
+1650	The Porticoes of Bologna
+1656	Jewish-Medieval Heritage of Erfurt
+1661	Modernist Kaunas: Architecture of Optimism, 1919-1939
 1671	ジョグジャカルタの世界観を表す軸線と歴史的建造物群
+1678	Astronomical Observatories of Kazan Federal University
 1681	ESMA博物館と記憶の場：拘禁と拷問、虐殺のかつての機密拠点
-1687	テル・エッ・スルタン
+1687	Ancient Jericho/Tell es-Sultan
 1698	佐渡島の金山
-1702	ラシード・カラーミー国際見本市
+1700	Landmarks of the Ancient Kingdom of Saba, Marib
+1702	Rachid Karami International Fair-Tripoli
 1703	オデーサの歴史地区
+1705	Schwerin Residence Ensemble
 1714	北京の中軸線：中国首都の理想的秩序を示す建造物群
-1761	ワット・プラマハータート
+1715	Gdynia Modernist City Centre
+1744	Prehistoric Sites of the Khorramabad Valley
+1750	The Roças of Sao Tome and Principe: Colonial Agricultural System and Forced Migration
+1761	Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat
+1765	Jingdezhen Handicraft Porcelain Industry Sites
+1766	Tashkent Modernist Architecture. Modernity and Tradition in Central Asia
