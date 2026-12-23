@@ -32,6 +32,8 @@ import geopandas as gpd
 import matplotlib
 import numpy as np
 import shapely
+import shapely.affinity
+import shapely.ops
 
 matplotlib.use("Agg")
 import matplotlib.patheffects as pe  # noqa: E402
@@ -55,8 +57,10 @@ RIVER, LAKE_EDGE = "#3f86c6", "#5d93c4"
 FERRY, PORT = "#2f5f8a", "#1f4a70"
 SMALL_RATIO = 0.03                  # 塗りが視野のこの割合より小さければ、輪で囲む
 WARD_PREFIX = "131"                 # 東京23区。都の図では小さすぎるので、23区を映した図に描く
-WARD_PAD = 0.25                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
-                                    # 2026-12-23 に 0.04 から広げた（利用者の指示: 周りの市や県が見えるよう少し引いて映す）
+WARD_PAD = 0.06                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
+                                    # 周りとの位置関係は、隅の小窓（都道府県の中のその市。北海道は連携地域）で示す
+                                    # （2026-12-23 に利用者の指示。いったん引いて映したが、市をアップにして小窓を足す形にした）
+LOCATOR_MAX = (0.3, 0.38)           # 区の図の小窓の大きさの上限（図の幅・高さに対する割合）
 HOKKAIDO_PAD = 0.2                  # 北海道の図は、問いの市町村の連携地域を映す。そのときの余白（地域の大きさに対する割合）
                                     # 2026-12-23 に北海道の全体から替えた（利用者の指示: 隣の地域が見えるくらいに寄せる）
 NEAR_DEG = 0.5                      # 本土から（島づたいに）この距離までの島は、ふだんの視野に入れる
@@ -76,6 +80,9 @@ ISLAND_INSETS = {
     "長崎県": [(129.15, 129.55, 34.05, 34.75)],   # 対馬
 }
 INSET_MAX = (0.36, 0.46)            # はめ込みの図の大きさの上限（図の幅・高さに対する割合）
+INSET_TURN = 0.3                    # はめ込みの図は、島のある向き（本図の中心から見て）からこれ以上ずれた所に置かない（1 で真逆）
+INSET_MIN = 0.16                    # はめ込みの図の短い辺の下限。これより小さくしないと置けないときは、視野を広げる
+# はめ込みの図は、都道府県の陸（本図に映る分）に重ねない（2026-12-23 に利用者の指示）。図の縁に付けて置く
 # 境の線（線の太さ, 白い縁取りの太さ）。2026-12-22 に利用者と決めた: 黒い線で、太さは細め
 # （いったん問いの縁と同じくらいの太さにしたが、細くした）
 MUNI_LINE = (1.6, 3.1)              # 市町村の境
@@ -504,6 +511,8 @@ class Prefecture:
         self.pref_geom = jpmaps.prefectures().geometry[pref]
         self.insets = [box(x0, y0, x1, y1) for x0, x1, y0, y1 in ISLAND_INSETS.get(pref, [])]
         self.core_bounds = self._core_bounds()
+        self.core_view = None                     # はめ込みの図を置ける、ふだんの視野（view で決める）
+        self.layouts = {}
         wards = self.own[self.own.index.str.startswith(WARD_PREFIX)] if pref == "東京都" else self.own.iloc[:0]
         self.ward_bounds = tuple(wards.total_bounds) if len(wards) else None
         ws = jpmaps.wards()
@@ -542,7 +551,8 @@ class Prefecture:
                 else:
                     keep.append(q)
             rest = keep
-        return tuple(unary_union(cluster).bounds)
+        self.core_geom = unary_union(cluster)
+        return tuple(self.core_geom.bounds)
 
     def close(self):
         for fig, *_ in self.figs.values():
@@ -552,7 +562,10 @@ class Prefecture:
     def view(self, code):
         if code in self.wards.index:
             city = self.wards.city[code]
-            x0, y0, x1, y1 = self.own.geometry[city].bounds
+            # 市の本体から離れた小島（福岡市の小呂島など）は、視野に数えない
+            polys = _polygons(self.own.geometry[city])
+            body = max(polys, key=lambda q: q.area)
+            x0, y0, x1, y1 = unary_union([q for q in polys if q.distance(body) <= 0.1]).bounds
             px, py = (x1 - x0) * WARD_PAD, (y1 - y0) * WARD_PAD
             return _fit(x0 - px, x1 + px, y0 - py, y1 + py)
         pad = 0.05
@@ -562,9 +575,35 @@ class Prefecture:
             x0, y0, x1, y1 = self._area_geom(self._view_area(code)).bounds
             pad = HOKKAIDO_PAD
         else:
-            x0, y0, x1, y1 = self.core_bounds
+            return self._core_view()
         px, py = (x1 - x0) * pad, (y1 - y0) * pad
         return _fit(x0 - px, x1 + px, y0 - py, y1 + py)
+
+    def _core_view(self):
+        """ふだんの視野。はめ込みの図が陸に重なって置けないときは、島のある向きへ視野を広げる。"""
+        if self.core_view is None:
+            x0, y0, x1, y1 = self.core_bounds
+            px, py = (x1 - x0) * 0.05, (y1 - y0) * 0.05
+            view = _fit(x0 - px, x1 + px, y0 - py, y1 + py)
+            for _ in range(12):
+                lay = self._layout(view)
+                if lay is not None:
+                    break
+                # 置けなかった島の向きへ広げる
+                bad = self._unplaced
+                vx0, vx1, vy0, vy1 = view
+                gx, gy = bad.centroid.x - (vx0 + vx1) / 2, bad.centroid.y - (vy0 + vy1) / 2
+                dx, dy = (vx1 - vx0) * 0.12, (vy1 - vy0) * 0.12
+                if abs(gx) * math.cos(math.radians(vy0)) >= abs(gy):
+                    vx0, vx1 = (vx0, vx1 + dx) if gx > 0 else (vx0 - dx, vx1)
+                else:
+                    vy0, vy1 = (vy0, vy1 + dy) if gy > 0 else (vy0 - dy, vy1)
+                view = _fit(vx0, vx1, vy0, vy1)
+            if lay is None:  # 広げても置けなければ、向きを問わずに置く
+                lay = self._layout(view, strict=False)
+            self.core_view = view
+            self.layouts[view] = lay or []
+        return self.core_view
 
     def _view_area(self, code):
         """北海道の図で映す連携地域（札幌市も道央を映す）。"""
@@ -579,50 +618,83 @@ class Prefecture:
 
     # はめ込みの図（離れた島々）
     def _inset_rects(self, view):
-        """[(図の中の位置 (left, bottom, w, h), 島の囲み (x0, x1, y0, y1))]。都道府県の陸に重ならない所に置く。"""
-        out = []
+        """[(図の中の位置 (left, bottom, w, h), 島の囲み, 添える文)]。ふだんの視野にだけ置く。"""
+        if not self.insets or view != self._core_view():
+            return []
+        return self.layouts.get(view, [])
+
+    def _layout(self, view, strict=True):
+        """はめ込みの図を、都道府県の陸に重ならないように図の縁に付けて置く。置けない島があれば None。"""
         x0, x1, y0, y1 = view
         ky = 1 / math.cos(math.radians((y0 + y1) / 2))
-        land = self.pref_geom.intersection(box(x0, y0, x1, y1))
+        vb = box(x0, y0, x1, y1)
+
+        def frac(g):  # 地図の座標 → 図の中の割合
+            return shapely.affinity.affine_transform(g, [1 / (x1 - x0), 0, 0, 1 / (y1 - y0),
+                                                         -x0 / (x1 - x0), -y0 / (y1 - y0)])
+        # はめ込みの図に描く島々は、本図で隠れてもよい（はめ込みの図に出るので）
+        mainland = self.pref_geom.intersection(vb).difference(unary_union(self.insets))
+        own = frac(mainland).buffer(0.012)
+        other = frac(unary_union(self.all[self.all.pref != self.pref].geometry.intersection(vb).tolist()))
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        per = W / (x1 - x0)
+        out, taken = [], []
         for ib in self.insets:
             bx0, by0, bx1, by1 = ib.bounds
-            # 島の囲みの縦横比のまま、上限に収める（緯度の縮みも合わせる）
-            bw, bh = (bx1 - bx0), (by1 - by0) * 1 / math.cos(math.radians((by0 + by1) / 2))
+            bw, bh = (bx1 - bx0), (by1 - by0) / math.cos(math.radians((by0 + by1) / 2))
             # 縮尺は本図より大きくしない（大東諸島のような小さな島が、本図より大きく映らないように）
-            per = W / (x1 - x0)
             w, h = bw * per / W, bh * per / H
             k = min(1.0, INSET_MAX[0] / w, INSET_MAX[1] / h)
             w, h = max(w * k, 0.12), max(h * k, 0.12)
-            # 囲みを、図の縦横比に合わせて広げる
-            ext = (bx0, bx1, by0, by1)
-            gx, gy = (bx0 + bx1) / 2 - cx, (by0 + by1) / 2 - cy
+            gx, gy = (bx0 + bx1) / 2 - cx, ((by0 + by1) / 2 - cy) * ky
             best = None
-            m = 0.012
-            for left in (m, (1 - w) / 2, 1 - w - m):
-                for bottom in (m, (1 - h) / 2, 1 - h - m):
-                    if left == (1 - w) / 2 and bottom == (1 - h) / 2:
-                        continue
-                    r = (left, bottom, w, h)
-                    if any(left < o[0] + o[2] + m and o[0] < left + w + m and bottom < o[1] + o[3] + m
-                           and o[1] < bottom + h + m for o, _ in out):
-                        continue
-                    hid = box(x0 + left * (x1 - x0), y0 + bottom * (y1 - y0),
-                              x0 + (left + w) * (x1 - x0), y0 + (bottom + h) * (y1 - y0))
-                    cover = land.intersection(hid).area / max(hid.area, 1e-9)
-                    # 島のある向きに近い場所を選ぶ（向きが逆なら減点）
-                    px, py = left + w / 2 - 0.5, bottom + h / 2 - 0.5
-                    ang = math.atan2(gy * ky, gx) - math.atan2(py, px)
-                    turn = abs((ang + math.pi) % (2 * math.pi) - math.pi) / math.pi
-                    score = cover * 6 + turn
-                    if best is None or score < best[0]:
-                        best = (score, r)
-            if best is None:
-                continue
-            out.append((best[1], ext))
+            while best is None:
+                for side in ("left", "right", "bottom", "top"):
+                    for t in np.linspace(0, 1, 21):
+                        if side in ("left", "right"):
+                            left = 0.0 if side == "left" else 1 - w
+                            bottom = t * (1 - h)
+                        else:
+                            bottom = 0.0 if side == "bottom" else 1 - h
+                            left = t * (1 - w)
+                        r = box(left, bottom, left + w, bottom + h)
+                        if r.intersects(own) or any(r.buffer(0.01).intersects(o) for o in taken):
+                            continue
+                        px, py = left + w / 2 - 0.5, bottom + h / 2 - 0.5
+                        ang = math.atan2(gy, gx) - math.atan2(py * H, px * W)
+                        turn = abs((ang + math.pi) % (2 * math.pi) - math.pi) / math.pi
+                        if strict and turn > INSET_TURN:
+                            continue
+                        score = turn + other.intersection(r).area / r.area * 0.5
+                        if best is None or score < best[0]:
+                            best = (score, (left, bottom, w, h))
+                if best is None:
+                    if min(w, h) * 0.85 < INSET_MIN:
+                        self._unplaced = ib
+                        return None
+                    w, h = w * 0.85, h * 0.85
+            left, bottom, w, h = best[1]
+            taken.append(box(left, bottom, left + w, bottom + h))
+            out.append((best[1], (bx0, bx1, by0, by1), self._direction(ib)))
         return out
 
-    def _draw_inset(self, fig, rect, ext):
+    def _direction(self, ib):
+        """本図から島々への向きと距離（「南へ約120km」）。"""
+        group = self.pref_geom.intersection(ib)
+        a, b = shapely.ops.nearest_points(self.core_geom, group)
+        lat = math.radians((a.y + b.y) / 2)
+        dx, dy = (b.x - a.x) * 111.3 * math.cos(lat), (b.y - a.y) * 111.0
+        km = math.hypot(dx, dy)
+        c = group.centroid
+        p = self.core_geom.centroid
+        ang = math.degrees(math.atan2((c.y - p.y) * 111.0, (c.x - p.x) * 111.3 * math.cos(lat)))
+        names = ["東", "北東", "北", "北西", "西", "南西", "南", "南東"]
+        d = names[int(((ang + 22.5) % 360) // 45)]
+        step = 100 if km >= 1000 else 10
+        km = max(step, int(round(km / step)) * step)
+        return f"本図から\n{d}へ約{km:,}km"
+
+    def _draw_inset(self, fig, rect, ext, note=""):
         """はめ込みの図: 地形、市町村の境。問いの市町村の塗りは save で足す。"""
         left, bottom, w, h = rect
         x0, x1, y0, y1 = ext
@@ -659,12 +731,69 @@ class Prefecture:
         own.boundary.plot(ax=ax, color=INK, linewidth=0.6, zorder=4.01, aspect=None)
         ax.set_xlabel("")  # geopandas が軸の説明（経度・緯度）を付けるので消す
         ax.set_ylabel("")
+        if note:  # 本土との位置関係（向きと距離）
+            font = maps.jp_font()
+            ax.text(0.03, 0.97, note, transform=ax.transAxes, ha="left", va="top", fontproperties=font,
+                    fontsize=9, color="#333", zorder=10,
+                    path_effects=[pe.withStroke(linewidth=2.6, foreground="white")])
         return ax, view
 
-    def _base(self, view, ward_q=False):
+    def _locator_rect(self, view, city):
+        """区の図の小窓の置き場所（left, bottom, w, h）と、小窓に映す範囲。市に重ならない図の縁に置く。"""
+        x0, x1, y0, y1 = view
+        region = self._area_geom(self._view_area(city)) if self.pref == "北海道" else self.pref_geom
+        rx0, ry0, rx1, ry1 = region.bounds
+        px, py = (rx1 - rx0) * 0.04, (ry1 - ry0) * 0.04
+        rx0, rx1, ry0, ry1 = rx0 - px, rx1 + px, ry0 - py, ry1 + py
+        bw, bh = rx1 - rx0, (ry1 - ry0) / math.cos(math.radians((ry0 + ry1) / 2))
+        k = min(LOCATOR_MAX[0] * W / bw, LOCATOR_MAX[1] * H / bh)
+        w, h = bw * k / W, bh * k / H
+        cg = shapely.affinity.affine_transform(self.own.geometry[city].intersection(box(x0, y0, x1, y1)),
+                                               [1 / (x1 - x0), 0, 0, 1 / (y1 - y0), -x0 / (x1 - x0), -y0 / (y1 - y0)])
+        cg = cg.buffer(0.01)
+        best = None
+        for _ in range(8):  # 市に重ならない隅を探す。どの隅も重なれば小さくする
+            cands = []
+            for left in (0.0, 1 - w):
+                for bottom in (0.0, 1 - h):
+                    r = box(left, bottom, left + w, bottom + h)
+                    cands.append((r.intersection(cg).area, (left, bottom, w, h)))
+            best = min(cands)
+            if best[0] == 0:
+                break
+            w, h = w * 0.85, h * 0.85
+        return best[1], (rx0, rx1, ry0, ry1), region
+
+    def _draw_locator(self, fig, rect, ext, region, city):
+        """区の図の小窓: 都道府県（北海道は連携地域）の白地図に、その市を色付けする。"""
+        x0, x1, y0, y1 = ext
+        ky = 1 / math.cos(math.radians((y0 + y1) / 2))
+        ax = fig.add_axes(list(rect))
+        ax.set_facecolor(SEA)
+        vb = box(x0, y0, x1, y1)
+        near = self.all[self.all.geometry.intersects(vb)]
+        gpd.GeoSeries([unary_union(near.geometry.tolist())]).plot(ax=ax, color="#e4e1da", linewidth=0, aspect=None)
+        inside = near[near.geometry.intersects(region.buffer(-0.001))] if region is not self.pref_geom \
+            else near[near.pref == self.pref]
+        inside.plot(ax=ax, facecolor="#f7f3e6", edgecolor="#a7a296", linewidth=0.35, aspect=None)
+        gpd.GeoSeries([region]).boundary.plot(ax=ax, color="#555", linewidth=0.8, aspect=None)
+        gpd.GeoSeries([self.own.geometry[city]]).plot(ax=ax, color="#e0a800", edgecolor="#6b5a10", linewidth=0.7,
+                                                       aspect=None)
+        ax.set_xlim(x0, x1)
+        ax.set_ylim(y0, y1)
+        ax.set_aspect(ky)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+        for sp in ax.spines.values():
+            sp.set_edgecolor("#555")
+            sp.set_linewidth(1.2)
+
+    def _base(self, view, ward_q=False, city=None):
         """ward_q: 問いが政令指定都市の区のとき。区の境を市町村の境と同じ太さで描く
         （ほかの問いの図では、区の境は細いまま。2026-12-22 に利用者の指示）。"""
-        key = (view, ward_q)
+        key = (view, ward_q, city)
         if key in self.figs:
             return self.figs[key]
         x0, x1, y0, y1 = view
@@ -684,8 +813,10 @@ class Prefecture:
         ax.set_autoscale_on(False)
         ax.axis("off")
         rects = self._inset_rects(view)
+        locator = self._locator_rect(view, city) if city else None
+        avoid = [r for r, _, _ in rects] + ([locator[0]] if locator else [])
         lab = Labels(fig, ax, avoid=[(r[0] * W - 4, r[1] * H - 4, (r[0] + r[2]) * W + 4, (r[1] + r[3]) * H + 4)
-                                     for r, _ in rects])
+                                     for r in avoid])
 
         # 湖、ほかの都道府県の覆い、川
         lakes = _osm("lakes")
@@ -761,7 +892,9 @@ class Prefecture:
 
         # 路線名は出さない（小さくて読めないため。2026-12-22 に利用者の指示）
 
-        insets = [self._draw_inset(fig, r, ext) for r, ext in rects]
+        insets = [self._draw_inset(fig, r, ext, note) for r, ext, note in rects]
+        if locator:
+            self._draw_locator(fig, locator[0], locator[1], locator[2], city)
         self.figs[key] = (fig, ax, lab, insets)
         return self.figs[key]
 
@@ -822,7 +955,8 @@ class Prefecture:
         layer = self.mixed if code in self.wards.index else self.all
         target = layer.geometry[code]
         view = self.view(code)
-        fig, ax, lab, insets = self._base(view, ward_q=code in self.wards.index)
+        ward_q = code in self.wards.index
+        fig, ax, lab, insets = self._base(view, ward_q=ward_q, city=self.wards.city[code] if ward_q else None)
         x0, x1, y0, y1 = view
         added = []
         tg = gpd.GeoSeries([target])
