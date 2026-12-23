@@ -1379,7 +1379,8 @@ def _hint_of(city_name):
     return hide
 
 
-def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_name="", others=()):
+def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_name="", others=(), view_deg=None,
+                dots=()):
     """都市の位置図（地形の地図）。所在国（日本の都市は都道府県）を薄い黄色で塗り、都市に赤い点と輪を描く。
 
     names が False なら問いの面の図: 国（日本の都市は都道府県）・海・川・山の名前を出すが、答えの都市名を含む名前
@@ -1388,6 +1389,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     names が True なら答えの面の図: 都市の名前も出す。others（[(名前, 経度, 緯度)]）を渡すと、
     視野に入るほかの都市を小さい点と名前で描く（位置関係を覚えるため）。
     陸がほとんど見えない島国は、1:1000万の国境データで描き、およその排他的経済水域を点線で囲む。
+    view_deg は図の横幅（度。省くと都市の図の幅）。dots（[(経度, 緯度)]）は名前を付けない小さい点で描く
+    （空港デッキの問いの面で、同じ都市のほかの空港との位置関係を見せるため）。
     """
     code = (code or "").lower()
     gdf = world()
@@ -1396,14 +1399,14 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     if pref:
         from ankigen import jpmaps, jpterrain
         pg = jpmaps.prefectures()
-        w = CITY_JP_VIEW_DEG
+        w = view_deg or CITY_JP_VIEW_DEG
         extent = (lon - w / 2, lon + w / 2, lat - w * 0.4, lat + w * 0.4)
         abroad = gdf[gdf[CODE_COL].str.lower() != "jp"]
         lines = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.geometry), crs=gdf.crs)
         target = pg.loc[pref].geometry
         plot_gdf = gdf
     else:
-        w = CITY_VIEW_DEG
+        w = view_deg or CITY_VIEW_DEG
         extent = (lon - w / 2, lon + w / 2, lat - w * 0.4, lat + w * 0.4)
         tiny = bool(code) and _tiny_island(code)
         plot_gdf = world10() if tiny else gdf
@@ -1449,6 +1452,11 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
                 continue
             ax.plot(ox, oy, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
                     markeredgewidth=1.0, zorder=8)
+    for ox, oy in dots:
+        if (ox, oy) != (lon, lat) and extent[0] < ox < extent[1] and extent[2] < oy < extent[3]:
+            ax.plot(ox, oy, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
+                    markeredgewidth=1.0, zorder=8)
+            lab.block(ox, oy, 4)
     r_deg = CITY_RING_PX / _px_per_deg(ax)[0]
     ring = Point(lon, lat).buffer(r_deg)
     gpd.GeoSeries([ring.boundary]).plot(ax=ax, color="white", linewidth=3.2, aspect=None, zorder=9)

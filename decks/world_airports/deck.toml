@@ -1,0 +1,51 @@
+# 世界の主要空港デッキの設定（2026-12-23 に作った）。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "airport"
+deck_id = 1766900001
+model_id = 1766900002
+deck_name = "世界の主要空港"
+model_name = "空港（スライド）"
+output = "world-airports.apkg"
+back = "back.html"
+fields = [
+  "ID",            # Wikidata の Q番号
+  "Name", "NameEn",
+  "IATA",          # IATA の3文字の空港コード
+  "Location",      # 「所在地」の答え。日本の空港は都道府県、ほかは国名
+  "LocationFlags", # 国旗＋国名（裏面の「所在地」）。日本の空港は都道府県に「日本」を添える
+  "City",          # 主に乗り入れる都市（Wikidata の P931）
+  "Reasons",       # 選んだ理由の札（利用者TOP100・ハブ空港）
+  "Passengers",    # 年間の旅客数と世界順位
+  "Destinations",  # 国際線の定期便の行き先の数と順位
+  "MapQuiz",       # 問いの面の地図（空港名・都市名を描かない）
+  "MapAnswer",     # 答えの面の地図（名前とまわりの空港あり）
+  "Source",
+  "IsJapan",       # 日本の空港なら 1（問いの文を「どの都道府県」にする）
+  "Region",        # 地域（世界の国デッキの region。サイトの見出し）
+]
+
+# サブデッキ名は、問いに出すものの名前にする
+[[templates]]
+name = "空港名→所在地"
+front = "front_location.html"
+deck = "所在地"           # カードは「世界の主要空港::所在地」に入る
+answer = ["location"]
+deck_id = 1766900011
+
+[[templates]]
+name = "地図→空港名"
+front = "front_map.html"
+deck = "地図"
+answer = ["name"]
+deck_id = 1766900012
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "world-airports"
+order = 3.3
+lead = "世界の主要空港。年間の利用者数の多い空港と、国際線の行き先の多いハブ空港。空港名から所在国（日本の空港は都道府県）、地図の地点から空港名。"
+status = "選び方は機械的です（利用者数は国際空港評議会（ACI）の2025年の順位と各空港の記事の旅客数、ハブ空港は英語版ウィキペディアの各空港の記事にある就航地の表から数えた国外の行き先の数）。日本語名・座標・所在国は Wikidata と日本語版ウィキペディアから機械的に取ったものです。"
+mode = "slide"
+group = "Region"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "NameEn", "IATA", "Location", "City", "Reasons"]

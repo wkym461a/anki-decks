@@ -35,6 +35,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/world_heritage/build.py
 .venv/bin/python decks/countries/build.py
 .venv/bin/python decks/world_cities/build.py
+.venv/bin/python decks/world_airports/build.py
 .venv/bin/python decks/elements/build.py
 .venv/bin/python decks/municipalities/build.py
 .venv/bin/python decks/artworks/build.py
@@ -59,6 +60,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - world-heritage.apkg: 世界遺産（所在地: 登録名→所在国。日本の遺産は都道府県。登録基準: 登録名→登録基準のすべて）
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - world-cities.apkg: 世界の主要都市（都市名→所在国。日本の都市は都道府県。地図の地点→都市名）
+- world-airports.apkg: 世界の主要空港（空港名→所在国。日本の空港は都道府県。地図の地点→空港名）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 市区町村（全国の市町村・東京23区・政令指定都市の区。地形の地図→名前、市区町村名→都道府県）
 - hazmat-c4.apkg: 消防法危険物::第4類（52物質の品名と指定数量、7つの品名）
@@ -78,6 +80,7 @@ Anki で開くと取り込めます（画像も入っています）。
 ギャラリーのもので、権利は各写真に表示した撮影者・提供団体にあります（学習用。再利用はできません）。
 地図は Natural Earth（世界の国の地図の陰影は Mapzen Terrain Tiles）、自然地理の衛星画像は NASA の Blue Marble Next Generation、日本の川の線は OpenStreetMap（© OpenStreetMap contributors）、遺産の登録年・登録基準・座標はユネスコ世界遺産センターの公開データによります。世界遺産の「登録基準ごとの理由」は、同じ公開データにある「顕著な普遍的価値の言明」（© UNESCO World Heritage Centre、CC BY-SA 4.0）の基準ごとの段落と、その和訳（AI が訳したもので未確認）で、この欄は CC BY-SA 4.0 です。
 日経225 の構成銘柄と入れ替え・各社の情報は日本語版ウィキペディア、解散日・概要は Wikidata、ロゴと商品・ブランドの画像は Wikimedia Commons と、Commons に無いものは各社の公式サイトからの引用です（出どころは各カードの下。著作権と商標は各社にあります）。
+世界の主要空港の名前・座標は Wikidata とウィキペディア日本語版、旅客数と就航地はウィキペディア英語版（上位50の旅客数は国際空港評議会の順位）によります。
 世界の主要都市の名前・人口・座標は Wikidata とウィキペディア日本語版、都市圏人口は国連の推計（Natural Earth 経由）、観光の順位は Euromonitor（英語版ウィキペディアの表）によります。
 生物の分類・学名は日本語版ウィキペディアと Wikidata、写真は Wikimedia Commons によります（撮影者とライセンスは各カードの下）。
 S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア、設立日・解散日・ロゴは Wikidata と Wikimedia Commons によります。
@@ -93,7 +96,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

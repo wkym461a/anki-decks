@@ -1,0 +1,19 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en"><span>{{NameEn}}</span>{{#IATA}}<span class="s-small">（{{IATA}}）</span>{{/IATA}}</div>
+  <div class="s-sub"><span class="s-small">選出:</span>{{Reasons}}</div>
+  <div class="s-figs">
+    {{#MapAnswer}}<div class="s-fig map">{{MapAnswer}}</div>{{/MapAnswer}}
+  </div>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>所在地</dt><dd><div class="s-big a-location">{{LocationFlags}}</div></dd></div>
+      {{#City}}<div class="s-row"><dt>主な都市</dt><dd>{{City}}</dd></div>{{/City}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#Passengers}}<div class="s-row"><dt>旅客数</dt><dd>{{Passengers}}</dd></div>{{/Passengers}}
+      {{#Destinations}}<div class="s-row"><dt>国際線の行き先</dt><dd>{{Destinations}}</dd></div>{{/Destinations}}
+    </dl>
+  </div>
+  <div class="s-foot">{{Source}}</div>
+</div>
