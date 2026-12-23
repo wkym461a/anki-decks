@@ -14,7 +14,7 @@ from pathlib import Path
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import data, deck, flags, maps, usstates  # noqa: E402
+from ankigen import data, deck, divisions, flags, maps  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 REASON_ORDER = ["利用者", "ハブ", "首位"]
@@ -97,10 +97,10 @@ def main():
         code = r["country"]
         lon, lat = float(r["lon"]), float(r["lat"])
         is_jp = code == "jp" and r["pref"]
-        # 香港・マカオは中国と分けて答える（行き先の数え方と同じ）
         country_name = names_ja.get(code, "")
-        # アメリカの空港は州まで答える（2026-12-23 に利用者の求めで足した。州は座標から決める）
-        st = usstates.state_at(lon, lat) if code == "us" else ""
+        # アメリカ・中国・イギリスの空港は州・省・4つの国まで答える（2026-12-23 に利用者の求めで足した。座標から決める）。
+        # 香港・マカオは中国の特別行政区として答える（行き先の数え方では、これまでどおり中国と分ける）
+        st = divisions.at(lon, lat, code)
         location = r["pref"] if is_jp else st or country_name
         if not location:
             print(f"[skip] {c} {r['name_ja']}: 所在地が無い")
@@ -118,12 +118,14 @@ def main():
             maps.render_city(lon, lat, code, names_ja, MEDIA / answer, names=True, others=others, **kw)
         files = [MEDIA / quiz, MEDIA / answer]
 
-        icon = flags.icon(MEDIA, code, "airport_flag_")
+        # 区分まで答えるものは、かっこの中に国（香港なら中国）を出す
+        fcode = divisions.country_of(code) if st else code
+        icon = flags.icon(MEDIA, fcode, "airport_flag_")
         if icon:
             files.append(MEDIA / icon)
-        flagged = flags.listing([flags.item(country_name, icon)])
+        flagged = flags.listing([flags.item(names_ja.get(fcode, ""), icon)])
         if is_jp or st:
-            flagged = f'{html.escape(r["pref"]) if is_jp else usstates.with_common(st)}<span class="s-small">（{flagged}）</span>'
+            flagged = f'{html.escape(r["pref"]) if is_jp else divisions.with_common(st)}<span class="s-small">（{flagged}）</span>'
 
         reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
         pax = ""
@@ -150,10 +152,10 @@ def main():
             "Destinations": dest,
             "MapQuiz": deck.img(quiz),
             "MapAnswer": deck.img(answer),
-            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報。アメリカの州は座標から機械的に決めた）　"
+            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報。アメリカの州・中国の省など・イギリスの4つの国は座標から機械的に決めた）　"
                       "名前・座標: Wikidata、ウィキペディア日本語版　旅客数・就航地: ウィキペディア英語版（上位の旅客数は国際空港評議会の順位）",
             "IsJapan": "1" if is_jp else "",
-            "IsUS": "1" if st else "",
+            "IsDivision": "1" if st else "",
             "Region": countries.get(code, {}).get("region", ""),
             "NameOrigin": origin_html(origins[c]) if origins.get(c) else "",
         }

@@ -13,7 +13,7 @@ import numpy as np
 import shapely
 from PIL import Image, ImageDraw, ImageFont
 
-from ankigen import maps, usstates
+from ankigen import divisions, maps
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CACHE = ROOT / "cache" / "geography_bm"
@@ -174,8 +174,8 @@ def _edge(mask, r):
 def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None, states=()):
     """prefs に都道府県の (名前, 形) の並びを渡すと、日本の地物として、近くから見た図にし、答えの面に県境と県名を入れる。
 
-    アメリカの州境は、どの図でも国境より細く薄く描く。states（アメリカの州の (名前, 形)）を渡すと、
-    答えの面にその州の名前も入れる（2026-12-23 に利用者の求めで足した）。"""
+    アメリカの州境・中国の省境・イギリスの4つの国の境は、どの図でも国境より細く薄く描く。states（その区分の (名前, 形)）を
+    渡すと、答えの面にその区分の名前も入れる（2026-12-23 に利用者の求めで足した）。"""
     lon0, lat0, reach = center_of(geom)
     half = max(MIN_HALF_JP[shape] if prefs else MIN_HALF[shape], reach * (2.2 if prefs else 1.75))
     view = View(lon0, lat0, 90.0 if half >= WHOLE else half)
@@ -205,7 +205,7 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None, states=(
             for g in world.geometry:
                 _lines(d, view, g, (255, 255, 255, 150), 2)
             if not prefs:
-                _lines(d, view, usstates.borders(), (255, 255, 255, 115), 2)
+                _lines(d, view, divisions.borders(), (255, 255, 255, 115), 2)
             for _, g in prefs or ():
                 if g.distance(geom) < view.half * 1.6:
                     _lines(d, view, g, (255, 255, 255, 170), 2)
@@ -301,7 +301,7 @@ def _labels(img, view, names_ja, placed=None, corner=None):
 
 
 def _labels_jp(img, view, prefs, size=17, corner=None):
-    """県名（視野に入る県。画面の中心に近いものから。重なるものは省く）。アメリカの州名にも使う。置いた場所を返す。"""
+    """県名（視野に入る県。画面の中心に近いものから。重なるものは省く）。アメリカの州名・中国の省名なども、これで書く。置いた場所を返す。"""
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(maps.jp_font().get_file(), size)
     rows = []

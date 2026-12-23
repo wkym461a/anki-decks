@@ -18,7 +18,7 @@ DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(DECK_DIR))
-from ankigen import commons, data, deck, flags, maps  # noqa: E402
+from ankigen import commons, data, deck, divisions, flags, maps  # noqa: E402
 import sync  # noqa: E402
 
 PHOTO_WIDTH = 960
@@ -213,12 +213,16 @@ def main():
             raise ValueError(f"sites.tsv {sid}: prefectures は日本だけにある遺産に書く")
         if codes == ["jp"] and not prefs:
             raise ValueError(f"sites.tsv {sid}: 日本の遺産なのに prefectures が空")
-        # アメリカだけにある遺産は、答えが州（2026-12-23 に利用者の求めで足した）
+        # アメリカ・中国・イギリスだけにある遺産は、答えが州・省など・4つの国（2026-12-23 に利用者の求めで足した）
         states = r.get("states", "")
-        if states and codes != ["us"]:
-            raise ValueError(f"sites.tsv {sid}: states はアメリカだけにある遺産に書く")
-        if codes == ["us"] and not states:
-            raise ValueError(f"sites.tsv {sid}: アメリカの遺産なのに states が空")
+        one = codes[0] if len(codes) == 1 and divisions.country_of(codes[0]) else ""
+        if states and not one:
+            raise ValueError(f"sites.tsv {sid}: states はアメリカ・中国・イギリスだけにある遺産に書く")
+        if one and not states:
+            raise ValueError(f"sites.tsv {sid}: {names_ja.get(one, one)}の遺産なのに states が空")
+        for n in states.split("・") if states else ():
+            if n not in divisions.names() or divisions.country_of_name(n) != one:
+                raise ValueError(f"sites.tsv {sid}: states の「{n}」は{names_ja.get(one, one)}の区分の名前ではない")
         count = len((prefs or states).split("・")) if prefs or states else len(codes)
         # 数の単位（か国・都道府県・州）は答えの国の手がかりになるので付けない（2026-12-23 に利用者の指摘）
         places = f"答えは{count}個" if count > 1 else ""
@@ -264,7 +268,7 @@ def main():
             # 国旗＋国名。2か国以上なら箇条書き
             "CountryFlags": flags.listing(flagged) or html.escape(r.get("location", "")),
             "CriteriaText": criteria_html(criteria_text.get(sid, [])),
-            "State": deck.listing(states, "・"),   # アメリカだけにある遺産の州（「所在地」の答え）
+            "State": deck.listing("・".join(divisions.with_common(x) for x in states.split("・")) if states else "", "・"),   # 州・省など（「所在地」の答え）
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
         tags += [t for t, _ in marks] + ["危機遺産"] * bool(r["danger"]) + [f'{r["year"]}年登録']

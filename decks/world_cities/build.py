@@ -15,7 +15,7 @@ from pathlib import Path
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import data, deck, flags, maps, usstates  # noqa: E402
+from ankigen import data, deck, divisions, flags, maps  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 REASON_ORDER = ["人口", "観光", "首都", "古都", "世界遺産"]
@@ -73,10 +73,10 @@ def main():
     # 答えの地図に描く、まわりの都市（デッキに入る全都市）
     others = [(r["name_ja"], float(r["lon"]), float(r["lat"])) for r in rows if r["lat"] and r["lon"]]
     # 同じ日本語名の都市（コルドバ、クエンカなど）。所在地の問いに「すべて答える」と添え、裏面にほかの所在地を出す
-    # アメリカの都市は州まで答える（2026-12-23 に利用者の求めで足した）。州は座標から決める。
-    # ワシントンD.C. やプエルトリコの都市は、州と同じく、その行政区分の正式名称（コロンビア特別区など）を答える
-    state = {r["id"]: usstates.state_at(float(r["lon"]), float(r["lat"]))
-             for r in rows if r["country"] == "us" and r["lat"] and r["lon"]}
+    # アメリカ・中国・イギリスの都市は州・省・4つの国まで答える（2026-12-23 に利用者の求めで足した）。区分は座標から決める。
+    # ワシントンD.C. やプエルトリコ、香港の都市は、州と同じく、その行政区分の正式名称（コロンビア特別区など）を答える
+    state = {r["id"]: divisions.at(float(r["lon"]), float(r["lat"]), r["country"])
+             for r in rows if divisions.country_of(r["country"]) and r["lat"] and r["lon"]}
     same = {}
     for r in rows:
         same.setdefault(r["name_ja"], []).append(r)
@@ -111,12 +111,15 @@ def main():
         has_maps = all((MEDIA / f).exists() for f in (quiz, answer))
         files = [MEDIA / f for f in (quiz, answer)] if has_maps else []
 
-        icon = flags.icon(MEDIA, code, "city_flag_") if code else None
+        # 区分まで答えるものは、かっこの中に国（香港なら中国）を出す
+        fcode = divisions.country_of(code) if st else code
+        icon = flags.icon(MEDIA, fcode, "city_flag_") if fcode else None
         if icon:
             files.append(MEDIA / icon)
-        flagged = flags.listing([flags.item(country_name, icon)]) if country_name else html.escape(r["location"])
+        fname = names_ja.get(fcode, "") if fcode else ""
+        flagged = flags.listing([flags.item(fname, icon)]) if fname else html.escape(r["location"])
         if is_jp or st:
-            flagged = f'{html.escape(r["pref"]) if is_jp else usstates.with_common(st)}<span class="s-small">（{flagged}）</span>'
+            flagged = f'{html.escape(r["pref"]) if is_jp else divisions.with_common(st)}<span class="s-small">（{flagged}）</span>'
 
         reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
         heritage = [hnames[h] for h in r["heritage"].split(",") if h in hnames]
@@ -133,8 +136,9 @@ def main():
             "NameEn": r["name_en"],
             "Location": location,
             "LocationFlags": flagged,
-            # 都市名と国名が同じ都市国家（シンガポールなど）は、所在地を問わない
-            "AskLocation": "" if r["name_ja"] == country_name else "1",
+            # 都市名と国名が同じ都市国家（シンガポールなど）と、都市名に「市」を付けただけの区分にある都市
+            # （中国の直轄市の北京・上海など）は、所在地を問わない
+            "AskLocation": "" if r["name_ja"] in (country_name, location.removesuffix("市")) else "1",
             "Reasons": "".join(f'<span class="tag">{REASON_LABEL[x]}</span>' for x in reasons),
             "Population": pop,
             "MetroPop": metro,
@@ -147,10 +151,10 @@ def main():
                          + "</ul>") if heritage else "",
             "MapQuiz": deck.img(quiz) if has_maps else "",
             "MapAnswer": deck.img(answer) if has_maps else "",
-            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報。アメリカの州は座標から機械的に決めた）　"
+            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報。アメリカの州・中国の省など・イギリスの4つの国は座標から機械的に決めた）　"
                       "名前・人口・座標: Wikidata、ウィキペディア日本語版　都市圏人口: 国連の推計（Natural Earth 経由）",
             "IsJapan": "1" if is_jp else "",
-            "IsUS": "1" if st else "",
+            "IsDivision": "1" if st else "",
             "SameName": deck.listing("、".join(
                 (o["pref"] if o["country"] == "jp" and o["pref"] else state.get(o["id"])
                  or names_ja.get(o["country"], o["location"]))

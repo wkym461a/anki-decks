@@ -1180,8 +1180,9 @@ def render_country_wide(code, names_ja, out_path, names=True):
     return True
 
 
-SITE_US_MIN_DEG = 9.0       # アメリカの遺産の図（州を塗る）の、最小の横幅
+SITE_US_MIN_DEG = 9.0       # 区分まで答える国（アメリカ・中国・イギリス）の遺産の図（州などを塗る）の、最小の横幅
 SITE_JP_MIN_DEG = 2.2       # 日本の遺産の図（都道府県を塗る）の、最小の横幅
+SITE_TERR_MIN_DEG = 0.8     # 特別行政区（マカオ）などの小さい所だけにある遺産の図の、最小の横幅
 SITE_NEAR_DEG = 8.0         # 所在国のうち、遺産の点からこれより遠い部分（海外領土など）は塗らない
 SITE_JP_NEAR_DEG = 0.6      # 都道府県のうち、遺産の点からこれより遠い部分（小笠原諸島に対する東京の本土など）は塗らない
 
@@ -1229,8 +1230,9 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None, states=No
     所在国のうち、遺産から遠い部分（海外領土など）は塗らない。
     prefs（都道府県名のリスト）を渡すと（日本だけにある遺産。答えが都道府県なので）、日本全体ではなく、
     その都道府県を塗った寄りの図にする。陸の形と境は都道府県のデータで描く。
-    states（アメリカの州の名前のリスト）を渡すと（アメリカだけにある遺産。答えが州なので）、その州を塗った図にする。
-    アメリカの州境は、どの図でも国境より細く描く（2026-12-23 に利用者の求めで足した）。
+    states（州などの区分の名前のリスト。ankigen/divisions.py）を渡すと（アメリカ・中国・イギリスだけにある遺産。
+    答えが州・省・イギリスの4つの国なので）、その区分を塗った図にする。
+    区分の境は、どの図でも国境より細い破線で描く（2026-12-23 に利用者の求めで足した）。
     """
     codes = [c.lower() for c in codes]
     gdf = world()
@@ -1248,17 +1250,24 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None, states=No
                                 crs=gdf.crs)
         plot_gdf, height, ref_x = gdf, FIG_H, None
     elif states:
-        from ankigen import usstates
-        sg = usstates.shapes()
-        target = unary_union(list(sg.loc[list(states)].geometry))   # 州は飛び地が遠くないので、州全体を塗る
+        from ankigen import divisions
+        sg = divisions.shapes()
+        target = unary_union([divisions.shape(n) for n in states])   # 州は飛び地が遠くないので、州全体を塗る
+        country = divisions.country_of_name(states[0])
         xs = [p[0] for p in points] + [target.bounds[0], target.bounds[2]]
         ys = [p[1] for p in points] + [target.bounds[1], target.bounds[3]]
-        extent = _widen(*_padded((min(xs), min(ys), max(xs), max(ys)), min_pad_x=1.5, min_pad_y=1.0),
-                        min_width=SITE_US_MIN_DEG)
-        abroad = gdf[gdf[CODE_COL].str.lower() != "us"]
+        if all(divisions.territory_code(n) for n in states):   # 特別行政区（マカオ）などの小さい所は、寄りの図
+            extent = _widen(*_padded((min(xs), min(ys), max(xs), max(ys)), min_pad_x=0.15, min_pad_y=0.12),
+                            min_width=SITE_TERR_MIN_DEG)
+            gdf = world10()   # 寄った図では 1:5000万の形は粗い（マカオが無い）ので、1:1000万の国境データで描く
+        else:
+            extent = _widen(*_padded((min(xs), min(ys), max(xs), max(ys)), min_pad_x=1.5, min_pad_y=1.0),
+                            min_width=SITE_US_MIN_DEG)
+        mine = {country} | {divisions.territory_code(n) for n in states}
+        abroad = gdf[~gdf[CODE_COL].str.lower().isin(mine)]
         lines = gdf
-        rest = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(sg.drop(index=list(states)).geometry),
-                                crs=gdf.crs)
+        same = sg[sg["country"] == country].drop(index=list(states), errors="ignore")
+        rest = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(same.geometry), crs=gdf.crs)
         plot_gdf, height, ref_x = gdf, FIG_H, None
     else:
         plot_gdf, countries, points, extent, height, ref_x = _site_view(points, codes)
@@ -1295,8 +1304,8 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None, states=No
     lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
     lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
     if not prefs:
-        from ankigen import usstates
-        usstates.draw(ax, extent, ref_x)
+        from ankigen import divisions
+        divisions.draw(ax, extent, ref_x)
     inset = None if world_view else _site_inset_rect(points, extent)
     lab = _Labeler(fig, ax, inset)
     if target is not None:
@@ -1319,12 +1328,14 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None, states=No
         _annotate(fig, ax, plot_gdf, "jp", names_ja, extent, target, None, detail=True, labeler=lab)
     elif states:
         for name in states:  # 塗った州の名前（裏面に出す図なので、答えを書いてよい）
-            g = sg.loc[name].geometry
+            g = divisions.shape(name)
             big = max(_parts(g), key=lambda q: q.area) if g.geom_type == "MultiPolygon" else g
             p = big.representative_point()
             lab.put(p.x, p.y, name, 10, "#3a3a3a") or lab.put_beside(p.x, p.y, name, 9, "#3a3a3a", gap=6)
         _state_names(ax, lab, extent, skip=states)
-        _annotate(fig, ax, plot_gdf, "us", names_ja, extent, target, None, detail=True, labeler=lab)
+        # 答えが特別行政区などなら、国境データでのその地域の名前（「中華人民共和国マカオ特別行政区」）は出さない
+        _annotate(fig, ax, plot_gdf, divisions.territory_code(states[0]) or country, names_ja, extent, target, None,
+                  detail=True, labeler=lab)
     elif target is not None and not world_view:
         wide = extent[1] - extent[0] > 60
         for c in codes:  # 所在国の名前（裏面に出す図なので、答えを書いてよい）
@@ -1346,13 +1357,13 @@ def render_site_terrain(points, codes, names_ja, out_path, prefs=None, states=No
 
 
 def _state_names(ax, lab, extent, skip=(), target=None, size=7.5, color="#777", at=None, gap=20):
-    """視野に入るアメリカの州の名前（州を答えるアメリカの図だけ。target の州は少し大きく濃く）。
+    """視野に入る州などの区分の名前（区分を答える図だけ。target の区分は少し大きく濃く）。
 
     at（経度, 緯度）を渡すと（答えの面の図）、target が小さくて形の中に名前が入らないとき（コロンビア特別区）や、
     州でない行政区分のとき（プエルトリコ自治連邦区など）にも、その地点の横に target の名前を必ず出す。"""
-    from ankigen import usstates
+    from ankigen import divisions
     vb = box(extent[0], extent[2], extent[1], extent[3])
-    sg = usstates.shapes()
+    sg = divisions.shapes()
     placed = False
     for name, g in sorted(zip(sg.index, sg.geometry), key=lambda t: t[0] != target):   # 答えの州から置く
         if name in skip or not g.intersects(vb):
@@ -1367,7 +1378,7 @@ def _state_names(ax, lab, extent, skip=(), target=None, size=7.5, color="#777", 
         else:
             lab.put(p.x, p.y, name, size, color)
     if target and at and not placed:
-        g = usstates.shape(target).intersection(vb)
+        g = divisions.shape(target).intersection(vb)
         p = g.representative_point() if not g.is_empty and _size_px(ax, g) >= 60 else None
         below = (g.centroid.x, g.bounds[1]) if not g.is_empty else None   # 形のすぐ下
         if not (p and lab.put(p.x, p.y, target, 9, "#3a3a3a")) \
@@ -1501,8 +1512,8 @@ def _close_up(fig, rect, lon, lat, near, pool, names, pref, code, ring_px, plane
         row = lines[lines[CODE_COL].str.lower() == code]
         target = row.geometry.iloc[0] if not row.empty else None
         if state:
-            from ankigen import usstates
-            target = usstates.shape(state)
+            from ankigen import divisions
+            target = divisions.shape(state)
     ax.set_aspect("auto")
     ax.set_xlim(x0, x1)
     ax.set_ylim(y0, y1)
@@ -1510,8 +1521,8 @@ def _close_up(fig, rect, lon, lat, near, pool, names, pref, code, ring_px, plane
     lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
     lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
     if not pref:
-        from ankigen import usstates
-        usstates.draw(ax, (x0, x1, y0, y1))
+        from ankigen import divisions
+        divisions.draw(ax, (x0, x1, y0, y1))
     if target is not None and target.intersects(vb):
         gpd.GeoSeries([target.intersection(vb)]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.3, edgecolor="none",
                                                       zorder=3, aspect=None)
@@ -1589,8 +1600,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     日本の図では、空港の敷地（国土数値情報）もグレーで塗る（市区町村デッキと同じ）。
     closeup が True なら、問いの都市のすぐ近く（CLOSE_PX、点の印なら CLOSE_DOT_PX 以内）に映るほかの点を本図には描かず、
     隅の拡大図に描く。near_pool（[(名前, 経度, 緯度)]）は拡大図にだけ描く点（問いの面で、本図にはほかの都市を描かないとき）。
-    state（アメリカの州の名前）を渡すと、国ではなくその州を塗り、まわりの州の名前を出す（答えが州なので）。
-    アメリカの州境は、どの図でも国境より細く描く（2026-12-23 に利用者の求めで足した）。
+    state（州などの区分の名前。ankigen/divisions.py）を渡すと、国ではなくその区分を塗り、まわりの区分の名前を出す
+    （答えが州・省・イギリスの4つの国なので）。区分の境は、どの図でも国境より細い破線で描く（2026-12-23 に利用者の求めで足した）。
     """
     code = (code or "").lower()
     gdf = world()
@@ -1617,8 +1628,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
         row = plot_gdf[plot_gdf[CODE_COL].str.lower() == code] if code else plot_gdf.iloc[0:0]
         target = _near_parts(row.geometry.iloc[0], [(lon, lat)], SITE_NEAR_DEG) if not row.empty else None
         if state:
-            from ankigen import usstates
-            target = usstates.shape(state)
+            from ankigen import divisions
+            target = divisions.shape(state)
             if ref_x is not None:
                 target = shift_lon(target, ref_x)
         lines = plot_gdf
@@ -1635,8 +1646,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
     lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
     if not pref:
-        from ankigen import usstates
-        usstates.draw(ax, extent, ref_x)
+        from ankigen import divisions
+        divisions.draw(ax, extent, ref_x)
     eez = False
     if tiny:
         X, Y, M = _eez_grid(plot_gdf, code, extent, lon, lat)
@@ -1736,9 +1747,9 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
             lab.block(ox, oy, 7 if plane else 4)
             lab.put_beside(ox, oy, name, 7.5, "#333", gap=7 if plane else 4)
     focus = target if target is not None else Point(lon, lat).buffer(0.05)
-    # 答えがアメリカの海外の領土（プエルトリコ自治連邦区など）なら、国境データでの名前（「プエルトリコ」）は出さない
-    from ankigen import usstates
-    terr = {v: k.lower() for k, v in usstates.DIVISIONS.items()}.get(state) if state else None
+    # 答えが海外の領土・特別行政区（プエルトリコ自治連邦区、香港特別行政区など）なら、国境データでの名前（「プエルトリコ」）は出さない
+    from ankigen import divisions
+    terr = divisions.territory_code(state) if state else None
     _annotate(fig, ax, plot_gdf, "jp" if pref else terr or code, names_ja, extent, focus, ref_x, detail=True,
               labeler=lab)
     if eez:

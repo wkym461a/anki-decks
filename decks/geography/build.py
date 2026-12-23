@@ -18,31 +18,45 @@ sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(DECK_DIR))
 
-from ankigen import data, deck, flags, usstates  # noqa: E402
+from ankigen import data, deck, divisions, flags  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 SOURCE = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　"
           "地域と所在国: 国境データと重ねて機械的に出したもの（海などの地域は AI が書いたもの）　"
-          "アメリカの州: 州の境（Natural Earth）と重ねて機械的に出したもの")
+          "アメリカの州・中国の省など・イギリスの4つの国: 区分の境（Natural Earth）と重ねて機械的に出したもの")
 SOURCE_JP = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　位置: 日本語版ウィキペディア・Wikidata　"
              "川の線、湖・湾の面: © OpenStreetMap contributors　海岸線・県境: 国土数値情報（行政区域）　"
              "標高: Mapzen Terrain Tiles（JAXA AW3D30 など）　範囲は機械的に出しためやす　都道府県: AI が書いたもの（未確認）")
 _prefs = None
 _names = None
-US = "アメリカ合衆国"
-MAX_STATES = 6   # これより多くの州にまたがるものは、州を問わない（日本の地物の都道府県と同じ。7つ以上は空）
+DIVISION_COUNTRIES = {v: k for k, v in divisions.COUNTRIES.items()}   # 州・省などまで答える国の日本語名: コード
+MAX_STATES = 6   # これより多くの州などにまたがるものは、州などを問わない（日本の地物の都道府県と同じ。7つ以上は空）
 # 州の境と重ねて機械的に出した州の手直し（1:5000万の形が粗く、隣の州にはみ出るもの）
 STATES_FIX = {
     "ne1159103741": "アリゾナ州",                       # グランド・キャニオン（ユタ州にはかからない）
     "ne1159117183": "ニューヨーク州、ニュージャージー州",  # ハドソン川（下流はニュージャージー州との境）
     "ne1159103479": "グアム",                           # グアム島（州ではないが、どの行政区分かを答える）
     "ne1159103867": "プエルトリコ自治連邦区",             # 大アンティル諸島のアメリカの部分
+    # 中国・イギリス（2026-12-23 に足した）
+    "ne1159105715": "チベット自治区",                     # エベレスト（国境の上の点で、どの区分の形にも入らない）
+    "x-jengish-chokusu": "新疆ウイグル自治区",            # ポベーダ山（同じく国境の上）
+    "ne1159114015": "江西省",                             # 鄱陽湖（岸の帯が隣の省にはみ出る）
+    "ne1159104601": "イングランド、スコットランド、ウェールズ、北アイルランド",   # ブリテン諸島（アイルランド島の北も）
+    "ne1159103569": "山西省、河北省、河南省",               # 太行山脈（内モンゴル自治区にはかからない）
 }
 
 
+def division_countries(row):
+    """地物の所在国のうち、州・省などまで答える国（アメリカ・中国・イギリス）のコード。「イギリス（フォークランド諸島）」の
+    ような海外領土の書き方は除く。"""
+    countries = row["countries_fix"] or row["countries"]
+    return [DIVISION_COUNTRIES[c] for c in countries.split("、") if c in DIVISION_COUNTRIES]
+
+
 def us_states(row):
-    """アメリカにある地物の州（「、」区切り。2026-12-23 に利用者の求めで足した）。州の境と重ねて機械的に出す。
-    湖は岸の州、川は流域ではなく流れが通る州（州境を流れる川は両側の州）。MAX_STATES より多ければ空。"""
+    """アメリカ・中国・イギリスにある地物の州・省など・4つの国（「、」区切り。2026-12-23 に利用者の求めで足した）。
+    区分の境と重ねて機械的に出す。湖は岸の区分、川は流域ではなく流れが通る区分（境を流れる川は両側）。
+    MAX_STATES より多ければ空。"""
     from shapely.geometry import Point
     import sync
     if row["id"] in STATES_FIX:
@@ -51,19 +65,21 @@ def us_states(row):
         g = Point(float(row["lon"]), float(row["lat"]))
     else:
         g, _ = sync.geometry(row["layer"], row["ne"].split("|"))
-    if row["kind"] == "湖":
-        found = usstates.states_in(g.buffer(0.08).difference(g), 0.01)
-    elif row["shape"] == "line":
-        found = usstates.states_in(g.buffer(0.04), 0.02)
-    else:
-        found = usstates.states_in(g, 0.03)
+    found = []
+    for c in division_countries(row):
+        if row["kind"] == "湖":
+            found += divisions.within(g.buffer(0.08).difference(g), c, 0.01)
+        elif row["shape"] == "line":
+            found += divisions.within(g.buffer(0.04), c, 0.02)
+        else:
+            found += divisions.within(g, c, 0.03)
     return "、".join(found) if len(found) <= MAX_STATES else ""
 
 
 def us_state_shapes(row):
     """答えの面の地図に名前を出す州の (名前, 形)。"""
-    names = us_states(row) if US in (row["countries_fix"] or row["countries"]) else ""
-    return [(n, usstates.shape(n)) for n in names.split("、") if n]
+    names = us_states(row) if division_countries(row) or row["id"] in STATES_FIX else ""
+    return [(n, divisions.shape(n)) for n in names.split("、") if n]
 
 
 def listing(text):
@@ -131,7 +147,7 @@ def main():
         q, a = files(r)
         countries = r["countries_fix"] or r["countries"]
         area = r["area_fix"] or r["area"]
-        states = us_states(r) if any(c.split("（")[0] == US for c in countries.split("、")) else ""
+        states = us_states(r) if division_countries(r) or r["id"] in STATES_FIX else ""
         flagged, icons = [], []   # 国旗＋国名（裏面の「所在国」用）。「フランス（仏領ギアナ）」はフランスの国旗
         for c in [c for c in countries.split("、") if c]:
             icon = flags.icon(MEDIA, codes.get(c.split("（")[0], ""), "geo_flag_")
@@ -148,7 +164,7 @@ def main():
                 "CountryFlags": flags.listing(flagged),
                 "Area": area, "AreaList": listing(area), "Prefectures": r["prefs"], "PrefList": listing(r["prefs"]),
                 "AskPlace": "1" if area else "",
-                "States": states, "StateList": listing("、".join(usstates.with_common(x) for x in states.split("、") if x)),
+                "States": states, "StateList": listing("、".join(divisions.with_common(x) for x in states.split("、") if x)),
             },
             "media": [MEDIA / q, MEDIA / a] + icons,
             "tags": ["分類::" + r["kind"].replace("・", "_")] + (["日本"] if "日本" == countries else [])
