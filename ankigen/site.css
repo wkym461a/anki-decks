@@ -97,6 +97,11 @@ a { color: #c2410c; }
 .tp-deck { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid #dcd8ce; border-radius: 10px; background: #fff; }
 .tp-deck h2 { margin: 0; font-size: 1.25em; }
 .tp-deck h2 a { color: inherit; text-decoration: none; }
+.tp-mark { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 9px; background: #d9480f; color: #fff;
+  font-size: 0.62em; font-weight: 600; vertical-align: 0.2em; }
+.tp-mark.new { background: #2f7d32; }
+.tp-marks { margin: 14px 16px 0; font-size: 0.85em; color: #555; }
+.tp-marks .tp-mark { margin: 0 2px; font-size: 0.78em; vertical-align: 0.1em; }
 .tp-deck p { margin: 6px 0 0; font-size: 0.9em; }
 .tp-ways span { display: inline-block; margin: 0 6px 4px 0; padding: 0 9px; border-radius: 999px; background: #ece7db; font-size: 0.9em; }
 .tp-deck .tp-n { color: #7b7f86; font-size: 0.82em; }

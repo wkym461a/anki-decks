@@ -26,7 +26,14 @@ deck.toml の [site]:
     {"skip": True}           サイトに載せない（何枚ものカードが同じスライドを裏面に持つとき、1枚だけ載せる）
 
 画像は、ページに実際に出るものだけを <slug>/media/ に写す。
+
+前の版から中身の変わったデッキには、トップページで「更新」（前の版に無かったデッキは「新規」）の札を付ける
+（2026-12-23 に利用者の求めで足した）。中身の指紋（digest。カードの文面・タグ・画像・テンプレートのハッシュ）を
+デッキのページの meta.json に書き、release.sh がリリースに digests.json として添える。トップページを作るとき、
+前のリリースの digests.json と比べる。前のリリースに digests.json が無ければ、そのタグからの git の差分
+（decks/<デッキ>/ の変更）で決める。
 """
+import hashlib
 import html
 import json
 import os
@@ -165,6 +172,32 @@ def deck_tree(name, decks):
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
+_file_hash = {}
+
+
+def _hash_file(path):
+    path = Path(path)
+    if path not in _file_hash:
+        _file_hash[path] = hashlib.sha1(path.read_bytes()).digest() if path.exists() else b""
+    return _file_hash[path]
+
+
+def digest(configs_notes):
+    """デッキの中身の指紋。[(設定, ノート)] のカードの文面・タグ・画像と、テンプレート・CSS から作る。"""
+    h = hashlib.sha1()
+    for config, notes in configs_notes:
+        tdir = config["dir"] / "templates"
+        for f in sorted(tdir.glob("*")) if tdir.exists() else []:
+            h.update(f.name.encode() + _hash_file(f))
+        h.update(json.dumps([config.get("fields"), config.get("css", "")], ensure_ascii=False).encode())
+        for n in sorted(notes, key=lambda n: str(n["id"])):
+            h.update(json.dumps([str(n["id"]), n["fields"], sorted(n.get("tags", []))],
+                                ensure_ascii=False, sort_keys=True, default=str).encode())
+            for m in sorted(str(x) for x in n.get("media", [])):
+                h.update(_hash_file(m))
+    return h.hexdigest()
+
+
 def write_deck(config, notes, stats, parts=()):
     """デッキのページを作る。stats は {"notes": 数, "cards": 数, "ways": [問い方の名前], "apkg": .apkg のパス}。
 
@@ -216,7 +249,8 @@ def write_deck(config, notes, stats, parts=()):
         encoding="utf-8")
     meta = dict(site, name=name, notes=stats["notes"], cards=stats["cards"],
                 ways=stats["ways"], output=config["output"], size=size, status=" ".join(statuses),
-                tree=deck_tree(config["deck_name"], stats.get("decks", [])))
+                tree=deck_tree(config["deck_name"], stats.get("decks", [])),
+                digest=digest([(config, notes)] + list(parts)), dir=config["dir"].name)
     meta.pop("legend", None)
     (out_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     return out_dir / "index.html"
@@ -274,18 +308,83 @@ def _section(config, notes, index, entries, g, titled=False):
     return g + 1 if groups else g
 
 
+def metas():
+    return sorted((json.loads(p.read_text(encoding="utf-8")) for p in SITE_DIR.glob("*/meta.json")),
+                  key=lambda m: m.get("order", 99))
+
+
+def write_digests(path):
+    """デッキの中身の指紋の表 {slug: digest}（release.sh がリリースに添える）。"""
+    path.write_text(json.dumps({m["slug"]: m.get("digest", "") for m in metas()}, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    return path
+
+
+def _gh(*args):
+    try:
+        r = subprocess.run(["gh", *args], cwd=ROOT, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def changes(tag, ms):
+    """前の版から変わったデッキ。({slug: "更新" か "新規"}, 前の版のタグ)。前の版が分からなければ ({}, "")。"""
+    out = _gh("release", "list", "--limit", "10", "--json", "tagName", "-q", ".[].tagName")
+    tags = [t for t in (out or "").split() if t != tag]
+    if not tags:
+        return {}, ""
+    prev = tags[0]
+    marks = {}
+    old = _gh("release", "download", prev, "-p", "digests.json", "-O", "-")
+    if old:
+        old = json.loads(old)
+        for m in ms:
+            if m["slug"] not in old:
+                marks[m["slug"]] = "新規"
+            elif old[m["slug"]] != m.get("digest"):
+                marks[m["slug"]] = "更新"
+        return marks, prev
+    # 前の版に指紋の表が無い（2026-12-23 より前の版）: そのタグからの decks/<デッキ>/ の git の差分で決める
+    git = ["git", "-C", str(ROOT)]
+    if subprocess.run(git + ["rev-parse", "-q", "--verify", f"refs/tags/{prev}"], capture_output=True).returncode:
+        subprocess.run(git + ["fetch", "-q", "origin", f"refs/tags/{prev}:refs/tags/{prev}"], capture_output=True)
+    dirs = {}   # slug → デッキのフォルダ（deck.toml などの [site] から）
+    for path in (ROOT / "decks").glob("*/*.toml"):
+        slug = tomllib.loads(path.read_text(encoding="utf-8")).get("site", {}).get("slug")
+        if slug:
+            dirs.setdefault(slug, path.parent.name)
+    for m in ms:
+        name = m.get("dir") or dirs.get(m["slug"])
+        if not name:
+            continue
+        d = f"decks/{name}"
+        existed = subprocess.run(git + ["cat-file", "-e", f"{prev}:{d}"], capture_output=True).returncode == 0
+        if not existed:
+            marks[m["slug"]] = "新規"
+            continue
+        diff = subprocess.run(git + ["diff", "--quiet", prev, "HEAD", "--", d], capture_output=True)
+        if diff.returncode == 1:
+            marks[m["slug"]] = "更新"
+    return marks, prev
+
+
 def write_index():
     """トップページ。デッキの一覧は、できているデッキのページ（meta.json）から作る。"""
     copy_assets()
-    metas = sorted((json.loads(p.read_text(encoding="utf-8")) for p in SITE_DIR.glob("*/meta.json")),
-                   key=lambda m: m.get("order", 99))
+    ms = metas()
     repo, tag = repo_url(), release_tag()
+    marks, prev = changes(tag, ms)
+    badge = {s: f' <span class="tp-mark{" new" if k == "新規" else ""}" title="{html.escape(prev)} から'
+                f'{"足したデッキ" if k == "新規" else "中身が変わったデッキ"}">{k}</span>' for s, k in marks.items()}
+    note = (f'<p class="tp-marks">「<span class="tp-mark">更新</span>」は前の版（{html.escape(prev)}）から中身が変わったデッキ、'
+            f'「<span class="tp-mark new">新規</span>」は前の版の後に足したデッキです。</p>') if marks else ""
     cards = "".join(f"""<article class="tp-deck">
-  <h2><a href="{m["slug"]}/">{html.escape(m["name"])}</a></h2>
+  <h2><a href="{m["slug"]}/">{html.escape(m["name"])}</a>{badge.get(m["slug"], "")}</h2>
   <p class="tp-n">{m["notes"]} ノート・{m["cards"]} カード</p>
   <p class="tp-act"><a class="st-btn" href="{m["slug"]}/">中身を見る</a>
   <a class="st-btn sub" href="{apkg_url(m["output"])}">.apkg（{m["size"]}）</a></p>
-</article>""" for m in metas)
+</article>""" for m in ms)
     body = f"""<main class="st-main">
 <div class="st-head">
   <h1>{SITE_NAME}</h1>
@@ -293,7 +392,7 @@ def write_index():
   1件が1枚のスライドで、問い方（写真→名前、国旗→国名など）ごとにカードになります。このサイトでは、デッキの中身をそのまま見られます。</p>
   <p class="st-status">どのデッキも試作版です。名前や説明に、公式の資料と照らし合わせていない AI の下書きを含みます。</p>
 </div>
-<div class="tp-decks">{cards}</div>
+{note}<div class="tp-decks">{cards}</div>
 <section class="tp-sec">
   <h2>使い方</h2>
   <ul>

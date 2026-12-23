@@ -48,6 +48,8 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/sp500/build.py
 .venv/bin/python decks/organisms/build.py
 .venv/bin/python decks/space/build.py
+# デッキの中身の指紋の表。リリースに添えて、次の版のサイトで「更新」の札を付けるのに使う（ankigen/site.py の changes）
+.venv/bin/python tools/site.py --digests build/digests.json
 
 caution=""
 if [ ${#pre[@]} -gt 0 ]; then
@@ -98,7 +100,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg build/digests.json \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build
