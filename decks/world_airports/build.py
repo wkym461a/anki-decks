@@ -17,9 +17,9 @@ sys.path.insert(0, str(ROOT))
 from ankigen import data, deck, flags, maps  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
-REASON_ORDER = ["利用者", "ハブ"]
+REASON_ORDER = ["利用者", "ハブ", "玄関口"]
 # 選んだ理由。スライドの札と、Anki のタグ「選出::…」になる。当てはまるものはすべて付ける
-REASON_LABEL = {"利用者": "利用者TOP100", "ハブ": "ハブ空港"}
+REASON_LABEL = {"利用者": "利用者TOP100", "ハブ": "ハブ空港", "玄関口": "空の玄関口"}
 # 地図の横幅（度）。同じ都市のほかの空港と見分けられるよう、都市の図より寄せる
 VIEW_DEG = 8.0
 # 所在地の答えに使う短い名前（世界の国デッキの正式な名前が長いもの）
@@ -32,7 +32,11 @@ def people(n):
     if n >= 100_000_000:
         oku, man = divmod(round(n / 10_000), 10_000)
         return f"約{oku}億{man:,}万人" if man else f"約{oku}億人"
-    return f"約{round(n / 10_000):,}万人"
+    if n >= 100_000:
+        return f"約{round(n / 10_000):,}万人"
+    if n >= 10_000:
+        return f"約{n / 10_000:.1f}万人"
+    return f"{n:,}人"
 
 
 def main():
@@ -72,8 +76,9 @@ def main():
 
         quiz, answer = f"airport_{c}_quiz.webp", f"airport_{c}_map.webp"
         if args.maps or not all((MEDIA / f).exists() for f in (quiz, answer)):
-            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"],
-                      view_deg=None if is_jp else VIEW_DEG)
+            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"], plane=True,
+                      # 陸がほとんど見えない島国は、寄せると排他的経済水域しか映らないので都市の図の広さで描く
+                      view_deg=None if is_jp or maps._tiny_island(code) else VIEW_DEG)
             maps.render_city(lon, lat, code, names_ja, MEDIA / quiz, names=False,
                              dots=[(x, y) for _, x, y in others], **kw)
             maps.render_city(lon, lat, code, names_ja, MEDIA / answer, names=True, others=others, **kw)
@@ -94,8 +99,10 @@ def main():
             pax = f'{people(r["pax"])}<span class="s-small">（{r["pax_year"]}年{rank}。{src}）</span>'
         dest = ""
         if r["intl_dest"]:
-            rank = f'。{r["dest_rank"]}位' if r["dest_rank"] else ""
-            dest = f'{r["intl_dest"]}空港<span class="s-small">（定期便{rank}）</span>'
+            # 行き先のある地域（国連の地理区分。22区分）の数と、行き先の空港の数
+            rank = f'。地域の数で{r["region_rank"]}位' if r["region_rank"] else ""
+            dest = (f'{r["regions"]}地域・{r["intl_dest"]}空港'
+                    f'<span class="s-small">（定期便。地域は国連の22区分{rank}）</span>')
         fields = {
             "ID": r["id"],
             "Name": r["name_ja"],

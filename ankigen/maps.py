@@ -1379,8 +1379,15 @@ def _hint_of(city_name):
     return hide
 
 
+def _plane(ax, x, y, size=11, color="#333", z=8):
+    """飛行機の印（✈）。市区町村デッキの地図と同じ形。"""
+    import matplotlib.patheffects as pe
+    ax.text(x, y, "✈", fontfamily="DejaVu Sans", fontsize=size, color=color, ha="center", va="center",
+            path_effects=[pe.withStroke(linewidth=2.6, foreground="white")], zorder=z)
+
+
 def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_name="", others=(), view_deg=None,
-                dots=()):
+                dots=(), plane=False):
     """都市の位置図（地形の地図）。所在国（日本の都市は都道府県）を薄い黄色で塗り、都市に赤い点と輪を描く。
 
     names が False なら問いの面の図: 国（日本の都市は都道府県）・海・川・山の名前を出すが、答えの都市名を含む名前
@@ -1391,6 +1398,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     陸がほとんど見えない島国は、1:1000万の国境データで描き、およその排他的経済水域を点線で囲む。
     view_deg は図の横幅（度。省くと都市の図の幅）。dots（[(経度, 緯度)]）は名前を付けない小さい点で描く
     （空港デッキの問いの面で、同じ都市のほかの空港との位置関係を見せるため）。
+    plane が True なら、点の代わりに飛行機の印（✈）で描く（空港デッキ。2026-12-23 に利用者の指示）。問いの空港は赤い印。
+    日本の図では、空港の敷地（国土数値情報）もグレーで塗る（市区町村デッキと同じ）。
     """
     code = (code or "").lower()
     gdf = world()
@@ -1446,26 +1455,41 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     if not names:
         lab.hide = _hint_of(city_name)
     vb = box(extent[0], extent[2], extent[1], extent[3])
+    if plane and pref:   # 日本の空港の敷地（市区町村デッキと同じ色）
+        from ankigen import jpterrain
+        ap = jpterrain.airports()
+        ap = ap[ap.geometry.intersects(vb)]
+        if len(ap):
+            ap.plot(ax=ax, color="#d9d5cf", edgecolor="#6d6a66", linewidth=0.8, zorder=4.5, aspect=None)
+
+    def mark(ox, oy):
+        if plane:
+            _plane(ax, ox, oy)
+        else:
+            ax.plot(ox, oy, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
+                    markeredgewidth=1.0, zorder=8)
     if names:
         for name, ox, oy in others:
             if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
                 continue
-            ax.plot(ox, oy, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
-                    markeredgewidth=1.0, zorder=8)
+            mark(ox, oy)
     for ox, oy in dots:
         if (ox, oy) != (lon, lat) and extent[0] < ox < extent[1] and extent[2] < oy < extent[3]:
-            ax.plot(ox, oy, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
-                    markeredgewidth=1.0, zorder=8)
-            lab.block(ox, oy, 4)
-    r_deg = CITY_RING_PX / _px_per_deg(ax)[0]
+            mark(ox, oy)
+            lab.block(ox, oy, 7 if plane else 4)
+    ring_px = CITY_RING_PX + (6 if plane else 0)   # 飛行機の印は点より大きいので、輪も大きくする
+    r_deg = ring_px / _px_per_deg(ax)[0]
     ring = Point(lon, lat).buffer(r_deg)
     gpd.GeoSeries([ring.boundary]).plot(ax=ax, color="white", linewidth=3.2, aspect=None, zorder=9)
     gpd.GeoSeries([ring.boundary]).plot(ax=ax, color=T_INK, linewidth=1.6, aspect=None, zorder=9.1)
-    ax.plot(lon, lat, marker="o", markersize=8, markerfacecolor=TARGET, markeredgecolor="#fff",
-            markeredgewidth=1.2, zorder=9.2)
-    lab.block(lon, lat, CITY_RING_PX + 3)
+    if plane:
+        _plane(ax, lon, lat, size=15, color=TARGET, z=9.2)
+    else:
+        ax.plot(lon, lat, marker="o", markersize=8, markerfacecolor=TARGET, markeredgecolor="#fff",
+                markeredgewidth=1.2, zorder=9.2)
+    lab.block(lon, lat, ring_px + 3)
     if names:
-        lab.put_beside(lon, lat, city_name, 12, "#111", gap=CITY_RING_PX + 2)
+        lab.put_beside(lon, lat, city_name, 12, "#111", gap=ring_px + 2)
     # 所在国（日本の都市は都道府県）の名前。問いの面にも出す（答えの都市名を含むものは除く）
     if pref:
         for name in pg.index:
@@ -1485,13 +1509,13 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
             p = big.representative_point()
             placed = lab.put(p.x, p.y, name, 10, "#222")
         if not placed:
-            lab.put_beside(lon, lat, name, 10, "#222", gap=CITY_RING_PX + 4 + (16 if names else 0))
+            lab.put_beside(lon, lat, name, 10, "#222", gap=ring_px + 4 + (16 if names else 0))
     if names:
         for name, ox, oy in others:
             if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
                 continue
-            lab.block(ox, oy, 4)
-            lab.put_beside(ox, oy, name, 7.5, "#333", gap=4)
+            lab.block(ox, oy, 7 if plane else 4)
+            lab.put_beside(ox, oy, name, 7.5, "#333", gap=7 if plane else 4)
     focus = target if target is not None else Point(lon, lat).buffer(0.05)
     _annotate(fig, ax, plot_gdf, "jp" if pref else code, names_ja, extent, focus, ref_x, detail=True, labeler=lab)
     if eez:
