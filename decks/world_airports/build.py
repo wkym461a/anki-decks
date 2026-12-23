@@ -54,6 +54,20 @@ def view_width(lon, lat, pts):
     return VIEW_LADDER[-1]
 
 
+def origin_html(text):
+    """origins.tsv の「種類|名前|説明 || …」を、裏面の「名前の由来」の欄にする（2つ以上なら箇条書き）。"""
+    items = []
+    for it in text.split("||"):
+        kind, name, note = [x.strip() for x in it.split("|")]
+        note = html.escape(note)
+        if note and not note.startswith("（"):
+            note = f"（{note}）"
+        items.append(f'<span class="s-small">{kind}:</span>{html.escape(name)}<span class="s-small">{note}</span>')
+    if len(items) == 1:
+        return items[0]
+    return '<ul class="flag-list">' + "".join(f'<li><span class="flag-item">{t}</span></li>' for t in items) + "</ul>"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
@@ -66,6 +80,7 @@ def main():
         config["output"] = "sample-" + config["output"]
     MEDIA.mkdir(exist_ok=True)
     rows = data.read_tsv(DECK_DIR / "airports.tsv")
+    origins = {r["iata"]: r["origins"] for r in data.read_tsv(DECK_DIR / "origins.tsv")}
     countries = {r["code"]: r for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     names_ja = {c: r["name_ja"] for c, r in countries.items()}
     names_ja.update(SHORT)
@@ -136,6 +151,7 @@ def main():
                       "名前・座標: Wikidata、ウィキペディア日本語版　旅客数・就航地: ウィキペディア英語版（上位の旅客数は国際空港評議会の順位）",
             "IsJapan": "1" if is_jp else "",
             "Region": countries.get(code, {}).get("region", ""),
+            "NameOrigin": origin_html(origins[c]) if origins.get(c) else "",
         }
         tags = [f"選出::{REASON_LABEL[x]}" for x in reasons] + [country_name.replace(" ", "_")]
         notes.append({"id": r["id"], "fields": fields, "tags": tags, "media": files})
