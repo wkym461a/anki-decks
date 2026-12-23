@@ -13,7 +13,7 @@ import numpy as np
 import shapely
 from PIL import Image, ImageDraw, ImageFont
 
-from ankigen import maps
+from ankigen import maps, usstates
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CACHE = ROOT / "cache" / "geography_bm"
@@ -21,6 +21,8 @@ URL = ("https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/b
        "july/world.topo.bathy.200407.3x21600x10800.jpg")
 CREDIT = "NASA Earth Observatory（Blue Marble Next Generation）"
 W, H = 850, 680
+INSET = 220                 # 隅の小さい地球の直径（画素）。2026-12-23 に利用者の求めで 150 から大きくした
+INSET_PAD = 12              # 隅からの余白
 SS = 2                      # この倍率で描いてから縮める（線と縁をなめらかにする）
 MIN_HALF = {"poly": 7.0, "line": 7.0, "point": 9.0}   # 視野の半径（度）の下限
 MIN_HALF_JP = {"poly": 1.5, "line": 2.6, "point": 2.6}   # 日本の地物の視野の半径（度）の下限。面は形が分かるように近くから見る
@@ -169,8 +171,11 @@ def _edge(mask, r):
     return grown & ~mask
 
 
-def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
-    """prefs に都道府県の (名前, 形) の並びを渡すと、日本の地物として、近くから見た図にし、答えの面に県境と県名を入れる。"""
+def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None, states=()):
+    """prefs に都道府県の (名前, 形) の並びを渡すと、日本の地物として、近くから見た図にし、答えの面に県境と県名を入れる。
+
+    アメリカの州境は、どの図でも国境より細く薄く描く。states（アメリカの州の (名前, 形)）を渡すと、
+    答えの面にその州の名前も入れる（2026-12-23 に利用者の求めで足した）。"""
     lon0, lat0, reach = center_of(geom)
     half = max(MIN_HALF_JP[shape] if prefs else MIN_HALF[shape], reach * (2.2 if prefs else 1.75))
     view = View(lon0, lat0, 90.0 if half >= WHOLE else half)
@@ -190,6 +195,7 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
     else:
         shape_mark = "triangle" if kind == "山・低地点" else "ring" if shape == "point" else None
     img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+    corner = None if view.whole else _corner(view, geom, shape, mask if shape == "poly" else None)
 
     for out_path, names in ((out_quiz, False), (out_answer, True)):
         big = img.resize((view.w * SS, view.h * SS), Image.Resampling.BICUBIC)
@@ -198,6 +204,8 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
             world = maps.world()
             for g in world.geometry:
                 _lines(d, view, g, (255, 255, 255, 150), 2)
+            if not prefs:
+                _lines(d, view, usstates.borders(), (255, 255, 255, 115), 2)
             for _, g in prefs or ():
                 if g.distance(geom) < view.half * 1.6:
                     _lines(d, view, g, (255, 255, 255, 170), 2)
@@ -219,15 +227,49 @@ def draw(geom, shape, kind, out_quiz, out_answer, names_ja, prefs=None):
                     d.ellipse([x - 3 * SS, y - 3 * SS, x + 3 * SS, y + 3 * SS], fill=RED + (255,))
         out = big.resize((view.w, view.h), Image.Resampling.LANCZOS).convert("RGB")
         if names and prefs:
-            _labels_jp(out, view, prefs)
+            _labels_jp(out, view, prefs, corner=corner)
         elif names:
-            _labels(out, view, names_ja)
-        if not view.whole:
-            _inset(out, lon0, lat0)
+            _labels(out, view, names_ja, _labels_jp(out, view, states, size=14, corner=corner) if states else None,
+                    corner=corner)
+        if corner:
+            _inset(out, lon0, lat0, corner)
         out.save(out_path, quality=84, optimize=True)
 
 
-def _labels(img, view, names_ja):
+def _in_corner(corner, x, y, tw, size):
+    """文字（中心 x, y、幅 tw）が隅の小さい地球に重なるか。"""
+    if not corner:
+        return False
+    x0, y0 = corner
+    return x + tw / 2 + 4 > x0 and x - tw / 2 - 4 < x0 + INSET and y + size > y0 and y - size < y0 + INSET
+
+
+def _corner(view, geom, shape, mask):
+    """隅の小さい地球を置く隅（左上の画素の位置）。四隅のうち、塗った所や線・印とそのまわりに重ならない隅。
+    重ならない隅が無ければ、重なりのいちばん少ない隅（同じなら左下・右下・左上・右上の順）。"""
+    if mask is not None and mask.sum() > 40:
+        ys, xs = np.nonzero(mask)
+    elif shape == "line":
+        xy = np.concatenate([shapely.get_coordinates(l.segmentize(0.2)) for l in shapely.get_parts(geom)])
+        xs, ys, ok = view.forward(xy[:, 0], xy[:, 1])
+        xs, ys = np.asarray(xs)[ok], np.asarray(ys)[ok]
+    else:
+        c = geom.centroid
+        x, y, _ = view.forward(c.x, c.y)
+        xs, ys = np.array([float(x)]), np.array([float(y)])
+    m = 30   # まわりの余白（印の輪や塗りの縁が隠れないように）
+    lo, hi_x, hi_y = INSET_PAD, view.w - INSET - INSET_PAD, view.h - INSET - INSET_PAD
+    best = None
+    for x0, y0 in ((lo, hi_y), (hi_x, hi_y), (lo, lo), (hi_x, lo)):
+        n = int(((xs > x0 - m) & (xs < x0 + INSET + m) & (ys > y0 - m) & (ys < y0 + INSET + m)).sum())
+        if best is None or n < best[0]:
+            best = (n, (x0, y0))
+        if n == 0:
+            break
+    return best[1]
+
+
+def _labels(img, view, names_ja, placed=None, corner=None):
     """国名（視野に入る国の、広いものから。重なるものは省く）。"""
     d = ImageDraw.Draw(img)
     size = 15 if view.whole else 18
@@ -237,7 +279,7 @@ def _labels(img, view, names_ja):
     if _areas is None:   # 国の広さ（緯度で補正した、およその値）。広い国から名前を置く
         _areas = [shapely.area(g) * np.cos(np.radians(g.representative_point().y)) for g in world.geometry]
     rows = sorted(zip(_areas, world[maps.CODE_COL], world.geometry), key=lambda t: -t[0])
-    placed = []
+    placed = list(placed or [])
     for area, code, g in rows:
         text = names_ja.get(str(code).lower()) or names_ja.get(code)
         if not text or len(placed) >= (22 if view.whole else 16) or (view.whole and area < 12):
@@ -250,7 +292,7 @@ def _labels(img, view, names_ja):
         tw = d.textlength(text, font=font)
         if not ok or not (tw / 2 + 6 < x < view.w - tw / 2 - 6 and 14 < y < view.h - 14):
             continue
-        if not view.whole and x < 190 and y > view.h - 190:   # 隅の小さい地球に重なる
+        if _in_corner(corner, x, y, tw, size):   # 隅の小さい地球に重なる
             continue
         if any(abs(x - px) < (tw + pw) / 2 + 8 and abs(y - py) < size + 6 for px, py, pw in placed):
             continue
@@ -258,10 +300,9 @@ def _labels(img, view, names_ja):
         placed.append((x, y, tw))
 
 
-def _labels_jp(img, view, prefs):
-    """県名（視野に入る県。画面の中心に近いものから。重なるものは省く）。"""
+def _labels_jp(img, view, prefs, size=17, corner=None):
+    """県名（視野に入る県。画面の中心に近いものから。重なるものは省く）。アメリカの州名にも使う。置いた場所を返す。"""
     d = ImageDraw.Draw(img)
-    size = 17
     font = ImageFont.truetype(maps.jp_font().get_file(), size)
     rows = []
     for name, g in prefs:
@@ -272,16 +313,17 @@ def _labels_jp(img, view, prefs):
     placed = []
     for _, x, y, text in sorted(rows):
         tw = d.textlength(text, font=font)
-        if not (tw / 2 + 6 < x < view.w - tw / 2 - 6 and 14 < y < view.h - 14) or (x < 190 and y > view.h - 190):
+        if not (tw / 2 + 6 < x < view.w - tw / 2 - 6 and 14 < y < view.h - 14) or _in_corner(corner, x, y, tw, size):
             continue
         if any(abs(x - px) < (tw + pw) / 2 + 8 and abs(y - py) < size + 6 for px, py, pw in placed):
             continue
         d.text((x, y), text, font=font, fill=(255, 255, 255), anchor="mm", stroke_width=3, stroke_fill=(20, 24, 30))
         placed.append((x, y, tw))
+    return placed
 
 
-def _inset(img, lon0, lat0, size=150):
-    """左下の隅に、地球全体の中での場所を示す小さい地球を置く。"""
+def _inset(img, lon0, lat0, corner, size=INSET):
+    """隅（corner は左上の画素の位置）に、地球全体の中での場所を示す小さい地球を置く。"""
     v = View(lon0, lat0, 90.0, w=size, h=size)
     rgb, _, _, on = base(v)
     small = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -291,9 +333,9 @@ def _inset(img, lon0, lat0, size=150):
     small.putalpha(alpha.resize((size, size), Image.Resampling.LANCZOS))
     d = ImageDraw.Draw(small)
     c = size / 2
-    d.ellipse([c - 9, c - 9, c + 9, c + 9], outline=(255, 255, 255, 255), width=4)
-    d.ellipse([c - 9, c - 9, c + 9, c + 9], outline=RED + (255,), width=2)
-    x, y = 12, img.size[1] - size - 12
+    d.ellipse([c - 12, c - 12, c + 12, c + 12], outline=(255, 255, 255, 255), width=5)
+    d.ellipse([c - 12, c - 12, c + 12, c + 12], outline=RED + (255,), width=3)
+    x, y = corner
     ring = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     ImageDraw.Draw(ring).ellipse([c - v.scale - 1, c - v.scale - 1, c + v.scale + 1, c + v.scale + 1],
                                  outline=(255, 255, 255, 200), width=2)

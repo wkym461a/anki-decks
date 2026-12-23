@@ -14,7 +14,7 @@ from pathlib import Path
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import data, deck, flags, maps  # noqa: E402
+from ankigen import data, deck, flags, maps, usstates  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 REASON_ORDER = ["利用者", "ハブ", "首位"]
@@ -99,7 +99,9 @@ def main():
         is_jp = code == "jp" and r["pref"]
         # 香港・マカオは中国と分けて答える（行き先の数え方と同じ）
         country_name = names_ja.get(code, "")
-        location = r["pref"] if is_jp else country_name
+        # アメリカの空港は州まで答える（2026-12-23 に利用者の求めで足した。州は座標から決める）
+        st = usstates.state_at(lon, lat) if code == "us" else ""
+        location = r["pref"] if is_jp else st or country_name
         if not location:
             print(f"[skip] {c} {r['name_ja']}: 所在地が無い")
             continue
@@ -109,7 +111,8 @@ def main():
             w = JP_VIEW_DEG if is_jp else view_width(lon, lat, [(x, y) for _, x, y in others])
             if not is_jp and maps._tiny_island(code):
                 w = max(w, TINY_VIEW_DEG)
-            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"], plane=True, view_deg=w, closeup=True)
+            kw = dict(pref=r["pref"] if is_jp else None, state=st or None, city_name=r["name_ja"], plane=True,
+                      view_deg=w, closeup=True)
             maps.render_city(lon, lat, code, names_ja, MEDIA / quiz, names=False,
                              dots=[(x, y) for _, x, y in others], **kw)
             maps.render_city(lon, lat, code, names_ja, MEDIA / answer, names=True, others=others, **kw)
@@ -119,8 +122,8 @@ def main():
         if icon:
             files.append(MEDIA / icon)
         flagged = flags.listing([flags.item(country_name, icon)])
-        if is_jp:
-            flagged = f'{html.escape(r["pref"])}<span class="s-small">（{flagged}）</span>'
+        if is_jp or st:
+            flagged = f'{html.escape(r["pref"]) if is_jp else usstates.with_common(st)}<span class="s-small">（{flagged}）</span>'
 
         reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
         pax = ""
@@ -147,9 +150,10 @@ def main():
             "Destinations": dest,
             "MapQuiz": deck.img(quiz),
             "MapAnswer": deck.img(answer),
-            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報）　"
+            "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles。日本の都道府県の境は国土数値情報。アメリカの州は座標から機械的に決めた）　"
                       "名前・座標: Wikidata、ウィキペディア日本語版　旅客数・就航地: ウィキペディア英語版（上位の旅客数は国際空港評議会の順位）",
             "IsJapan": "1" if is_jp else "",
+            "IsUS": "1" if st else "",
             "Region": countries.get(code, {}).get("region", ""),
             "NameOrigin": origin_html(origins[c]) if origins.get(c) else "",
         }

@@ -18,16 +18,52 @@ sys.path.insert(0, str(ROOT))
 DECK_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(DECK_DIR))
 
-from ankigen import data, deck, flags  # noqa: E402
+from ankigen import data, deck, flags, usstates  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 SOURCE = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　地物の形と国境: Natural Earth　"
-          "地域と所在国: 国境データと重ねて機械的に出したもの（海などの地域は AI が書いたもの）")
+          "地域と所在国: 国境データと重ねて機械的に出したもの（海などの地域は AI が書いたもの）　"
+          "アメリカの州: 州の境（Natural Earth）と重ねて機械的に出したもの")
 SOURCE_JP = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　位置: 日本語版ウィキペディア・Wikidata　"
              "川の線、湖・湾の面: © OpenStreetMap contributors　海岸線・県境: 国土数値情報（行政区域）　"
              "標高: Mapzen Terrain Tiles（JAXA AW3D30 など）　範囲は機械的に出しためやす　都道府県: AI が書いたもの（未確認）")
 _prefs = None
 _names = None
+US = "アメリカ合衆国"
+MAX_STATES = 6   # これより多くの州にまたがるものは、州を問わない（日本の地物の都道府県と同じ。7つ以上は空）
+# 州の境と重ねて機械的に出した州の手直し（1:5000万の形が粗く、隣の州にはみ出るもの）
+STATES_FIX = {
+    "ne1159103741": "アリゾナ州",                       # グランド・キャニオン（ユタ州にはかからない）
+    "ne1159117183": "ニューヨーク州、ニュージャージー州",  # ハドソン川（下流はニュージャージー州との境）
+    "ne1159103479": "グアム",                           # グアム島（州ではないが、どの行政区分かを答える）
+    "ne1159103867": "プエルトリコ自治連邦区",             # 大アンティル諸島のアメリカの部分
+}
+
+
+def us_states(row):
+    """アメリカにある地物の州（「、」区切り。2026-12-23 に利用者の求めで足した）。州の境と重ねて機械的に出す。
+    湖は岸の州、川は流域ではなく流れが通る州（州境を流れる川は両側の州）。MAX_STATES より多ければ空。"""
+    from shapely.geometry import Point
+    import sync
+    if row["id"] in STATES_FIX:
+        return STATES_FIX[row["id"]]
+    if row["shape"] == "point":
+        g = Point(float(row["lon"]), float(row["lat"]))
+    else:
+        g, _ = sync.geometry(row["layer"], row["ne"].split("|"))
+    if row["kind"] == "湖":
+        found = usstates.states_in(g.buffer(0.08).difference(g), 0.01)
+    elif row["shape"] == "line":
+        found = usstates.states_in(g.buffer(0.04), 0.02)
+    else:
+        found = usstates.states_in(g, 0.03)
+    return "、".join(found) if len(found) <= MAX_STATES else ""
+
+
+def us_state_shapes(row):
+    """答えの面の地図に名前を出す州の (名前, 形)。"""
+    names = us_states(row) if US in (row["countries_fix"] or row["countries"]) else ""
+    return [(n, usstates.shape(n)) for n in names.split("、") if n]
 
 
 def listing(text):
@@ -55,7 +91,7 @@ def draw(row):
         geom = Point(float(row["lon"]), float(row["lat"]))
     else:
         geom, _ = sync.geometry(row["layer"], row["ne"].split("|"))
-    globe.draw(geom, row["shape"], row["kind"], MEDIA / q, MEDIA / a, _names)
+    globe.draw(geom, row["shape"], row["kind"], MEDIA / q, MEDIA / a, _names, states=us_state_shapes(row))
     return row["id"]
 
 
@@ -95,6 +131,7 @@ def main():
         q, a = files(r)
         countries = r["countries_fix"] or r["countries"]
         area = r["area_fix"] or r["area"]
+        states = us_states(r) if any(c.split("（")[0] == US for c in countries.split("、")) else ""
         flagged, icons = [], []   # 国旗＋国名（裏面の「所在国」用）。「フランス（仏領ギアナ）」はフランスの国旗
         for c in [c for c in countries.split("、") if c]:
             icon = flags.icon(MEDIA, codes.get(c.split("（")[0], ""), "geo_flag_")
@@ -111,6 +148,7 @@ def main():
                 "CountryFlags": flags.listing(flagged),
                 "Area": area, "AreaList": listing(area), "Prefectures": r["prefs"], "PrefList": listing(r["prefs"]),
                 "AskPlace": "1" if area else "",
+                "States": states, "StateList": listing("、".join(usstates.with_common(x) for x in states.split("、") if x)),
             },
             "media": [MEDIA / q, MEDIA / a] + icons,
             "tags": ["分類::" + r["kind"].replace("・", "_")] + (["日本"] if "日本" == countries else [])

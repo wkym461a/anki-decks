@@ -200,7 +200,9 @@ def main():
                 points = points or [(float(r["lon"]), float(r["lat"]))]
             if points:
                 pref_list = r["prefectures"].split("・") if r.get("prefectures") else None
-                maps.render_site_terrain(points, codes, names_ja, media.dir / map_name, prefs=pref_list)
+                state_list = r["states"].split("・") if r.get("states") else None
+                maps.render_site_terrain(points, codes, names_ja, media.dir / map_name, prefs=pref_list,
+                                         states=state_list)
         if (media.dir / map_name).exists():
             files.append(media.dir / map_name)
         else:
@@ -211,8 +213,14 @@ def main():
             raise ValueError(f"sites.tsv {sid}: prefectures は日本だけにある遺産に書く")
         if codes == ["jp"] and not prefs:
             raise ValueError(f"sites.tsv {sid}: 日本の遺産なのに prefectures が空")
-        count = len(prefs.split("・")) if prefs else len(codes)
-        places = f'{count}{"都道府県" if prefs else "か国"}' if count > 1 else ""
+        # アメリカだけにある遺産は、答えが州（2026-12-23 に利用者の求めで足した）
+        states = r.get("states", "")
+        if states and codes != ["us"]:
+            raise ValueError(f"sites.tsv {sid}: states はアメリカだけにある遺産に書く")
+        if codes == ["us"] and not states:
+            raise ValueError(f"sites.tsv {sid}: アメリカの遺産なのに states が空")
+        count = len((prefs or states).split("・")) if prefs or states else len(codes)
+        places = f'{count}{"都道府県" if prefs else "州" if states else "か国"}' if count > 1 else ""
 
         if not codes and not r.get("location"):
             raise ValueError(f"sites.tsv {sid}: countries が空なら location に所在地の書き方を入れる")
@@ -255,6 +263,7 @@ def main():
             # 国旗＋国名。2か国以上なら箇条書き
             "CountryFlags": flags.listing(flagged) or html.escape(r.get("location", "")),
             "CriteriaText": criteria_html(criteria_text.get(sid, [])),
+            "State": deck.listing(states, "・"),   # アメリカだけにある遺産の州（「所在地」の答え）
         }
         tags = [t.replace(" ", "_") for t in [r["category"]] + [names_ja.get(c, c.upper()) for c in codes] if t]
         tags += [t for t, _ in marks] + ["危機遺産"] * bool(r["danger"]) + [f'{r["year"]}年登録']

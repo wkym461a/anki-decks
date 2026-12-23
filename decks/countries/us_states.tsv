@@ -1,0 +1,54 @@
+# アメリカ合衆国の50州（所在地を問うデッキで、アメリカのものは州まで答えさせるのに使う。2026-12-23 に足した）。
+# id=郵便の略号 / name_ja は Natural Earth の日本語名と同じ（もとは 2026-12-18 に削除したアメリカの州デッキの表）。
+# 首都ワシントンD.C.（コロンビア特別区）はどの州にも属さないので入れていない。
+id	name_ja	name_en
+AL	アラバマ州	Alabama
+AK	アラスカ州	Alaska
+AZ	アリゾナ州	Arizona
+AR	アーカンソー州	Arkansas
+CA	カリフォルニア州	California
+CO	コロラド州	Colorado
+CT	コネチカット州	Connecticut
+DE	デラウェア州	Delaware
+FL	フロリダ州	Florida
+GA	ジョージア州	Georgia
+HI	ハワイ州	Hawaii
+ID	アイダホ州	Idaho
+IL	イリノイ州	Illinois
+IN	インディアナ州	Indiana
+IA	アイオワ州	Iowa
+KS	カンザス州	Kansas
+KY	ケンタッキー州	Kentucky
+LA	ルイジアナ州	Louisiana
+ME	メイン州	Maine
+MD	メリーランド州	Maryland
+MA	マサチューセッツ州	Massachusetts
+MI	ミシガン州	Michigan
+MN	ミネソタ州	Minnesota
+MS	ミシシッピ州	Mississippi
+MO	ミズーリ州	Missouri
+MT	モンタナ州	Montana
+NE	ネブラスカ州	Nebraska
+NV	ネバダ州	Nevada
+NH	ニューハンプシャー州	New Hampshire
+NJ	ニュージャージー州	New Jersey
+NM	ニューメキシコ州	New Mexico
+NY	ニューヨーク州	New York
+NC	ノースカロライナ州	North Carolina
+ND	ノースダコタ州	North Dakota
+OH	オハイオ州	Ohio
+OK	オクラホマ州	Oklahoma
+OR	オレゴン州	Oregon
+PA	ペンシルベニア州	Pennsylvania
+RI	ロードアイランド州	Rhode Island
+SC	サウスカロライナ州	South Carolina
+SD	サウスダコタ州	South Dakota
+TN	テネシー州	Tennessee
+TX	テキサス州	Texas
+UT	ユタ州	Utah
+VT	バーモント州	Vermont
+VA	バージニア州	Virginia
+WA	ワシントン州	Washington
+WV	ウェストバージニア州	West Virginia
+WI	ウィスコンシン州	Wisconsin
+WY	ワイオミング州	Wyoming
