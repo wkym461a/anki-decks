@@ -11,8 +11,14 @@
 - 入れるのは普通の鉄道と、モノレール・新交通。路面電車・ケーブルカー・トロリーバスは入れない。
   境目の京阪京津線・石山坂本線、嵐電、東急世田谷線、ガイドウェイバス（ゆとりーとライン）は入れる。貨物専用の線は入れない。
 - 駅名は「駅名＋都道府県」（「名古屋駅（愛知県）」）。それでも重なれば会社名を前に付ける。
-- 主要駅（どれか1つ以上）: 起終点（入れる路線の起点・終点）、乗換駅（2路線以上。同じ会社の別路線も数え、
-  駅名の違う乗り換えは数えない）、高速鉄道駅（新幹線の駅）、乗降客数TOP100（同じ駅の会社を合算した順位）。
+- 主要駅（どれか1つ以上）: 起終点（入れる路線の起点・終点）、乗換駅、高速鉄道駅（新幹線の駅）、
+  乗降客数TOP100（同じ駅の会社を合算した順位）。
+- 乗換駅（2026-12-23 に利用者が決めた）: 日本語版ウィキペディアの駅の記事の情報欄（駅情報）の「乗換」の欄で、
+  このデッキに入るほかの駅と乗り換えられるとされている駅（名鉄名古屋と名古屋など、名前の違う駅も）と、
+  1つの駅に2路線以上が通る駅（同じ会社の別路線も数える）。
+  駅は、同じ名前で 1.2km 以内のものを会社をまたいで1つにまとめるが、別々の記事に書かれている駅
+  （同じ名前でも別の駅）はまとめない。記事は、駅名＋「駅」の記事（曖昧さ回避なら、そこに並ぶ記事）のうち、
+  座標が近いもの（座標が無ければ会社の名前が出てくるもの）。
 
 データ:
 - 路線と駅: 国土数値情報（鉄道）N02 2025年（CC BY 4.0）。
@@ -141,7 +147,8 @@ STATIONS_HEADER = (
     "日本の鉄道の主要駅（sync.py が毎回作り直す）。\n"
     "id=N02 の駅グループコード（いちばん小さいもの）/ name=駅名（「駅」を付けない）/ pref=都道府県 /"
     " label=表示する名前 / lat・lon=位置 / lines=通る路線の id（「|」区切り）/ pax=1日の乗降客数（会社を合算。"
-    f"{PAX_YEAR}年度）/ pax_rank=その順位（上位だけ）/ reasons=選んだ理由（起終点・乗換・高速・乗降客数）"
+    f"{PAX_YEAR}年度）/ pax_rank=その順位（上位だけ）/ reasons=選んだ理由（起終点・乗換・高速・乗降客数）/"
+    " transfer=駅の記事の「乗換」の欄で乗り換えられるとされるほかの駅（表示名。「|」区切り）/ wiki=駅の記事"
 )
 
 
@@ -234,6 +241,137 @@ def wikitexts(titles, refresh):
     CACHE.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(pages, ensure_ascii=False))
     return pages
+
+
+STATION_INFO = CACHE / "jawiki_stations.json"
+ART_NEAR_DEG = 0.03        # 駅の記事の座標が、駅からこれより近ければ、その駅の記事とみなす（約3km）
+ART_SAME_DEG = 0.004       # 駅の記事の座標が、駅からこれより近ければ、かっこの中を見ずにその駅の記事とする（約400m）
+AIMAI = re.compile(r"\{\{\s*(Aimai|aimai|曖昧さ回避|駅の曖昧さ回避|地名の曖昧さ回避|人名の曖昧さ回避)")
+COORD = re.compile(r"\{\{\s*[Cc]oord\s*\|([^}]*)\}\}")
+
+
+def _coords(text):
+    """記事の中の {{Coord}} の座標 [(経度, 緯度)]（度分秒と十進の両方）。"""
+    out = []
+    for m in COORD.finditer(text):
+        parts = [x.strip() for x in m.group(1).split("|") if "=" not in x]
+        try:
+            if "N" in parts or "S" in parts:
+                i = parts.index("N") if "N" in parts else parts.index("S")
+                lat = sum(float(v) / 60 ** k for k, v in enumerate(parts[:i]) if v)
+                rest = parts[i + 1:]
+                j = rest.index("E") if "E" in rest else rest.index("W")
+                lon = sum(float(v) / 60 ** k for k, v in enumerate(rest[:j]) if v)
+            else:
+                lat, lon = float(parts[0]), float(parts[1])
+            out.append((lon, lat))
+        except (ValueError, IndexError):
+            continue
+    return out
+
+
+def _transfer_targets(text):
+    """駅情報の「乗換」の欄にある、リンク先の記事名。"""
+    out = []
+    for m in re.finditer(r"\|\s*乗換\s*=(.*?)(?=\n\s*\||\n\s*\}\})", text, flags=re.S):
+        value = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", m.group(1), flags=re.S)
+        for target in re.findall(r"\[\[([^\]|#]+)", value):
+            t = target.strip()
+            if "駅" in t or "停留場" in t:
+                out.append(t)
+    return out
+
+
+def station_infos(titles, vocab, refresh=False):
+    """駅の記事の要るところだけ（本文は大きいので取っておかない）。cache/japan_railways/jawiki_stations.json。
+    {記事名: {"aimai": [並んだ記事], "coords": [...], "transfer": [...], "ops": [本文に出てくる会社の名前]}}。
+    転送は「#元の名前」→ 先の名前、無い記事は「!名前」。"""
+    info = {} if refresh or not STATION_INFO.exists() else json.loads(STATION_INFO.read_text())
+    need = [t for t in dict.fromkeys(titles) if t not in info and "#" + t not in info and "!" + t not in info]
+    for i in range(0, len(need), 50):
+        chunk = need[i:i + 50]
+        res = json.loads(wc.fetch("https://ja.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "format": "json",
+             "formatversion": "2", "redirects": "1", "titles": "|".join(chunk)})))["query"]
+        for key in ("normalized", "redirects"):
+            for x in res.get(key, []):
+                info["#" + x["from"]] = x["to"]
+        for p in res["pages"]:
+            if "revisions" in p:
+                text = p["revisions"][0]["slots"]["main"]["content"]
+                base = re.sub(r"\s*\(.*?\)$", "", p["title"])
+                info[p["title"]] = {
+                    "aimai": sorted(set(re.findall(r"\[\[(" + re.escape(base) + r"[^\]|#]*)", text)) - {p["title"]})
+                    if AIMAI.search(text) else [],
+                    # 同じ名前のほかの駅の記事（冒頭の「〜については〜を参照」などに名前が出てくる）
+                    "others": sorted(set(re.findall(re.escape(base) + r" \([^)\]|]+\)", text)) - {p["title"]}),
+                    "coords": _coords(text), "transfer": _transfer_targets(text),
+                    "ops": sorted(o for o in vocab if o in text)}
+            elif p.get("missing") is not None:
+                info["!" + p["title"]] = 1
+        if (i // 50) % 10 == 9 or i + 50 >= len(need):
+            print(f"  駅の記事 {min(i + 50, len(need))}/{len(need)}", flush=True)
+            STATION_INFO.parent.mkdir(parents=True, exist_ok=True)
+            STATION_INFO.write_text(json.dumps(info, ensure_ascii=False))
+    return info
+
+
+def _qualifier_ok(title, op, pref):
+    """記事名のかっこの中（「尼崎駅 (阪神)」「大倉山駅 (神奈川県)」）が、その駅の会社か都道府県に当たるか。"""
+    m = re.search(r"\(([^()]*)\)$", title)
+    if not m:
+        return False
+    q = m.group(1)
+    names = {op, BRAND.get(op, ""), OP_NAME.get(op, ""), pref, re.sub(r"[都道府県]$", "", pref or "")} - {""}
+    return any(n and (n == q or n in q) for n in names)
+
+
+def assign_articles(st, row_prefs, refresh=False):
+    """N02 の駅の行ごとの、日本語版ウィキペディアの駅の記事名（見つからなければ None）と、駅の記事の情報。
+
+    選び方: 記事の座標が駅から ART_NEAR_DEG 以内なら近いもの。座標の取れない記事は、記事名のかっこの中が
+    その駅の会社か都道府県に当たるもの（「尼崎駅 (阪神)」）、それも無ければ会社名が記事に出てくるもの。"""
+    vocab = sorted(set(st.op) | set(BRAND.values()))
+    names = sorted(set(st.name))
+    info = station_infos([n + "駅" for n in names], vocab, refresh)
+
+    def cands(name):
+        t = resolve(info, name + "駅")
+        if not t:
+            return []
+        out = [t]
+        out += info[t]["aimai"] + info[t]["others"]
+        return out
+    more = [c for n in names for c in cands(n)]
+    info = station_infos(more, vocab)
+    # 乗換の欄のリンク先も（転送をたどるため）
+    info = station_infos([x for v in list(info.values()) if isinstance(v, dict) for x in v["transfer"]], vocab)
+    arts = []
+    for name, op, pt, pref in zip(st.name, st.op, st.pt, row_prefs):
+        # (順位, 距離, 記事名)。順位 0: 座標がごく近い、1: かっこの中が当たる、2: 座標が近い、3: 会社名が出てくる
+        # （隣の会社の駅の記事の座標が 1〜2km 先にあることがあるので、ごく近くなければ、かっこの中を先に見る）
+        best = None
+        for c in cands(name):
+            t = resolve(info, c)
+            if not t or info[t]["aimai"]:
+                continue
+            d = min((math.hypot(x - pt.x, y - pt.y) for x, y in info[t]["coords"]), default=None)
+            if d is not None and d >= ART_NEAR_DEG:
+                key = None
+            elif d is not None and d < ART_SAME_DEG and (not t.endswith(")") or _qualifier_ok(t, op, pref)):
+                key = (0, d, t)   # かっこの中が別の会社のもの（「汐留駅 (国鉄)」）は、ごく近くても先にしない
+            elif _qualifier_ok(t, op, pref):
+                key = (1, d or 0, t)
+            elif d is not None:
+                key = (2, d, t)
+            elif op in info[t]["ops"] or BRAND.get(op, "-") in info[t]["ops"]:
+                key = (3, 0, t)
+            else:
+                key = None
+            if key and (best is None or key < best):
+                best = key
+        arts.append(best[2] if best else None)
+    return arts, info
 
 
 def resolve(pages, title):
@@ -453,6 +591,13 @@ def main():
 
     # 駅: 同じ名前で 1.2km 以内の駅を、会社をまたいで1つにまとめる（N02 の駅グループコードは、かっこの付いた名前を分けるので使わない）
     st["pt"] = st.geometry.representative_point()
+    hit = gpd.sjoin(gpd.GeoDataFrame(geometry=list(st.pt), crs=prefs.crs),
+                    gpd.GeoDataFrame(geometry=list(prefs.geometry), index=list(prefs.index), crs=prefs.crs),
+                    how="left", predicate="within")
+    row_pref = hit[~hit.index.duplicated()].sort_index()["index_right"]
+    arts, info = assign_articles(st, [p if isinstance(p, str) else "" for p in row_pref], args.refresh)
+    st["article"] = [a or "" for a in arts]   # 空を None のままにすると pandas が NaN にする（NaN は真とみなされる）
+    print(f"駅の記事: {sum(1 for a in arts if a)}/{len(arts)} 行で見つかった")
     stations = {}       # sid → dict
     by_code = {}        # N02 の駅コード → sid
     for nm, g in st.groupby("name"):
@@ -466,7 +611,9 @@ def main():
             return i
         for i in range(len(rows)):
             for j in range(i + 1, len(rows)):
-                if rows[i].pt.distance(rows[j].pt) < 0.012:
+                # 別々の記事に書かれている駅は、同じ名前で近くても別の駅（乗り換えられない）
+                if rows[i].pt.distance(rows[j].pt) < 0.012 and not (
+                        rows[i].article and rows[j].article and rows[i].article != rows[j].article):
                     parent[find(i)] = find(j)
         clusters = collections.defaultdict(list)
         for i, x in enumerate(rows):
@@ -478,7 +625,8 @@ def main():
             pt = unary_union([x.pt for x in rows_]).centroid
             stations[sid] = {"id": sid, "name": nm, "pt": pt,
                              "lines": sorted({(x.op, x.lname) for x in rows_}),
-                             "ops": sorted({x.op for x in rows_}), "codes": sorted({x.code for x in rows_})}
+                             "ops": sorted({x.op for x in rows_}), "codes": sorted({x.code for x in rows_}),
+                             "articles": sorted({x.article for x in rows_ if x.article})}
             for x in rows_:
                 by_code[x.code] = sid
     # 都道府県
@@ -548,6 +696,26 @@ def main():
         })
     print("起終点の出どころ:", collections.Counter(r["ends_from"] for r in line_rows))
 
+    # 乗換（駅の記事の「乗換」の欄。どちらかの記事に書いてあれば、互いに乗り換えられるとみなす）
+    art_sids = collections.defaultdict(set)
+    for sid, v in stations.items():
+        for a in v["articles"]:
+            art_sids[a].add(sid)
+    partners = collections.defaultdict(set)
+    for a, sids_a in art_sids.items():
+        for t in info[a]["transfer"]:
+            b = resolve(info, t)
+            for x in sids_a:
+                for y in art_sids.get(b, ()):
+                    if x != y:
+                        partners[x].add(y)
+                        partners[y].add(x)
+    # 1つの記事に名前の違う駅が書かれているもの（富山駅の記事の電鉄富山駅など）も、500m 以内なら乗り換えられるとみなす
+    for a, sids_a in art_sids.items():
+        for x in sids_a:
+            partners[x] |= {y for y in sids_a - {x} if stations[x]["pt"].distance(stations[y]["pt"]) < 0.005}
+    print(f"記事の「乗換」の欄などで乗り換えられる駅: {sum(1 for v in partners.values() if v)}")
+
     # 主要駅
     shin = {(op, ln) for (op, ln), g in groups.items() if (g.kind == "1").any()}
     ranked = sorted(pax, key=lambda s: -pax[s])
@@ -558,7 +726,7 @@ def main():
         reasons = []
         if ends_count[sid]:
             reasons.append("起終点")
-        if len(v["lines"]) >= 2:
+        if len(v["lines"]) >= 2 or partners[sid]:
             reasons.append("乗換")
         if any(k in shin for k in v["lines"]):
             reasons.append("高速")
@@ -570,7 +738,8 @@ def main():
                     "lat": f"{v['pt'].y:.5f}", "lon": f"{v['pt'].x:.5f}",
                     "lines": "|".join(lid_of[k] for k in v["lines"] if k in lid_of),
                     "pax": str(pax.get(sid, "")) if sid in pax else "", "pax_rank": str(top.get(sid, "")),
-                    "reasons": ",".join(reasons)})
+                    "reasons": ",".join(reasons), "transfer": sorted(partners[sid]),
+                    "wiki": "|".join(v["articles"])})
     # 表示する名前: 駅名＋都道府県。全駅（主要駅でないものも）で重なるときは会社名を前に付ける
     allkey = collections.Counter((v["name"], v["pref"]) for v in stations.values())
     for o in out:
@@ -578,12 +747,15 @@ def main():
         if allkey[(o["name"], o["pref"])] > 1:
             label = "・".join(OP_NAME.get(x, x) for x in o["ops"]) + " " + label
         o["label"] = label
+    label_of = {o["id"]: o["label"] for o in out}
+    for o in out:   # 乗り換えられるほかの駅（名前の違う駅など）の表示名
+        o["transfer"] = "|".join(label_of[x] for x in o["transfer"] if x in label_of)
     dup = collections.Counter(o["label"] for o in out)
     for o in out:
         if dup[o["label"]] > 1:
             print(f"[warn] 名前が重なる: {o['label']} {o['id']}")
     # 起点・終点の駅も主要駅に入っている（起終点）。路線の表の start・end は駅の id
-    cols = ["id", "name", "pref", "label", "lat", "lon", "lines", "pax", "pax_rank", "reasons"]
+    cols = ["id", "name", "pref", "label", "lat", "lon", "lines", "pax", "pax_rank", "reasons", "transfer", "wiki"]
     data.write_tsv(STATIONS_TSV, out, cols, comment=STATIONS_HEADER)
     data.write_tsv(LINES_TSV, line_rows, ["id", "name", "op", "line", "kind", "start", "end", "ends_from", "n02", "wiki"],
                    comment=LINES_HEADER)

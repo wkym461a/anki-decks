@@ -37,7 +37,7 @@ REGIONS = {
 }
 REGION_OF = {p: r for r, ps in REGIONS.items() for p in ps}
 SOURCE = ("地図・路線・駅: 国土数値情報（鉄道データ 2025年、行政区域）。陰影は Mapzen Terrain Tiles　"
-          "起点・終点: ウィキペディア日本語版の各路線の記事　乗降客数: 国土数値情報（駅別乗降客数 2024年度）")
+          "起点・終点: ウィキペディア日本語版の各路線の記事　乗換: ウィキペディア日本語版の各駅の記事　乗降客数: 国土数値情報（駅別乗降客数 2024年度）")
 
 
 def bullets(items):
@@ -148,6 +148,8 @@ def main():
             "MapAnswer": deck.img(answer),
             "Region": REGION_OF.get(r["pref"], ""),
             "Source": SOURCE,
+            # 駅の記事の「乗換」の欄で乗り換えられるとされる、名前の違うほかの駅など（2026-12-23 に足した）
+            "Transfers": bullets([html.escape(x) for x in r.get("transfer", "").split("|") if x]),
         }
         tags = [f"選出::{REASON_LABEL[x]}" for x in reasons] + [REGION_OF.get(r["pref"], "").replace("・", "_")]
         station_notes.append({"id": s, "fields": fields, "tags": tags, "media": [MEDIA / quiz, MEDIA / answer]})
