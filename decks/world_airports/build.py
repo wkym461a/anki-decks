@@ -17,11 +17,16 @@ sys.path.insert(0, str(ROOT))
 from ankigen import data, deck, flags, maps  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
-REASON_ORDER = ["利用者", "ハブ", "玄関口"]
+REASON_ORDER = ["利用者", "ハブ", "首位"]
 # 選んだ理由。スライドの札と、Anki のタグ「選出::…」になる。当てはまるものはすべて付ける
-REASON_LABEL = {"利用者": "利用者TOP100", "ハブ": "ハブ空港", "玄関口": "空の玄関口"}
-# 地図の横幅（度）。同じ都市のほかの空港と見分けられるよう、都市の図より寄せる
-VIEW_DEG = 8.0
+REASON_LABEL = {"利用者": "利用者TOP100", "ハブ": "ハブ空港", "首位": "自国首位"}
+# 地図の横幅（度）。ほかの空港や大陸・国の中での位置が分かるよう、まわりにデッキの空港が NEIGHBORS 個以上
+# 映るまで、VIEW_LADDER の順に引く（2026-12-23 に利用者の求めで、一律 8 度から変えた）。
+# 同じ都市の空港どうしのように近すぎて印が重なるものは、隅の拡大図に描く（maps.render_city の closeup）
+VIEW_LADDER = (14.0, 18.0, 24.0, 30.0, 40.0)
+NEIGHBORS = 4
+JP_VIEW_DEG = 10.0     # 日本の空港（日本の空港はデッキに少ないので、本州の中の位置が分かる広さに決め打ち）
+TINY_VIEW_DEG = 22.0   # 陸がほとんど見えない島国は、これより寄せない（寄せると排他的経済水域しか映らない）
 # 所在地の答えに使う短い名前（世界の国デッキの正式な名前が長いもの）
 SHORT = {"hk": "香港", "mo": "マカオ"}
 
@@ -37,6 +42,16 @@ def people(n):
     if n >= 10_000:
         return f"約{n / 10_000:.1f}万人"
     return f"{n:,}人"
+
+
+def view_width(lon, lat, pts):
+    """まわりにデッキの空港が NEIGHBORS 個以上映る、いちばん狭い横幅（度）。"""
+    for w in VIEW_LADDER:
+        n = sum(1 for x, y in pts if (x, y) != (lon, lat)
+                and abs((x - lon + 540) % 360 - 180) < w * 0.45 and abs(y - lat) < w * 0.36)
+        if n >= NEIGHBORS:
+            return w
+    return VIEW_LADDER[-1]
 
 
 def main():
@@ -76,9 +91,10 @@ def main():
 
         quiz, answer = f"airport_{c}_quiz.webp", f"airport_{c}_map.webp"
         if args.maps or not all((MEDIA / f).exists() for f in (quiz, answer)):
-            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"], plane=True,
-                      # 陸がほとんど見えない島国は、寄せると排他的経済水域しか映らないので都市の図の広さで描く
-                      view_deg=None if is_jp or maps._tiny_island(code) else VIEW_DEG)
+            w = JP_VIEW_DEG if is_jp else view_width(lon, lat, [(x, y) for _, x, y in others])
+            if not is_jp and maps._tiny_island(code):
+                w = max(w, TINY_VIEW_DEG)
+            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"], plane=True, view_deg=w, closeup=True)
             maps.render_city(lon, lat, code, names_ja, MEDIA / quiz, names=False,
                              dots=[(x, y) for _, x, y in others], **kw)
             maps.render_city(lon, lat, code, names_ja, MEDIA / answer, names=True, others=others, **kw)

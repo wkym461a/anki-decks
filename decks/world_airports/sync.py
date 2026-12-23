@@ -14,7 +14,7 @@
   行き先は英語版の各空港の記事の「Airlines and destinations」の旅客便の表から取る。チャーター便は数えない（季節便は数える）。
   行き先が都市で書かれていて、その都市の空港がほかの航空会社の行き先にもあるときは、同じ行き先として1つに数える。
   国外かどうかは Wikidata の国（P17）で決め、香港・マカオは中国本土と別に数える。
-- 空の玄関口: 世界の国デッキの国（海外領土を除く）ごとに、旅客数がいちばん多い空港（記事の情報欄の数。年はそろわない）。
+- 自国首位: 世界の国デッキの国（海外領土を除く）ごとに、旅客数がいちばん多い空港（記事の情報欄の数。年はそろわない）。
   旅客数の分かる空港が無い国は、国外の行き先がいちばん多い空港。国際線のある空港があれば、国際線の無い空港は選ばない
   （新しい空港に移って記事の旅客数だけが残る古い空港を除くため）。決まらない国は GATEWAY_FIX に書く。
   空港の無い国と GATEWAY_SKIP の国は入れない。
@@ -56,7 +56,7 @@ NAME_FIX = {}
 SKIP = {"KBP", "SIP"}   # キーウ: 2022年から旅客便が無い（記事の表は休止中の路線）。シンフェロポリ: クリミア
 # 候補の探し方で漏れる、国の玄関口の空港（Wikidata で国際空港になっていないもの）: IATA
 EXTRA = ["TLL", "SKP", "TGD", "BZV", "DOM", "TNR", "OUA"]
-# 記事の旅客数が古く、ほかの空港が1位と分かっている国の空の玄関口: 国 → IATA
+# 記事の旅客数が古く、ほかの空港が1位と分かっている国の自国首位: 国 → IATA
 GATEWAY_FIX = {
     "bf": "OUA",   # ワガドゥグー（記事に旅客数が無く、ボボ・ディウラッソの2020年の数だけが残る）
     "so": "MGQ",   # モガディシュ（キスマヨの2013年の数だけが残る）
@@ -66,7 +66,7 @@ GATEWAY_FIX = {
 }
 # Wikidata の IATA コードが違う空港: 候補の IATA → 正しい IATA
 IATA_FIX = {"BSZ": "FRU"}   # マナス国際空港
-# 空の玄関口を選ばない国（旅客便が無い）
+# 自国首位を選ばない国（旅客便が無い）
 GATEWAY_SKIP = {"ua"}
 M49_URL = "https://unstats.un.org/unsd/methodology/m49/overview/"
 # M49 に載っていない国・地域の区分
@@ -81,7 +81,7 @@ COMMENT = (
     "pax_rank=その世界順位（上位だけ）\n"
     "intl_dest=国際線の定期便の行き先の数（英語版の記事の就航地の表から数えたもの）/ dest_rank=その順位（上位だけ）\n"
     "regions=国際線の行き先のある国連の地理区分の数 / region_rank=その順位（同じ数は同じ順位）\n"
-    "reasons=選んだ理由（利用者・ハブ・玄関口。「,」区切り）"
+    "reasons=選んだ理由（利用者・ハブ・首位。「,」区切り）"
 )
 AIRPORT_CLASS = "Q644371"
 BAD_TITLE = re.compile(r"Air Base|Air Station|Air Force|[Ss]tation$|Heliport|RAAF|CFB|Joint Base|Reserve")
@@ -366,7 +366,7 @@ def main():
     for i, c in enumerate(hub_order):
         region_rank[c] = region_rank[hub_order[i - 1]] if i and regions[c] == regions[hub_order[i - 1]] else i + 1
 
-    # 空の玄関口: 国ごとの旅客数1位（旅客数の分かる空港が無ければ、国外の行き先がいちばん多い空港）
+    # 自国首位: 国ごとの旅客数1位（旅客数の分かる空港が無ければ、国外の行き先がいちばん多い空港）
     any_pax = {}
     for c, v in cands.items():
         n, y = infobox_pax(page(pages, v["en"]))
@@ -384,7 +384,7 @@ def main():
         key = (2, 0) if GATEWAY_FIX.get(home) == c else (1, any_pax[c][0]) if any_pax[c][0] else (0, intl.get(c, 0))
         if home not in gateway or key > gateway[home][0]:
             gateway[home] = (key, c)
-    print(f"空の玄関口: {len(gateway)}か国（空港の無い国・選ばない国: "
+    print(f"自国首位: {len(gateway)}か国（空港の無い国・選ばない国: "
           f"{' '.join(sorted(sovereign - set(gateway)))}）")
 
     chosen = {}
@@ -393,7 +393,7 @@ def main():
     for c in hub_order[:HUB_TOP]:
         chosen.setdefault(c, []).append("ハブ")
     for _, c in gateway.values():
-        chosen.setdefault(c, []).append("玄関口")
+        chosen.setdefault(c, []).append("首位")
     missing = [c for c in chosen if c not in cands]
     if missing:
         print(f"[warn] 候補に無い空港: {missing}")
@@ -460,7 +460,7 @@ def main():
     out.sort(key=lambda r: (r["country"], r["iata"]))
     data.write_tsv(TSV, out, COLUMNS, COMMENT)
     print(f"{len(out)}空港 → {TSV}（利用者 {sum('利用者' in r['reasons'] for r in out)}、"
-          f"ハブ {sum('ハブ' in r['reasons'] for r in out)}、玄関口 {sum('玄関口' in r['reasons'] for r in out)}）")
+          f"ハブ {sum('ハブ' in r['reasons'] for r in out)}、首位 {sum('首位' in r['reasons'] for r in out)}）")
 
 
 if __name__ == "__main__":

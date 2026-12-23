@@ -1386,8 +1386,132 @@ def _plane(ax, x, y, size=11, color="#333", z=8):
             path_effects=[pe.withStroke(linewidth=2.6, foreground="white")], zorder=z)
 
 
+CLOSE_PX = 60               # 空港の図で、問いの空港からこれより近くに映るほかの空港は、隅の拡大図に描く
+CLOSE_DOT_PX = 30           # 都市の図（点の印）では、これより近い都市
+CLOSE_W, CLOSE_MIN_DEG = 0.36, 1.2   # 拡大図の横幅（図に対する割合）と、拡大図の最も狭い横幅（度）
+
+
+def _close_rect(ax, world_rect, pool, lon, lat):
+    """隅の拡大図の場所（図全体に対する割合）。世界図と別の隅のうち、ほかの点がいちばん少ない隅。"""
+    w, h = CLOSE_W, CLOSE_W * FIG_W / FIG_H
+    fw, fh = FIG_W * DPI, FIG_H * DPI
+    wl, wb, ww, wh = world_rect
+    cands = [(l, b, w, h) for l in (0.015, 1 - w - 0.015) for b in (0.02, 1 - h - 0.02)
+             if not (l < wl + ww and wl < l + w and b < wb + wh and wb < b + h)]
+
+    def hits(r):
+        n = 0
+        for i, (x, y) in enumerate([(lon, lat)] + [(x, y) for _, x, y in pool]):
+            px, py = ax.transData.transform((x, y))
+            if r[0] * fw - 20 < px < (r[0] + w) * fw + 20 and r[1] * fh - 20 < py < (r[1] + h) * fh + 20:
+                n += 1000 if i == 0 else 1
+        return n
+    return min(cands, key=hits)
+
+
+def _close_up(fig, rect, lon, lat, near, pool, names, pref, code, ring_px, plane=True):
+    """隅に、問いの空港とすぐ近くの空港（near）を寄せて描いた拡大図を重ねる。
+
+    同じ都市の空港どうし（ニューヨークの3空港など）は、広い図では印が重なって見分けられないため。
+    2026-12-23 に地図を引きにしたときに足した。plane が False なら印は点（世界の主要都市デッキ）。
+    """
+    xs = [lon] + [x for _, x, _ in near]
+    ys = [lat] + [y for _, _, y in near]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    stretch = _lat_stretch(cy, cy)
+    rw, rh = rect[2] * FIG_W * DPI, rect[3] * FIG_H * DPI
+    span = max(max(xs) - min(xs), (max(ys) - min(ys)) * stretch * rw / rh)
+    W = max(CLOSE_MIN_DEG, span * 1.8)
+    H = W / stretch * rh / rw
+    x0, x1, y0, y1 = cx - W / 2, cx + W / 2, cy - H / 2, cy + H / 2
+    ax = fig.add_axes(list(rect))
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    ax.set_autoscale_on(False)
+    vb = box(x0, y0, x1, y1)
+    if pref:
+        from ankigen import jpmaps, jpterrain
+        pg = jpmaps.prefectures()
+        abroad = world()[world()[CODE_COL].str.lower() != "jp"]
+        lines = gpd.GeoDataFrame(geometry=list(abroad.geometry) + list(pg.geometry), crs=abroad.crs)
+        land = unary_union([g.intersection(vb) for g in lines.geometry if g is not None and g.intersects(vb)])
+        img = jpterrain.relief((x0, x1, y0, y1), land, size=(int(rw), int(rh)), shade_strength=0.7)
+        ax.imshow(img, extent=(x0, x1, y0, y1), aspect="auto", interpolation="bilinear", zorder=0.5)
+        target = pg.loc[pref].geometry
+    else:
+        lines = world10()
+        _terrain(ax, lines)
+        row = lines[lines[CODE_COL].str.lower() == code]
+        target = row.geometry.iloc[0] if not row.empty else None
+    ax.set_aspect("auto")
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    lines = lines[lines.geometry.intersects(vb)]
+    lines.plot(ax=ax, facecolor="none", edgecolor="white", linewidth=1.6, alpha=0.8, aspect=None, zorder=1)
+    lines.plot(ax=ax, facecolor="none", edgecolor=T_INK, linewidth=0.6, aspect=None, zorder=1.1)
+    if target is not None and target.intersects(vb):
+        gpd.GeoSeries([target.intersection(vb)]).plot(ax=ax, facecolor=T_YELLOW, alpha=0.3, edgecolor="none",
+                                                      zorder=3, aspect=None)
+    if pref:
+        ap = jpterrain.airports()
+        ap = ap[ap.geometry.intersects(vb)]
+        if len(ap):
+            ap.plot(ax=ax, color="#d9d5cf", edgecolor="#6d6a66", linewidth=0.8, zorder=4.5, aspect=None)
+    lab = _Labeler(fig, ax)
+    bb = ax.get_window_extent()
+    lab.limit = (bb.x0 + 3, bb.y0 + 3, bb.x1 - 3, bb.y1 - 3)
+    inside = [(n, x, y) for n, x, y in pool if (x, y) != (lon, lat) and x0 < x < x1 and y0 < y < y1]
+    for _, x, y in inside:
+        if plane:
+            _plane(ax, x, y)
+        else:
+            ax.plot(x, y, marker="o", markersize=4.5, markerfacecolor="#fff", markeredgecolor="#333",
+                    markeredgewidth=1.0, zorder=8)
+        lab.block(x, y, 7 if plane else 4)
+    r_deg = ring_px / _px_per_deg(ax)[0]
+    ring = Point(lon, lat).buffer(r_deg)
+    gpd.GeoSeries([ring.boundary]).plot(ax=ax, color="white", linewidth=3.2, aspect=None, zorder=9)
+    gpd.GeoSeries([ring.boundary]).plot(ax=ax, color=T_INK, linewidth=1.6, aspect=None, zorder=9.1)
+    if plane:
+        _plane(ax, lon, lat, size=15, color=TARGET, z=9.2)
+    else:
+        ax.plot(lon, lat, marker="o", markersize=8, markerfacecolor=TARGET, markeredgecolor="#fff",
+                markeredgewidth=1.2, zorder=9.2)
+    lab.block(lon, lat, ring_px + 3)
+    font = jp_font()
+    t = ax.text(0.04, 0.96, "拡大図", transform=ax.transAxes, fontproperties=font, fontsize=7, color="#333",
+                ha="left", va="top", zorder=10, path_effects=[pe.withStroke(linewidth=2.4, foreground="white")])
+    tb = t.get_window_extent(lab.renderer)
+    lab.boxes.append((tb.x0 - 3, tb.y0 - 2, tb.x1 + 3, tb.y1 + 2))
+    def put(x, y, text, size, gap):
+        # 拡大図は狭いので、長い名前は印の上か下に置き、図からはみ出さないよう左右にずらしてみる
+        tries = [("left", "center", gap, 0), ("right", "center", -gap, 0)]
+        tries += [("center", va, dx, dy) for va, dy in (("bottom", gap), ("top", -gap), ("bottom", gap + 16), ("top", -gap - 16))
+                  for dx in (0, 25, -25, 50, -50, 75, -75, 100, -100)]
+        for ha, va, dx, dy in tries:
+            if lab.put(x, y, text, size, "#333", ha, va, dx, dy):
+                if abs(dy) > gap or abs(dx) > 25:   # 印から離れた名前は、どの印のものか分かるように線でつなぐ
+                    r = lab.last
+                    px, py = ax.transData.transform((x, y))
+                    ex, ey = ax.transData.inverted().transform((min(max(px, r[0]), r[2]), min(max(py, r[1]), r[3])))
+                    ax.plot([x, ex], [y, ey], color="#6f6a5c", linewidth=0.7, zorder=8.5, solid_capstyle="round")
+                return
+    if names:
+        # 問いの空港の名前は本図に出すので、拡大図にはほかの空港の名前だけ出す（狭くて入りきらないため）
+        for n, x, y in inside:
+            if n:
+                put(x, y, n, 7, 8 if plane else 5)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    for sp in ax.spines.values():
+        sp.set_edgecolor("#555")
+        sp.set_linewidth(1.0)
+
+
 def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_name="", others=(), view_deg=None,
-                dots=(), plane=False):
+                dots=(), plane=False, closeup=False, near_pool=()):
     """都市の位置図（地形の地図）。所在国（日本の都市は都道府県）を薄い黄色で塗り、都市に赤い点と輪を描く。
 
     names が False なら問いの面の図: 国（日本の都市は都道府県）・海・川・山の名前を出すが、答えの都市名を含む名前
@@ -1400,6 +1524,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     （空港デッキの問いの面で、同じ都市のほかの空港との位置関係を見せるため）。
     plane が True なら、点の代わりに飛行機の印（✈）で描く（空港デッキ。2026-12-23 に利用者の指示）。問いの空港は赤い印。
     日本の図では、空港の敷地（国土数値情報）もグレーで塗る（市区町村デッキと同じ）。
+    closeup が True なら、問いの都市のすぐ近く（CLOSE_PX、点の印なら CLOSE_DOT_PX 以内）に映るほかの点を本図には描かず、
+    隅の拡大図に描く。near_pool（[(名前, 経度, 緯度)]）は拡大図にだけ描く点（問いの面で、本図にはほかの都市を描かないとき）。
     """
     code = (code or "").lower()
     gdf = world()
@@ -1455,6 +1581,21 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
     if not names:
         lab.hide = _hint_of(city_name)
     vb = box(extent[0], extent[2], extent[1], extent[3])
+    pool = list(others) + [("", x, y) for x, y in dots] + list(near_pool)
+    near, zoom = [], None
+    if closeup:
+        tx, ty = ax.transData.transform((lon, lat))
+        for n, x, y in pool:
+            if (x, y) != (lon, lat) and extent[0] < x < extent[1] and extent[2] < y < extent[3]:
+                px, py = ax.transData.transform((x, y))
+                if math.hypot(px - tx, py - ty) < (CLOSE_PX if plane else CLOSE_DOT_PX):
+                    near.append((n, x, y))
+        if near:
+            zoom = _close_rect(ax, inset, pool, lon, lat)
+            fw, fh = FIG_W * DPI, FIG_H * DPI
+            lab.boxes.append((zoom[0] * fw - 4, zoom[1] * fh - 4, (zoom[0] + zoom[2]) * fw + 4,
+                              (zoom[1] + zoom[3]) * fh + 4))
+    hidden = {(x, y) for _, x, y in near}
     if plane and pref:   # 日本の空港の敷地（市区町村デッキと同じ色）
         from ankigen import jpterrain
         ap = jpterrain.airports()
@@ -1470,11 +1611,13 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
                     markeredgewidth=1.0, zorder=8)
     if names:
         for name, ox, oy in others:
-            if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
+            if (ox, oy) == (lon, lat) or (ox, oy) in hidden \
+                    or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
                 continue
             mark(ox, oy)
     for ox, oy in dots:
-        if (ox, oy) != (lon, lat) and extent[0] < ox < extent[1] and extent[2] < oy < extent[3]:
+        if (ox, oy) != (lon, lat) and (ox, oy) not in hidden \
+                and extent[0] < ox < extent[1] and extent[2] < oy < extent[3]:
             mark(ox, oy)
             lab.block(ox, oy, 7 if plane else 4)
     ring_px = CITY_RING_PX + (6 if plane else 0)   # 飛行機の印は点より大きいので、輪も大きくする
@@ -1512,7 +1655,8 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
             lab.put_beside(lon, lat, name, 10, "#222", gap=ring_px + 4 + (16 if names else 0))
     if names:
         for name, ox, oy in others:
-            if (ox, oy) == (lon, lat) or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
+            if (ox, oy) == (lon, lat) or (ox, oy) in hidden \
+                    or not (extent[0] < ox < extent[1] and extent[2] < oy < extent[3]):
                 continue
             lab.block(ox, oy, 7 if plane else 4)
             lab.put_beside(ox, oy, name, 7.5, "#333", gap=7 if plane else 4)
@@ -1524,4 +1668,6 @@ def render_city(lon, lat, code, names_ja, out_path, names=True, pref=None, city_
             if lab.put(x, extent[2], note, 6.5, "#444", ha=ha, va="bottom", dx=6 if ha == "left" else -6, dy=5):
                 break
     _inset_world(fig, inset, lon, lat)
+    if zoom:
+        _close_up(fig, zoom, lon, lat, near, pool, names, pref, code, ring_px, plane)
     _save(fig, out_path)

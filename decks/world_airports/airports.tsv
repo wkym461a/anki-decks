@@ -3,51 +3,51 @@
 # pax=年間の旅客数（年は pax_year、出典は pax_source。ACI=国際空港評議会の順位表、記事=英語版の記事の情報欄）/ pax_rank=その世界順位（上位だけ）
 # intl_dest=国際線の定期便の行き先の数（英語版の記事の就航地の表から数えたもの）/ dest_rank=その順位（上位だけ）
 # regions=国際線の行き先のある国連の地理区分の数 / region_rank=その順位（同じ数は同じ順位）
-# reasons=選んだ理由（利用者・ハブ・玄関口。「,」区切り）
+# reasons=選んだ理由（利用者・ハブ・首位。「,」区切り）
 id	iata	name_ja	name_en	country	pref	city	lat	lon	pax	pax_year	pax_rank	pax_source	intl_dest	dest_rank	reasons	enwiki	jawiki	regions	region_rank
 Q643562	AUH	ザイード国際空港	Zayed International Airport	ae		アブダビ市	24.4331	54.6511	29474493	2024	88	記事	162	24	利用者,ハブ	Zayed International Airport	ザイード国際空港	16	9
-Q193439	DXB	ドバイ国際空港	Dubai International Airport	ae		ドバイ	25.2528	55.3644	95192160	2025	2	ACI	301	2	利用者,ハブ,玄関口	Dubai International Airport	ドバイ国際空港	18	3
+Q193439	DXB	ドバイ国際空港	Dubai International Airport	ae		ドバイ	25.2528	55.3644	95192160	2025	2	ACI	301	2	利用者,ハブ,首位	Dubai International Airport	ドバイ国際空港	18	3
 Q635826	SHJ	シャールジャ国際空港	Sharjah International Airport	ae		シャールジャ市	25.3286	55.5172	17101725	2024	148	記事	111	70	ハブ	Sharjah International Airport	シャールジャ国際空港	10	70
-Q744802	KBL	カーブル国際空港	Kabul International Airport	af		カーブル	34.5659	69.2123					16		玄関口	Kabul International Airport	カーブル国際空港	5	
-Q1433157	ANU	VCバード国際空港	V. C. Bird International Airport	ag		セントジョンズ	17.1367	-61.7931	981159			記事	30		玄関口	V. C. Bird International Airport	VCバード国際空港	5	
-Q217226	TIA	ティラナ国際空港	Tirana International Airport Nënë Tereza	al		ティラナ	41.4147	19.7206	11640044	2025		記事	114	66	玄関口	Tirana International Airport Nënë Tereza	ティラナ国際空港	6	
-Q1124922	EVN	ズヴァルトノッツ国際空港	Zvartnots International Airport	am		エレバン	40.1472	44.3958	5615789	2025		記事	93	90	ハブ,玄関口	Zvartnots International Airport	ズヴァルトノッツ国際空港	10	70
-Q541858	NBJ	ドクター・アントニオ・アゴスティニョ・ネト国際空港	Dr. Antonio Agostinho Neto International Airport	ao		ルアンダ	-9.0505	13.5000					25		ハブ,玄関口	Dr. António Agostinho Neto International Airport	ドクター・アントニオ・アゴスティニョ・ネト国際空港	11	53
-Q999047	AEP	ホルヘ・ニューベリー空港	Jorge Newbery Airport	ar		ブエノスアイレス	-34.5589	-58.4164	17738000	2025	144	記事	20		玄関口	Aeroparque Jorge Newbery	ホルヘ・ニューベリー空港	1	
+Q744802	KBL	カーブル国際空港	Kabul International Airport	af		カーブル	34.5659	69.2123					16		首位	Kabul International Airport	カーブル国際空港	5	
+Q1433157	ANU	VCバード国際空港	V. C. Bird International Airport	ag		セントジョンズ	17.1367	-61.7931	981159			記事	30		首位	V. C. Bird International Airport	VCバード国際空港	5	
+Q217226	TIA	ティラナ国際空港	Tirana International Airport Nënë Tereza	al		ティラナ	41.4147	19.7206	11640044	2025		記事	114	66	首位	Tirana International Airport Nënë Tereza	ティラナ国際空港	6	
+Q1124922	EVN	ズヴァルトノッツ国際空港	Zvartnots International Airport	am		エレバン	40.1472	44.3958	5615789	2025		記事	93	90	ハブ,首位	Zvartnots International Airport	ズヴァルトノッツ国際空港	10	70
+Q541858	NBJ	ドクター・アントニオ・アゴスティニョ・ネト国際空港	Dr. Antonio Agostinho Neto International Airport	ao		ルアンダ	-9.0505	13.5000					25		ハブ,首位	Dr. António Agostinho Neto International Airport	ドクター・アントニオ・アゴスティニョ・ネト国際空港	11	53
+Q999047	AEP	ホルヘ・ニューベリー空港	Jorge Newbery Airport	ar		ブエノスアイレス	-34.5589	-58.4164	17738000	2025	144	記事	20		首位	Aeroparque Jorge Newbery	ホルヘ・ニューベリー空港	1	
 Q384788	EZE	エセイサ国際空港	Ministro Pistarini International Airport	ar		ブエノスアイレス	-34.8222	-58.5358	9584000	2026		記事	45		ハブ	Ezeiza International Airport	エセイサ国際空港	11	53
-Q32999	VIE	ウィーン国際空港	Wien-Schwechat Airport	at		ウィーン	48.1103	16.5697	32559135	2025	75	記事	203	12	利用者,ハブ,玄関口	Vienna International Airport	ウィーン国際空港	12	41
+Q32999	VIE	ウィーン国際空港	Wien-Schwechat Airport	at		ウィーン	48.1103	16.5697	32559135	2025	75	記事	203	12	利用者,ハブ,首位	Vienna International Airport	ウィーン国際空港	12	41
 Q733738	MEL	メルボルン空港	Melbourne Airport	au		メルボルン	-37.6733	144.8433	36151615	2025	64	記事	42		利用者	Melbourne Airport	メルボルン空港 (オーストラリア)	9	93
-Q17581	SYD	シドニー国際空港	Sydney Airport	au		シドニー	-33.9483	151.1761	42540000	2025	59	記事	64	150	利用者,ハブ,玄関口	Sydney Airport	シドニー国際空港	13	28
-Q386864	GYD	ヘイダル・アリエフ国際空港	Heydar Aliyev International Airport	az		バクー	40.4675	50.0467	7537000			記事	75	120	玄関口	Heydar Aliyev International Airport	ヘイダル・アリエフ国際空港	9	93
-Q740392	SJJ	サラエヴォ国際空港	Sarajevo International Airport (SJJ)	ba		サラエヴォ	43.8261	18.3374	2226692	2025		記事	41		玄関口	Sarajevo International Airport	サラエヴォ国際空港	5	
-Q902486	BGI	グラントレー・アダムス国際空港	Grantley Adams International Airport	bb		バルバドス	13.0747	-59.4925	2417065	2025		記事	38		玄関口	Grantley Adams International Airport	グラントレー・アダムス国際空港	6	
-Q30603	DAC	ハズラット・シャージャラール国際空港	Hazrat Shahjalal International Airport	bd		ダッカ	23.8450	90.4005	12720000	2025		記事	25		玄関口	Hazrat Shahjalal International Airport	ハズラット・シャージャラール国際空港	9	93
-Q28934	BRU	ブリュッセル空港	Brussels Airport	be		ブリュッセル	50.9014	4.4844	24383115	2025	113	記事	196	18	ハブ,玄関口	Brussels Airport	ブリュッセル空港	13	28
-Q773547	OUA	ワガドゥグー空港	Ouagadougou Airport	bf		ワガドゥグー	12.3531	-1.5122	245280	2020		記事	17		玄関口	Thomas Sankara International Airport Ouagadougou	ワガドゥグー空港	5	
-Q127951	SOF	ソフィア空港	Sofia Airport	bg		ソフィア	42.6950	23.4083	8413762	2025		記事	95	88	玄関口	Sofia Airport	ソフィア空港	8	121
-Q637639	BAH	バーレーン国際空港	Bahrain International Airport	bh		バーレーン	26.2708	50.6336	9350580	2023		記事	68	140	ハブ,玄関口	Bahrain International Airport	バーレーン国際空港	12	41
-Q681134	BJM	ブジュンブラ国際空港	Bujumbura International Airport	bi		ブジュンブラ	-3.3240	29.3185	131	2017		記事	7		玄関口	Melchior Ndadaye International Airport	ブジュンブラ国際空港	3	
-Q856939	COO	カジェフォウン空港	Cadjehoun Airport	bj		コトヌー	6.3558	2.3850					13		玄関口	Cadjehoun Airport	カジェフォウン空港	5	
-Q1148514	BWN	ブルネイ国際空港	Brunei International Airport	bn		ブルネイ	4.9453	114.9336					24		玄関口	Brunei International Airport	ブルネイ国際空港	6	
-Q1427782	VVI	ビルビル国際空港	Viru Viru International Airport	bo		サンタ・クルス・デ・ラ・シエラ	-17.6447	-63.1353	4116329	2023		記事	14		玄関口	Viru Viru International Airport	ビルビル国際空港	4	
-Q385406	GRU	グアルーリョス国際空港	São Paulo-Guarulhos International Airport	br		サンパウロ	-23.4356	-46.4731	47188085	2025	50	ACI	59		利用者,ハブ,玄関口	São Paulo/Guarulhos International Airport	グアルーリョス国際空港	13	28
-Q1415006	NAS	リンデン・ピンドリング国際空港	Lynden Pindling International Airport	bs		ナッソー	25.0389	-77.4661	4100000			記事	37		玄関口	Lynden Pindling International Airport	リンデン・ピンドリング国際空港	4	
-Q44877	PBH	パロ空港	Paro Airport	bt		ティンプー	27.4088	89.4206	189878	2023		記事	15		玄関口	Paro International Airport	パロ空港	4	
-Q1327949	GBE	セレツェカーマ国際空港	Sir Seretse Khama International Airport	bw		ハボローネ	-24.5558	25.9231	407813	2024		記事	7		玄関口	Sir Seretse Khama International Airport	セレツェカーマ国際空港	2	
-Q777855	MSQ	ミンスク・ナショナル空港	Minsk National Airport	by		ミンスク	53.8825	28.0325	2497631	2023		記事	40		玄関口	Minsk National Airport	ミンスク・ナショナル空港	6	
-Q1422858	BZE	フィリップス・S・W・ゴールドソン国際空港	Philip S. W. Goldson International Airport	bz		ベリーズシティ	17.5392	-88.3083	1229000	2024		記事	31		玄関口	Philip S. W. Goldson International Airport	フィリップス・S・W・ゴールドソン国際空港	3	
+Q17581	SYD	シドニー国際空港	Sydney Airport	au		シドニー	-33.9483	151.1761	42540000	2025	59	記事	64	150	利用者,ハブ,首位	Sydney Airport	シドニー国際空港	13	28
+Q386864	GYD	ヘイダル・アリエフ国際空港	Heydar Aliyev International Airport	az		バクー	40.4675	50.0467	7537000			記事	75	120	首位	Heydar Aliyev International Airport	ヘイダル・アリエフ国際空港	9	93
+Q740392	SJJ	サラエヴォ国際空港	Sarajevo International Airport (SJJ)	ba		サラエヴォ	43.8261	18.3374	2226692	2025		記事	41		首位	Sarajevo International Airport	サラエヴォ国際空港	5	
+Q902486	BGI	グラントレー・アダムス国際空港	Grantley Adams International Airport	bb		バルバドス	13.0747	-59.4925	2417065	2025		記事	38		首位	Grantley Adams International Airport	グラントレー・アダムス国際空港	6	
+Q30603	DAC	ハズラット・シャージャラール国際空港	Hazrat Shahjalal International Airport	bd		ダッカ	23.8450	90.4005	12720000	2025		記事	25		首位	Hazrat Shahjalal International Airport	ハズラット・シャージャラール国際空港	9	93
+Q28934	BRU	ブリュッセル空港	Brussels Airport	be		ブリュッセル	50.9014	4.4844	24383115	2025	113	記事	196	18	ハブ,首位	Brussels Airport	ブリュッセル空港	13	28
+Q773547	OUA	ワガドゥグー空港	Ouagadougou Airport	bf		ワガドゥグー	12.3531	-1.5122	245280	2020		記事	17		首位	Thomas Sankara International Airport Ouagadougou	ワガドゥグー空港	5	
+Q127951	SOF	ソフィア空港	Sofia Airport	bg		ソフィア	42.6950	23.4083	8413762	2025		記事	95	88	首位	Sofia Airport	ソフィア空港	8	121
+Q637639	BAH	バーレーン国際空港	Bahrain International Airport	bh		バーレーン	26.2708	50.6336	9350580	2023		記事	68	140	ハブ,首位	Bahrain International Airport	バーレーン国際空港	12	41
+Q681134	BJM	ブジュンブラ国際空港	Bujumbura International Airport	bi		ブジュンブラ	-3.3240	29.3185	131	2017		記事	7		首位	Melchior Ndadaye International Airport	ブジュンブラ国際空港	3	
+Q856939	COO	カジェフォウン空港	Cadjehoun Airport	bj		コトヌー	6.3558	2.3850					13		首位	Cadjehoun Airport	カジェフォウン空港	5	
+Q1148514	BWN	ブルネイ国際空港	Brunei International Airport	bn		ブルネイ	4.9453	114.9336					24		首位	Brunei International Airport	ブルネイ国際空港	6	
+Q1427782	VVI	ビルビル国際空港	Viru Viru International Airport	bo		サンタ・クルス・デ・ラ・シエラ	-17.6447	-63.1353	4116329	2023		記事	14		首位	Viru Viru International Airport	ビルビル国際空港	4	
+Q385406	GRU	グアルーリョス国際空港	São Paulo-Guarulhos International Airport	br		サンパウロ	-23.4356	-46.4731	47188085	2025	50	ACI	59		利用者,ハブ,首位	São Paulo/Guarulhos International Airport	グアルーリョス国際空港	13	28
+Q1415006	NAS	リンデン・ピンドリング国際空港	Lynden Pindling International Airport	bs		ナッソー	25.0389	-77.4661	4100000			記事	37		首位	Lynden Pindling International Airport	リンデン・ピンドリング国際空港	4	
+Q44877	PBH	パロ空港	Paro Airport	bt		ティンプー	27.4088	89.4206	189878	2023		記事	15		首位	Paro International Airport	パロ空港	4	
+Q1327949	GBE	セレツェカーマ国際空港	Sir Seretse Khama International Airport	bw		ハボローネ	-24.5558	25.9231	407813	2024		記事	7		首位	Sir Seretse Khama International Airport	セレツェカーマ国際空港	2	
+Q777855	MSQ	ミンスク・ナショナル空港	Minsk National Airport	by		ミンスク	53.8825	28.0325	2497631	2023		記事	40		首位	Minsk National Airport	ミンスク・ナショナル空港	6	
+Q1422858	BZE	フィリップス・S・W・ゴールドソン国際空港	Philip S. W. Goldson International Airport	bz		ベリーズシティ	17.5392	-88.3083	1229000	2024		記事	31		首位	Philip S. W. Goldson International Airport	フィリップス・S・W・ゴールドソン国際空港	3	
 Q736627	YUL	モントリオール・ピエール・エリオット・トルドー国際空港	Montréal–Trudeau International Airport	ca		モントリオール	45.4706	-73.7408	22364685	2025	121	記事	118	58	ハブ	Montréal–Trudeau International Airport	モントリオール・ピエール・エリオット・トルドー国際空港	12	41
 Q321224	YVR	バンクーバー国際空港	Vancouver International Airport	ca		メトロバンクーバー	49.1947	-123.1840	26913561	2025	98	記事	74	126	利用者,ハブ	Vancouver International Airport	バンクーバー国際空港	10	70
-Q242066	YYZ	トロント・ピアソン国際空港	Toronto Pearson International Airport	ca		グレータートロント	43.6767	-79.6306	47300000	2025	49	ACI	171	21	利用者,ハブ,玄関口	Toronto Pearson International Airport	トロント・ピアソン国際空港	15	17
-Q645492	FIH	ヌジリ国際空港	N'Djili International Airport	cd		キンシャサ	-4.3872	15.4422	773338	2014		記事	19		玄関口	N'djili International Airport	ヌジリ国際空港	7	
-Q790043	BGF	バンギ・ムポコ国際空港	Bangui M'Poko International Airport	cf		バンギ	4.3978	18.5197	11600	2014		記事	7		玄関口	Bangui M'Poko International Airport	バンギ・ムポコ国際空港	4	
-Q644963	BZV	マヤマヤ空港	Maya-Maya Airport	cg		ブラザヴィル	-4.2517	15.2530					16		玄関口	Maya-Maya Airport	マヤマヤ空港	5	
+Q242066	YYZ	トロント・ピアソン国際空港	Toronto Pearson International Airport	ca		グレータートロント	43.6767	-79.6306	47300000	2025	49	ACI	171	21	利用者,ハブ,首位	Toronto Pearson International Airport	トロント・ピアソン国際空港	15	17
+Q645492	FIH	ヌジリ国際空港	N'Djili International Airport	cd		キンシャサ	-4.3872	15.4422	773338	2014		記事	19		首位	N'djili International Airport	ヌジリ国際空港	7	
+Q790043	BGF	バンギ・ムポコ国際空港	Bangui M'Poko International Airport	cf		バンギ	4.3978	18.5197	11600	2014		記事	7		首位	Bangui M'Poko International Airport	バンギ・ムポコ国際空港	4	
+Q644963	BZV	マヤマヤ空港	Maya-Maya Airport	cg		ブラザヴィル	-4.2517	15.2530					16		首位	Maya-Maya Airport	マヤマヤ空港	5	
 Q289972	GVA	ジュネーヴ空港	Geneva International Airport	ch		ジュネーヴ	46.2383	6.1094	17796333	2024	141	記事	155	26	ハブ	Geneva Airport	ジュネーヴ空港	10	70
-Q15114	ZRH	チューリッヒ空港	Zurich Airport	ch		チューリッヒ	47.4581	8.5481	32593966	2025	74	記事	229	6	利用者,ハブ,玄関口	Zurich Airport	チューリッヒ空港	16	9
-Q1165280	ABJ	フェリックス・ウフェ＝ボワニ国際空港	Port Bouet Airport	ci		アビジャン	5.2614	-3.9258	2520594	2025		記事	36		玄関口	Félix-Houphouët-Boigny International Airport	フェリックス・ウフェ＝ボワニ国際空港	8	121
-Q954472	RAR	ラロトンガ国際空港	Rarotonga International Airport	ck		アバルア	-21.2028	-159.8056					12		玄関口	Rarotonga International Airport	ラロトンガ国際空港	3	
-Q127671	SCL	アルトゥーロ・メリノ・ベニテス国際空港	Arturo Merino Benítez International Airport	cl		サンティアゴ	-33.3928	-70.7856	25840584	2024	104	記事	55		ハブ,玄関口	Arturo Merino Benítez International Airport	アルトゥーロ・メリノ・ベニテス国際空港	10	70
-Q898928	DLA	ドゥアラ国際空港	Douala International Airport	cm		ドゥアラ	4.0058	9.7194	1500000			記事	18		玄関口	Douala International Airport	ドゥアラ国際空港	5	
+Q15114	ZRH	チューリッヒ空港	Zurich Airport	ch		チューリッヒ	47.4581	8.5481	32593966	2025	74	記事	229	6	利用者,ハブ,首位	Zurich Airport	チューリッヒ空港	16	9
+Q1165280	ABJ	フェリックス・ウフェ＝ボワニ国際空港	Port Bouet Airport	ci		アビジャン	5.2614	-3.9258	2520594	2025		記事	36		首位	Félix-Houphouët-Boigny International Airport	フェリックス・ウフェ＝ボワニ国際空港	8	121
+Q954472	RAR	ラロトンガ国際空港	Rarotonga International Airport	ck		アバルア	-21.2028	-159.8056					12		首位	Rarotonga International Airport	ラロトンガ国際空港	3	
+Q127671	SCL	アルトゥーロ・メリノ・ベニテス国際空港	Arturo Merino Benítez International Airport	cl		サンティアゴ	-33.3928	-70.7856	25840584	2024	104	記事	55		ハブ,首位	Arturo Merino Benítez International Airport	アルトゥーロ・メリノ・ベニテス国際空港	10	70
+Q898928	DLA	ドゥアラ国際空港	Douala International Airport	cm		ドゥアラ	4.0058	9.7194	1500000			記事	18		首位	Douala International Airport	ドゥアラ国際空港	5	
 Q44868	CAN	広州白雲国際空港	Guangzhou Baiyun International Airport	cn		広州	23.3925	113.2989	83582952	2025	9	ACI	89	97	利用者,ハブ	Guangzhou Baiyun International Airport	広州白雲国際空港	15	17
 Q2034869	CGO	鄭州新鄭国際空港	Zhengzhou Xinzheng International Airport	cn		鄭州	34.5197	113.8408	29191990	2025	91	記事	18		利用者	Zhengzhou Xinzheng International Airport	鄭州新鄭国際空港	6	
 Q788417	CKG	重慶江北国際空港	Chongqing Jiangbei International Airport	cn		重慶	29.7192	106.6417	50094770	2025	43	ACI	42		利用者,ハブ	Chongqing Jiangbei International Airport	重慶江北国際空港	11	53
@@ -59,7 +59,7 @@ Q1371636	KMG	昆明長水国際空港	Kunming Changshui International Airport	cn
 Q559107	NKG	南京禄口国際空港	Nanjing Lukou International Airport	cn		南京	31.7422	118.8619	31378166	2025	80	記事	16		利用者	Nanjing Lukou International Airport	南京禄口国際空港	3	
 Q32190	PEK	北京首都国際空港	Beijing Capital International Airport	cn		北京	40.0800	116.5844	70742712	2025	15	ACI	66	144	利用者,ハブ	Beijing Capital International Airport	北京首都国際空港	16	9
 Q1139574	PKX	北京大興国際空港	Beijing Daxing International Airport	cn		北京	39.5119	116.4106	53618949	2025	34	ACI	55		利用者,ハブ	Beijing Daxing International Airport	北京大興国際空港	11	53
-Q36420	PVG	上海浦東国際空港	Shanghai Pudong International Airport	cn		上海	31.1433	121.8053	84994548	2025	5	ACI	104	78	利用者,ハブ,玄関口	Shanghai Pudong International Airport	上海浦東国際空港	14	22
+Q36420	PVG	上海浦東国際空港	Shanghai Pudong International Airport	cn		上海	31.1433	121.8053	84994548	2025	5	ACI	104	78	利用者,ハブ,首位	Shanghai Pudong International Airport	上海浦東国際空港	14	22
 Q421811	SHA	上海虹橋国際空港	Shanghai Hongqiao International Airport	cn		上海	31.1981	121.3364	50151025	2025	42	ACI	5		利用者	Shanghai Hongqiao International Airport	上海虹橋国際空港	1	
 Q842297	SZX	深圳宝安国際空港	Shenzhen Bao'an International Airport	cn		深圳	22.6394	113.8108	66485213	2025	19	ACI	55		利用者,ハブ	Shenzhen Bao'an International Airport	深圳宝安国際空港	13	28
 Q15672491	TAO	青島膠東国際空港	Qingdao Jiaodong International Airport	cn		青島	36.3483	120.0590	26896534	2025	99	記事	20		利用者	Qingdao Jiaodong International Airport	青島膠東国際空港	5	
@@ -68,175 +68,175 @@ Q765650	URC	ウルムチ天山国際空港	Ürümqi Tianshan International Airpo
 Q601091	WUH	武漢天河国際空港	Wuhan Tianhe International Airport	cn		武漢	30.7748	114.2174	31339277	2025	81	記事	24		利用者	Wuhan Tianhe International Airport	武漢天河国際空港	7	
 Q141677	XIY	西安咸陽国際空港	Xi'an Xianyang International Airport	cn		西安	34.4469	108.7514	48535594	2025	45	ACI	40		利用者	Xi'an Xianyang International Airport	西安咸陽国際空港	9	93
 Q177216	XMN	廈門高崎国際空港	Xiamen Gaoqi International Airport	cn		廈門	24.5442	118.1278	29193712	2025	90	記事	19		利用者	Xiamen Gaoqi International Airport	廈門高崎国際空港	6	
-Q201785	BOG	エルドラド国際空港	El Dorado International Airport	co		ボゴタ	4.7014	-74.1469	45802360	2024	53	記事	65	147	利用者,玄関口	El Dorado International Airport	エルドラド国際空港	8	121
-Q555940	SJO	フアン・サンタマリーア国際空港	Juan Santamaría International Airport	cr		サンホセ	9.9939	-84.2089	6707096	2025		記事	47		玄関口	Juan Santamaría International Airport	フアン・サンタマリーア国際空港	7	
-Q381677	HAV	ホセ・マルティ国際空港	José Martí International Airport	cu		ハバナ	22.9889	-82.4089	9649624	2022		記事	20		玄関口	José Martí International Airport	ホセ・マルティ国際空港	8	121
-Q482315	SID	アミルカル・カブラル国際空港	Amílcar Cabral International Airport	cv		エスパルゴス	16.7376	-22.9500	1192828	2019		記事	37		玄関口	Amílcar Cabral International Airport	アミルカル・カブラル国際空港	7	
-Q654636	LCA	ラルナカ国際空港	Larnaca International Airport	cy		ラルナカ	34.8789	33.6303	9914092	2025		記事	91	95	玄関口	Larnaca International Airport	ラルナカ国際空港	7	
-Q99172	PRG	ヴァーツラフ・ハヴェル・プラハ国際空港	Václav Havel Airport Prague	cz		プラハ	50.1008	14.2600	17750528	2025	143	記事	168	22	ハブ,玄関口	Václav Havel Airport Prague	ヴァーツラフ・ハヴェル・プラハ国際空港	10	70
+Q201785	BOG	エルドラド国際空港	El Dorado International Airport	co		ボゴタ	4.7014	-74.1469	45802360	2024	53	記事	65	147	利用者,首位	El Dorado International Airport	エルドラド国際空港	8	121
+Q555940	SJO	フアン・サンタマリーア国際空港	Juan Santamaría International Airport	cr		サンホセ	9.9939	-84.2089	6707096	2025		記事	47		首位	Juan Santamaría International Airport	フアン・サンタマリーア国際空港	7	
+Q381677	HAV	ホセ・マルティ国際空港	José Martí International Airport	cu		ハバナ	22.9889	-82.4089	9649624	2022		記事	20		首位	José Martí International Airport	ホセ・マルティ国際空港	8	121
+Q482315	SID	アミルカル・カブラル国際空港	Amílcar Cabral International Airport	cv		エスパルゴス	16.7376	-22.9500	1192828	2019		記事	37		首位	Amílcar Cabral International Airport	アミルカル・カブラル国際空港	7	
+Q654636	LCA	ラルナカ国際空港	Larnaca International Airport	cy		ラルナカ	34.8789	33.6303	9914092	2025		記事	91	95	首位	Larnaca International Airport	ラルナカ国際空港	7	
+Q99172	PRG	ヴァーツラフ・ハヴェル・プラハ国際空港	Václav Havel Airport Prague	cz		プラハ	50.1008	14.2600	17750528	2025	143	記事	168	22	ハブ,首位	Václav Havel Airport Prague	ヴァーツラフ・ハヴェル・プラハ国際空港	10	70
 Q58226	DUS	デュッセルドルフ空港	Düsseldorf Airport	de		デュッセルドルフ	51.2809	6.7573	21031429	2025	126	記事	177	19	ハブ	Düsseldorf Airport	デュッセルドルフ空港	9	93
-Q46033	FRA	フランクフルト空港	Frankfurt Airport	de		フランクフルト・アム・マイン	50.0333	8.5705	63189666	2025	21	ACI	294	3	利用者,ハブ,玄関口	Frankfurt Airport	フランクフルト空港	18	3
+Q46033	FRA	フランクフルト空港	Frankfurt Airport	de		フランクフルト・アム・マイン	50.0333	8.5705	63189666	2025	21	ACI	294	3	利用者,ハブ,首位	Frankfurt Airport	フランクフルト空港	18	3
 Q131402	MUC	ミュンヘン空港	Munich Airport	de		ミュンヘン	48.3538	11.7861	43394442	2025	56	記事	217	9	利用者,ハブ	Munich Airport	ミュンヘン空港	16	9
-Q620706	JIB	ジブチ国際空港	Djibouti-Ambouli International Airport	dj		ジブチ市	11.5473	43.1593	258877	2009		記事	10		玄関口	Djibouti–Ambouli International Airport	ジブチ国際空港	4	
-Q206277	CPH	コペンハーゲン空港	Copenhagen Airport	dk		コペンハーゲン都市圏	55.6181	12.6561	32433694	2025	76	記事	114	66	利用者,玄関口	Copenhagen Airport	コペンハーゲン空港	9	93
-Q652545	DOM	ダグラス＝チャールズ空港	Douglas–Charles Airport	dm		ロゾー	15.5469	-61.3000					11		玄関口	Douglas–Charles Airport	ダグラス＝チャールズ空港	3	
-Q1352042	PUJ	プンタ・カナ国際空港	Punta Cana International Airport	do		プンタ・カナ	18.5667	-68.3519	11006110	2025		記事	93	90	玄関口	Punta Cana International Airport	プンタ・カナ国際空港	7	
-Q623452	ALG	ウアリ・ブーメディアン空港	Algiers Houari Boumediene Airport	dz		アルジェ	36.6944	3.2169	9151517	2024		記事	69	137	ハブ,玄関口	Houari Boumediene Airport	ウアリ・ブーメディアン空港	13	28
-Q1547557	UIO	マリスカル・スクレ国際空港	Mariscal Sucre International Airport	ec		キト	-0.1133	-78.3586	4300000	2022		記事	19		玄関口	Mariscal Sucre International Airport	マリスカル・スクレ国際空港	6	
-Q630524	TLL	タリン空港	Tallinn Airport	ee		タリン	59.4164	24.7992	3491799	2024		記事	43		玄関口	Tallinn Airport	タリン空港	5	
-Q461793	CAI	カイロ国際空港	Cairo International Airport	eg		カイロ	30.1219	31.4056	30944269	2025	82	記事	131	43	利用者,ハブ,玄関口	Cairo International Airport	カイロ国際空港	15	17
-Q522898	ASM	アスマラ国際空港	Asmara International Airport	er		アスマラ	15.2850	38.9017					7		玄関口	Asmara International Airport	アスマラ国際空港	3	
+Q620706	JIB	ジブチ国際空港	Djibouti-Ambouli International Airport	dj		ジブチ市	11.5473	43.1593	258877	2009		記事	10		首位	Djibouti–Ambouli International Airport	ジブチ国際空港	4	
+Q206277	CPH	コペンハーゲン空港	Copenhagen Airport	dk		コペンハーゲン都市圏	55.6181	12.6561	32433694	2025	76	記事	114	66	利用者,首位	Copenhagen Airport	コペンハーゲン空港	9	93
+Q652545	DOM	ダグラス＝チャールズ空港	Douglas–Charles Airport	dm		ロゾー	15.5469	-61.3000					11		首位	Douglas–Charles Airport	ダグラス＝チャールズ空港	3	
+Q1352042	PUJ	プンタ・カナ国際空港	Punta Cana International Airport	do		プンタ・カナ	18.5667	-68.3519	11006110	2025		記事	93	90	首位	Punta Cana International Airport	プンタ・カナ国際空港	7	
+Q623452	ALG	ウアリ・ブーメディアン空港	Algiers Houari Boumediene Airport	dz		アルジェ	36.6944	3.2169	9151517	2024		記事	69	137	ハブ,首位	Houari Boumediene Airport	ウアリ・ブーメディアン空港	13	28
+Q1547557	UIO	マリスカル・スクレ国際空港	Mariscal Sucre International Airport	ec		キト	-0.1133	-78.3586	4300000	2022		記事	19		首位	Mariscal Sucre International Airport	マリスカル・スクレ国際空港	6	
+Q630524	TLL	タリン空港	Tallinn Airport	ee		タリン	59.4164	24.7992	3491799	2024		記事	43		首位	Tallinn Airport	タリン空港	5	
+Q461793	CAI	カイロ国際空港	Cairo International Airport	eg		カイロ	30.1219	31.4056	30944269	2025	82	記事	131	43	利用者,ハブ,首位	Cairo International Airport	カイロ国際空港	15	17
+Q522898	ASM	アスマラ国際空港	Asmara International Airport	er		アスマラ	15.2850	38.9017					7		首位	Asmara International Airport	アスマラ国際空港	3	
 Q56973	BCN	バルセロナ＝エル・プラット空港	Josep Tarradellas Airport Barcelona-El Prat	es		バルセロナ	41.2969	2.0783	57483036	2025	26	ACI	204	11	利用者,ハブ	Josep Tarradellas Barcelona–El Prat Airport	バルセロナ＝エル・プラット空港	13	28
-Q166276	MAD	アドルフォ・スアレス・マドリード＝バラハス空港	Madrid–Barajas Airport	es		マドリード	40.4722	-3.5608	68118754	2025	18	ACI	210	10	利用者,ハブ,玄関口	Madrid–Barajas Airport	アドルフォ・スアレス・マドリード＝バラハス空港	16	9
+Q166276	MAD	アドルフォ・スアレス・マドリード＝バラハス空港	Madrid–Barajas Airport	es		マドリード	40.4722	-3.5608	68118754	2025	18	ACI	210	10	利用者,ハブ,首位	Madrid–Barajas Airport	アドルフォ・スアレス・マドリード＝バラハス空港	16	9
 Q656993	PMI	パルマ・デ・マヨルカ空港	Palma de Mallorca Airport	es		マヨルカ島	39.5517	2.7388	33806427	2025	70	記事	145	33	利用者	Palma de Mallorca Airport	パルマ・デ・マヨルカ空港	7	
-Q44923	ADD	ボレ国際空港	Addis Ababa Bole International Airport	et		アディスアベバ	8.9778	38.7994	12099516	2024		記事	130	47	ハブ,玄関口	Addis Ababa Bole International Airport	ボレ国際空港	15	17
-Q215327	HEL	ヘルシンキ・ヴァンター国際空港	Helsinki Airport	fi		ヘルシンキ	60.3172	24.9633	16980287	2025	150	記事	124	52	ハブ,玄関口	Helsinki Airport	ヘルシンキ・ヴァンター国際空港	11	53
-Q1150557	NAN	ナンディ国際空港	Nadi International Airport	fj		ナンディ	-17.7553	177.4433	2485319	2019		記事	26		玄関口	Nadi International Airport	ナンディ国際空港	8	121
-Q741262	PNI	ポンペイ国際空港	Pohnpei International Airport	fm		ポンペイ島	6.9850	158.2089					4		玄関口	Pohnpei International Airport	ポンペイ国際空港	2	
-Q46280	CDG	パリ＝シャルル・ド・ゴール空港	Paris-Charles de Gaulle Airport	fr		パリ	49.0097	2.5478	72029407	2025	14	ACI	266	5	利用者,ハブ,玄関口	Paris Charles de Gaulle Airport	パリ＝シャルル・ド・ゴール空港	19	1
+Q44923	ADD	ボレ国際空港	Addis Ababa Bole International Airport	et		アディスアベバ	8.9778	38.7994	12099516	2024		記事	130	47	ハブ,首位	Addis Ababa Bole International Airport	ボレ国際空港	15	17
+Q215327	HEL	ヘルシンキ・ヴァンター国際空港	Helsinki Airport	fi		ヘルシンキ	60.3172	24.9633	16980287	2025	150	記事	124	52	ハブ,首位	Helsinki Airport	ヘルシンキ・ヴァンター国際空港	11	53
+Q1150557	NAN	ナンディ国際空港	Nadi International Airport	fj		ナンディ	-17.7553	177.4433	2485319	2019		記事	26		首位	Nadi International Airport	ナンディ国際空港	8	121
+Q741262	PNI	ポンペイ国際空港	Pohnpei International Airport	fm		ポンペイ島	6.9850	158.2089					4		首位	Pohnpei International Airport	ポンペイ国際空港	2	
+Q46280	CDG	パリ＝シャルル・ド・ゴール空港	Paris-Charles de Gaulle Airport	fr		パリ	49.0097	2.5478	72029407	2025	14	ACI	266	5	利用者,ハブ,首位	Paris Charles de Gaulle Airport	パリ＝シャルル・ド・ゴール空港	19	1
 Q1547	LYS	リヨン・サン＝テグジュペリ空港	Lyon–Saint-Exupéry Airport	fr		リヨン	45.7256	5.0811	10709883	2025		記事	123	53	ハブ	Lyon–Saint-Exupéry Airport	リヨン・サン＝テグジュペリ空港	9	93
 Q651190	MRS	マルセイユ・プロヴァンス空港	Marseille Provence Airport	fr		マルセイユ	43.4367	5.2150	10800254	2023		記事	107	74	ハブ	Marseille Provence Airport	マルセイユ・プロヴァンス空港	10	70
 Q223416	ORY	パリ＝オルリー空港	Orly Airport	fr		パリ	48.7233	2.3794	34928909	2025	67	記事	155	26	利用者,ハブ	Paris Orly Airport	パリ＝オルリー空港	12	41
-Q420847	LBV	リーブルヴィル国際空港	Libreville International Airport	ga		リーブルヴィル	0.4586	9.4122	721411	2009		記事	21		玄関口	Léon-Mba International Airport	リーブルヴィル国際空港	7	
+Q420847	LBV	リーブルヴィル国際空港	Libreville International Airport	ga		リーブルヴィル	0.4586	9.4122	721411	2009		記事	21		首位	Léon-Mba International Airport	リーブルヴィル国際空港	7	
 Q8719	BHX	バーミンガム空港	Birmingham Airport	gb		バーミンガム	52.4539	-1.7481	13663877	2025		記事	135	39	ハブ	Birmingham Airport	バーミンガム空港	11	53
 Q8721	GLA	グラスゴー国際空港	Glasgow Airport	gb		グラスゴー	55.8719	-4.4331	8205280	2025		記事	78	116	ハブ	Glasgow Airport	グラスゴー国際空港	10	70
 Q8703	LGW	ロンドン・ガトウィック空港	London Gatwick Airport	gb		ロンドン	51.1472	-0.1903	43242000	2024	57	記事	225	7	利用者,ハブ	Gatwick Airport	ロンドン・ガトウィック空港	16	9
-Q8691	LHR	ロンドン・ヒースロー空港	London Heathrow Airport	gb		ロンドン	51.4775	-0.4614	84482126	2025	7	ACI	218	8	利用者,ハブ,玄関口	Heathrow Airport	ロンドン・ヒースロー空港	18	3
+Q8691	LHR	ロンドン・ヒースロー空港	London Heathrow Airport	gb		ロンドン	51.4775	-0.4614	84482126	2025	7	ACI	218	8	利用者,ハブ,首位	Heathrow Airport	ロンドン・ヒースロー空港	18	3
 Q8694	MAN	マンチェスター空港	Manchester Airport	gb		グレーター・マンチェスター	53.3539	-2.2750	32117126	2025	78	記事	202	13	利用者,ハブ	Manchester Airport	マンチェスター空港	14	22
 Q8975	NCL	ニューカッスル国際空港	Newcastle International Airport	gb		タイン・アンド・ウィア	55.0375	-1.6917	5480401	2025		記事	76	118	ハブ	Newcastle International Airport	ニューカッスル国際空港	10	70
 Q8709	STN	ロンドン・スタンステッド空港	London Stansted Airport	gb		ロンドン	51.8850	0.2350	29760000	2024	86	記事	199	16	利用者	London Stansted Airport	ロンドン・スタンステッド空港	6	
-Q651339	GND	ポイント・サリンス国際空港	Maurice Bishop International Airport	gd		セントジョージズ	12.0042	-61.7861					13		玄関口	Maurice Bishop International Airport	ポイント・サリンス国際空港	4	
-Q778213	TBS	トビリシ国際空港	Tbilisi International Airport	ge		トビリシ	41.6692	44.9547	4750830	2024		記事	61		玄関口	Tbilisi International Airport	トビリシ国際空港	8	121
-Q177689	ACC	コトカ国際空港	Accra International Airport	gh		アクラ	5.6047	-0.1674	3624087	2025		記事	33		ハブ,玄関口	Accra International Airport	コトカ国際空港	10	70
-Q753531	BJL	バンジュール国際空港	Banjul International Airport	gm		バンジュール	13.3380	-16.6522					15		玄関口	Banjul International Airport	バンジュール国際空港	6	
-Q644978	CKY	コナクリ国際空港	Ahmed Sékou Touré International Airport	gn		コナクリ	9.5769	-13.6119	360007	2012		記事	20		玄関口	Ahmed Sékou Touré International Airport	コナクリ国際空港	5	
-Q655320	SSG	マラボ国際空港	Malabo International Airport	gq		マラボ	3.7550	8.7086	237376	2020		記事	10		玄関口	Malabo International Airport	マラボ国際空港	6	
-Q211734	ATH	アテネ国際空港	Athens International Airport "Eleftherios Venizelos"	gr		アテネ	37.9364	23.9444	33993746	2025	69	記事	152	28	利用者,ハブ,玄関口	Athens International Airport	アテネ国際空港	11	53
-Q765608	GUA	ラ・アウロラ国際空港	La Aurora International Airport	gt		グアテマラシティ	14.5833	-90.5275	4919850	2024		記事	25		玄関口	La Aurora International Airport	ラ・アウロラ国際空港	4	
-Q1432281	OXB	オスヴァルド・ヴィエイラ国際空港	Osvaldo Vieira International Airport	gw		ビサウ	11.8950	-15.6536					6		玄関口	Osvaldo Vieira International Airport	オスヴァルド・ヴィエイラ国際空港	4	
-Q1333912	GEO	チェディ・ジェーガン国際空港	Cheddi Jagan International Airport	gy		ジョージタウン	6.4983	-58.2539	856830			記事	15		玄関口	Cheddi Jagan International Airport	チェディ・ジェーガン国際空港	6	
+Q651339	GND	ポイント・サリンス国際空港	Maurice Bishop International Airport	gd		セントジョージズ	12.0042	-61.7861					13		首位	Maurice Bishop International Airport	ポイント・サリンス国際空港	4	
+Q778213	TBS	トビリシ国際空港	Tbilisi International Airport	ge		トビリシ	41.6692	44.9547	4750830	2024		記事	61		首位	Tbilisi International Airport	トビリシ国際空港	8	121
+Q177689	ACC	コトカ国際空港	Accra International Airport	gh		アクラ	5.6047	-0.1674	3624087	2025		記事	33		ハブ,首位	Accra International Airport	コトカ国際空港	10	70
+Q753531	BJL	バンジュール国際空港	Banjul International Airport	gm		バンジュール	13.3380	-16.6522					15		首位	Banjul International Airport	バンジュール国際空港	6	
+Q644978	CKY	コナクリ国際空港	Ahmed Sékou Touré International Airport	gn		コナクリ	9.5769	-13.6119	360007	2012		記事	20		首位	Ahmed Sékou Touré International Airport	コナクリ国際空港	5	
+Q655320	SSG	マラボ国際空港	Malabo International Airport	gq		マラボ	3.7550	8.7086	237376	2020		記事	10		首位	Malabo International Airport	マラボ国際空港	6	
+Q211734	ATH	アテネ国際空港	Athens International Airport "Eleftherios Venizelos"	gr		アテネ	37.9364	23.9444	33993746	2025	69	記事	152	28	利用者,ハブ,首位	Athens International Airport	アテネ国際空港	11	53
+Q765608	GUA	ラ・アウロラ国際空港	La Aurora International Airport	gt		グアテマラシティ	14.5833	-90.5275	4919850	2024		記事	25		首位	La Aurora International Airport	ラ・アウロラ国際空港	4	
+Q1432281	OXB	オスヴァルド・ヴィエイラ国際空港	Osvaldo Vieira International Airport	gw		ビサウ	11.8950	-15.6536					6		首位	Osvaldo Vieira International Airport	オスヴァルド・ヴィエイラ国際空港	4	
+Q1333912	GEO	チェディ・ジェーガン国際空港	Cheddi Jagan International Airport	gy		ジョージタウン	6.4983	-58.2539	856830			記事	15		首位	Cheddi Jagan International Airport	チェディ・ジェーガン国際空港	6	
 Q17704	HKG	香港国際空港	Hong Kong International Airport	hk		香港	22.3089	113.9144	60992000	2025	24	ACI	149	31	利用者,ハブ	Hong Kong International Airport	香港国際空港	14	22
-Q2308399	SAP	ラモン・ビジェダ・モラレス国際空港	Ramón Villeda Morales International Airport	hn		サン・ペドロ・スーラ	15.4534	-87.9238	1345926	2024		記事	13		玄関口	Ramón Villeda Morales International Airport	ラモン・ビジェダ・モラレス国際空港	3	
-Q128016	ZAG	ザグレブ国際空港	Zagreb Airport	hr		ザグレブ	45.7431	16.0689	4721563	2025		記事	66	144	玄関口	Zagreb Airport	ザグレブ国際空港	7	
-Q794560	PAP	ポルトープランス国際空港	Toussaint Louverture International Airport	ht		ポルトープランス	18.5800	-72.2925	1893470	2017		記事	5		玄関口	Toussaint Louverture International Airport	ポルトープランス国際空港	2	
-Q500945	BUD	リスト・フェレンツ国際空港	Budapest Ferenc Liszt International Airport	hu		ブダペスト	47.4394	19.2619	19632894	2025	131	記事	152	28	ハブ,玄関口	Budapest Ferenc Liszt International Airport	リスト・フェレンツ国際空港	9	93
-Q749497	CGK	スカルノ・ハッタ国際空港	Soekarno Hatta International Airport	id		ジャボデタベック	-6.1274	106.6538	54950000	2025	31	ACI	50		利用者,玄関口	Soekarno–Hatta International Airport	スカルノ・ハッタ国際空港	8	121
-Q178021	DUB	ダブリン空港	Dublin Airport	ie		ダブリン	53.4214	-6.2700	36400000	2025	63	記事	198	17	利用者,ハブ,玄関口	Dublin Airport	ダブリン空港	9	93
-Q181479	TLV	ベン・グリオン国際空港	Ben Gurion Airport	il		テルアビブ	32.0094	34.8828	19160160	2025	135	記事	114	66	ハブ,玄関口	Ben Gurion Airport	ベン・グリオン国際空港	13	28
+Q2308399	SAP	ラモン・ビジェダ・モラレス国際空港	Ramón Villeda Morales International Airport	hn		サン・ペドロ・スーラ	15.4534	-87.9238	1345926	2024		記事	13		首位	Ramón Villeda Morales International Airport	ラモン・ビジェダ・モラレス国際空港	3	
+Q128016	ZAG	ザグレブ国際空港	Zagreb Airport	hr		ザグレブ	45.7431	16.0689	4721563	2025		記事	66	144	首位	Zagreb Airport	ザグレブ国際空港	7	
+Q794560	PAP	ポルトープランス国際空港	Toussaint Louverture International Airport	ht		ポルトープランス	18.5800	-72.2925	1893470	2017		記事	5		首位	Toussaint Louverture International Airport	ポルトープランス国際空港	2	
+Q500945	BUD	リスト・フェレンツ国際空港	Budapest Ferenc Liszt International Airport	hu		ブダペスト	47.4394	19.2619	19632894	2025	131	記事	152	28	ハブ,首位	Budapest Ferenc Liszt International Airport	リスト・フェレンツ国際空港	9	93
+Q749497	CGK	スカルノ・ハッタ国際空港	Soekarno Hatta International Airport	id		ジャボデタベック	-6.1274	106.6538	54950000	2025	31	ACI	50		利用者,首位	Soekarno–Hatta International Airport	スカルノ・ハッタ国際空港	8	121
+Q178021	DUB	ダブリン空港	Dublin Airport	ie		ダブリン	53.4214	-6.2700	36400000	2025	63	記事	198	17	利用者,ハブ,首位	Dublin Airport	ダブリン空港	9	93
+Q181479	TLV	ベン・グリオン国際空港	Ben Gurion Airport	il		テルアビブ	32.0094	34.8828	19160160	2025	135	記事	114	66	ハブ,首位	Ben Gurion Airport	ベン・グリオン国際空港	13	28
 Q504368	BOM	チャトラパティ・シヴァージー国際空港	Chhatrapati Shivaji Maharaj International Airport	in		ムンバイ	19.0886	72.8681	55500000	2025	28	ACI	58		利用者,ハブ	Chhatrapati Shivaji Maharaj International Airport	チャトラパティ・シヴァージー国際空港	11	53
-Q821275	DEL	インディラ・ガンディー国際空港	Indira Gandhi International Airport	in		デリー	28.5574	77.0833	78148081	2025	11	ACI	80	113	利用者,ハブ,玄関口	Indira Gandhi International Airport	インディラ・ガンディー国際空港	13	28
-Q3499545	NJF	アン＝ナジャフ国際空港	Al Najaf International Airport	iq		ナジャフ	31.9899	44.4043	2686074	2022		記事	27		玄関口	Al Najaf International Airport	アン＝ナジャフ国際空港	3	
-Q734729	IKA	エマーム・ホメイニー国際空港	Tehran Imam Khomeini International Airport	ir		テヘラン	35.4161	51.1522	7270000			記事	37		玄関口	Imam Khomeini International Airport	エマーム・ホメイニー国際空港	7	
-Q139921	KEF	ケプラヴィーク国際空港	Keflavík Airport	is		ニャルズヴィーク	63.9850	-22.6056	8159461	2025		記事	90	96	玄関口	Keflavík International Airport	ケプラヴィーク国際空港	7	
-Q19101	FCO	フィウミチーノ空港	Roma Fiumicino Airport	it		ローマ	41.7956	12.2499	50872356	2025	40	ACI	143	35	利用者,ハブ,玄関口	Rome Fiumicino Airport	フィウミチーノ空港	14	22
+Q821275	DEL	インディラ・ガンディー国際空港	Indira Gandhi International Airport	in		デリー	28.5574	77.0833	78148081	2025	11	ACI	80	113	利用者,ハブ,首位	Indira Gandhi International Airport	インディラ・ガンディー国際空港	13	28
+Q3499545	NJF	アン＝ナジャフ国際空港	Al Najaf International Airport	iq		ナジャフ	31.9899	44.4043	2686074	2022		記事	27		首位	Al Najaf International Airport	アン＝ナジャフ国際空港	3	
+Q734729	IKA	エマーム・ホメイニー国際空港	Tehran Imam Khomeini International Airport	ir		テヘラン	35.4161	51.1522	7270000			記事	37		首位	Imam Khomeini International Airport	エマーム・ホメイニー国際空港	7	
+Q139921	KEF	ケプラヴィーク国際空港	Keflavík Airport	is		ニャルズヴィーク	63.9850	-22.6056	8159461	2025		記事	90	96	首位	Keflavík International Airport	ケプラヴィーク国際空港	7	
+Q19101	FCO	フィウミチーノ空港	Roma Fiumicino Airport	it		ローマ	41.7956	12.2499	50872356	2025	40	ACI	143	35	利用者,ハブ,首位	Rome Fiumicino Airport	フィウミチーノ空港	14	22
 Q60910	MXP	ミラノ・マルペンサ空港	Milan–Malpensa "Silvio Berlusconi" Airport	it		ミラノ	45.6300	8.7231	28910368	2024	94	記事	200	14	利用者,ハブ	Milan Malpensa Airport	ミラノ・マルペンサ空港	16	9
-Q174140	MBJ	サングスター国際空港	Sangster International Airport	jm		モンテゴ・ベイ	18.5036	-77.9133	4495370	2025		記事	52		玄関口	Sangster International Airport	サングスター国際空港	7	
-Q721494	AMM	クィーンアリア国際空港	Queen Alia International Airport	jo		アンマン	31.7225	35.9933	7837501	2022		記事	95	88	ハブ,玄関口	Queen Alia International Airport	クィーンアリア国際空港	11	53
-Q204853	HND	東京国際空港	Tokyo International Airport	jp	東京都	東京	35.5533	139.7811	91679814	2025	3	ACI	54		利用者,玄関口	Haneda Airport	東京国際空港	9	93
+Q174140	MBJ	サングスター国際空港	Sangster International Airport	jm		モンテゴ・ベイ	18.5036	-77.9133	4495370	2025		記事	52		首位	Sangster International Airport	サングスター国際空港	7	
+Q721494	AMM	クィーンアリア国際空港	Queen Alia International Airport	jo		アンマン	31.7225	35.9933	7837501	2022		記事	95	88	ハブ,首位	Queen Alia International Airport	クィーンアリア国際空港	11	53
+Q204853	HND	東京国際空港	Tokyo International Airport	jp	東京都	東京	35.5533	139.7811	91679814	2025	3	ACI	54		利用者,首位	Haneda Airport	東京国際空港	9	93
 Q193682	KIX	関西国際空港	Kansai International Airport	jp	大阪府	京阪神	34.4306	135.2303	34102723	2025	68	記事	50		利用者	Kansai International Airport	関西国際空港	8	121
 Q36454	NRT	成田国際空港	Narita International Airport	jp	千葉県	東京	35.7649	140.3885	42255291	2025	60	記事	102	80	利用者,ハブ	Narita International Airport	成田国際空港	16	9
-Q206349	NBO	ジョモ・ケニヤッタ国際空港	Jomo Kenyatta International Airport	ke		ナイロビ	-1.3192	36.9275	9067400	2024		記事	56		ハブ,玄関口	Jomo Kenyatta International Airport	ジョモ・ケニヤッタ国際空港	12	41
-Q32997	FRU	マナス国際空港	Manas International Airport	kg		ビシュケク	43.0613	74.4775	3586337	2017		記事	37		玄関口	Manas International Airport	マナス国際空港	6	
-Q106616277	KTI	テチョ国際空港	Phnom Penh Techo International Airport	kh			11.3629	104.9166	1673000			記事	44		玄関口	Techo International Airport	テチョ国際空港	5	
-Q522496	TRW	ボンリキ国際空港	Bonriki International Airport	ki		タラワ	1.3817	173.1469					6		玄関口	Bonriki International Airport	ボンリキ国際空港	3	
-Q653299	HAH	プリンス・サイード・イブラヒーム国際空港	Prince Said Ibrahim International Airport	km		モロニ	-11.5367	43.2714	2	2014		記事	6		玄関口	Prince Said Ibrahim International Airport	プリンス・サイード・イブラヒーム国際空港	3	
-Q1933813	SKB	ロバート・L・ブラッドショー国際空港	Robert L. Bradshaw International Airport	kn		バセテール	17.3114	-62.7186					16		玄関口	Robert L. Bradshaw International Airport	ロバート・L・ブラッドショー国際空港	3	
-Q491767	FNJ	平壌国際空港	Pyongyang International Airport	kp		平壌	39.2239	125.6700					4		玄関口	Pyongyang International Airport	平壌国際空港	2	
+Q206349	NBO	ジョモ・ケニヤッタ国際空港	Jomo Kenyatta International Airport	ke		ナイロビ	-1.3192	36.9275	9067400	2024		記事	56		ハブ,首位	Jomo Kenyatta International Airport	ジョモ・ケニヤッタ国際空港	12	41
+Q32997	FRU	マナス国際空港	Manas International Airport	kg		ビシュケク	43.0613	74.4775	3586337	2017		記事	37		首位	Manas International Airport	マナス国際空港	6	
+Q106616277	KTI	テチョ国際空港	Phnom Penh Techo International Airport	kh			11.3629	104.9166	1673000			記事	44		首位	Techo International Airport	テチョ国際空港	5	
+Q522496	TRW	ボンリキ国際空港	Bonriki International Airport	ki		タラワ	1.3817	173.1469					6		首位	Bonriki International Airport	ボンリキ国際空港	3	
+Q653299	HAH	プリンス・サイード・イブラヒーム国際空港	Prince Said Ibrahim International Airport	km		モロニ	-11.5367	43.2714	2	2014		記事	6		首位	Prince Said Ibrahim International Airport	プリンス・サイード・イブラヒーム国際空港	3	
+Q1933813	SKB	ロバート・L・ブラッドショー国際空港	Robert L. Bradshaw International Airport	kn		バセテール	17.3114	-62.7186					16		首位	Robert L. Bradshaw International Airport	ロバート・L・ブラッドショー国際空港	3	
+Q491767	FNJ	平壌国際空港	Pyongyang International Airport	kp		平壌	39.2239	125.6700					4		首位	Pyongyang International Airport	平壌国際空港	2	
 Q482497	CJU	済州国際空港	Jeju International Airport	kr		済州	33.5122	126.4928	29619606	2025	87	英語版「List of the busiest airports in South Korea」	26		利用者	Jeju International Airport	済州国際空港	2	
-Q20932	ICN	仁川国際空港	Incheon International Airport	kr		ソウル	37.4625	126.4392	74126912	2025	12	ACI	160	25	利用者,ハブ,玄関口	Incheon International Airport	仁川国際空港	13	28
-Q527157	KWI	クウェート国際空港	Kuwait International Airport	kw		クウェート	29.2268	47.9800	15616800	2023		記事	109	73	ハブ,玄関口	Kuwait International Airport	クウェート国際空港	12	41
-Q858844	ALA	アルマトイ国際空港	Almaty International Airport	kz		アルマトイ	43.3519	77.0406	11426650	2024		記事	75	120	ハブ,玄関口	Almaty International Airport	アルマトイ国際空港	10	70
-Q221279	VTE	ワットタイ国際空港	Wattay International Airport	la		ヴィエンチャン	17.9883	102.5633					38		玄関口	Wattay International Airport	ワットタイ国際空港	2	
-Q668329	BEY	ラフィク・ハリリ国際空港	Beirut–Rafic Hariri International Airport	lb		ベイルート	33.8211	35.4883	7011129	2025		記事	58		玄関口	Beirut–Rafic Hariri International Airport	ラフィク・ハリリ国際空港	8	121
-Q1431475	UVF	ヘウノラ国際空港	Hewanorra International Airport	lc		ビュー・フォート地区	13.7333	-60.9525	223388	2019		記事	7		玄関口	Hewanorra International Airport	ヘウノラ国際空港	4	
-Q60900	CMB	バンダラナイケ国際空港	Bandaranaike International Airport	lk		コロンボ	7.1811	79.8836	8804019	2024		記事	55		ハブ,玄関口	Bandaranaike International Airport	バンダラナイケ国際空港	10	70
-Q721497	ROB	モンロビア・ロバーツ国際空港	Roberts International Airport	lr		モンロビア	6.2339	-10.3622	133656	2009		記事	12		玄関口	Roberts International Airport	モンロビア・ロバーツ国際空港	5	
-Q645462	MSU	モショエショエ1世国際空港	Moshoeshoe I International Airport	ls		マセル	-29.4622	27.5525					1		玄関口	Moshoeshoe I International Airport	モショエショエ1世国際空港	1	
-Q847711	VNO	ヴィリニュス国際空港	Vilnius Airport	lt		ヴィリニュス	54.6369	25.2878	5004921	2019		記事	59		玄関口	Vilnius Airport	ヴィリニュス国際空港	5	
-Q872186	LUX	ルクセンブルク＝フィンデル空港	Luxembourg Airport	lu		ルクセンブルク市	49.6233	6.2044	5147854	2024		記事	118	58	ハブ,玄関口	Luxembourg Airport	ルクセンブルク＝フィンデル空港	9	93
-Q505421	RIX	リーガ国際空港	Riga International Airport	lv		リーガ	56.9208	23.9708	7120000	2024		記事	93	90	玄関口	Riga International Airport	リーガ国際空港	7	
-Q45000	MJI	ミティガ国際空港	Mitiga International Airport	ly			32.8970	13.2784					24		玄関口	Mitiga International Airport	ミティガ国際空港	5	
-Q955433	CMN	ムハンマド5世国際空港	Mohammed V International Airport	ma		カサブランカ	33.3642	-7.5817	10449372			記事	99	84	ハブ,玄関口	Mohammed V International Airport	ムハンマド5世国際空港	11	53
-Q844951	RMO	キシナウ国際空港	Chișinău International Airport	md		キシナウ	46.9278	28.9308	6080431	2025		記事	75	120	玄関口	Chișinău International Airport	キシナウ国際空港	6	
-Q844825	TGD	ポドゴリツァ空港	Podgorica Airport	me		ポドゴリツァ	42.3594	19.2519	1751750	2025		記事	42		玄関口	Podgorica Airport	ポドゴリツァ空港	5	
-Q670038	TNR	イヴァト空港	Ivato Airport	mg		アンタナナリボ	-18.7964	47.4761	975000	2024		記事	8		玄関口	Ivato International Airport	イヴァト空港	4	
-Q650373	MAJ	マジュロ国際空港	Marshall Islands International Airport	mh		マジュロ	7.0688	171.2828					9		玄関口	Marshall Islands International Airport	マジュロ国際空港	3	
-Q1142389	SKP	スコピエ空港	Skopje International Airport	mk		スコピエ	41.9611	21.6269	2883378	2023		記事	53		玄関口	Skopje International Airport	スコピエ空港	5	
-Q721258	BKO	バマコ・セヌー国際空港	Bamako-Sénou International Airport	ml		バマコ	12.5378	-7.9431					16		玄関口	Modibo Keita International Airport	バマコ・セヌー国際空港	5	
-Q174764	RGN	ヤンゴン国際空港	Yangon International Airport	mm		ヤンゴン	16.9072	96.1331	6104854	2018		記事	28		玄関口	Yangon International Airport	ヤンゴン国際空港	5	
-Q14697701	UBN	チンギスハーン国際空港	Chinggis Khaan International Airport	mn			47.6434	106.8188					29		玄関口	Chinggis Khaan International Airport	チンギスハーン国際空港	7	
-Q25337089	NKC	ヌアクショット・オムタウンシー国際空港	Nouakchott–Oumtounsy International Airport	mr		ヌアクショット	18.3100	-15.9697					11		玄関口	Nouakchott–Oumtounsy International Airport	ヌアクショット・オムタウンシー国際空港	5	
-Q672289	MLA	マルタ国際空港	Malta International Airport	mt		マルタ	35.8575	14.4775	8957451	2024		記事	115	64	玄関口	Malta International Airport	マルタ国際空港	7	
-Q36460	MRU	サー・シウサガル・ラングーラム国際空港	Sir Seewoosagur Ramgoolam International Airport	mu		プレンヌ・マニェン	-20.4300	57.6830	3884056	2019		記事	30		ハブ,玄関口	Sir Seewoosagur Ramgoolam International Airport	サー・シウサガル・ラングーラム国際空港	10	70
-Q29104	MLE	ヴェラナ国際空港	Velana International Airport	mv		マレ	4.1918	73.5291					44		玄関口	Velana International Airport	ヴェラナ国際空港	9	93
-Q721780	LLW	リロングウェ国際空港	Lilongwe International Airport	mw		リロングウェ	-13.7892	33.7808	296190	2009		記事	8		玄関口	Kamuzu International Airport	リロングウェ国際空港	2	
+Q20932	ICN	仁川国際空港	Incheon International Airport	kr		ソウル	37.4625	126.4392	74126912	2025	12	ACI	160	25	利用者,ハブ,首位	Incheon International Airport	仁川国際空港	13	28
+Q527157	KWI	クウェート国際空港	Kuwait International Airport	kw		クウェート	29.2268	47.9800	15616800	2023		記事	109	73	ハブ,首位	Kuwait International Airport	クウェート国際空港	12	41
+Q858844	ALA	アルマトイ国際空港	Almaty International Airport	kz		アルマトイ	43.3519	77.0406	11426650	2024		記事	75	120	ハブ,首位	Almaty International Airport	アルマトイ国際空港	10	70
+Q221279	VTE	ワットタイ国際空港	Wattay International Airport	la		ヴィエンチャン	17.9883	102.5633					38		首位	Wattay International Airport	ワットタイ国際空港	2	
+Q668329	BEY	ラフィク・ハリリ国際空港	Beirut–Rafic Hariri International Airport	lb		ベイルート	33.8211	35.4883	7011129	2025		記事	58		首位	Beirut–Rafic Hariri International Airport	ラフィク・ハリリ国際空港	8	121
+Q1431475	UVF	ヘウノラ国際空港	Hewanorra International Airport	lc		ビュー・フォート地区	13.7333	-60.9525	223388	2019		記事	7		首位	Hewanorra International Airport	ヘウノラ国際空港	4	
+Q60900	CMB	バンダラナイケ国際空港	Bandaranaike International Airport	lk		コロンボ	7.1811	79.8836	8804019	2024		記事	55		ハブ,首位	Bandaranaike International Airport	バンダラナイケ国際空港	10	70
+Q721497	ROB	モンロビア・ロバーツ国際空港	Roberts International Airport	lr		モンロビア	6.2339	-10.3622	133656	2009		記事	12		首位	Roberts International Airport	モンロビア・ロバーツ国際空港	5	
+Q645462	MSU	モショエショエ1世国際空港	Moshoeshoe I International Airport	ls		マセル	-29.4622	27.5525					1		首位	Moshoeshoe I International Airport	モショエショエ1世国際空港	1	
+Q847711	VNO	ヴィリニュス国際空港	Vilnius Airport	lt		ヴィリニュス	54.6369	25.2878	5004921	2019		記事	59		首位	Vilnius Airport	ヴィリニュス国際空港	5	
+Q872186	LUX	ルクセンブルク＝フィンデル空港	Luxembourg Airport	lu		ルクセンブルク市	49.6233	6.2044	5147854	2024		記事	118	58	ハブ,首位	Luxembourg Airport	ルクセンブルク＝フィンデル空港	9	93
+Q505421	RIX	リーガ国際空港	Riga International Airport	lv		リーガ	56.9208	23.9708	7120000	2024		記事	93	90	首位	Riga International Airport	リーガ国際空港	7	
+Q45000	MJI	ミティガ国際空港	Mitiga International Airport	ly			32.8970	13.2784					24		首位	Mitiga International Airport	ミティガ国際空港	5	
+Q955433	CMN	ムハンマド5世国際空港	Mohammed V International Airport	ma		カサブランカ	33.3642	-7.5817	10449372			記事	99	84	ハブ,首位	Mohammed V International Airport	ムハンマド5世国際空港	11	53
+Q844951	RMO	キシナウ国際空港	Chișinău International Airport	md		キシナウ	46.9278	28.9308	6080431	2025		記事	75	120	首位	Chișinău International Airport	キシナウ国際空港	6	
+Q844825	TGD	ポドゴリツァ空港	Podgorica Airport	me		ポドゴリツァ	42.3594	19.2519	1751750	2025		記事	42		首位	Podgorica Airport	ポドゴリツァ空港	5	
+Q670038	TNR	イヴァト空港	Ivato Airport	mg		アンタナナリボ	-18.7964	47.4761	975000	2024		記事	8		首位	Ivato International Airport	イヴァト空港	4	
+Q650373	MAJ	マジュロ国際空港	Marshall Islands International Airport	mh		マジュロ	7.0688	171.2828					9		首位	Marshall Islands International Airport	マジュロ国際空港	3	
+Q1142389	SKP	スコピエ空港	Skopje International Airport	mk		スコピエ	41.9611	21.6269	2883378	2023		記事	53		首位	Skopje International Airport	スコピエ空港	5	
+Q721258	BKO	バマコ・セヌー国際空港	Bamako-Sénou International Airport	ml		バマコ	12.5378	-7.9431					16		首位	Modibo Keita International Airport	バマコ・セヌー国際空港	5	
+Q174764	RGN	ヤンゴン国際空港	Yangon International Airport	mm		ヤンゴン	16.9072	96.1331	6104854	2018		記事	28		首位	Yangon International Airport	ヤンゴン国際空港	5	
+Q14697701	UBN	チンギスハーン国際空港	Chinggis Khaan International Airport	mn			47.6434	106.8188					29		首位	Chinggis Khaan International Airport	チンギスハーン国際空港	7	
+Q25337089	NKC	ヌアクショット・オムタウンシー国際空港	Nouakchott–Oumtounsy International Airport	mr		ヌアクショット	18.3100	-15.9697					11		首位	Nouakchott–Oumtounsy International Airport	ヌアクショット・オムタウンシー国際空港	5	
+Q672289	MLA	マルタ国際空港	Malta International Airport	mt		マルタ	35.8575	14.4775	8957451	2024		記事	115	64	首位	Malta International Airport	マルタ国際空港	7	
+Q36460	MRU	サー・シウサガル・ラングーラム国際空港	Sir Seewoosagur Ramgoolam International Airport	mu		プレンヌ・マニェン	-20.4300	57.6830	3884056	2019		記事	30		ハブ,首位	Sir Seewoosagur Ramgoolam International Airport	サー・シウサガル・ラングーラム国際空港	10	70
+Q29104	MLE	ヴェラナ国際空港	Velana International Airport	mv		マレ	4.1918	73.5291					44		首位	Velana International Airport	ヴェラナ国際空港	9	93
+Q721780	LLW	リロングウェ国際空港	Lilongwe International Airport	mw		リロングウェ	-13.7892	33.7808	296190	2009		記事	8		首位	Kamuzu International Airport	リロングウェ国際空港	2	
 Q641967	CUN	カンクン国際空港	Cancún International Airport	mx		カンクン	21.0367	-86.8769	29345538	2025	89	記事	117	62	利用者,ハブ	Cancún International Airport	カンクン国際空港	9	93
-Q860559	MEX	メキシコシティ国際空港	Aeropuerto Internacional Benito Juárez	mx		メキシコシティ	19.4361	-99.0719	44605800	2025	54	記事	74	126	利用者,玄関口	Mexico City International Airport	メキシコシティ国際空港	9	93
-Q500253	KUL	クアラルンプール国際空港	Kuala Lumpur International Airport	my		クアラルンプール	2.7456	101.7097	63409501	2025	20	ACI	131	43	利用者,ハブ,玄関口	Kuala Lumpur International Airport	クアラルンプール国際空港	10	70
-Q1022397	MPM	マプト国際空港	Maputo International Airport	mz		マプト	-25.9208	32.5725	1	2023		記事	6		玄関口	Maputo International Airport	マプト国際空港	4	
-Q667326	WDH	ウィンドフック・ホセア・クタコ国際空港	Windhoek Hosea Kutako International Airport	na		ウィントフック	-22.4800	17.4708	1257093	2024		記事	16		玄関口	Hosea Kutako International Airport	ウィンドフック・ホセア・クタコ国際空港	4	
-Q905933	NIM	ディオリ・アマニ国際空港	Diori Hamani International Airport	ne		ニアメ	13.4817	2.1703	165000	2013		記事	15		玄関口	Diori Hamani International Airport	ディオリ・アマニ国際空港	6	
-Q1043631	LOS	ムルタラ・モハンマド国際空港	Murtala Muhammed International Airport	ng		イケジャ	6.5772	3.3211	5689234	2021		記事	36		ハブ,玄関口	Murtala Muhammed International Airport	ムルタラ・モハンマド国際空港	10	70
-Q530773	MGA	マナグア国際空港	Augusto C. Sandino International Airport	ni		マナグア	12.1417	-86.1690	1627527			記事	9		玄関口	Augusto C. Sandino International Airport	マナグア国際空港	3	
-Q9694	AMS	アムステルダム・スキポール空港	Amsterdam Schiphol Airport	nl		アムステルダム	52.3081	4.7642	68771592	2025	17	ACI	291	4	利用者,ハブ,玄関口	Amsterdam Airport Schiphol	アムステルダム・スキポール空港	17	6
-Q210559	OSL	オスロ空港	Oslo Airport	no		オスロ	60.2028	11.0839	27068787	2025	97	記事	125	51	利用者,ハブ,玄関口	Oslo Airport, Gardermoen	オスロ空港	10	70
-Q61066	KTM	トリブバン国際空港	Tribhuvan International Airport	np		カトマンズ	27.6972	85.3578	8991993	2023		記事	32		玄関口	Tribhuvan International Airport	トリブバン国際空港	4	
-Q534251	INU	ナウル国際空港	Nauru International Airport	nr		ヤレン地区	-0.5475	166.9191					7		玄関口	Nauru International Airport	ナウル国際空港	3	
-Q1150665	IUE	ニウエ国際空港	Niue International Airport	nu		ニウエ	-19.0800	-169.9256							玄関口	Niue International Airport	ニウエ国際空港		
-Q45938	AKL	オークランド国際空港	Auckland Airport	nz		オークランド	-37.0081	174.7917	18914025	2025	136	記事	46		玄関口	Auckland Airport	オークランド国際空港 (ニュージーランド)	9	93
-Q1133357	MCT	マスカット国際空港	Muscat International Airport	om		マスカット	23.6010	58.2869	132	2025		記事	81	108	ハブ,玄関口	Muscat International Airport	マスカット国際空港	11	53
-Q1420178	PTY	トクメン国際空港	Tocumen International Airport	pa		パナマ市	9.0714	-79.3836	19250384	2024	134	記事	96	86	玄関口	Tocumen International Airport	トクメン国際空港	8	121
-Q1142219	LIM	ホルヘ・チャベス国際空港	Jorge Chávez International Airport	pe		リマ	-12.0219	-77.1144	27420159	2025	96	記事	46		利用者,玄関口	Jorge Chávez International Airport	ホルヘ・チャベス国際空港	7	
-Q1088438	POM	ポートモレスビー・ジャクソン国際空港	Jacksons International Airport	pg		ポートモレスビー	-9.4433	147.2200	1600000	2025		記事	12		玄関口	Port Moresby International Airport	ポートモレスビー・ジャクソン国際空港	4	
-Q86446	MNL	ニノイ・アキノ国際空港	Ninoy Aquino International Airport	ph		マニラ首都圏	14.5086	121.0194	52020000	2025	38	ACI	69	137	利用者,ハブ,玄関口	Ninoy Aquino International Airport	ニノイ・アキノ国際空港	10	70
-Q1190316	ISB	イスラマバード国際空港	Islamabad International Airport	pk		イスラーマーバード首都圏	33.5536	72.8347	6804439			記事	35		玄関口	Islamabad International Airport	イスラマバード国際空港	8	121
-Q465071	WAW	ワルシャワ・ショパン空港	Warsaw Chopin Airport	pl		ワルシャワ	52.1658	20.9672	24097059	2025	115	記事	134	40	ハブ,玄関口	Warsaw Chopin Airport	ワルシャワ・ショパン空港	12	41
-Q403671	LIS	ウンベルト・デルガード空港	Humberto Delgado Airport	pt		リスボン	38.7742	-9.1342	36126000	2025	65	記事	146	32	利用者,ハブ,玄関口	Lisbon Airport	ウンベルト・デルガード空港	14	22
+Q860559	MEX	メキシコシティ国際空港	Aeropuerto Internacional Benito Juárez	mx		メキシコシティ	19.4361	-99.0719	44605800	2025	54	記事	74	126	利用者,首位	Mexico City International Airport	メキシコシティ国際空港	9	93
+Q500253	KUL	クアラルンプール国際空港	Kuala Lumpur International Airport	my		クアラルンプール	2.7456	101.7097	63409501	2025	20	ACI	131	43	利用者,ハブ,首位	Kuala Lumpur International Airport	クアラルンプール国際空港	10	70
+Q1022397	MPM	マプト国際空港	Maputo International Airport	mz		マプト	-25.9208	32.5725	1	2023		記事	6		首位	Maputo International Airport	マプト国際空港	4	
+Q667326	WDH	ウィンドフック・ホセア・クタコ国際空港	Windhoek Hosea Kutako International Airport	na		ウィントフック	-22.4800	17.4708	1257093	2024		記事	16		首位	Hosea Kutako International Airport	ウィンドフック・ホセア・クタコ国際空港	4	
+Q905933	NIM	ディオリ・アマニ国際空港	Diori Hamani International Airport	ne		ニアメ	13.4817	2.1703	165000	2013		記事	15		首位	Diori Hamani International Airport	ディオリ・アマニ国際空港	6	
+Q1043631	LOS	ムルタラ・モハンマド国際空港	Murtala Muhammed International Airport	ng		イケジャ	6.5772	3.3211	5689234	2021		記事	36		ハブ,首位	Murtala Muhammed International Airport	ムルタラ・モハンマド国際空港	10	70
+Q530773	MGA	マナグア国際空港	Augusto C. Sandino International Airport	ni		マナグア	12.1417	-86.1690	1627527			記事	9		首位	Augusto C. Sandino International Airport	マナグア国際空港	3	
+Q9694	AMS	アムステルダム・スキポール空港	Amsterdam Schiphol Airport	nl		アムステルダム	52.3081	4.7642	68771592	2025	17	ACI	291	4	利用者,ハブ,首位	Amsterdam Airport Schiphol	アムステルダム・スキポール空港	17	6
+Q210559	OSL	オスロ空港	Oslo Airport	no		オスロ	60.2028	11.0839	27068787	2025	97	記事	125	51	利用者,ハブ,首位	Oslo Airport, Gardermoen	オスロ空港	10	70
+Q61066	KTM	トリブバン国際空港	Tribhuvan International Airport	np		カトマンズ	27.6972	85.3578	8991993	2023		記事	32		首位	Tribhuvan International Airport	トリブバン国際空港	4	
+Q534251	INU	ナウル国際空港	Nauru International Airport	nr		ヤレン地区	-0.5475	166.9191					7		首位	Nauru International Airport	ナウル国際空港	3	
+Q1150665	IUE	ニウエ国際空港	Niue International Airport	nu		ニウエ	-19.0800	-169.9256							首位	Niue International Airport	ニウエ国際空港		
+Q45938	AKL	オークランド国際空港	Auckland Airport	nz		オークランド	-37.0081	174.7917	18914025	2025	136	記事	46		首位	Auckland Airport	オークランド国際空港 (ニュージーランド)	9	93
+Q1133357	MCT	マスカット国際空港	Muscat International Airport	om		マスカット	23.6010	58.2869	132	2025		記事	81	108	ハブ,首位	Muscat International Airport	マスカット国際空港	11	53
+Q1420178	PTY	トクメン国際空港	Tocumen International Airport	pa		パナマ市	9.0714	-79.3836	19250384	2024	134	記事	96	86	首位	Tocumen International Airport	トクメン国際空港	8	121
+Q1142219	LIM	ホルヘ・チャベス国際空港	Jorge Chávez International Airport	pe		リマ	-12.0219	-77.1144	27420159	2025	96	記事	46		利用者,首位	Jorge Chávez International Airport	ホルヘ・チャベス国際空港	7	
+Q1088438	POM	ポートモレスビー・ジャクソン国際空港	Jacksons International Airport	pg		ポートモレスビー	-9.4433	147.2200	1600000	2025		記事	12		首位	Port Moresby International Airport	ポートモレスビー・ジャクソン国際空港	4	
+Q86446	MNL	ニノイ・アキノ国際空港	Ninoy Aquino International Airport	ph		マニラ首都圏	14.5086	121.0194	52020000	2025	38	ACI	69	137	利用者,ハブ,首位	Ninoy Aquino International Airport	ニノイ・アキノ国際空港	10	70
+Q1190316	ISB	イスラマバード国際空港	Islamabad International Airport	pk		イスラーマーバード首都圏	33.5536	72.8347	6804439			記事	35		首位	Islamabad International Airport	イスラマバード国際空港	8	121
+Q465071	WAW	ワルシャワ・ショパン空港	Warsaw Chopin Airport	pl		ワルシャワ	52.1658	20.9672	24097059	2025	115	記事	134	40	ハブ,首位	Warsaw Chopin Airport	ワルシャワ・ショパン空港	12	41
+Q403671	LIS	ウンベルト・デルガード空港	Humberto Delgado Airport	pt		リスボン	38.7742	-9.1342	36126000	2025	65	記事	146	32	利用者,ハブ,首位	Lisbon Airport	ウンベルト・デルガード空港	14	22
 Q943743	OPO	フランシスコ・サ・カルネイロ空港	Francisco de Sá Carneiro Airport	pt		ポルト	41.2356	-8.6781	16939000	2025		記事	134	40	ハブ	Porto Airport	フランシスコ・サ・カルネイロ空港	11	53
-Q1147092	ROR	ロマン・トメトゥチェル国際空港	Roman Tmetuchl International Airport	pw		アイライ	7.3672	134.5442					6		玄関口	Roman Tmetuchl International Airport	ロマン・トメトゥチェル国際空港	5	
-Q903521	ASU	シルビオ・ペッティロッシ国際空港	Silvio Pettirossi International Airport	py		大アスンシオン	-25.2397	-57.5192	1323613	2025		記事	11		玄関口	Silvio Pettirossi International Airport	シルビオ・ペッティロッシ国際空港	3	
-Q1198791	DOH	ハマド国際空港	Hamad International Airport	qa		カタール	25.2731	51.6081	54338667	2025	33	ACI	200	14	利用者,ハブ,玄関口	Hamad International Airport	ハマド国際空港	17	6
-Q257631	OTP	アンリ・コアンダ国際空港	Henri Coandă International Airport	ro		ブカレスト	44.5707	26.0822	17001578	2025	149	記事	107	74	玄関口	Bucharest Henri Coandă International Airport	アンリ・コアンダ国際空港	8	121
-Q127955	BEG	ベオグラード・ニコラ・テスラ空港	Belgrade Nikola Tesla Airport	rs		ベオグラード	44.8194	20.3069	8911987	2025		記事	120	55	ハブ,玄関口	Belgrade Nikola Tesla Airport	ベオグラード・ニコラ・テスラ空港	9	93
-Q192733	SVO	シェレメーチエヴォ国際空港	Sheremetyevo International Airport	ru		モスクワ	55.9728	37.4147	43500000	2025	55	記事	69	137	利用者,玄関口	Sheremetyevo International Airport	シェレメーチエヴォ国際空港	9	93
-Q1322696	KGL	キガリ国際空港	Kigali International Airport	rw		キガリ	-1.9684	30.1384	1200000	2019		記事	24		玄関口	Kigali International Airport	キガリ国際空港	8	121
-Q153592	JED	キング・アブドゥルアズィーズ国際空港	King Abdulaziz International Airport	sa		ジッダ	21.6617	39.1730	53400000	2025	36	ACI	126	50	利用者,ハブ,玄関口	King Abdulaziz International Airport	キング・アブドゥルアズィーズ国際空港	13	28
+Q1147092	ROR	ロマン・トメトゥチェル国際空港	Roman Tmetuchl International Airport	pw		アイライ	7.3672	134.5442					6		首位	Roman Tmetuchl International Airport	ロマン・トメトゥチェル国際空港	5	
+Q903521	ASU	シルビオ・ペッティロッシ国際空港	Silvio Pettirossi International Airport	py		大アスンシオン	-25.2397	-57.5192	1323613	2025		記事	11		首位	Silvio Pettirossi International Airport	シルビオ・ペッティロッシ国際空港	3	
+Q1198791	DOH	ハマド国際空港	Hamad International Airport	qa		カタール	25.2731	51.6081	54338667	2025	33	ACI	200	14	利用者,ハブ,首位	Hamad International Airport	ハマド国際空港	17	6
+Q257631	OTP	アンリ・コアンダ国際空港	Henri Coandă International Airport	ro		ブカレスト	44.5707	26.0822	17001578	2025	149	記事	107	74	首位	Bucharest Henri Coandă International Airport	アンリ・コアンダ国際空港	8	121
+Q127955	BEG	ベオグラード・ニコラ・テスラ空港	Belgrade Nikola Tesla Airport	rs		ベオグラード	44.8194	20.3069	8911987	2025		記事	120	55	ハブ,首位	Belgrade Nikola Tesla Airport	ベオグラード・ニコラ・テスラ空港	9	93
+Q192733	SVO	シェレメーチエヴォ国際空港	Sheremetyevo International Airport	ru		モスクワ	55.9728	37.4147	43500000	2025	55	記事	69	137	利用者,首位	Sheremetyevo International Airport	シェレメーチエヴォ国際空港	9	93
+Q1322696	KGL	キガリ国際空港	Kigali International Airport	rw		キガリ	-1.9684	30.1384	1200000	2019		記事	24		首位	Kigali International Airport	キガリ国際空港	8	121
+Q153592	JED	キング・アブドゥルアズィーズ国際空港	King Abdulaziz International Airport	sa		ジッダ	21.6617	39.1730	53400000	2025	36	ACI	126	50	利用者,ハブ,首位	King Abdulaziz International Airport	キング・アブドゥルアズィーズ国際空港	13	28
 Q47157	RUH	キング・ハーリド国際空港	King Khalid International Airport	sa		リヤド	24.9576	46.6988	40800000	2025	61	記事	96	86	利用者,ハブ	King Khalid International Airport	キング・ハーリド国際空港	12	41
-Q859876	HIR	ホニアラ国際空港	Honiara International Airport	sb		ホニアラ	-9.4280	160.0548					3		玄関口	Honiara International Airport	ホニアラ国際空港	2	
-Q1432843	SEZ	セーシェル国際空港	Seychelles International Airport	sc		ヴィクトリア	-4.6743	55.5219	736558	2013		記事	18		玄関口	Seychelles International Airport	セーシェル国際空港	7	
-Q1431022	PZU	ポートスーダン新国際空港	Port Sudan New International Airport	sd		ポートスーダン	19.4336	37.2341					8		玄関口	Port Sudan New International Airport	ポートスーダン新国際空港	3	
-Q223499	ARN	ストックホルム・アーランダ空港	Stockholm Arlanda Airport	se		ストックホルム	59.6519	17.9186	24294277	2025	114	記事	138	36	ハブ,玄関口	Stockholm Arlanda Airport	ストックホルム・アーランダ空港	10	70
-Q32159	SIN	シンガポール・チャンギ国際空港	Singapore Changi Airport	sg		シンガポール	1.3592	103.9894	69982000	2025	16	ACI	176	20	利用者,ハブ,玄関口	Changi Airport	シンガポール・チャンギ国際空港	13	28
-Q1109558	LJU	リュブリャナ空港	Ljubljana Jože Pučnik Airport	si		リュブリャナ	46.2244	14.4561	1591443	2025		記事	34		玄関口	Ljubljana Airport	リュブリャナ空港	6	
-Q828379	BTS	ブラチスラヴァ空港	M. R. Štefánik Airport	sk		ブラチスラヴァ	48.1700	17.2128	2438215	2025		記事	62		玄関口	Bratislava Airport	ブラチスラヴァ空港	6	
-Q1453722	FNA	ルンギ国際空港	Lungi International Airport	sl		フリータウン	8.6164	-13.1955	93619	2020		記事	14		玄関口	Freetown International Airport	ルンギ国際空港	6	
-Q597308	DSS	ブレーズ・ジャーニュ国際空港	Blaise Diagne International Airport	sn		ダカール	14.6708	-17.0689					32		玄関口	Blaise Diagne International Airport	ブレーズ・ジャーニュ国際空港	9	93
-Q1119032	MGQ	アデン・アッデ国際空港	Aden Adde International Airport	so		モガディシュ	2.0136	45.3047					9		玄関口	Aden Adde International Airport	アデン・アッデ国際空港	3	
-Q183494	PBM	ヨハン・アドルフ・ペンヘル国際空港	Johan Adolf Pengel International Airport	sr		パラマリボ	5.4528	-55.1878	519171	2025		記事	14		玄関口	Johan Adolf Pengel International Airport	ヨハン・アドルフ・ペンヘル国際空港	5	
-Q1122958	JUB	ジュバ空港	Juba International Airport	ss		ジュバ	4.8720	31.6011					6		玄関口	Juba International Airport	ジュバ空港	3	
-Q1418267	TMS	サントメ国際空港	São Tomé International Airport	st		サントメ	0.3781	6.7122					5		玄関口	São Tomé International Airport	サントメ国際空港	3	
-Q587675	SAL	エルサルバドル国際空港	El Salvador International Airport	sv		エルサルバドル	13.4430	-89.0564	5298491	2024		記事	34		玄関口	El Salvador International Airport	エルサルバドル国際空港	4	
-Q570873	DAM	ダマスカス国際空港	Damascus International Airport	sy		ダマスカス	33.4115	36.5156	1392699	2025		記事	34		玄関口	Damascus International Airport	ダマスカス国際空港	6	
-Q2285574	SHO	キング・ムスワティ3世国際空港	King Mswati III International Airport	sz		マンジニ	-26.3586	31.7169					4		玄関口	King Mswati III International Airport	キング・ムスワティ3世国際空港	2	
-Q979272	NDJ	ンジャメナ国際空港	N'Djamena International Airport	td		ンジャメナ	12.1250	15.0247					10		玄関口	N'Djamena International Airport	ンジャメナ国際空港	6	
-Q1431925	LFW	ロメ空港	Lomé-Tokoin Airport	tg		ロメ	6.1658	1.2542	616800	2014		記事	32		玄関口	Lomé–Tokoin International Airport	ロメ空港	6	
-Q194316	BKK	スワンナプーム国際空港	Suvarnabhumi Airport	th		バンコク	13.6811	100.7472	62902183	2025	22	ACI	138	36	利用者,ハブ,玄関口	Suvarnabhumi Airport	スワンナプーム国際空港	12	41
+Q859876	HIR	ホニアラ国際空港	Honiara International Airport	sb		ホニアラ	-9.4280	160.0548					3		首位	Honiara International Airport	ホニアラ国際空港	2	
+Q1432843	SEZ	セーシェル国際空港	Seychelles International Airport	sc		ヴィクトリア	-4.6743	55.5219	736558	2013		記事	18		首位	Seychelles International Airport	セーシェル国際空港	7	
+Q1431022	PZU	ポートスーダン新国際空港	Port Sudan New International Airport	sd		ポートスーダン	19.4336	37.2341					8		首位	Port Sudan New International Airport	ポートスーダン新国際空港	3	
+Q223499	ARN	ストックホルム・アーランダ空港	Stockholm Arlanda Airport	se		ストックホルム	59.6519	17.9186	24294277	2025	114	記事	138	36	ハブ,首位	Stockholm Arlanda Airport	ストックホルム・アーランダ空港	10	70
+Q32159	SIN	シンガポール・チャンギ国際空港	Singapore Changi Airport	sg		シンガポール	1.3592	103.9894	69982000	2025	16	ACI	176	20	利用者,ハブ,首位	Changi Airport	シンガポール・チャンギ国際空港	13	28
+Q1109558	LJU	リュブリャナ空港	Ljubljana Jože Pučnik Airport	si		リュブリャナ	46.2244	14.4561	1591443	2025		記事	34		首位	Ljubljana Airport	リュブリャナ空港	6	
+Q828379	BTS	ブラチスラヴァ空港	M. R. Štefánik Airport	sk		ブラチスラヴァ	48.1700	17.2128	2438215	2025		記事	62		首位	Bratislava Airport	ブラチスラヴァ空港	6	
+Q1453722	FNA	ルンギ国際空港	Lungi International Airport	sl		フリータウン	8.6164	-13.1955	93619	2020		記事	14		首位	Freetown International Airport	ルンギ国際空港	6	
+Q597308	DSS	ブレーズ・ジャーニュ国際空港	Blaise Diagne International Airport	sn		ダカール	14.6708	-17.0689					32		首位	Blaise Diagne International Airport	ブレーズ・ジャーニュ国際空港	9	93
+Q1119032	MGQ	アデン・アッデ国際空港	Aden Adde International Airport	so		モガディシュ	2.0136	45.3047					9		首位	Aden Adde International Airport	アデン・アッデ国際空港	3	
+Q183494	PBM	ヨハン・アドルフ・ペンヘル国際空港	Johan Adolf Pengel International Airport	sr		パラマリボ	5.4528	-55.1878	519171	2025		記事	14		首位	Johan Adolf Pengel International Airport	ヨハン・アドルフ・ペンヘル国際空港	5	
+Q1122958	JUB	ジュバ空港	Juba International Airport	ss		ジュバ	4.8720	31.6011					6		首位	Juba International Airport	ジュバ空港	3	
+Q1418267	TMS	サントメ国際空港	São Tomé International Airport	st		サントメ	0.3781	6.7122					5		首位	São Tomé International Airport	サントメ国際空港	3	
+Q587675	SAL	エルサルバドル国際空港	El Salvador International Airport	sv		エルサルバドル	13.4430	-89.0564	5298491	2024		記事	34		首位	El Salvador International Airport	エルサルバドル国際空港	4	
+Q570873	DAM	ダマスカス国際空港	Damascus International Airport	sy		ダマスカス	33.4115	36.5156	1392699	2025		記事	34		首位	Damascus International Airport	ダマスカス国際空港	6	
+Q2285574	SHO	キング・ムスワティ3世国際空港	King Mswati III International Airport	sz		マンジニ	-26.3586	31.7169					4		首位	King Mswati III International Airport	キング・ムスワティ3世国際空港	2	
+Q979272	NDJ	ンジャメナ国際空港	N'Djamena International Airport	td		ンジャメナ	12.1250	15.0247					10		首位	N'Djamena International Airport	ンジャメナ国際空港	6	
+Q1431925	LFW	ロメ空港	Lomé-Tokoin Airport	tg		ロメ	6.1658	1.2542	616800	2014		記事	32		首位	Lomé–Tokoin International Airport	ロメ空港	6	
+Q194316	BKK	スワンナプーム国際空港	Suvarnabhumi Airport	th		バンコク	13.6811	100.7472	62902183	2025	22	ACI	138	36	利用者,ハブ,首位	Suvarnabhumi Airport	スワンナプーム国際空港	12	41
 Q1046755	DMK	ドンムアン空港	Don Mueang International Airport	th		バンコク	13.9125	100.6067	31650816	2025	79	記事	73	130	利用者	Don Mueang International Airport	ドンムアン空港	5	
-Q532778	DYU	ドゥシャンベ空港	Dushanbe International Airport	tj		ドゥシャンベ	38.5436	68.8217	2160248	2025		記事	40		玄関口	Dushanbe International Airport	ドゥシャンベ空港	6	
-Q1432488	DIL	プレジデンテ・ニコラウ・ロバト国際空港	Presidente Nicolau Lobato International Airport	tl		ディリ	-8.5466	125.5247					6		玄関口	Presidente Nicolau Lobato International Airport	プレジデンテ・ニコラウ・ロバト国際空港	3	
-Q1148527	ASB	アシガバート空港	Ashgabat International Airport	tm		アシガバート	37.9869	58.3608	1300000	2016		記事	15		玄関口	Ashgabat International Airport	アシガバート空港	8	121
-Q1141214	TUN	チュニス・カルタゴ国際空港	Tunis–Carthage International Airport	tn		チュニス	36.8511	10.2272	7249701	2024		記事	54		玄関口	Tunis–Carthage International Airport	チュニス・カルタゴ国際空港	7	
-Q975696	TBU	ファアモツ国際空港	Fuaʻamotu International Airport	to		ヌクアロファ	-21.2411	-175.1494					3		玄関口	Fuaʻamotu International Airport	ファアモツ国際空港	2	
+Q532778	DYU	ドゥシャンベ空港	Dushanbe International Airport	tj		ドゥシャンベ	38.5436	68.8217	2160248	2025		記事	40		首位	Dushanbe International Airport	ドゥシャンベ空港	6	
+Q1432488	DIL	プレジデンテ・ニコラウ・ロバト国際空港	Presidente Nicolau Lobato International Airport	tl		ディリ	-8.5466	125.5247					6		首位	Presidente Nicolau Lobato International Airport	プレジデンテ・ニコラウ・ロバト国際空港	3	
+Q1148527	ASB	アシガバート空港	Ashgabat International Airport	tm		アシガバート	37.9869	58.3608	1300000	2016		記事	15		首位	Ashgabat International Airport	アシガバート空港	8	121
+Q1141214	TUN	チュニス・カルタゴ国際空港	Tunis–Carthage International Airport	tn		チュニス	36.8511	10.2272	7249701	2024		記事	54		首位	Tunis–Carthage International Airport	チュニス・カルタゴ国際空港	7	
+Q975696	TBU	ファアモツ国際空港	Fuaʻamotu International Airport	to		ヌクアロファ	-21.2411	-175.1494					3		首位	Fuaʻamotu International Airport	ファアモツ国際空港	2	
 Q827480	AYT	アンタルヤ空港	Antalya Airport	tr		アンタルヤ	36.9003	30.7928	82000000	2025	51	記事	131	43	利用者	Antalya Airport	アンタルヤ空港	7	
 Q430490	ESB	アンカラ・エセンボーア空港	Ankara Esenboğa Airport	tr		アンカラ	40.1281	32.9950	30000000	2025	85	記事	55		利用者	Ankara Esenboğa Airport	アンカラ・エセンボーア空港	8	121
-Q3661908	IST	イスタンブール空港	Istanbul Airport	tr		イスタンブール	41.2608	28.7422	84437710	2025	8	ACI	304	1	利用者,ハブ,玄関口	Istanbul Airport	イスタンブール空港	19	1
+Q3661908	IST	イスタンブール空港	Istanbul Airport	tr		イスタンブール	41.2608	28.7422	84437710	2025	8	ACI	304	1	利用者,ハブ,首位	Istanbul Airport	イスタンブール空港	19	1
 Q723622	SAW	サビハ・ギョクチェン国際空港	Istanbul Sabiha Gökçen International Airport	tr		イスタンブール	40.8983	29.3092	48420757	2025	46	ACI	131	43	利用者,ハブ	Sabiha Gökçen International Airport	サビハ・ギョクチェン国際空港	9	93
-Q788810	POS	ピアルコ国際空港	Piarco International Airport	tt		ポートオブスペイン	10.5953	-61.3372	2923003	2019		記事	28		玄関口	Piarco International Airport	ピアルコ国際空港	6	
-Q1327938	FUN	フナフティ国際空港	Funafuti International Airport	tv		フナフティ島	-8.5250	179.1964					2		玄関口	Funafuti International Airport	フナフティ国際空港	1	
-Q44856	TPE	台湾桃園国際空港	Taoyuan International Airport	tw			25.0764	121.2239	47795969	2025	48	ACI	105	76	利用者,ハブ,玄関口	Taoyuan International Airport	台湾桃園国際空港	11	53
-Q1411192	DAR	ジュリウス・ニエレレ国際空港	Julius Nyerere International Airport	tz		ダルエスサラーム	-6.8781	39.2028	2887382	2024		記事	35		ハブ,玄関口	Julius Nyerere International Airport	ジュリウス・ニエレレ国際空港	11	53
-Q586065	EBB	エンテベ国際空港	Entebbe International Airport	ug		エンテベ	0.0447	32.4431	2614977	2025		記事	27		玄関口	Entebbe International Airport	エンテベ国際空港	8	121
-Q214861	ATL	ハーツフィールド・ジャクソン・アトランタ国際空港	Hartsfield–Jackson Atlanta International Airport	us		アトランタ	33.6367	-84.4281	106302208	2025	1	ACI	83	106	利用者,ハブ,玄関口	Hartsfield–Jackson Atlanta International Airport	ハーツフィールド・ジャクソン・アトランタ国際空港	13	28
+Q788810	POS	ピアルコ国際空港	Piarco International Airport	tt		ポートオブスペイン	10.5953	-61.3372	2923003	2019		記事	28		首位	Piarco International Airport	ピアルコ国際空港	6	
+Q1327938	FUN	フナフティ国際空港	Funafuti International Airport	tv		フナフティ島	-8.5250	179.1964					2		首位	Funafuti International Airport	フナフティ国際空港	1	
+Q44856	TPE	台湾桃園国際空港	Taoyuan International Airport	tw			25.0764	121.2239	47795969	2025	48	ACI	105	76	利用者,ハブ,首位	Taoyuan International Airport	台湾桃園国際空港	11	53
+Q1411192	DAR	ジュリウス・ニエレレ国際空港	Julius Nyerere International Airport	tz		ダルエスサラーム	-6.8781	39.2028	2887382	2024		記事	35		ハブ,首位	Julius Nyerere International Airport	ジュリウス・ニエレレ国際空港	11	53
+Q586065	EBB	エンテベ国際空港	Entebbe International Airport	ug		エンテベ	0.0447	32.4431	2614977	2025		記事	27		首位	Entebbe International Airport	エンテベ国際空港	8	121
+Q214861	ATL	ハーツフィールド・ジャクソン・アトランタ国際空港	Hartsfield–Jackson Atlanta International Airport	us		アトランタ	33.6367	-84.4281	106302208	2025	1	ACI	83	106	利用者,ハブ,首位	Hartsfield–Jackson Atlanta International Airport	ハーツフィールド・ジャクソン・アトランタ国際空港	13	28
 Q671475	BOS	ジェネラル・エドワード・ローレンス・ローガン国際空港	Logan International Airport	us		ボストン	42.3631	-71.0064	43236013	2025	58	記事	65	147	利用者	Logan International Airport	ジェネラル・エドワード・ローレンス・ローガン国際空港	9	93
 Q597649	CLT	シャーロット・ダグラス国際空港	Charlotte Douglas International Airport	us		シャーロット都市圏	35.2139	-80.9431	53600000	2025	35	ACI	44		利用者	Charlotte Douglas International Airport	シャーロット・ダグラス国際空港	7	
 Q330015	DEN	デンバー国際空港	Denver International Airport	us		デンバー	39.8617	-104.6731	82427962	2025	10	ACI	35		利用者	Denver International Airport	デンバー国際空港	8	121
@@ -259,17 +259,17 @@ Q912916	PHX	フェニックス・スカイハーバー国際空港	Phoenix Sky H
 Q14295	SEA	シアトル・タコマ国際空港	Seattle–Tacoma International Airport	us		シアトル	47.4489	-122.3094	52715181	2025	37	ACI	42		利用者	Seattle–Tacoma International Airport	シアトル・タコマ国際空港	8	121
 Q8688	SFO	サンフランシスコ国際空港	San Francisco International Airport	us		サンフランシスコ・ベイエリア	37.6189	-122.3750	54532613	2025	32	ACI	61		利用者,ハブ	San Francisco International Airport	サンフランシスコ国際空港	12	41
 Q526488	SLC	ソルトレイクシティ国際空港	Salt Lake City International Airport	us		ソルトレイクシティ	40.7883	-111.9778	28158007	2025	95	記事	14		利用者	Salt Lake City International Airport	ソルトレイクシティ国際空港	6	
-Q9064	MVD	カラスコ国際空港	Carrasco International Airport	uy		モンテビデオ	-34.8383	-56.0308	2084836	2025		記事	18		玄関口	Carrasco International Airport	カラスコ国際空港	5	
-Q860952	TAS	タシュケント国際空港	Tashkent International Airport	uz		タシュケント	41.2579	69.2812	9986445	2025		記事	102	80	ハブ,玄関口	Tashkent International Airport	タシュケント国際空港	11	53
-Q4789828	SVD	アーガイル国際空港	Argyle International Airport	vc		キングスタウン	13.1564	-61.1503	610859			記事	14		玄関口	Argyle International Airport	アーガイル国際空港	3	
-Q1058344	CCS	シモン・ボリバル国際空港	Simón Bolívar International Airport	ve		カラカス	10.6031	-66.9906	8244064	2022		記事	27		玄関口	Simón Bolívar International Airport (Venezuela)	シモン・ボリバル国際空港	7	
+Q9064	MVD	カラスコ国際空港	Carrasco International Airport	uy		モンテビデオ	-34.8383	-56.0308	2084836	2025		記事	18		首位	Carrasco International Airport	カラスコ国際空港	5	
+Q860952	TAS	タシュケント国際空港	Tashkent International Airport	uz		タシュケント	41.2579	69.2812	9986445	2025		記事	102	80	ハブ,首位	Tashkent International Airport	タシュケント国際空港	11	53
+Q4789828	SVD	アーガイル国際空港	Argyle International Airport	vc		キングスタウン	13.1564	-61.1503	610859			記事	14		首位	Argyle International Airport	アーガイル国際空港	3	
+Q1058344	CCS	シモン・ボリバル国際空港	Simón Bolívar International Airport	ve		カラカス	10.6031	-66.9906	8244064	2022		記事	27		首位	Simón Bolívar International Airport (Venezuela)	シモン・ボリバル国際空港	7	
 Q844098	HAN	ノイバイ国際空港	Noi Bai International Airport	vn		ハノイ	21.2211	105.8072	29304631	2019		記事	81	108	ハブ	Noi Bai International Airport	ノイバイ国際空港	11	53
-Q478595	SGN	タンソンニャット国際空港	Tan Son Nhat International Airport	vn		ホーチミン市	10.8188	106.6520	39859384	2024	62	記事	81	108	利用者,ハブ,玄関口	Tan Son Nhat International Airport	タンソンニャット国際空港	10	70
-Q811239	VLI	ポートビラ・バウアフィールド空港	Bauerfield International Airport	vu		ポートビラ	-17.6992	168.3197					7		玄関口	Port Vila International Airport	ポートビラ・バウアフィールド空港	3	
-Q197933	APW	ファレオロ国際空港	Faleolo International Airport	ws		アピア	-13.8297	-172.0083					6		玄関口	Faleolo International Airport	ファレオロ国際空港	3	
-Q643783	PRN	プリシュティナ国際空港	Pristina International Airport Adem Jashari	xk		プリシュティナ	42.5728	21.0358	4600484	2025		記事	44		玄関口	Pristina International Airport	プリシュティナ国際空港	5	
-Q1398872	ADE	アデン国際空港	Aden International Airport	ye		アデン	12.8295	45.0288					11		玄関口	Aden International Airport	アデン国際空港	4	
+Q478595	SGN	タンソンニャット国際空港	Tan Son Nhat International Airport	vn		ホーチミン市	10.8188	106.6520	39859384	2024	62	記事	81	108	利用者,ハブ,首位	Tan Son Nhat International Airport	タンソンニャット国際空港	10	70
+Q811239	VLI	ポートビラ・バウアフィールド空港	Bauerfield International Airport	vu		ポートビラ	-17.6992	168.3197					7		首位	Port Vila International Airport	ポートビラ・バウアフィールド空港	3	
+Q197933	APW	ファレオロ国際空港	Faleolo International Airport	ws		アピア	-13.8297	-172.0083					6		首位	Faleolo International Airport	ファレオロ国際空港	3	
+Q643783	PRN	プリシュティナ国際空港	Pristina International Airport Adem Jashari	xk		プリシュティナ	42.5728	21.0358	4600484	2025		記事	44		首位	Pristina International Airport	プリシュティナ国際空港	5	
+Q1398872	ADE	アデン国際空港	Aden International Airport	ye		アデン	12.8295	45.0288					11		首位	Aden International Airport	アデン国際空港	4	
 Q854130	CPT	ケープタウン国際空港	Cape Town International Airport	za		ケープタウン	-33.9694	18.5972	11333736	2025		記事	33		ハブ	Cape Town International Airport	ケープタウン国際空港	10	70
-Q821750	JNB	O・R・タンボ国際空港	OR Tambo International Airport	za		ヨハネスブルグ	-26.1392	28.2461	20083399			記事	68	140	ハブ,玄関口	O. R. Tambo International Airport	O・R・タンボ国際空港	14	22
-Q332302	LUN	ルサカ国際空港	Kenneth Kaunda International Airport	zm		ルサカ	-15.3306	28.4525	1795801	2025		記事	13		玄関口	Kenneth Kaunda International Airport	ルサカ国際空港	3	
-Q760897	HRE	ハラレ国際空港	Robert Gabriel Mugabe International Airport	zw		ハラレ	-17.9318	31.0928	1652432	2025		記事	15		玄関口	Robert Gabriel Mugabe International Airport	ハラレ国際空港	4	
+Q821750	JNB	O・R・タンボ国際空港	OR Tambo International Airport	za		ヨハネスブルグ	-26.1392	28.2461	20083399			記事	68	140	ハブ,首位	O. R. Tambo International Airport	O・R・タンボ国際空港	14	22
+Q332302	LUN	ルサカ国際空港	Kenneth Kaunda International Airport	zm		ルサカ	-15.3306	28.4525	1795801	2025		記事	13		首位	Kenneth Kaunda International Airport	ルサカ国際空港	3	
+Q760897	HRE	ハラレ国際空港	Robert Gabriel Mugabe International Airport	zw		ハラレ	-17.9318	31.0928	1652432	2025		記事	15		首位	Robert Gabriel Mugabe International Airport	ハラレ国際空港	4	

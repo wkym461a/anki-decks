@@ -36,6 +36,25 @@ def people(n):
     return f"{n:,}人"
 
 
+# 地図の横幅（度）。大陸・国の中での位置が分かるよう、まわりにデッキの都市が NEIGHBORS 個以上映るまで、
+# VIEW_LADDER の順に引く（2026-12-23 に利用者の求めで、一律 22 度から変えた。世界の主要空港デッキと同じ決め方）。
+# 近すぎて点が重なる都市は、隅の拡大図に描く（maps.render_city の closeup）
+VIEW_LADDER = (14.0, 18.0, 24.0, 30.0, 40.0)
+NEIGHBORS = 6
+JP_VIEW_DEG = 10.0     # 日本の都市（都道府県が答えなので、地方の中の位置が分かる広さに決め打ち）
+TINY_VIEW_DEG = 22.0   # 陸がほとんど見えない島国は、これより寄せない（寄せると排他的経済水域しか映らない）
+
+
+def view_width(lon, lat, pts):
+    """まわりにデッキの都市が NEIGHBORS 個以上映る、いちばん狭い横幅（度）。"""
+    for w in VIEW_LADDER:
+        n = sum(1 for x, y in pts if (x, y) != (lon, lat)
+                and abs((x - lon + 540) % 360 - 180) < w * 0.45 and abs(y - lat) < w * 0.36)
+        if n >= NEIGHBORS:
+            return w
+    return VIEW_LADDER[-1]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
@@ -77,8 +96,11 @@ def main():
         quiz, answer = f"city_{q}_quiz.webp", f"city_{q}_map.webp"
         if args.maps or not all((MEDIA / f).exists() for f in (quiz, answer)):
             # 国が決まらない都市（エルサレム）は、どの国も塗らずに描く
-            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"])
-            maps.render_city(lon, lat, code, names_ja, MEDIA / quiz, names=False, **kw)
+            w = JP_VIEW_DEG if is_jp else view_width(lon, lat, [(x, y) for _, x, y in others])
+            if not is_jp and code and maps._tiny_island(code):
+                w = max(w, TINY_VIEW_DEG)
+            kw = dict(pref=r["pref"] if is_jp else None, city_name=r["name_ja"], view_deg=w, closeup=True)
+            maps.render_city(lon, lat, code, names_ja, MEDIA / quiz, names=False, near_pool=others, **kw)
             maps.render_city(lon, lat, code, names_ja, MEDIA / answer, names=True, others=others, **kw)
         has_maps = all((MEDIA / f).exists() for f in (quiz, answer))
         files = [MEDIA / f for f in (quiz, answer)] if has_maps else []
