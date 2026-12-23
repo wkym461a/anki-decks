@@ -220,7 +220,8 @@ def main():
         if codes == ["us"] and not states:
             raise ValueError(f"sites.tsv {sid}: アメリカの遺産なのに states が空")
         count = len((prefs or states).split("・")) if prefs or states else len(codes)
-        places = f'{count}{"都道府県" if prefs else "州" if states else "か国"}' if count > 1 else ""
+        # 数の単位（か国・都道府県・州）は答えの国の手がかりになるので付けない（2026-12-23 に利用者の指摘）
+        places = f"答えは{count}個" if count > 1 else ""
 
         if not codes and not r.get("location"):
             raise ValueError(f"sites.tsv {sid}: countries が空なら location に所在地の書き方を入れる")

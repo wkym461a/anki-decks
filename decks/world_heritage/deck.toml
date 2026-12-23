@@ -12,7 +12,7 @@ fields = [
   "Summary", "Note", "Photo", "Map", "PhotoCredit", "Source",
   "Points", "Components", "Photos",
   "Prefecture",  # 日本だけにある遺産の都道府県（ほかは空）。「所在地」の答え
-  "Places",      # 答えが2つ以上のときの数（「2か国」「3都道府県」）。1つのときは空
+  "Places",      # 答えが2つ以上のときの数（「答えは3個」。単位は国の手がかりになるので付けない）。1つのときは空
   "Retired",     # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
   "Traits",      # 分類の印の札（トランスバウンダリー・サイトなど。build.py の traits が作る）
   "Extended",    # 拡大登録の年（「2005年・2008年」。無ければ空）
