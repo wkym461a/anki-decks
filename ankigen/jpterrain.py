@@ -53,10 +53,29 @@ YELLOW, INK = "#ffd400", "#262421"  # 問いの市町村の塗りと、その縁
 SEA = (0.73, 0.85, 0.93)
 RIVER, LAKE_EDGE = "#3f86c6", "#5d93c4"
 FERRY, PORT = "#2f5f8a", "#1f4a70"
-OUTLIER_DEG = jpmaps.OUTLIER_DEG
 SMALL_RATIO = 0.03                  # 塗りが視野のこの割合より小さければ、輪で囲む
 WARD_PREFIX = "131"                 # 東京23区。都の図では小さすぎるので、23区を映した図に描く
-WARD_PAD = 0.04                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
+WARD_PAD = 0.25                     # 政令指定都市の区は、その市を映した図に描く。そのときの余白（市の大きさに対する割合）
+                                    # 2026-12-23 に 0.04 から広げた（利用者の指示: 周りの市や県が見えるよう少し引いて映す）
+HOKKAIDO_PAD = 0.2                  # 北海道の図は、問いの市町村の連携地域を映す。そのときの余白（地域の大きさに対する割合）
+                                    # 2026-12-23 に北海道の全体から替えた（利用者の指示: 隣の地域が見えるくらいに寄せる）
+NEAR_DEG = 0.5                      # 本土から（島づたいに）この距離までの島は、ふだんの視野に入れる
+FRAGMENT_DEG = 0.35                 # 市町村の本体（いちばん大きい陸）からこれより離れた小島は、視野を決めるときに数えない
+                                    # （福岡県宗像市の沖ノ島、石川県輪島市の舳倉島など。視野に入れば描く）
+# 離れた島々を、隅の別の図（はめ込みの図）に描く都道府県。囲み（経度・緯度の範囲）の中の陸は、ふだんの視野に入れず、
+# はめ込みの図に描く。2026-12-23 に利用者の指示（東京・沖縄で、本土側の線が見えるように大きく映す）。
+# 日本の全体の図は描かない（2026-12-23 に利用者の指示: 都道府県の位置は分かるので要らない）
+ISLAND_INSETS = {
+    "東京都": [(138.95, 140.5, 32.3, 34.85),      # 伊豆諸島
+              (141.95, 142.35, 26.45, 27.8)],     # 小笠原諸島（父島・母島など。硫黄島・南鳥島・沖ノ鳥島は描かない）
+    "沖縄県": [(126.6, 127.28, 26.28, 26.65),     # 久米島・渡名喜島・粟国島
+              (122.85, 125.55, 23.95, 24.98),     # 宮古・八重山
+              (131.15, 131.4, 25.75, 26.0)],      # 大東諸島（沖大東島は描かない）
+    "鹿児島県": [(129.15, 130.0, 29.0, 30.05),     # トカラ列島
+                (128.35, 130.1, 26.95, 28.55)],   # 奄美群島
+    "長崎県": [(129.15, 129.55, 34.05, 34.75)],   # 対馬
+}
+INSET_MAX = (0.36, 0.46)            # はめ込みの図の大きさの上限（図の幅・高さに対する割合）
 # 境の線（線の太さ, 白い縁取りの太さ）。2026-12-22 に利用者と決めた: 黒い線で、太さは細め
 # （いったん問いの縁と同じくらいの太さにしたが、細くした）
 MUNI_LINE = (1.6, 3.1)              # 市町村の境
@@ -483,10 +502,8 @@ class Prefecture:
         self.all = jpmaps.shapes()
         self.own = self.all[self.all.pref == pref]
         self.pref_geom = jpmaps.prefectures().geometry[pref]
-        main = max(_polygons(self.pref_geom), key=lambda g: g.area)
-        self.outliers = {c for c, g in self.own.geometry.items() if g.distance(main) > OUTLIER_DEG}
-        core = self.own[~self.own.index.isin(self.outliers) & ~self.own.index.str.endswith("?")]
-        self.core_bounds = tuple(core.total_bounds)
+        self.insets = [box(x0, y0, x1, y1) for x0, x1, y0, y1 in ISLAND_INSETS.get(pref, [])]
+        self.core_bounds = self._core_bounds()
         wards = self.own[self.own.index.str.startswith(WARD_PREFIX)] if pref == "東京都" else self.own.iloc[:0]
         self.ward_bounds = tuple(wards.total_bounds) if len(wards) else None
         ws = jpmaps.wards()
@@ -495,6 +512,37 @@ class Prefecture:
         self.subprefs = jpmaps.subprefectures() if pref == "北海道" else {}
         self.outside = {}                         # {連携地域: その外の北海道}
         self.figs = {}
+
+    def _core_bounds(self):
+        """ふだんの視野。いちばん大きい陸から、島づたいに NEAR_DEG までの陸（はめ込みの図の島と、
+        市町村の本体から FRAGMENT_DEG より離れた小島は除く）。"""
+        parts = []
+        for code, g in self.own.geometry.items():
+            if code.endswith("?"):
+                continue
+            polys = _polygons(g)
+            body = max(polys, key=lambda q: q.area)
+            for q in polys:
+                if any(i.intersects(q) for i in self.insets):
+                    continue
+                if q is not body and q.distance(body) > FRAGMENT_DEG:
+                    continue
+                parts.append(q)
+        main = max(parts, key=lambda q: q.area)
+        cluster, rest = [main], [q for q in parts if q is not main]
+        grown = True
+        while grown:
+            grown = False
+            u = unary_union(cluster).buffer(NEAR_DEG)
+            keep = []
+            for q in rest:
+                if q.intersects(u):
+                    cluster.append(q)
+                    grown = True
+                else:
+                    keep.append(q)
+            rest = keep
+        return tuple(unary_union(cluster).bounds)
 
     def close(self):
         for fig, *_ in self.figs.values():
@@ -507,61 +555,116 @@ class Prefecture:
             x0, y0, x1, y1 = self.own.geometry[city].bounds
             px, py = (x1 - x0) * WARD_PAD, (y1 - y0) * WARD_PAD
             return _fit(x0 - px, x1 + px, y0 - py, y1 + py)
+        pad = 0.05
         if self.ward_bounds and code.startswith(WARD_PREFIX):
             x0, y0, x1, y1 = self.ward_bounds
+        elif self.pref == "北海道" and self._view_area(code):
+            x0, y0, x1, y1 = self._area_geom(self._view_area(code)).bounds
+            pad = HOKKAIDO_PAD
         else:
             x0, y0, x1, y1 = self.core_bounds
-            if code in self.outliers:
-                tx0, ty0, tx1, ty1 = self.own.geometry[code].bounds
-                x0, y0, x1, y1 = min(x0, tx0), min(y0, ty0), max(x1, tx1), max(y1, ty1)
-        px, py = (x1 - x0) * 0.05, (y1 - y0) * 0.05
+        px, py = (x1 - x0) * pad, (y1 - y0) * pad
         return _fit(x0 - px, x1 + px, y0 - py, y1 + py)
 
-    # 隅の日本の図
-    INSET = (122.5, 149.0, 24.0, 46.0)
+    def _view_area(self, code):
+        """北海道の図で映す連携地域（札幌市も道央を映す）。"""
+        return jpmaps.hokkaido_area(self.subprefs.get(code, ""))
 
-    def _inset_rect(self, corner, view):
-        ix0, ix1, iy0, iy1 = self.INSET
-        h = 0.25
-        w = h * (ix1 - ix0) * math.cos(math.radians(35)) / (iy1 - iy0) * H / W
-        left = 0.012 if "w" in corner else 1 - w - 0.012
-        bottom = 0.015 if "s" in corner else 1 - h - 0.015
+    def _area_geom(self, area):
+        key = ("in", area)
+        if key not in self.outside:
+            self.outside[key] = unary_union([g for c, g in self.own.geometry.items()
+                                             if jpmaps.hokkaido_area(self.subprefs.get(c, "")) == area])
+        return self.outside[key]
+
+    # はめ込みの図（離れた島々）
+    def _inset_rects(self, view):
+        """[(図の中の位置 (left, bottom, w, h), 島の囲み (x0, x1, y0, y1))]。都道府県の陸に重ならない所に置く。"""
+        out = []
         x0, x1, y0, y1 = view
-        hidden = box(x0 + left * (x1 - x0), y0 + bottom * (y1 - y0),
-                     x0 + (left + w) * (x1 - x0), y0 + (bottom + h) * (y1 - y0))
-        return (left, bottom, w, h), hidden
+        ky = 1 / math.cos(math.radians((y0 + y1) / 2))
+        land = self.pref_geom.intersection(box(x0, y0, x1, y1))
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        for ib in self.insets:
+            bx0, by0, bx1, by1 = ib.bounds
+            # 島の囲みの縦横比のまま、上限に収める（緯度の縮みも合わせる）
+            bw, bh = (bx1 - bx0), (by1 - by0) * 1 / math.cos(math.radians((by0 + by1) / 2))
+            # 縮尺は本図より大きくしない（大東諸島のような小さな島が、本図より大きく映らないように）
+            per = W / (x1 - x0)
+            w, h = bw * per / W, bh * per / H
+            k = min(1.0, INSET_MAX[0] / w, INSET_MAX[1] / h)
+            w, h = max(w * k, 0.12), max(h * k, 0.12)
+            # 囲みを、図の縦横比に合わせて広げる
+            ext = (bx0, bx1, by0, by1)
+            gx, gy = (bx0 + bx1) / 2 - cx, (by0 + by1) / 2 - cy
+            best = None
+            m = 0.012
+            for left in (m, (1 - w) / 2, 1 - w - m):
+                for bottom in (m, (1 - h) / 2, 1 - h - m):
+                    if left == (1 - w) / 2 and bottom == (1 - h) / 2:
+                        continue
+                    r = (left, bottom, w, h)
+                    if any(left < o[0] + o[2] + m and o[0] < left + w + m and bottom < o[1] + o[3] + m
+                           and o[1] < bottom + h + m for o, _ in out):
+                        continue
+                    hid = box(x0 + left * (x1 - x0), y0 + bottom * (y1 - y0),
+                              x0 + (left + w) * (x1 - x0), y0 + (bottom + h) * (y1 - y0))
+                    cover = land.intersection(hid).area / max(hid.area, 1e-9)
+                    # 島のある向きに近い場所を選ぶ（向きが逆なら減点）
+                    px, py = left + w / 2 - 0.5, bottom + h / 2 - 0.5
+                    ang = math.atan2(gy * ky, gx) - math.atan2(py, px)
+                    turn = abs((ang + math.pi) % (2 * math.pi) - math.pi) / math.pi
+                    score = cover * 6 + turn
+                    if best is None or score < best[0]:
+                        best = (score, r)
+            if best is None:
+                continue
+            out.append((best[1], ext))
+        return out
 
-    def _corner(self, view, target):
-        best = None
-        for corner in ("se", "nw", "sw", "ne"):
-            _, hidden = self._inset_rect(corner, view)
-            score = self.pref_geom.intersection(hidden).area + (1e6 if target.intersects(hidden) else 0)
-            if best is None or score < best[0]:
-                best = (score, corner)
-        return best[1]
-
-    def _inset(self, fig, rect):
+    def _draw_inset(self, fig, rect, ext):
+        """はめ込みの図: 地形、市町村の境。問いの市町村の塗りは save で足す。"""
+        left, bottom, w, h = rect
+        x0, x1, y0, y1 = ext
+        # 図の枠の縦横比に合わせて、囲みを広げる（余白を少し付ける）
+        ky = 1 / math.cos(math.radians((y0 + y1) / 2))
+        fw, fh = w * W, h * H
+        px, py = (x1 - x0) * 0.06, (y1 - y0) * 0.06
+        x0, x1, y0, y1 = x0 - px, x1 + px, y0 - py, y1 + py
+        gw, gh = x1 - x0, (y1 - y0) * ky
+        if gw / gh < fw / fh:
+            c, gw = (x0 + x1) / 2, gh * fw / fh
+            x0, x1 = c - gw / 2, c + gw / 2
+        else:
+            c, gh = (y0 + y1) / 2, gw * fh / fw / ky
+            y0, y1 = c - gh / 2, c + gh / 2
+        view = (x0, x1, y0, y1)
+        vbox = box(x0, y0, x1, y1)
+        near = self.all[self.all.geometry.intersects(vbox)]
+        own = near[near.pref == self.pref]
+        land = unary_union(near.geometry.tolist())
         ax = fig.add_axes(list(rect))
-        ax.set_facecolor("#ffffff")
-        prefs = jpmaps.prefectures()
-        prefs.plot(ax=ax, facecolor="#cfcbbf", edgecolor="none", aspect=None)
-        prefs[prefs.index == self.pref].plot(ax=ax, facecolor="#e0a800", edgecolor="#e0a800", linewidth=0.6, aspect=None)
-        x0, x1, y0, y1 = self.INSET
+        ax.imshow(relief(view, land, size=(int(fw), int(fh))), extent=view, aspect=ky, interpolation="bilinear",
+                  zorder=0)
         ax.set_xlim(x0, x1)
         ax.set_ylim(y0, y1)
-        ax.set_aspect(1 / math.cos(math.radians((y0 + y1) / 2)), adjustable="box")
+        ax.set_aspect(ky)
+        ax.set_autoscale_on(False)
         ax.set_xticks([])
         ax.set_yticks([])
-        ax.set_xlabel("")  # geopandas が軸の説明を付けることがあるので消す
-        ax.set_ylabel("")
         for sp in ax.spines.values():
-            sp.set_edgecolor("#888")
-            sp.set_linewidth(0.8)
+            sp.set_edgecolor("#555")
+            sp.set_linewidth(1.2)
+        own.boundary.plot(ax=ax, color="white", linewidth=1.4, zorder=4, aspect=None)
+        own.boundary.plot(ax=ax, color=INK, linewidth=0.6, zorder=4.01, aspect=None)
+        ax.set_xlabel("")  # geopandas が軸の説明（経度・緯度）を付けるので消す
+        ax.set_ylabel("")
+        return ax, view
 
-    def _base(self, view, corner, ward_q=False):
+    def _base(self, view, ward_q=False):
         """ward_q: 問いが政令指定都市の区のとき。区の境を市町村の境と同じ太さで描く
         （ほかの問いの図では、区の境は細いまま。2026-12-22 に利用者の指示）。"""
-        key = (view, corner, ward_q)
+        key = (view, ward_q)
         if key in self.figs:
             return self.figs[key]
         x0, x1, y0, y1 = view
@@ -580,9 +683,9 @@ class Prefecture:
         ax.set_aspect(ky)
         ax.set_autoscale_on(False)
         ax.axis("off")
-        rect, _ = self._inset_rect(corner, view)
-        lab = Labels(fig, ax, avoid=[(rect[0] * W - 4, rect[1] * H - 4, (rect[0] + rect[2]) * W + 4,
-                                      (rect[1] + rect[3]) * H + 4)])
+        rects = self._inset_rects(view)
+        lab = Labels(fig, ax, avoid=[(r[0] * W - 4, r[1] * H - 4, (r[0] + r[2]) * W + 4, (r[1] + r[3]) * H + 4)
+                                     for r, _ in rects])
 
         # 湖、ほかの都道府県の覆い、川
         lakes = _osm("lakes")
@@ -658,8 +761,8 @@ class Prefecture:
 
         # 路線名は出さない（小さくて読めないため。2026-12-22 に利用者の指示）
 
-        self._inset(fig, rect)
-        self.figs[key] = (fig, ax, lab)
+        insets = [self._draw_inset(fig, r, ext) for r, ext in rects]
+        self.figs[key] = (fig, ax, lab, insets)
         return self.figs[key]
 
     def _ports(self, ax, lab, vbox, own_buf):
@@ -719,7 +822,7 @@ class Prefecture:
         layer = self.mixed if code in self.wards.index else self.all
         target = layer.geometry[code]
         view = self.view(code)
-        fig, ax, lab = self._base(view, self._corner(view, target), ward_q=code in self.wards.index)
+        fig, ax, lab, insets = self._base(view, ward_q=code in self.wards.index)
         x0, x1, y0, y1 = view
         added = []
         tg = gpd.GeoSeries([target])
@@ -754,6 +857,29 @@ class Prefecture:
                              markeredgecolor="white", markeredgewidth=4.5, zorder=6.2)
             added += ax.plot(p.x, p.y, marker="o", markersize=22, markerfacecolor="none",
                              markeredgecolor=INK, markeredgewidth=2.2, zorder=6.3)
+        # はめ込みの図にも、問いの市町村を塗る（島の市町村は、はめ込みの図にだけ出る）
+        for iax, (ix0, ix1, iy0, iy1) in insets:
+            ibox = box(ix0, iy0, ix1, iy1)
+            if not target.intersects(ibox):
+                continue
+            part = target.intersection(ibox)
+            n = len(iax.collections)
+            gpd.GeoSeries([part]).plot(ax=iax, color=YELLOW, alpha=0.55, linewidth=0, zorder=5, aspect=None)
+            gpd.GeoSeries([part.boundary]).plot(ax=iax, color="white", linewidth=1.8, zorder=6, aspect=None)
+            gpd.GeoSeries([part.boundary]).plot(ax=iax, color=INK, linewidth=0.9, zorder=6.1, aspect=None)
+            iax.set_xlabel("")
+            iax.set_ylabel("")
+            added += iax.collections[n:]
+            polys = _polygons(part)
+            if polys:
+                big = max(polys, key=lambda g: g.area)
+                bx0, by0, bx1, by1 = big.bounds
+                if (bx1 - bx0) < (ix1 - ix0) * 0.12 and (by1 - by0) < (iy1 - iy0) * 0.12:
+                    p = big.representative_point()
+                    added += iax.plot(p.x, p.y, marker="o", markersize=16, markerfacecolor="none",
+                                      markeredgecolor="white", markeredgewidth=4, zorder=6.2)
+                    added += iax.plot(p.x, p.y, marker="o", markersize=16, markerfacecolor="none",
+                                      markeredgecolor=INK, markeredgewidth=2, zorder=6.3)
         hide = target.buffer(0.004)
         hidden = [t for p, t in lab.items if hide.contains(p) and t.get_visible()]
         for t in hidden:
