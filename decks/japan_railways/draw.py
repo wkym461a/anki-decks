@@ -41,6 +41,8 @@ LOCATOR_UNDER = 4.0         # 横幅（度）がこれより狭い図に、日�
 LOCATOR_W = 0.24            # その図の幅（図の幅に対する割合）
 JAPAN = (127.5, 146.0, 26.0, 45.6)
 RING_PX = 13
+CLOSE_PX = 22               # 主要駅の図で、問いの駅の印からこれより近い主要駅（印が重なって見えない）は、隅の拡大図に描く
+CLOSE_W = 0.3               # 拡大図の幅（図の幅に対する割合）
 
 _cache = {}
 
@@ -89,25 +91,83 @@ def _figure(extent):
     return fig, ax, extent
 
 
-def _corner(ax, extent, focus):
-    """日本の全体の小さな図を置く隅（図に対する割合の (左, 下, 幅, 高さ)）。focus（地図の座標の形）に重ならない隅。"""
+def _corner(ax, extent, focus, pts=(), w=LOCATOR_W, h=None, taken=None):
+    """隅の小窓（日本の全体の小さな図など）を置く隅（図に対する割合の (左, 下, 幅, 高さ)）。
+    focus（地図の座標の形）に重ならず、pts（[(経度, 緯度)]。主要駅）をなるべく隠さない隅。taken の隅は使わない。"""
     x0, x1, y0, y1 = JAPAN
     stretch = maps._lat_stretch(y0, y1)
     fw, fh = maps.FIG_W, maps.FIG_H
-    w = LOCATOR_W
-    h = w * fw / fh * (y1 - y0) * stretch / (x1 - x0)
+    if h is None:
+        h = w * fw / fh * (y1 - y0) * stretch / (x1 - x0)
     m = 0.012
-    inv = ax.transAxes.inverted()
     best = None
     for l, b in ((1 - w - m, m), (m, 1 - h - m), (1 - w - m, 1 - h - m), (m, m)):
+        if taken and not (l + w < taken[0] or taken[0] + taken[2] < l or b + h < taken[1] or taken[1] + taken[3] < b):
+            continue
         (ax0, ay0) = ax.transData.inverted().transform(ax.transAxes.transform((l, b)))
         (ax1, ay1) = ax.transData.inverted().transform(ax.transAxes.transform((l + w, b + h)))
-        hit = focus.intersection(box(ax0, ay0, ax1, ay1)).length if focus.geom_type != "Point" \
-            else float(focus.intersects(box(ax0, ay0, ax1, ay1)))
+        r = box(ax0, ay0, ax1, ay1)
+        hit = focus.intersection(r).length if focus.geom_type not in ("Point", "Polygon", "MultiPolygon") \
+            else float(focus.intersects(r)) * 1000
+        hit += sum(1 for x, y in pts if r.buffer((ax1 - ax0) * 0.03).contains(Point(x, y)))
         if best is None or hit < best[0]:
             best = (hit, (l, b, w, h))
-    del inv
     return best[1]
+
+
+def _closeup(fig, rect, lon, lat, near, minor):
+    """隅の拡大図。問いの駅のすぐ近くの主要駅（near。[(駅名, 経度, 緯度)]）を、重ならない縮尺で描く。
+    名前を描き足す関数を返す（答えの図だけに名前を出す）。2026-12-23 に利用者の指示（名鉄名古屋・近鉄名古屋など）。"""
+    xs = [lon] + [x for _, x, _ in near]
+    ys = [lat] + [y for _, _, y in near]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    rw, rh = rect[2] * maps.FIG_W * maps.DPI, rect[3] * maps.FIG_H * maps.DPI
+    stretch = maps._lat_stretch(cy, cy)
+    span = max(max(xs) - min(xs), (max(ys) - min(ys)) * stretch * rw / rh)
+    W = max(0.006, span * 2.6)
+    H = W / stretch * rh / rw
+    ext = (cx - W / 2, cx + W / 2, cy - H / 2, cy + H / 2)
+    ax = fig.add_axes(list(rect))
+    pg, land_geoms = _base()
+    vb = box(ext[0], ext[2], ext[1], ext[3])
+    land = unary_union([g.intersection(vb) for g in land_geoms if g is not None and g.intersects(vb)])
+    img = jpterrain.relief(ext, land, size=(int(rw), int(rh)), shade_strength=0.7)
+    ax.imshow(img, extent=ext, aspect="auto", interpolation="bilinear", zorder=0.5)
+    rails = geo()["rails"]
+    jpterrain._draw_rails(ax, rails[rails.intersects(vb)])
+    ax.set_xlim(ext[0], ext[1])
+    ax.set_ylim(ext[2], ext[3])
+    ax.set_aspect("auto")
+    for x, y in minor:
+        if ext[0] < x < ext[1] and ext[2] < y < ext[3]:
+            _dot(ax, x, y, size=MINOR_MARK[1], z=7.9, marker=MINOR_MARK[0])
+    for _, x, y in near:
+        _dot(ax, x, y, size=MAJOR_MARK[1] + 1, marker=MAJOR_MARK[0])
+    ax.plot(lon, lat, marker=MAJOR_MARK[0], markersize=11, markerfacecolor="none", markeredgecolor="white",
+            markeredgewidth=4.4, zorder=9)
+    ax.plot(lon, lat, marker=MAJOR_MARK[0], markersize=11, markerfacecolor=RED, markeredgecolor=maps.T_INK,
+            markeredgewidth=2.2, zorder=9.1)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    for sp in ax.spines.values():
+        sp.set_edgecolor("#555")
+        sp.set_linewidth(1.0)
+    lab = maps._Labeler(fig, ax)
+    bb = ax.get_window_extent()
+    lab.limit = (bb.x0 + 3, bb.y0 + 3, bb.x1 - 3, bb.y1 - 3)
+    lab.block(lon, lat, RING_PX + 3)
+    for _, x, y in near:
+        lab.block(x, y, 6)
+    lab.put(ext[0], ext[3], "拡大図", 7, "#333", ha="left", va="top", dx=5, dy=-4)
+
+    def names():
+        for n, x, y in near:
+            for gap in (5, 12):
+                if lab.put_beside(x, y, n, 7.5, "#222", gap=gap):
+                    break
+    return names
 
 
 def _locator(fig, rect, extent):
@@ -260,10 +320,17 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
     fig, ax, extent = _figure((lon - w / 2, lon + w / 2, lat - w * 0.4, lat + w * 0.4))
     inview = [(n, x, y) for n, x, y in others if (x, y) != (lon, lat)
               and extent[0] < x < extent[1] and extent[2] < y < extent[3]]
+    # 問いの駅の印に重なるほど近い主要駅（名古屋駅のそばの名鉄名古屋・近鉄名古屋など）は、本図には描かず隅の拡大図に描く
+    tx, ty = ax.transData.transform((lon, lat))
+    near = [(n, x, y) for n, x, y in inview
+            if math.hypot(*(ax.transData.transform((x, y)) - (tx, ty))) < CLOSE_PX]
+    inview = [t for t in inview if t not in near]
+    minor = []
     for n, x, y in all_stations():
-        if extent[0] < x < extent[1] and extent[2] < y < extent[3] and not _is_major(n, x, y, others) \
-                and math.hypot(x - lon, y - lat) > 0.003:
-            _dot(ax, x, y, size=MINOR_MARK[1], z=7.9, marker=MINOR_MARK[0])
+        if extent[0] < x < extent[1] and extent[2] < y < extent[3] and not _is_major(n, x, y, others):
+            minor.append((x, y))
+            if math.hypot(x - lon, y - lat) > 0.003:
+                _dot(ax, x, y, size=MINOR_MARK[1], z=7.9, marker=MINOR_MARK[0])
     for _, x, y in inview:
         _dot(ax, x, y, size=MAJOR_MARK[1], marker=MAJOR_MARK[0])
     # 問いの駅は、その駅の四角の印を赤く塗り、太い枠で囲むだけ（赤い丸と輪は重ねない。2026-12-23 に利用者の指示）
@@ -272,27 +339,30 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
             markeredgewidth=4.4, zorder=9)
     ax.plot(lon, lat, marker=MAJOR_MARK[0], markersize=11, markerfacecolor=RED, markeredgecolor=maps.T_INK,
             markeredgewidth=2.2, zorder=9.1)
-    inset = None
-    if extent[1] - extent[0] < LOCATOR_UNDER:
-        inset = _corner(ax, extent, Point(lon, lat).buffer(r * 2))
+    inset = zoom = None
+    majors_xy = [(x, y) for _, x, y in inview]
+    if extent[1] - extent[0] < LOCATOR_UNDER:   # 日本の全体の小さな図は、主要駅をなるべく隠さない隅に
+        inset = _corner(ax, extent, Point(lon, lat).buffer(r * 2), majors_xy)
+    if near:
+        zw = CLOSE_W
+        zoom = _corner(ax, extent, Point(lon, lat).buffer(r * 2), majors_xy, w=zw,
+                       h=zw * maps.FIG_W / maps.FIG_H * 0.8, taken=inset)
     lab = maps._Labeler(fig, ax, inset)
+    if zoom:
+        fw, fh = maps.FIG_W * maps.DPI, maps.FIG_H * maps.DPI
+        lab.boxes.append((zoom[0] * fw - 4, zoom[1] * fh - 4, (zoom[0] + zoom[2]) * fw + 4, (zoom[1] + zoom[3]) * fh + 4))
     lab.block(lon, lat, RING_PX + 3)
-    n_fixed = len(lab.boxes)
     for _, x, y in inview:
-        lab.block(x, y, 4)
+        lab.block(x, y, 5)
     _pref_names(ax, lab, extent, hide={pref})
     if inset:
         _locator(fig, inset, extent)
+    zoom_names = _closeup(fig, zoom, lon, lat, near, minor) if zoom else (lambda: None)
 
     def names():
-        # 問いの駅の名前は、まわりの駅の点に重なってもよい（白い札に載せる）。点の多い都心でも必ず出すため
-        saved = lab.boxes
-        lab.boxes = saved[:n_fixed]
-        for gap in (RING_PX + 2, RING_PX + 12, RING_PX + 24):
-            if lab.put_beside(lon, lat, name, 12, "#111", gap=gap, fill="#ffffff"):
-                saved.append(lab.last)
-                break
-        lab.boxes = saved
+        zoom_names()
+        # 問いの駅の名前は描かない（スライドの見出しにあり、札がまわりの主要駅を隠すため。2026-12-23 に利用者の指示）。
+        # まわりの主要駅の名前は、主要駅の印に重ならない所にだけ置く
         for n, x, y in sorted(inview, key=lambda t: math.hypot(t[1] - lon, t[2] - lat)):
             lab.put_beside(x, y, n, 7.5, "#333", gap=4)
     _save_pair(fig, quiz_path, answer_path, names)
