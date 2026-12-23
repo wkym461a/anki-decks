@@ -382,6 +382,58 @@ def ends_of(lid, sids, stations, box):
     return e1, e2, "形"
 
 
+SPUR_STATION_DEG = 0.004   # 線の端からこれより近くに駅が無く（約400m）
+SPUR_TOUCH_DEG = 0.0006    # ほかの路線にもつながっていない（約60m）端は、引き込み線として描かない
+
+
+def prune_spurs(shapes, own):
+    """路線の形から、旅客の駅もほかの路線も無い所で行き止まる枝（車両基地・保守基地への引き込み線など）を除く。
+
+    国土数値情報では、東海道新幹線の名古屋の西の約2km の枝のように、旅客列車の走らない線も路線に入っている。
+    地図で駅の無い所で線が途切れて見えるので、2026-12-23 に利用者の指摘で除いた（行き止まりの枝を、端から順に除く）。"""
+    from shapely.strtree import STRtree
+    out = {}
+    others = list(shapes.items())
+    tree = STRtree([g for _, g in others])
+    for lid, geom in shapes.items():
+        merged = linemerge(geom) if geom.geom_type == "MultiLineString" else geom
+        parts = list(merged.geoms) if merged.geom_type == "MultiLineString" else [merged]
+        pts = own.get(lid, [])
+        cut = []
+        while len(parts) > 1:
+            deg = collections.Counter()
+            for q in parts:
+                for c in (q.coords[0], q.coords[-1]):
+                    deg[(round(c[0], 6), round(c[1], 6))] += 1
+            drop = None
+            for q in parts:
+                for c in (q.coords[0], q.coords[-1]):
+                    if deg[(round(c[0], 6), round(c[1], 6))] != 1:
+                        continue
+                    e = Point(c)
+                    if any(e.distance(p) < SPUR_STATION_DEG for p in pts):
+                        continue
+                    if any(others[i][0] != lid and others[i][1].distance(e) < SPUR_TOUCH_DEG
+                           for i in tree.query(e.buffer(SPUR_TOUCH_DEG))):
+                        continue
+                    if any(q.distance(p) < 1e-4 for p in pts):   # 駅のある線は除かない
+                        continue
+                    drop = q
+                    break
+                if drop is not None:
+                    break
+            if drop is None:
+                break
+            parts.remove(drop)
+            cut.append(drop.length * 91)
+            parts = list(linemerge(parts).geoms) if len(parts) > 1 and linemerge(parts).geom_type == "MultiLineString" \
+                else ([linemerge(parts)] if len(parts) > 1 else parts)
+        if cut:
+            print(f"  引き込み線を除く: {lid} {', '.join(f'{x:.1f}km' for x in cut)}")
+        out[lid] = MultiLineString(parts) if len(parts) > 1 else parts[0]
+    return out
+
+
 def nearest(points, p):
     return min(points, key=lambda q: (q[0] - p.x) ** 2 + (q[1] - p.y) ** 2)
 
@@ -536,7 +588,10 @@ def main():
     data.write_tsv(LINES_TSV, line_rows, ["id", "name", "op", "line", "kind", "start", "end", "ends_from", "n02", "wiki"],
                    comment=LINES_HEADER)
     # 地図用の形
-    geo = {"lines": {f"{op}/{ln}": unary_union(list(g.geometry)) for (op, ln), g in groups.items()},
+    shapes = {f"{op}/{ln}": unary_union(list(g.geometry)) for (op, ln), g in groups.items()}
+    own = {f"{op}/{ln}": [stations[s]["pt"] for s in line_stations[(op, ln)]] for (op, ln) in groups}
+    shapes = prune_spurs(shapes, own)
+    geo = {"lines": shapes,
            "kind": {f"{op}/{ln}": kind_of(g.rtype.iloc[0], g.kind.iloc[0], op) for (op, ln), g in groups.items()},
            "n02": {f"{op}/{ln}": (op, sorted(set(g.line))) for (op, ln), g in groups.items()},
            # 路線の全駅（地図に白い点で描く）: [(駅名, 経度, 緯度)]
