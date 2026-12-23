@@ -1,0 +1,34 @@
+# 日本の鉄道デッキの主要駅のノート（deck.toml と同じ .apkg に入る別の型。2026-12-23 に作った）。
+# key・model_id は変えない（変えると学習の記録が切れる）。fields と templates は末尾にだけ足す。
+key = "jrail-station"
+deck_id = 1767000001
+model_id = 1767000003
+deck_name = "日本の鉄道"
+model_name = "鉄道の主要駅（スライド）"
+output = "japan-railways.apkg"
+back = "back_station.html"
+fields = [
+  "ID",            # 駅の id（国土数値情報の駅のグループのいちばん小さいコード）
+  "Name",          # 駅名＋都道府県（「名古屋駅（愛知県）」。同じ名前があれば会社を前に付ける）
+  "Reasons",       # 選んだ理由の札（起終点・乗換駅・高速鉄道駅・乗降客数TOP100）
+  "Lines",         # 乗り入れる路線（箇条書き）
+  "Passengers",    # 1日の乗降客数（全社の合計）と順位
+  "MapQuiz",       # 問いの面の地図（駅名なし）
+  "MapAnswer",     # 答えの面の地図（駅名あり）
+  "Region",        # 地方（サイトの見出し）
+  "Source",
+]
+
+[[templates]]
+name = "地図→駅名"
+front = "front_station_map.html"
+deck = "主要駅::地図"
+answer = ["name"]
+deck_id = 1767000013
+
+[site]
+merge = true
+section = "主要駅"
+group = "Region"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "Lines", "Reasons"]

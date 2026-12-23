@@ -36,6 +36,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/countries/build.py
 .venv/bin/python decks/world_cities/build.py
 .venv/bin/python decks/world_airports/build.py
+.venv/bin/python decks/japan_railways/build.py
 .venv/bin/python decks/elements/build.py
 .venv/bin/python decks/municipalities/build.py
 .venv/bin/python decks/artworks/build.py
@@ -61,6 +62,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - countries.apkg: 世界の国（国旗→国名、国名→首都、地図→国名）
 - world-cities.apkg: 世界の主要都市（都市名→所在国。日本の都市は都道府県。地図の地点→都市名）
 - world-airports.apkg: 世界の主要空港（空港名→所在国。日本の空港は都道府県。地図の地点→空港名）
+- japan-railways.apkg: 日本の鉄道（地図の路線・起点と終点の駅→路線名。地図の地点→主要駅の名前）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 市区町村（全国の市町村・東京23区・政令指定都市の区。地形の地図→名前、市区町村名→都道府県）
 - hazmat-c4.apkg: 消防法危険物::第4類（52物質の品名と指定数量、7つの品名）
@@ -96,7 +98,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

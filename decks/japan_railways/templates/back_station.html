@@ -1,0 +1,16 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-sub"><span class="s-small">選出:</span>{{Reasons}}</div>
+  <div class="s-figs">
+    {{#MapAnswer}}<div class="s-fig map">{{MapAnswer}}</div>{{/MapAnswer}}
+  </div>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      {{#Lines}}<div class="s-row"><dt>路線</dt><dd>{{Lines}}</dd></div>{{/Lines}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#Passengers}}<div class="s-row"><dt>乗降客数</dt><dd>{{Passengers}}</dd></div>{{/Passengers}}
+    </dl>
+  </div>
+  <div class="s-foot">{{Source}}</div>
+</div>

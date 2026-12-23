@@ -1,0 +1,50 @@
+# 日本の鉄道デッキの設定（2026-12-23 に作った）。路線のノート。主要駅のノートは stations.toml（同じ .apkg に入る別の型）。
+# key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+key = "jrail-line"
+deck_id = 1767000001
+model_id = 1767000002
+deck_name = "日本の鉄道"
+model_name = "鉄道の路線（スライド）"
+output = "japan-railways.apkg"
+back = "back_line.html"
+fields = [
+  "ID",            # 会社（国土数値情報の名前）/路線名
+  "Name",          # 会社＋路線名（案内で使われる名前。「JR東海 東海道新幹線」）
+  "Kind",          # 種類（新幹線・JR在来線・地下鉄・私鉄・第三セクター・モノレール・新交通）
+  "Start", "End",  # 起点・終点の駅（駅名＋都道府県。会社の区間の端）
+  "Loop",          # 環状運転の路線（起点と終点が同じ駅）なら 1
+  "Stations",      # 駅の数
+  "Majors",        # この路線の主要駅（箇条書き）
+  "MapQuiz",       # 問いの面の地図（路線名・駅名なし）
+  "MapAnswer",     # 答えの面の地図（起点・終点と主要駅の駅名あり）
+  "Region",        # 地方（サイトの見出し。起点の都道府県の地方）
+  "Source",
+]
+
+# サブデッキ名は「路線::問いに出すもの」
+[[templates]]
+name = "地図→路線名"
+front = "front_line_map.html"
+deck = "路線::地図"
+answer = ["name"]
+deck_id = 1767000011
+
+[[templates]]
+name = "起終点→路線名"
+front = "front_line_ends.html"
+deck = "路線::起終点"
+answer = ["name"]
+deck_id = 1767000012
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "japan-railways"
+order = 3.4
+section = "路線"
+lead = "日本の鉄道（JR・私鉄・地下鉄・モノレール・新交通。貨物線と路面電車・ケーブルカーは除く）。地図の路線や起点・終点の駅から路線名、地図の地点から主要駅の名前。"
+status = "路線と駅は国土数値情報（鉄道データ 2025年）から機械的に作り、名前は駅や路線図の案内で使われる名前に手で寄せました。起点・終点は日本語版ウィキペディアの各路線の記事の情報欄から取り、会社の区間の端を機械的に選んだものです（いくつかは手で直しました）。"
+mode = "slide"
+group = "Region"
+index = '<span class="ix-name">{{Name}}</span>'
+search = ["Name", "Start", "End", "Kind"]

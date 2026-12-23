@@ -1,0 +1,19 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-sub"><span class="tag">{{Kind}}</span></div>
+  <div class="s-figs">
+    {{#MapAnswer}}<div class="s-fig map">{{MapAnswer}}</div>{{/MapAnswer}}
+  </div>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      {{#Loop}}<div class="s-row"><dt>起点・終点</dt><dd><div class="s-big">{{Start}}</div><span class="s-small">環状</span></dd></div>{{/Loop}}
+      {{^Loop}}<div class="s-row"><dt>起点</dt><dd><div class="s-big">{{Start}}</div></dd></div>
+      <div class="s-row"><dt>終点</dt><dd><div class="s-big">{{End}}</div></dd></div>{{/Loop}}
+      {{#Stations}}<div class="s-row"><dt>駅の数</dt><dd>{{Stations}}</dd></div>{{/Stations}}
+    </dl>
+    <dl class="s-facts s-col">
+      {{#Majors}}<div class="s-row"><dt>主要駅</dt><dd>{{Majors}}</dd></div>{{/Majors}}
+    </dl>
+  </div>
+  <div class="s-foot">{{Source}}</div>
+</div>

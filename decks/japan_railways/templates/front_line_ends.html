@@ -1,0 +1,6 @@
+<div class="q">
+  <div class="q-label">{{#Loop}}この駅を起点・終点とする環状の路線は？{{/Loop}}{{^Loop}}この2駅を起点・終点とする路線は？{{/Loop}}</div>
+  {{#Loop}}<div class="q-title">{{Start}}</div>{{/Loop}}
+  {{^Loop}}<div class="q-title">{{Start}}<br><span class="s-small">〜</span><br>{{End}}</div>{{/Loop}}
+  <div class="q-label"><span class="s-small">{{Kind}}</span></div>
+</div>
