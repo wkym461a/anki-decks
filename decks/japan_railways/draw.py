@@ -4,7 +4,7 @@
   ほかの路線は会社の色（白に少し寄せた色）で描く（描き方は市区町村デッキの地図と同じ: ankigen/jpterrain.py）。
   答えの図には、起点・終点の駅名と、その路線の主要駅の駅名を添える。
 - 駅の印は、主要駅が少し大きめの四角、それ以外の駅が少し小さめの丸（2026-12-23 に利用者の指示）。
-- 主要駅の図: 問いの駅を赤い点と輪で描き、まわりの駅も描く。答えの図には駅名を添える。
+- 主要駅の図: 問いの駅の四角を赤く塗って太い枠で囲み、まわりの駅も描く。答えの図には駅名を添える。
   図の広さは、まわりに主要駅が NEIGHBORS 個以上映るまで VIEW_LADDER の順に引いて決める。
 - どちらの図も、狭い図には隅に日本の全体の小さな図を添え、映している範囲を赤い枠で示す。
 - 問いの図には、路線名・駅名を出さない。都道府県名は出すが、答えに含まれるもの（駅の都道府県、
@@ -266,12 +266,12 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
             _dot(ax, x, y, size=MINOR_MARK[1], z=7.9, marker=MINOR_MARK[0])
     for _, x, y in inview:
         _dot(ax, x, y, size=MAJOR_MARK[1], marker=MAJOR_MARK[0])
+    # 問いの駅は、その駅の四角の印を赤く塗り、太い枠で囲むだけ（赤い丸と輪は重ねない。2026-12-23 に利用者の指示）
     r = RING_PX / maps._px_per_deg(ax)[0]
-    ring = gpd.GeoSeries([Point(lon, lat).buffer(r).boundary])
-    ring.plot(ax=ax, color="white", linewidth=3.2, aspect=None, zorder=9)
-    ring.plot(ax=ax, color=maps.T_INK, linewidth=1.6, aspect=None, zorder=9.1)
-    ax.plot(lon, lat, marker="o", markersize=8, markerfacecolor=RED, markeredgecolor="#fff", markeredgewidth=1.2,
-            zorder=9.2)
+    ax.plot(lon, lat, marker=MAJOR_MARK[0], markersize=11, markerfacecolor="none", markeredgecolor="white",
+            markeredgewidth=4.4, zorder=9)
+    ax.plot(lon, lat, marker=MAJOR_MARK[0], markersize=11, markerfacecolor=RED, markeredgecolor=maps.T_INK,
+            markeredgewidth=2.2, zorder=9.1)
     inset = None
     if extent[1] - extent[0] < LOCATOR_UNDER:
         inset = _corner(ax, extent, Point(lon, lat).buffer(r * 2))
