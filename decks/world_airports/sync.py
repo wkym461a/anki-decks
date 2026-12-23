@@ -266,10 +266,19 @@ def main():
 
     # 行き先の数え上げ
     links = {c: dest_links(page(pages, v["en"])) for c, v in cands.items()}
-    t2q = wc.resolve_titles(sorted({x for ls in links.values() if ls for x in ls}))
-    own = place_info([v["q"] for v in cands.values()])
-    info = place_info(set(t2q.values()))
-    intl = {}
+    rpath = CACHE / "resolved.json"   # 行き先の記事名 → Q番号 → 国。取り直しは --refresh
+    if rpath.exists() and not args.refresh:
+        t2q, own, info = json.loads(rpath.read_text())
+        for d in (own, info):
+            for e in d.values():
+                e["cc"], e["served"] = set(e["cc"]), set(e["served"])
+    else:
+        t2q = wc.resolve_titles(sorted({x for ls in links.values() if ls for x in ls}))
+        own = place_info([v["q"] for v in cands.values()])
+        info = place_info(set(t2q.values()))
+        plain = lambda d: {q: {**e, "cc": sorted(e["cc"]), "served": sorted(e["served"])} for q, e in d.items()}
+        rpath.write_text(json.dumps([t2q, plain(own), plain(info)], ensure_ascii=False))
+    intl, intl_cc = {}, {}
     for c, ls in links.items():
         if not ls:
             continue
@@ -279,6 +288,7 @@ def main():
         served = {s for q in dests if info[q].get("iata") for s in info[q]["served"]}
         dests = {q for q in dests if info[q].get("iata") or q not in served}   # 都市と、その都市の空港の重複
         intl[c] = sum(1 for q in dests if country_of(info[q]) != home) if home else 0
+        intl_cc[c] = sorted(country_of(info[q]) for q in dests if home and country_of(info[q]) != home)
 
     # 旅客数の順位
     pax = {}
@@ -359,6 +369,15 @@ def main():
             print(f"[warn] {c} {cands[c]['en']}: 日本語名が無い（NAME_FIX に書く）")
         if not out[-1]["country"]:
             print(f"[warn] {c} {cands[c]['en']}: 国が決まらない")
+    # 選び方を比べるための全候補の表（国外の行き先の国、旅客数はどの年でも）
+    allp = {}
+    for c, v in cands.items():
+        n, y = infobox_pax(page(pages, v["en"]))
+        if c in pax:
+            n, y = pax[c][0], pax[c][1]
+        allp[c] = {"q": v["q"], "en": v["en"], "home": country_of(own.get(v["q"])), "pax": n, "pax_year": y,
+                   "intl_cc": intl_cc.get(c, [])}
+    (CACHE / "candidates.json").write_text(json.dumps(allp, ensure_ascii=False))
     out.sort(key=lambda r: (r["country"], r["iata"]))
     data.write_tsv(TSV, out, COLUMNS, COMMENT)
     print(f"{len(out)}空港 → {TSV}（利用者 {sum('利用者' in r['reasons'] for r in out)}、"
