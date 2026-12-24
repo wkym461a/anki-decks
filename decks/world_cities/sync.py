@@ -9,7 +9,8 @@
 - 首都: 世界の国デッキに入る国・地域（countries.tsv の scope が territory でないもの）の今の首都
   （Wikidata の P36 のうち終わりの年が無いもの。首都が複数ある国はすべて）。2026-12-22 に足した。
 - 古都（歴史上の都）: picks.tsv に手で書いたもの。
-- 世界遺産: 世界遺産すべて（ユネスコの公開データ。約1,200件）の登録名（英語）に名前が出てくる、今もある都市。
+- 世界遺産: 世界遺産すべて（ユネスコの公開データ。約1,200件）の登録名（英語）か構成資産の名前（英語・現地語。
+  2026-12-24 に足した）に名前が出てくる、今もある都市。
   Wikidata で遺産（P757）の所在地（P131 を2段まで）のうち名前が登録名に出てくるもの（集落か基礎自治体に当たり、
   国・州ではなく、人口1万人以上）と、Natural Earth の「人の住む場所」（人口1万人以上）で同じ国の遺産の登録名に
   名前が出てくるものを合わせ、HERITAGE_SKIP（別の語に当たったもの・地域名・重複）を除く。picks.tsv の「世界遺産」の行も足す。
@@ -50,6 +51,10 @@ NAME_FIX = {
     "Q1848": "サンマリノ", "Q857618": "ヤルカンド", "Q190165": "ルアンパバーン", "Q182565": "プーケット",
     "Q12478970": "チラチャップ", "Q3320803": "イカレ", "Q141238874": "ハロン", "Q986737": "スコータイ",
     "Q172146": "中壢",
+    # 2026-12-24 に構成資産から足した都市（日本語版に記事が無いもの、記事名が別のものに当たったもの。AI が書いた読み）
+    "Q18088965": "ベルフ・エン・ダール", "Q10032": "ブンニク", "Q1806732": "ソオレタマ", "Q2429147": "サラヤン",
+    "Q9086012": "テペヒ・デル・リオ", "Q85867165": "ダルカウエ", "Q4778099": "安渓", "Q2960445": "カムペーンペット",
+    "Q162976": "アルペン", "Q1645056": "イーリャ・コンプリーダ", "Q1020776": "カボ・サン・ルーカス",
 }
 # 国が1つに決まらない都市（Wikidata に係争や昔の国が並ぶもの）の国
 COUNTRY_FIX = {"Q131416": "ru", "Q11739": "pk", "Q220": "it", "Q193722": "ru", "Q25270": "xk"}
@@ -58,9 +63,45 @@ LOCATION_FIX = {"Q1218": "イスラエル／パレスチナ（帰属に争いが
 # 同じ都市の別項目は1つにまとめる（左を右へ）。入れないもの（州や県の項目、重複）は None
 MERGE = {"Q5368613": "Q986737", "Q1026100": "Q5869", "Q188096": None, "Q240": "Q239", "Q36399": "Q36167", "Q212938": "Q1218"}
 
+# 都市と遺産の組で、構成資産の名前に当たったが別の場所のもの（都市は残す）
+HERITAGE_PAIR_SKIP = {
+    ("Q22889", "430"),    # バース（ハドリアヌスの長城の「浴場」）
+    ("Q187136", "1561"),  # 洛陽（泉州の洛陽橋）
+    ("Q205914", "1248"),  # 麗江（桂林の漓江）
+    ("Q16553", "1466"),   # サンノゼ（サン・アントニオのサン・ホセ伝道所）
+    ("Q37100", "877"),    # オークランド（オークランド諸島）
+    ("Q2907", "1459"),    # スクレ（エクアドルのマリスカル・スクレ）
+}
 # 世界遺産の登録名との突き合わせで拾うが、都市としては入れないもの（Q番号）。
 # 自然の地名・州や地域の名前・別の語に当たったもの（Mesa Verde の Mesa など）・同じ都市の別項目
 HERITAGE_SKIP = {
+    # 2026-12-24 に構成資産の名前まで広げたときに当たった、別の語・別の場所（AI が目で見て選んだもの）
+    "Q2470217",   # サグラダ・ファミリア（聖堂の項目）
+    "Q3621",      # ドゥーツ（ケルンの地区）
+    "Q428846",    # ブリッツ（ベルリンの地区）
+    "Q23660569",  # カストロ（チロエのカストロと重複する別項目）
+    "Q189392",    # カルナック（神殿の名前）
+    "Q7253",      # パダン（パダン・パンジャン駅）
+    "Q11414487",  # 吉野（鹿児島の吉野疏水。奈良の吉野町ではない）
+    "Q1062078",   # 長嶺県（景徳鎮の長嶺の磁石の鉱山）
+    "Q1851",      # アルハンゲリスク（大天使ミカエルの聖堂）
+    "Q334197",    # ヴィラ・ヴェーリャ（パラチーの丘の名前）
+    "Q427075",    # テンプル（ユニティ・テンプル）
+    "Q165450",    # アラル（ベシュ・アラル自然保護区）
+    "Q1030194", "Q1626079", "Q1092797", "Q201007", "Q56135", "Q54118", "Q1020263", "Q504394", "Q3763",
+    "Q44241", "Q44215", "Q170688",   # カパック・ニャンの区間の名前に出てくる、同じ名前の別の町
+    "Q729562",    # 玉門市（玉門関は敦煌にある）
+    "Q942696",    # キングストン（ノーフォーク島）
+    "Q2448272",   # アジェンデ（バジェ・デ・アジェンデは別の町）
+    "Q288",       # トゥール（tours-observatoires は「見張りの塔」）
+    "Q105056",    # ビキン（町ではなく川の谷）
+    "Q79848",     # サウサンプトン（バミューダのサウサンプトン砦）
+    "Q614072",    # トラスカラ王国
+    "Q1819433",   # サンタ・アナ・デル・ヤクマ（チキトスのサンタ・アナ伝道所は別の村）
+    "Q27194740",  # サンティアゴ（広場・教会の名前）
+    "Q192896",    # カーライル（ポート・カーライルで当たった）
+    "Q40747",     # ピア（ピエールの遺跡）
+    "Q763015",    # ナヴァーイー（タシュケントのナヴァーイー劇場）
     "Q1350724",   # 屋久島（島の名前）
     "Q453502",    # 奄美（島の名前）
     "Q1010129",   # サン・アグスティン（遺跡公園）
@@ -91,13 +132,14 @@ HERITAGE_SKIP = {
 }
 COLUMNS = ["id", "name_ja", "name_en", "country", "pref", "location", "lat", "lon",
            "population", "population_year", "metro_pop", "metro_rank", "visitors_rank",
-           "reasons", "note", "heritage", "enwiki", "jawiki"]
+           "reasons", "note", "heritage", "heritage_parts", "enwiki", "jawiki"]
 COMMENT = (
     "世界の主要都市の生データ（正本）。直すのはこのファイル（都市を足すときは picks.tsv に書いて sync.py）。\n"
     "id=Wikidata の Q番号 / country=ISO 2文字の国コード / pref=日本の都市の都道府県 / location=国で答えられない都市の書き方\n"
     "population=Wikidata の人口（市域。年は population_year）/ metro_pop・metro_rank=国連の都市圏人口の推計（2025年）とその世界順位"
     "（上位の都市だけ）/ visitors_rank=Euromonitor の外国人訪問者数の順位（2018年。上位100だけ）\n"
-    "reasons=選んだ理由（人口・観光・首都・古都・世界遺産。「,」区切り）/ note=古都の説明 / heritage=関わる世界遺産の登録番号（「,」区切り）"
+    "reasons=選んだ理由（人口・観光・首都・古都・世界遺産。「,」区切り）/ note=古都の説明 / heritage=関わる世界遺産の登録番号（「,」区切り）\n"
+    "heritage_parts=登録名ではなく構成資産の名前に都市名が出てくる遺産の、その構成資産（JSON。{登録番号: [構成資産の名前]}）"
 )
 # 日本語版ウィキペディアの記事名から外す接尾辞（中国・日本・韓国・台湾の都市）
 SUFFIX = re.compile(r"(特別市|広域市|直轄市|特別自治市|市|都|町)$")
@@ -192,12 +234,44 @@ def _named_in(name, title):
     return bool(re.search(r"\b" + re.escape(_norm(name)) + r"\b", _norm(title)))
 
 
+def _components():
+    """{登録番号: [構成資産の名前（ユネスコの公開データの英語・現地語の名前）]}。"""
+    out = {}
+    for x in json.loads((ROOT / "cache" / "whc001.json").read_text(encoding="utf-8")):
+        try:
+            cl = json.loads(x.get("components_list") or "[]")
+        except ValueError:
+            cl = []
+        names = [re.sub(r"\s+", " ", html.unescape(c["name"])).strip() for c in cl if c.get("name")]
+        out[str(x["id_no"])] = list(dict.fromkeys(n for n in names if n))
+    return out
+
+
 def heritage_cities():
-    """{Q番号: [遺産の登録番号]}。世界遺産すべての登録名に名前が出てくる都市。"""
+    """{Q番号: {遺産の登録番号: [名前が出てくる構成資産]}}。世界遺産すべての登録名か構成資産の名前に名前が出てくる都市。
+    登録名に出てくれば構成資産は [] にする（構成資産の名前を出すのは、登録名に出てこないときだけ）。
+
+    2026-12-24 に構成資産の名前まで広げた（利用者の指示）。
+    """
     sys.path.insert(0, str(ROOT / "decks" / "world_heritage"))
     import sync as wh
     sites = wh.load_unesco()
+    comps = _components()
+
+    def hits(name, sid):
+        """名前が遺産 sid に出てくるなら、出てくる構成資産の [名前]（登録名に出れば []）。出てこなければ None。"""
+        if _named_in(name, sites[sid]["name_en"]):
+            return []
+        parts = [c for c in comps.get(sid, []) if _named_in(name, c)]
+        return parts or None
+
     found = {}
+
+    def note(q, sid, parts):
+        d = found.setdefault(q, {})
+        if sid in d and d[sid] == []:
+            return
+        d[sid] = [] if parts == [] else list(dict.fromkeys(d.get(sid, []) + parts))
     # 1. Wikidata: 遺産の所在地（P131 を2段まで）
     rows = sparql("""SELECT DISTINCT ?whs ?loc ?label WHERE { ?item wdt:P757 ?whs .
       { ?item wdt:P131 ?loc . } UNION { ?item wdt:P131/wdt:P131 ?loc . }
@@ -209,8 +283,10 @@ def heritage_cities():
             continue
         q = b["loc"]["value"].rsplit("/", 1)[1]
         core = re.sub(r"\s*\(.*\)$", "", re.sub(r",.*$", "", b["label"]["value"]))
-        if len(core) >= 3 and _named_in(core, sites[sid]["name_en"]):
-            cand.setdefault(q, set()).add(sid)
+        if len(core) >= 3:
+            h = hits(core, sid)
+            if h is not None:
+                cand.setdefault(q, {})[sid] = h
     qs = list(cand)
     for i in range(0, len(qs), 120):
         vals = " ".join("wd:" + q for q in qs[i:i + 120])
@@ -223,17 +299,25 @@ def heritage_cities():
             q = b["loc"]["value"].rsplit("/", 1)[1]
             pop = float(b["pop"]["value"]) if "pop" in b else 0
             if "settle" in b and "big" not in b and pop >= HERITAGE_MIN_POP:
-                found.setdefault(q, set()).update(cand[q])
-    # 2. Natural Earth: 同じ国の遺産の登録名に名前が出てくる場所
+                for sid, h in cand[q].items():
+                    note(q, sid, h)
+    # 2. Natural Earth: 同じ国の遺産の登録名・構成資産に名前が出てくる場所
     g = ne_places()
     g = g[(g["POP_MAX"] >= HERITAGE_MIN_POP) & g["WIKIDATAID"].notna() & (g["WIKIDATAID"] != "")]
     places = list(zip(g["NAME"], g["ISO_A2"].str.lower(), g["WIKIDATAID"]))
     for sid, x in sites.items():
         cs = set(x["countries"].split(","))
         for name, iso, q in places:
-            if iso in cs and len(name) >= 4 and _named_in(name, x["name_en"]):
-                found.setdefault(q, set()).add(sid)
-    return {q: sorted(v, key=int) for q, v in found.items() if q not in HERITAGE_SKIP}
+            if iso in cs and len(name) >= 4:
+                h = hits(name, sid)
+                if h is not None:
+                    note(q, sid, h)
+    out = {}
+    for q, v in found.items():
+        v = {sid: ps for sid, ps in v.items() if (q, sid) not in HERITAGE_PAIR_SKIP}
+        if q not in HERITAGE_SKIP and v:
+            out[q] = dict(sorted(v.items(), key=lambda t: int(t[0])))
+    return out
 
 
 def capitals():
@@ -419,10 +503,13 @@ def main():
             ids = [h for h in (r["heritage"].split(",") if r["heritage"] else []) + p["heritage"].split(",") if h]
             r["heritage"] = ",".join(dict.fromkeys(ids))
 
-    for q, ids in heritage_cities().items():
+    for q, found in heritage_cities().items():
         r = add(q, "世界遺産")
-        merged = [h for h in (r["heritage"].split(",") if r["heritage"] else []) + ids if h]
+        merged = [h for h in (r["heritage"].split(",") if r["heritage"] else []) + list(found) if h]
         r["heritage"] = ",".join(dict.fromkeys(merged))
+        parts = {sid: ps for sid, ps in found.items() if ps}
+        if parts:
+            r["heritage_parts"] = json.dumps(parts, ensure_ascii=False)
     hnames = heritage_names(sorted({h for r in rows.values() for h in r["heritage"].split(",") if h}, key=int))
     data.write_tsv(DECK_DIR / "heritage_names.tsv",
                    [{"id": k, "name": v[0], "name_en": v[1]} for k, v in sorted(hnames.items(), key=lambda t: int(t[0]))],

@@ -9,6 +9,7 @@
 """
 import argparse
 import html
+import json
 import sys
 from pathlib import Path
 
@@ -122,7 +123,8 @@ def main():
             flagged = f'{html.escape(r["pref"]) if is_jp else divisions.with_common(st)}<span class="s-small">（{flagged}）</span>'
 
         reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
-        heritage = [hnames[h] for h in r["heritage"].split(",") if h in hnames]
+        parts = json.loads(r["heritage_parts"]) if r.get("heritage_parts") else {}
+        heritage = [hnames[h] + (parts.get(h, []),) for h in r["heritage"].split(",") if h in hnames]
         metro = ""
         if r["metro_pop"] and "人口" in reasons:
             metro = (f'{people(r["metro_pop"])}<span class="s-small">（国連の推計、2025年。世界{r["metro_rank"]}位）</span>')
@@ -148,9 +150,12 @@ def main():
             # 遺産の名前には読点が入るものがあるので、区切りには使わない記号で並べる
             # 1件でも箇条書きにする（登録名は長く、読点を含むものもある）
             # 日本語名のあとに、ユネスコの英語の登録名を小さく添える（2026-12-24 に利用者の指示）
+            # 登録名ではなく構成資産の名前に都市名が出てくる遺産は、その構成資産の名前（ユネスコの公開データの英語・現地語）を
+            # 一段下げて並べる（2026-12-24 に利用者の指示）
             "Heritage": ('<ul class="flag-list">' + "".join(
-                f'<li>{html.escape(ja)}<span class="s-small">（{html.escape(en)}）</span></li>' if en
-                else f"<li>{html.escape(ja)}</li>" for ja, en in heritage)
+                f'<li>{html.escape(ja)}' + (f'<span class="s-small">（{html.escape(en)}）</span>' if en else "")
+                + (('<ul class="heritage-parts">' + "".join(f'<li>{html.escape(c)}</li>' for c in ps) + "</ul>") if ps else "")
+                + "</li>" for ja, en, ps in heritage)
                          + "</ul>") if heritage else "",
             "MapQuiz": deck.img(quiz) if has_maps else "",
             "MapAnswer": deck.img(answer) if has_maps else "",

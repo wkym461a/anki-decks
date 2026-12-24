@@ -42,7 +42,9 @@ id	name	name_en
 171	ラホールの城塞とシャーラマール庭園	Fort and Shalamar Gardens in Lahore
 173	ザンジバル島のストーン・タウン	Stone Town of Zanzibar
 174	フィレンツェの歴史地区	Historic Centre of Florence
+175	トスカーナ地方のメディチ家の邸宅群と庭園群	Medici Villas and Gardens in Tuscany
 187	ヒルデスハイムの聖マリア大聖堂と聖ミカエル聖堂	St Mary's Cathedral and St Michael's Church at Hildesheim
+188	ムザブの谷	M'Zab Valley
 189	オリンダ歴史地区	Historic Centre of the Town of Olinda
 200	聖地アヌラーダプラ	Sacred City of Anuradhapura
 204	ハバナ旧市街とその要塞群	Old Havana and its Fortification System
@@ -98,6 +100,7 @@ id	name	name_en
 420	ポトシの市街	City of Potosí
 426	ウェストミンスター宮殿、ウェストミンスター・アビーとセント・マーガレット教会	Palace of Westminster and Westminster Abbey including Saint Margaret’s Church
 428	バース市街	City of Bath
+438	万里の長城	The Great Wall
 439	北京と瀋陽の明・清王朝皇宮	Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang
 442	シャーロッツビルのモンティセロとバージニア大学	Monticello and the University of Virginia in Charlottesville
 445	ブラジリア	Brasilia
@@ -135,6 +138,7 @@ id	name	name_en
 576	アユタヤの歴史都市	Historic City of Ayutthaya
 582	ラウマ旧市街	Old Rauma
 585	モレリア歴史地区	Historic Centre of Morelia
+598	モルドバ地方の教会群	Churches of Moldavia
 600	パリのセーヌ河岸	Paris, Banks of the Seine
 601	ランスのノートルダム大聖堂、サン＝レミ旧大修道院、トー宮殿	Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims
 602	ブハラ歴史地区	Historic Centre of Bukhara
@@ -155,17 +159,20 @@ id	name	name_en
 669	サンティアゴ・デ・コンポステーラの巡礼路：カミノ・フランセスとスペイン北部の道	Routes of Santiago de Compostela: Camino Francés and Routes of Northern Spain
 670	マテーラの洞窟住居と岩窟教会公園	The Sassi and the Park of the Rupestrian Churches of Matera
 676	サカテカス歴史地区	Historic Centre of Zacatecas
+677	フィリピンのバロック様式の教会群	Baroque Churches of the Philippines
 678	フエの建造物群	Complex of Hué Monuments
 687	フェルクリンゲン製鉄所	Völklingen Ironworks
 688	古都京都の文化財	Historic Monuments of Ancient Kyoto (Kyoto, Uji and Otsu Cities)
 695	ロスキレ大聖堂	Roskilde Cathedral
 699	ルクセンブルク : その古い街並みと要塞群	City of Luxembourg: its Old Quarters and Fortifications
 700	ナスカとパルパの地上絵	Lines and Geoglyphs of Nasca and Palpa
+702	ポポカテペトル山腹の16世紀初頭の修道院群	Earliest 16th-Century Monasteries on the Slopes of Popocatepetl
 703	承徳避暑山荘と外八廟	Mountain Resort and its Outlying Temples, Chengde
 707	ラサのポタラ宮歴史地区	Historic Ensemble of the Potala Palace, Lhasa
 710	ゲラティ修道院	Gelati Monastery
 712	ヴィチェンツァ市街とヴェネト地方のパッラーディオのヴィッラ	City of Vicenza and the Palladian Villas of the Veneto
 717	シエナの歴史地区	Historic Centre of Siena
+722	フィリピン・コルディリェーラの棚田群	Rice Terraces of the Philippine Cordilleras
 723	シントラの文化的景観	Cultural Landscape of Sintra
 726	ナポリ歴史地区	Historic Centre of Naples
 728	エディンバラの旧市街と新市街	Old and New Towns of Edinburgh
@@ -179,6 +186,7 @@ id	name	name_en
 750	ウアダン、シンゲッティ、ティシット、ウアラタの古いクスール	Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata
 753	エッサウィラ（旧名モガドール）のメディナ	Medina of Essaouira (formerly Mogador)
 755	ポルトの歴史地区、ルイス1世橋とセラ・ド・ピラール修道院	Historic Centre of Oporto, Luiz I Bridge and Monastery of Serra do Pilar
+759	オランダの水利防塞線群	Dutch Water Defence Lines
 762	ルレオのガンメルスタードの教会街	Church Town of Gammelstad, Luleå
 775	広島平和記念碑（原爆ドーム）	Hiroshima Peace Memorial (Genbaku Dome)
 779	峨眉山と楽山大仏	Mount Emei Scenic Area, including Leshan Giant Buddha Scenic Area
@@ -198,6 +206,7 @@ id	name	name_en
 819	キュラソー島の港町ウィレムスタット市内の歴史地区	Historic Area of Willemstad, Inner City and Harbour, Curaçao
 821	サン・ルイス歴史地区	Historic Centre of São Luís
 822	タリン歴史地区（旧市街）	Historic Centre (Old Town) of Tallinn
+823	サヴォイア王家の王宮群	Residences of the Royal House of Savoy
 824	パドヴァの植物園(オルト・ボタニコ)	Botanical Garden (Orto Botanico), Padua
 827	モデナの大聖堂、市民の塔とグランデ広場	Cathedral, Torre Civica and Piazza Grande, Modena
 828	ウルビーノ歴史地区	Historic Centre of Urbino
@@ -210,6 +219,7 @@ id	name	name_en
 847	マルボルクのドイツ騎士修道会の城	Castle of the Teutonic Order in Malbork
 852	リガの歴史地区	Historic Centre of Riga
 853	ペーチ（ソピアナエ）の初期キリスト教墓所	Early Christian Necropolis of Pécs (Sopianae)
+855	フランドル地方のベギン会修道院群	Flemish Béguinages
 856	ラ・ルヴィエールとル・ルーにあるサントル運河の4つのリフトとその周辺 (エノー州)	The Four Lifts on the Canal du Centre and their Environs, La Louvière and Le Roeulx (Hainaut)
 857	ブリュッセルのグラン・プラス	La Grand-Place, Brussels
 859	オロモウツの聖三位一体柱	Holy Trinity Column in Olomouc
@@ -224,6 +234,8 @@ id	name	name_en
 881	天壇:北京の皇帝の廟壇	Temple of Heaven: an Imperial Sacrificial Altar in Beijing
 884	ベッリンツォーナ旧市街の3つの城と防壁・城壁群	Three Castles, Defensive Wall and Ramparts of the Market-Town of Bellinzona
 890	ディアマンティーナ歴史地区	Historic Centre of the Town of Diamantina
+892	コスタ・ド・デスコブリメントの大西洋岸森林保護区群	Discovery Coast Atlantic Forest Reserves
+893	大西洋岸森林南東部の保護区群	Atlantic Forest South-East Reserves
 896	ベルリンのムゼウムスインゼル（博物館島）	Museumsinsel (Museum Island), Berlin
 901	リトミシュル城	Litomyšl Castle
 902	シギショアラの歴史地区	Historic Centre of Sighişoara
@@ -231,6 +243,7 @@ id	name	name_en
 913	日光の社寺	Shrines and Temples of Nikko
 931	グラーツの市街-歴史地区とエッゲンベルク城	City of Graz – Historic Centre and Schloss Eggenberg
 940	パラマリボ市街歴史地区	Historic Inner City of Paramaribo
+943	ベルギーとフランスの鐘楼群	Belfries of Belgium and France
 945	チャトラパティ・シヴァージー・ターミナス駅（旧名ヴィクトリア・ターミナス）	Chhatrapati Shivaji Terminus (formerly Victoria Terminus)
 946	モスタル旧市街の石橋と周辺	Old Bridge Area of the Old City of Mostar
 948	ホイアンの古い町並み	Hoi An Ancient Town
@@ -238,6 +251,7 @@ id	name	name_en
 958	城壁都市バクー、シルヴァンシャー宮殿、及び乙女の塔	Walled City of Baku with the Shirvanshah's Palace and Maiden Tower
 959	バルパライソの海港都市の歴史的街並み	Historic Quarter of the Seaport City of Valparaíso
 963	シベニクの聖ヤコブ大聖堂	The Cathedral of St James in Šibenik
+971	チロエの教会群	Churches of Chiloé
 972	琉球王国のグスク及び関連遺産群	Gusuku Sites and Related Properties of the Kingdom of Ryukyu
 973	バルデヨフ市街保護区	Bardejov Town Conservation Reserve
 975	エッセンのツォルフェライン炭鉱業遺産群	Zollverein Coal Mine Industrial Complex in Essen
@@ -251,10 +265,12 @@ id	name	name_en
 996	ブルッヘ歴史地区	Historic Centre of Brugge
 1005	建築家ヴィクトール・オルタによる主な邸宅（ブリュッセル）	Major Town Houses of the Architect Victor Horta (Brussels)
 1006	モンス市スピエンヌの新石器時代の火打石採掘地	Neolithic Flint Mines at Spiennes (Mons)
+1008	キューバ南東部におけるコーヒー農園発祥地の景観	Archaeological Landscape of the First Coffee Plantations in the South-East of Cuba
 1009	トゥルネーのノートルダム大聖堂	Notre-Dame Cathedral in Tournai
 1011	エチミアジンの大聖堂と教会群、およびズヴァルトノツの考古遺跡	Cathedral and Churches of Echmiatsin and the Archaeological Site of Zvartnots
 1016	アレキパ市の歴史地区	Historical Centre of the City of Arequipa
 1022	カスビのブガンダ王国の王墓	Tombs of Buganda Kings at Kasubi
+1024	ヴァル・ディ・ノートの後期バロック様式の町々（シチリア島南東部）	Late Baroque Towns of the Val di Noto (South-Eastern Sicily)
 1025	ティヴォリのエステ家別荘	Villa d'Este, Tivoli
 1027	ファールンにある大銅山の鉱業地域	Mining Area of the Great Copper Mountain in Falun
 1031	ギマランイス歴史地区とコウルス地区	Historic Centre of Guimarães and Couros Zone
@@ -267,7 +283,9 @@ id	name	name_en
 1055	ラム旧市街	Lamu Old Town
 1056	ブッダガヤの大菩提寺	Mahabodhi Temple Complex at Bodh Gaya
 1058	マサガン（アル・ジャディーダ）のポルトガル都市	Portuguese City of Mazagan (El Jadida)
+1060	大地溝帯にあるケニアの湖沼群	Kenya Lake System in the Great Rift Valley
 1067	シュトラールズント歴史地区とヴィスマール歴史地区	Historic Centres of Stralsund and Wismar
+1068	ピエモンテ州とロンバルディア州のサクリ・モンティ	Sacri Monti of Piedmont and Lombardy
 1070	デルベントのシタデル、古代都市、要塞建築物群	Citadel, Ancient City and Fortress Buildings of Derbent
 1078	トシェビーチのユダヤ人地区と聖プロコピウスのバシリカ	Jewish Quarter and St Procopius' Basilica in Třebíč
 1087	ブレーメンのマルクト広場の市庁舎とローラント像	Town Hall and Roland on the Marketplace of Bremen
@@ -282,58 +300,78 @@ id	name	name_en
 1165	ヴロツワフの百周年記念ホール	Centennial Hall in Wrocław
 1170	ヤロスラヴリ市街の歴史地区	Historical Centre of the City of Yaroslavl
 1181	ル・アーヴル：オーギュスト・ペレにより再建された街	Le Havre, the City Rebuilt by Auguste Perret
+1182	カリフォルニア湾の島々と自然保護区群	Islands and Protected Areas of the Gulf of California
+1187	シュトルーヴェの測地弧	Struve Geodetic Arc
 1189	歴史的城塞都市ハラール・ジュゴル	Harar Jugol, the Fortified Historic Town
 1200	シラクサとパンターリカの岩壁墓地遺跡	Syracuse and the Rocky Necropolis of Pantalica
 1202	シエンフエゴスの都市歴史地区	Urban Historic Centre of Cienfuegos
 1211	ジェノヴァのレ・ストラーデ・ヌオーヴェとパラッツィ・デイ・ロッリ制度	Genoa: Le Strade Nuove and the system of the Palazzi dei Rolli
+1215	コーンウォールと西デヴォンの鉱山景観	Cornwall and West Devon Mining Landscape
 1220	ハイファと西ガリラヤのバハイ教聖所群	Bahá’i Holy Places in Haifa and the Western Galilee
+1221	リドー運河	Rideau Canal
 1223	マラッカ海峡の歴史的都市群、ムラカとジョージタウン	Melaka and George Town, Historic Cities of the Straits of Malacca
 1236	レオン大聖堂	León Cathedral
 1239	ベルリンのモダニズム集合住宅群	Berlin Modernism Housing Estates
 1245	サンマリノの歴史地区とティターノ山	San Marino Historic Centre and Mount Titano
+1248	中国南方カルスト	South China Karst
 1256	月の港ボルドー	Bordeaux, Port of the Moon
 1264	済州火山島と溶岩洞窟群	Jeju Volcanic Island and Lava Tubes
 1268	アガデス歴史地区	Historic Centre of Agadez
 1270	カマグエイ歴史地区	Historic Centre of Camagüey
+1273	カルパティア山脈地域のスロバキア側の木造教会群	Wooden Churches of the Slovak part of the Carpathian Mountain Area
 1277	平泉─仏国土（浄土）を表す建築・庭園及び考古学的遺跡群─	Hiraizumi – Temples, Gardens and Archaeological Sites Representing the Buddhist Pure Land
 1278	開城の歴史的建造物群と遺跡群	Historic Monuments and Sites in Kaesong
+1283	ヴォーバンの防衛施設群	Fortifications of Vauban
 1287	マントヴァとサッビオネータ	Mantua and Sabbioneta
 1295	モンバサのジーザス要塞	Fort Jesus, Mombasa
+1321	ル・コルビュジエの建築作品─近代建築運動への顕著な貢献─	The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement
 1322	グラン・バッサムの歴史都市	Historic Town of Grand-Bassam
 1328	ハノイのタンロン皇城の中心区域	Central Sector of the Imperial Citadel of Thang Long - Hanoi
 1334	杭州西湖の文化的景観	West Lake Cultural Landscape of Hangzhou
 1337	アルビの司教都市	Episcopal City of Albi
 1338	ジャイプルのジャンタル・マンタル	The Jantar Mantar, Jaipur
+1342	西ガーツ山脈	Western Ghats
 1343	アル・アインの文化的遺跡群（ハフィート、ヒーリー、ビダー・ビント・サウドとオアシス群）	Cultural Sites of Al Ain (Hafit, Hili, Bidaa Bint Saud and Oases Areas)
 1345	アルダビールのシャイフ・サフィーアッディーン廟の歴史的建造物	Sheikh Safi al-din Khānegāh and Shrine Ensemble in Ardabil
 1346	タブリーズの歴史的バザール施設	Tabriz Historic Bazaar Complex
 1349	アムステルダム中心部：ジンフェルグラハト内部の17世紀の環状運河地区	Seventeenth-Century Canal Ring Area of Amsterdam inside the Singelgracht
+1351	カミノ・レアル・デ・ティエラ・アデントロ	Camino Real de Tierra Adentro
 1352	オアハカ中央盆地にあるヤグルとミトラの先史時代の洞窟群	Prehistoric Caves of Yagul and Mitla in the Central Valley of Oaxaca
+1360	ノール＝パ・ド・カレーの炭田地帯	Nord-Pas de Calais Mining Basin
 1361	ジッダの歴史地区：メッカの入口	Historic Jeddah, the Gate to Makkah
+1363	アルプス山脈周辺の先史時代の杭上住居群	Prehistoric Pile Dwellings around the Alps
 1367	国境防衛都市エルヴァスとその要塞群	Garrison Border Town of Elvas and its Fortifications
 1368	アルフェルトのファグス工場	Fagus Factory in Alfeld
 1376	ブリッジタウン歴史地区とギャリソン	Historic Bridgetown and its Garrison
 1379	バイロイトの辺境伯オペラハウス	Margravial Opera House Bayreuth
 1387	コインブラ大学-アルタとソフィア	University of Coimbra – Alta and Sofia
+1390	ピエモンテのブドウ畑の景観:ランゲ＝ロエーロとモンフェッラート	Vineyard Landscape of Piedmont: Langhe-Roero and Monferrato
 1397	エスファハーンのジャーメ・モスク	Masjed-e Jāmé of Isfahan
 1401	ラバト：近代の首都と歴史都市の側面を併せもつ都市	Rabat, Modern Capital and Historic City: a Shared Heritage
+1424	カルパティア地方のポーランドとウクライナ領にある木造教会群	Wooden Tserkvas of the Carpathian Region in Poland and Ukraine
+1425	ブルゴーニュのブドウ畑のクリマ	The Climats, terroirs of Burgundy
 1433	イエス生誕の地：ベツレヘムの聖誕教会と巡礼路	Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem
 1437	アルビールの城塞	Erbil Citadel
 1442	シルク・ロード：長安から天山回廊の交易網	Silk Roads: the Routes Network of Chang'an-Tianshan Corridor
 1443	京杭大運河	The Grand Canal
 1449	富岡製糸場と絹産業遺産群	Tomioka Silk Mill and Related Sites
 1452	オスマン帝国発祥の地ブルサとジュマルクズク	Bursa and Cumalıkızık: the Birth of the Ottoman Empire
+1459	アンデスの道路網カパック・ニャン	Qhapaq Ñan, Andean Road System
 1464	フライ・ベントスの産業景観	Fray Bentos Industrial Landscape
 1466	サン・アントニオ・ミッションズ	San Antonio Missions
 1472	サウジアラビアのハーイル地方の岩絵	Rock Art in the Hail Region of Saudi Arabia
 1473	トゥルグジウにあるブランクーシの彫刻作品群	Brâncuși Monumental Ensemble of Târgu Jiu
+1478	エルツ山地（クルスナホリ）鉱業地域	Erzgebirge/Krušnohoří Mining Region
 1480	ムンバイのヴィクトリアン・ゴシックとアール・デコの遺産群	Victorian Gothic and Art Deco Ensembles of Mumbai
 1483	シンガポール植物園	Singapore Botanic Gardens
+1484	明治日本の産業革命遺産　製鉄・製鋼、造船、石炭産業	Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining
 1487	パレルモのアラブ・ノルマン様式建造物群およびチェファル大聖堂、モンレアーレ大聖堂	Arab-Norman Palermo and the Cathedral Churches of Cefalú and Monreale
 1488	ディヤルバクル城塞とヘヴセル庭園の文化的景観	Diyarbakır Fortress and Hevsel Gardens Cultural Landscape
 1495	長崎と天草地方の潜伏キリシタン関連遺産	Hidden Christian Sites in the Nagasaki Region
 1501	アンテケーラのドルメン遺跡	Antequera Dolmens Site
+1504	中世墓碑ステチュツィの墓所群	Stećci Medieval Tombstone Graveyards
 1523	プスコフ建築派の聖堂群	Churches of the Pskov School of Architecture
+1533	16世紀から17世紀のヴェネツィアの防衛施設群:スタート・ダ・テッラと西スタート・ダ・マール	Venetian Works of Defence between the 16th and 17th Centuries: Stato da Terra – Western Stato da Mar
 1534	テワカン＝クイカトラン渓谷 : メソアメリカの起源となる環境	Tehuacán-Cuicatlán Valley: originary habitat of Mesoamerica
 1535	「神宿る島」宗像・沖ノ島と関連遺産群	Sacred Island of Okinoshima and Associated Sites in the Munakata Region
 1538	イヴレーア：20世紀の産業都市	Ivrea, industrial city of the 20th century
@@ -350,17 +388,24 @@ id	name	name_en
 1580	アウクスブルクの水管理システム	Water Management System of Augsburg
 1586	ルワンダ虐殺の記憶の場：ニャマタ、ムランビ、ギソジ、ビセセロ	Memorial sites of the Genocide: Nyamata, Murambi, Gisozi and Bisesero
 1590	ブラガのボン・ジェズス・ド・モンテ聖域	Sanctuary of Bom Jesus do Monte in Braga
+1591	韓国の干潟	Getbol, Korean Tidal Flats
 1605	ラジャスタン州のジャイプール市街	Jaipur City, Rajasthan
+1606	中国の黄海・渤海湾沿岸の渡り鳥保護区	Migratory Bird Sanctuaries along the Coast of Yellow Sea-Bohai Gulf of China
+1608	ローマ帝国の国境線-ドナウのリーメス（西部分）	Frontiers of the Roman Empire – The Danube Limes (Western Segment)
 1610	サワルントのオンビリン炭鉱遺産	Ombilin Coal Mining Heritage of Sawahlunto
+1613	ヨーロッパの大温泉都市群	The Great Spa Towns of Europe
 1614	ダルムシュタットのマティルデの丘	Mathildenhöhe Darmstadt
 1623	パドヴァの14世紀フレスコ作品群	Padua’s fourteenth-century fresco cycles
+1631	ローマ帝国の国境線-ゲルマニア・インフェリオルのリーメス	Frontiers of the Roman Empire – The Lower German Limes
 1634	アリカ・イ・パリナコータ州のチンチョーロ文化の集落と人工ミイラ製法	Settlement and Artificial Mummification of the Chinchorro Culture in the Arica and Parinacota Region
 1635	リヴィエラの冬季行楽都市ニース	Nice, Winter Resort Town of the Riviera
 1636	シュパイアー、ヴォルムス、マインツのユダヤ人共同体遺跡群	ShUM Sites of Speyer, Worms and Mainz
 1643	リュブリャナにあるヨジェ・プレチニクの作品群：人間中心の都市デザイン	The works of Jože Plečnik in Ljubljana – Human Centred Urban Design
+1648	コートジボワール北部のスーダン様式モスク群	Sudanese style mosques in northern Côte d’Ivoire
 1650	ボローニャのポルチコ	The Porticoes of Bologna
 1656	エアフルトの中世ユダヤ人関連遺産	Jewish-Medieval Heritage of Erfurt
 1661	モダニズム建築都市カウナス:楽天主義の建築、1919年-1939年	Modernist Kaunas: Architecture of Optimism, 1919-1939
+1668	ペルシアの隊商宿	The Persian Caravanserai
 1671	ジョグジャカルタの世界観を表す軸線と歴史的建造物群	The Cosmological Axis of Yogyakarta and its Historic Landmarks
 1678	カザン連邦大学天文台	Astronomical Observatories of Kazan Federal University
 1681	ESMA博物館と記憶の場：拘禁と拷問、虐殺のかつての機密拠点	ESMA Museum and Site of Memory – Former Clandestine Centre of Detention, Torture and Extermination
@@ -370,10 +415,14 @@ id	name	name_en
 1702	トリポリのラシード・カラーミー国際見本市	Rachid Karami International Fair-Tripoli
 1703	オデーサの歴史地区	The Historic Centre of Odesa
 1705	シュヴェリーンの邸宅群	Schwerin Residence Ensemble
+1708	アッピア街道：レジーナ・ヴィアルム（街道の女王）	Via Appia. Regina Viarum
 1714	北京の中軸線：中国首都の理想的秩序を示す建造物群	Beijing Central Axis: A Building Ensemble Exhibiting the Ideal Order of the Chinese Capital
 1715	グディニャのモダニズム市街中心部	Gdynia Modernist City Centre
+1718	ローマ帝国の国境線 - ダキア	Frontiers of the Roman Empire – Dacia
 1744	ホッラマーバード渓谷の先史遺跡群	Prehistoric Sites of the Khorramabad Valley
 1750	サントメ・プリンシペの農園群 : 植民地農業システムと強制移住	The Roças of Sao Tome and Principe: Colonial Agricultural System and Forced Migration
+1752	アールトの作品群	Aalto Works
 1761	ナコーンシータンマラートのワット・プラマハータート＝ウォーラマハーウィハーン	Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat
 1765	景徳鎮の手工芸磁器産業遺産群	Jingdezhen Handicraft Porcelain Industry Sites
 1766	タシュケントのモダニズム建築 : 中央アジアの近代性と伝統	Tashkent Modernist Architecture. Modernity and Tradition in Central Asia
+1768	コモロの歴史的スルタン領のメディナ群	The Medinas of the Historic Sultanates of the Comoros
