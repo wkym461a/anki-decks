@@ -14,6 +14,7 @@
   路線名に含まれる県名）は出さない。
 """
 import math
+import re
 from pathlib import Path
 
 import geopandas as gpd
@@ -591,12 +592,30 @@ def station_order(lid, start, end=None):
     return [n for _, n in sorted(keys)]
 
 
-def _save_pair(fig, quiz_path, answer_path, add_names):
-    """問いの図を保存し、名前を描き足して答えの図を保存する。"""
+def _save_pair(fig, quiz_path, answer_path, add_names, quiz_names=None):
+    """quiz_names（問いの面にも出す名前）を描いて問いの図を保存し、add_names の名前を描き足して答えの図を保存する。"""
+    if quiz_names:
+        quiz_names()
     if str(quiz_path).endswith(".webp"):
         fig.savefig(quiz_path, facecolor=maps.SEA, pil_kwargs={"quality": 75, "method": 6})
     add_names()
     maps._save(fig, answer_path)
+
+
+# 駅名の頭に付く会社の略称（路線の問いの面で、答えの会社が分かってしまう駅名を書かないため）
+OP_SHORT = {"名古屋鉄道": "名鉄", "近畿日本鉄道": "近鉄", "京王電鉄": "京王", "西武鉄道": "西武", "東武鉄道": "東武",
+            "京成電鉄": "京成", "京浜急行電鉄": "京急", "阪急電鉄": "阪急", "阪神電気鉄道": "阪神", "南海電気鉄道": "南海",
+            "京阪電気鉄道": "京阪", "西日本鉄道": "西鉄", "小田急電鉄": "小田急", "東急電鉄": "東急", "相模鉄道": "相鉄",
+            "山陽電気鉄道": "山陽", "神戸電鉄": "神鉄", "長野電鉄": "長野", "富山地方鉄道": "富山", "伊豆急行": "伊豆急"}
+
+
+def _leaks(station, line_label, op):
+    """駅名から問いの路線の答え（路線名・会社）が分かってしまうか。成田線の成田空港駅、京王線の京王八王子駅、
+    横浜線の横浜駅など。"""
+    n = station[:-1] if station.endswith("駅") else station
+    core = re.sub(r"(本線|新線|支線|線)$", "", line_label)
+    keys = [k for k in (core, op, OP_SHORT.get(op, "")) if len(k) >= 2]
+    return any(k in n for k in keys) or (len(n) >= 2 and n in line_label)
 
 
 def _hide_prefs(text):
@@ -648,23 +667,49 @@ def render_line(lid, start, end, majors, quiz_path, answer_path, answer_name="",
     if inset:
         _locator(fig, inset, extent)
 
-    def names():
-        # 問いの路線の起点・終点と主要駅の名前を先に置く（必ず出すもの）。次にほかの主要駅、路線名、普通駅の名前
+    lab_name = line_labels().get(lid, "")
+    op = lid.split("/", 1)[0]
+    leak = lambda n: _leaks(n, lab_name, op)
+    late = []   # 問いの面に書くと答えが分かる駅名（答えの面にだけ書く）
+
+    def quiz_names():
+        # 問いの面にも主要駅の名前を書く（位置の手がかり。2026-12-24 に利用者の指示）。答えが分かってしまう駅名
+        # （成田線の成田空港駅、京王線の京王八王子駅など）は答えの面にだけ書く。
+        # 問いの路線の起点・終点と主要駅の名前を先に置く（必ず出すもの）。次にほかの主要駅
         for name, x, y in (start, end) if start != end else (start,):
+            if leak(name):
+                late.append((name, x, y, 10.5, (7, 16, 26)))
+                continue
             for gap in (7, 16, 26):   # 起点と終点が隣り合う環状線（大阪環状線）でも出すよう、離して置いてみる
                 if lab.put_beside(x, y, name, 10.5, "#111", gap=gap):
                     break
         for name, x, y in majors:
             if (name, x, y) not in (start, end):
+                if leak(name):
+                    late.append((name, x, y, 7.8, (4, 10, 16)))
+                    continue
                 for gap in (4, 10, 16):
                     if lab.put_beside(x, y, name, 7.8, "#111", gap=gap):
                         break
+        # 答えの面にだけ書く駅名の場所は空けておく
+        for name, x, y, size, gaps in late:
+            lab.block(x, y, 6)
         # ほかの路線の駅の印は、問いの路線の名前を置いてから避ける（問いの路線の駅名を必ず出すため）
         _block_others(lab, extent, others)
-        _other_names(ax, lab, others, [(x, y) for _, x, y, _ in others] + [(x, y) for _, x, y in g["stations"][lid]])
+        marks = [(x, y) for _, x, y, _ in others] + [(x, y) for _, x, y in g["stations"][lid]]
+        _other_names(ax, lab, [o for o in others if not leak(o[0] + "駅")], marks)
+
+    def names():
+        for name, x, y, size, gaps in late:
+            lab.unblock(x, y, 6)
+            for gap in gaps:
+                if lab.put_beside(x, y, name, size, "#111", gap=gap):
+                    break
+        marks = [(x, y) for _, x, y, _ in others] + [(x, y) for _, x, y in g["stations"][lid]]
+        _other_names(ax, lab, [o for o in others if leak(o[0] + "駅")], marks)
         _line_names(ax, lab, extent, skip=lid)
 
-    _save_pair(fig, quiz_path, answer_path, names)
+    _save_pair(fig, quiz_path, answer_path, names, quiz_names)
 
 
 def view_width(lon, lat, pts):
@@ -731,10 +776,13 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
         _locator(fig, inset, extent)
     zoom_names = _closeup(fig, zoom, lon, lat, near, minor) if zoom else (lambda: None)
 
+    def quiz_names():
+        # 問いの面にも路線名を書く（2026-12-24 に利用者の指示）
+        _line_names(ax, lab, extent)
+
     def names():
         zoom_names()
         # 問いの駅の名前は描かない（スライドの見出しにあり、札がまわりの主要駅を隠すため。2026-12-23 に利用者の指示）。
         # まわりの主要駅の名前は、主要駅の印に重ならない所にだけ置く
         _put_major_names(ax, lab, inview, [(x, y) for _, x, y in inview] + [(x, y) for _, x, y, _ in minor_names])
-        _line_names(ax, lab, extent)
-    _save_pair(fig, quiz_path, answer_path, names)
+    _save_pair(fig, quiz_path, answer_path, names, quiz_names)

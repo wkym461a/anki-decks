@@ -460,6 +460,13 @@ class _Labeler:
         px, py = self.ax.transData.transform((x, y))
         self.boxes.append((px - r, py - r, px + r, py + r))
 
+    def unblock(self, x, y, r=7):
+        """block で取っておいた場所を空ける。"""
+        px, py = self.ax.transData.transform((x, y))
+        b = (px - r, py - r, px + r, py + r)
+        if b in self.boxes:
+            self.boxes.remove(b)
+
     def put(self, x, y, text, size, color, ha="center", va="center", dx=0, dy=0, fill=None, keep_off=None):
         """fill を渡すと、文字をその色の札に載せる（島の色と同じ色の札にして、どの島の名前かを示す）。
 
