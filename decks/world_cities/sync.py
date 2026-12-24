@@ -245,21 +245,68 @@ def capitals():
     return [b["cap"]["value"].rsplit("/", 1)[1] for b in rows if b["iso"]["value"].lower() in scope]
 
 
+JAWIKI_LISTS = ["世界遺産の一覧 (アジア)", "世界遺産の一覧 (ヨーロッパ)", "世界遺産の一覧 (アフリカ)",
+                "世界遺産の一覧 (北アメリカ・中央アメリカ)", "世界遺産の一覧 (南アメリカ)", "世界遺産の一覧 (オセアニア)"]
+JAWIKI_CACHE = ROOT / "cache" / "world_cities_jawiki_heritage.json"
+# 一覧の表の ID の誤り（ヴィスビューは表で 735 になっているが、ユネスコの登録番号は 731）
+JAWIKI_ID_FIX = {("735", "ハンザ同盟都市ヴィスビュー"): "731"}
+
+
+def _wikitext_plain(t):
+    """表の1マスの wikitext を文字だけにする（[[記事|表示]] は表示、脚注・テンプレート・タグは外す）。"""
+    t = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", t, flags=re.S)
+    # {{仮リンク|記事|en|英語の記事|label=表示}} は表示（無ければ記事名）
+    t = re.sub(r"\{\{仮リンク\|([^|{}]*)\|[^{}]*?(?:\|label=([^|{}]*))?\}\}", lambda m: m.group(2) or m.group(1), t)
+    t = re.sub(r"\{\{[^{}]*\}\}", "", t)
+    t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
+    t = re.sub(r"<[^>]+>|'{2,}", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def jawiki_heritage_names(refresh=False):
+    """{登録番号: 日本語の登録名}。日本語版ウィキペディアの地域ごとの「世界遺産の一覧」の表（登録名・ID の列）から。"""
+    if JAWIKI_CACHE.exists() and not refresh:
+        return json.loads(JAWIKI_CACHE.read_text(encoding="utf-8"))
+    out = {}
+    for page in JAWIKI_LISTS:
+        res = json.loads(fetch("https://ja.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
+            {"action": "parse", "page": page, "prop": "wikitext", "format": "json", "formatversion": 2})))
+        for row in res["parse"]["wikitext"].split("\n|-"):
+            m = re.search(r"whc\.unesco\.org/(?:en/)?list/(\d+)", row)
+            if not m:
+                continue
+            cells = [c for c in re.split(r"\|\||\n\|", row) if c.strip()]
+            # 1マス目が画像、2マス目が登録名
+            names = [c for c in cells if "ファイル:" not in c and "File:" not in c]
+            if names:
+                name = _wikitext_plain(names[0].lstrip("|"))
+                if name and not re.fullmatch(r"[\d\s年]*", name):
+                    out.setdefault(JAWIKI_ID_FIX.get((m.group(1), name), m.group(1)), name)
+    JAWIKI_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    JAWIKI_CACHE.write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
+    return out
+
+
 def heritage_names(ids):
-    """{登録番号: 登録名}。世界遺産デッキにある遺産はその日本語名（検定の公式テキストの表記）、
-    無い遺産はユネスコの英語の登録名。
+    """{登録番号: (日本語の登録名, ユネスコの英語の登録名)}。日本語名は、世界遺産デッキにある遺産はその名前
+    （検定の公式テキストの表記）、無い遺産は日本語版ウィキペディアの「世界遺産の一覧」の表の登録名。
 
     2026-12-22 に Wikidata の日本語ラベルをやめた（遺産を構成する都市の項目の名前まで拾い、都市名が出ていた）。
+    2026-12-24 に、デッキに無い遺産を英語のまま出すのをやめた（すべて日本語名で、という利用者の指示）。
     """
     sys.path.insert(0, str(ROOT / "decks" / "world_heritage"))
     import sync as wh
     own = {r["id"]: r["name_ja"] for r in data.read_tsv(ROOT / "decks" / "world_heritage" / "sites.tsv") if r["name_ja"]}
+    jw = jawiki_heritage_names()
     unesco = wh.load_unesco()
     out = {}
     for i in ids:
-        name = own.get(i) or unesco.get(i, {}).get("name_en", "")
-        if name:
-            out[i] = html.unescape(name)
+        en = html.unescape(unesco.get(i, {}).get("name_en", ""))
+        ja = own.get(i) or jw.get(i, "")
+        if not ja:
+            print(f"[warn] 登録番号 {i}: 日本語の登録名が見つからない（{en}）")
+        if ja or en:
+            out[i] = (html.unescape(ja), en)
         else:
             print(f"[warn] 登録番号 {i}: 登録名が見つからない")
     return out
@@ -378,10 +425,10 @@ def main():
         r["heritage"] = ",".join(dict.fromkeys(merged))
     hnames = heritage_names(sorted({h for r in rows.values() for h in r["heritage"].split(",") if h}, key=int))
     data.write_tsv(DECK_DIR / "heritage_names.tsv",
-                   [{"id": k, "name": v} for k, v in sorted(hnames.items(), key=lambda t: int(t[0]))],
-                   ["id", "name"],
-                   "都市に関わる世界遺産の登録名（sync.py が作る）。世界遺産デッキにある遺産はその日本語名、"
-                   "無い遺産はユネスコの英語の登録名")
+                   [{"id": k, "name": v[0], "name_en": v[1]} for k, v in sorted(hnames.items(), key=lambda t: int(t[0]))],
+                   ["id", "name", "name_en"],
+                   "都市に関わる世界遺産の登録名（sync.py が作る）。name=日本語名（世界遺産デッキにある遺産はその名前、"
+                   "無い遺産は日本語版ウィキペディアの「世界遺産の一覧」の登録名）/ name_en=ユネスコの英語の登録名")
 
     ents = entities(list(rows))
     # 国（P17）の ISO コード

@@ -69,7 +69,7 @@ def main():
     rows = data.read_tsv(DECK_DIR / "cities.tsv")
     countries = {r["code"]: r for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     names_ja = {c: r["name_ja"] for c, r in countries.items()}
-    hnames = {r["id"]: r["name"] for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
+    hnames = {r["id"]: (r["name"], r["name_en"]) for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
     # 答えの地図に描く、まわりの都市（デッキに入る全都市）
     others = [(r["name_ja"], float(r["lon"]), float(r["lat"])) for r in rows if r["lat"] and r["lon"]]
     # 同じ日本語名の都市（コルドバ、クエンカなど）。所在地の問いに「すべて答える」と添え、裏面にほかの所在地を出す
@@ -147,7 +147,10 @@ def main():
             "Capital": html.escape(r["note"]),
             # 遺産の名前には読点が入るものがあるので、区切りには使わない記号で並べる
             # 1件でも箇条書きにする（登録名は長く、読点を含むものもある）
-            "Heritage": ('<ul class="flag-list">' + "".join(f"<li>{html.escape(h)}</li>" for h in heritage)
+            # 日本語名のあとに、ユネスコの英語の登録名を小さく添える（2026-12-24 に利用者の指示）
+            "Heritage": ('<ul class="flag-list">' + "".join(
+                f'<li>{html.escape(ja)}<span class="s-small">（{html.escape(en)}）</span></li>' if en
+                else f"<li>{html.escape(ja)}</li>" for ja, en in heritage)
                          + "</ul>") if heritage else "",
             "MapQuiz": deck.img(quiz) if has_maps else "",
             "MapAnswer": deck.img(answer) if has_maps else "",
