@@ -21,7 +21,7 @@ URL = ("https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/b
        "july/world.topo.bathy.200407.3x21600x10800.jpg")
 CREDIT = "NASA Earth Observatory（Blue Marble Next Generation）"
 W, H = 850, 680
-INSET = 220                 # 隅の小さい地球の直径（画素）。2026-12-23 に利用者の求めで 150 から大きくした
+INSET = 300                 # 隅の小さい地球の直径（画素）。2026-12-23 に利用者の求めで 150 から 220 に、2026-12-24 に 300 に大きくした
 INSET_PAD = 12              # 隅からの余白
 SS = 2                      # この倍率で描いてから縮める（線と縁をなめらかにする）
 MIN_HALF = {"poly": 7.0, "line": 7.0, "point": 9.0}   # 視野の半径（度）の下限
