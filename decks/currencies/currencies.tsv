@@ -1,0 +1,155 @@
+# 世界の通貨（sync.py が毎回作り直す。名前を直すときは sync.py の NAME_FIX に書く）。
+# code=ISO 4217 のコード / name_ja=日本語名（日本語版ウィキペディアの記事名）/ countries=使っている国・地域（countries.tsv のコード。「,」区切り）/ jawiki=日本語版ウィキペディアの記事
+code	name_ja	name_en	wikidata	countries	jawiki
+AED	UAEディルハム	United Arab Emirates dirham	Q200294	ae	UAEディルハム
+AFN	アフガニ	afghani	Q199471	af	アフガニ
+ALL	レク	Albanian lek	Q125999	al	レク (通貨)
+AMD	ドラム	Armenian dram	Q130498	am	ドラム (通貨)
+AOA	クワンザ	kwanza	Q200337	ao	クワンザ
+ARS	アルゼンチン・ペソ	Argentine convertible peso	Q199578	ar	アルゼンチン・ペソ
+AUD	オーストラリア・ドル	Australian dollar	Q259502	au,cc,cx,hm,ki,nf,nr,tv,zw	オーストラリア・ドル
+AWG	アルバ・フロリン	Aruban florin	Q232270	aw,nl	アルバ・フロリン
+AZN	アゼルバイジャン・マナト	Azerbaijani manat	Q483725	az	アゼルバイジャン・マナト
+BAM	兌換マルク	convertible mark	Q179620	ba	兌換マルク
+BBD	バルバドス・ドル	Barbadian dollar	Q194351	bb	バルバドス・ドル
+BDT	タカ	Bangladeshi taka	Q194453	bd	タカ (通貨)
+BHD	バーレーン・ディナール	Bahraini dinar	Q201871	bh	バーレーン・ディナール
+BIF	ブルンジ・フラン	Burundian franc	Q238007	bi	ブルンジ・フラン
+BMD	バミューダ・ドル	Bermudian dollar	Q210478	bm	バミューダ・ドル
+BND	ブルネイ・ドル	Brunei dollar	Q206319	bn	ブルネイ・ドル
+BOB	ボリビアーノ	boliviano	Q200737	bo	ボリビアーノ
+BRL	レアル	Brazilian real	Q173117	br	レアル
+BSD	バハマ・ドル	Bahamian dollar	Q194339	bs	バハマ・ドル
+BTN	ニュルタム	ngultrum	Q201799	bt	ニュルタム
+BWP	プラ	Botswana pula	Q186794	bw	プラ
+BYN	ベラルーシ・ルーブル	Belarusian ruble	Q21531507	by	ベラルーシ・ルーブル
+BZD	ベリーズ・ドル	Belize dollar	Q275112	bz	ベリーズ・ドル
+CAD	カナダドル	Canadian dollar	Q1104069	ca	カナダドル
+CDF	コンゴ・フラン	Congolese franc	Q4734	cd	コンゴ・フラン
+CHF	スイス・フラン	Swiss franc	Q25344	ch,li	スイス・フラン
+CLP	チリ・ペソ	Chilean peso	Q200050	cl	チリ・ペソ
+CNY	人民元	renminbi	Q39099	cn,zw	人民元
+COP	コロンビア・ペソ	Colombian peso	Q244819	co	コロンビア・ペソ
+CRC	コスタリカ・コロン	Costa Rican colón	Q242915	cr	コスタリカ・コロン
+CUP	キューバ・ペソ	Cuban peso	Q201505	cu	キューバ・ペソ
+CVE	カーボベルデ・エスクード	Cape Verdean escudo	Q4591	cv	カーボベルデ・エスクード
+CZK	チェコ・コルナ	Czech koruna	Q131016	cz	チェコ・コルナ
+DJF	ジブチ・フラン	Djiboutian franc	Q4594	dj	ジブチ・フラン
+DKK	デンマーク・クローネ	Danish krone	Q25417	dk,fo,gl	デンマーク・クローネ
+DOP	ドミニカ・ペソ	Dominican peso	Q242922	do	ドミニカ・ペソ
+DZD	アルジェリア・ディナール	Algerian dinar	Q199674	dz	アルジェリア・ディナール
+EGP	エジプト・ポンド	Egyptian pound	Q199462	eg,ps	エジプト・ポンド
+ERN	ナクファ	nakfa	Q171503	er	ナクファ
+ETB	ブル	bir	Q206243	et	ブル (通貨)
+EUR	ユーロ	euro	Q4916	ad,at,ax,be,bg,bl,cy,de,ee,es,fi,fr,gf,gp,gr,hr,ie,it,lt,lu,lv,mc,me,mf,mq,mt,nl,pm,pt,re,si,sk,sm,tf,va,xk,yt,zw	ユーロ
+FJD	フィジー・ドル	Fijian dollar	Q4592	fj	フィジー・ドル
+FKP	フォークランド諸島ポンド	Falkland Islands pound	Q330044	fk	フォークランド諸島ポンド
+GBP	スターリング・ポンド	pound sterling	Q25224	gb,gg,gs,im,io,je,sh,zw	スターリング・ポンド
+GEL	ラリ	Georgian lari	Q4608	ge	ラリ
+GHS	セディ	Ghana cedi	Q183530	gh	セディ
+GIP	ジブラルタル・ポンド	Gibraltar pound	Q41429	gi	ジブラルタル・ポンド
+GMD	ダラシ	dalasi	Q202885	gm	ダラシ
+GNF	ギニア・フラン	Guinean franc	Q213311	gn	ギニア・フラン
+GTQ	ケツァル	quetzal	Q207396	gt	ケツァル (通貨)
+GYD	ガイアナ・ドル	Guyanese dollar	Q213005	gy	ガイアナ・ドル
+HKD	香港ドル	Hong Kong dollar	Q31015	hk,mo	香港ドル
+HNL	レンピラ	Honduran lempira	Q4719	hn	レンピラ (通貨)
+HTG	グールド	gourde	Q203955	ht	グールド (通貨)
+HUF	フォリント	forint	Q47190	hu	フォリント
+IDR	ルピア	rupiah	Q41588	id	ルピア
+ILS	新シェケル	new shekel	Q131309	il,ps	新シェケル
+INR	インド・ルピー	Indian rupee	Q80524	in,zw	インド・ルピー
+IQD	イラク・ディナール	Iraqi dinar	Q193094	iq	イラク・ディナール
+IRR	イラン・リヤル	Iranian rial	Q188608	ir	イラン・リヤル
+ISK	アイスランド・クローナ	Icelandic króna	Q131473	is	アイスランド・クローナ
+JMD	ジャマイカ・ドル	Jamaican dollar	Q209792	jm	ジャマイカ・ドル
+JOD	ヨルダン・ディナール	Jordanian dinar	Q203722	jo,ps	ヨルダン・ディナール
+JPY	円	yen	Q8146	jp,zw	円 (通貨)
+KES	ケニア・シリング	Kenyan shilling	Q202882	ke	ケニア・シリング
+KGS	キルギス・ソム	Kyrgyz som	Q35881	kg	キルギス・ソム
+KHR	リエル	riel	Q204737	kh	リエル
+KMF	コモロ・フラン	Comorian franc	Q267264	km	コモロ・フラン
+KRW	大韓民国ウォン	won	Q202040	kr	大韓民国ウォン
+KWD	クウェート・ディナール	Kuwaiti dinar	Q193098	kw	クウェート・ディナール
+KYD	ケイマン諸島・ドル	Cayman Islands dollar	Q319885	ky	ケイマン諸島・ドル
+KZT	テンゲ	Kazakhstani tenge	Q173751	kz	テンゲ
+LAK	キープ	Lao kip	Q200055	la	キープ (通貨)
+LBP	レバノン・ポンド	Lebanese pound	Q201880	lb	レバノン・ポンド
+LKR	スリランカ・ルピー	Sri Lankan rupee	Q4596	lk	スリランカ・ルピー
+LRD	リベリア・ドル	Liberian dollar	Q242988	lr	リベリア・ドル
+LSL	ロチ	loti	Q208039	ls	ロチ
+LYD	リビア・ディナール	Libyan dinar	Q190699	ly	リビア・ディナール
+MAD	モロッコ・ディルハム	Moroccan dirham	Q200192	eh,ma	モロッコ・ディルハム
+MDL	モルドバ・レウ	Moldovan leu	Q181129	md	モルドバ・レウ
+MGA	マダガスカル・アリアリ	ariary	Q4584	mg	マダガスカル・アリアリ
+MKD	マケドニア・デナール	Macedonian denar	Q177875	mk	マケドニア・デナール
+MMK	チャット	kyat	Q201875	mm	チャット (通貨)
+MNT	トゥグルグ	Mongolian tögrög	Q183435	mn	トゥグルグ
+MOP	マカオ・パタカ	Macanese pataca	Q241214	mo	マカオ・パタカ
+MRU	ウギア	Mauritanian ouguiya	Q207024	mr	ウギア
+MUR	モーリシャス・ルピー	Mauritian rupee	Q212967	mu	モーリシャス・ルピー
+MVR	ルフィヤ	Maldivian rufiyaa	Q206600	mv	ルフィヤ
+MWK	マラウイ・クワチャ	Malawian kwacha	Q211694	mw	マラウイ・クワチャ
+MXN	メキシコ・ペソ	peso	Q4730	mx	メキシコ・ペソ
+MYR	リンギット	Malaysian ringgit	Q163712	my	リンギット
+MZN	メティカル	Mozambican metical	Q200753	mz	メティカル
+NAD	ナミビア・ドル	Namibian dollar	Q202462	na	ナミビア・ドル
+NGN	ナイラ	naira	Q203567	ng	ナイラ
+NIO	ニカラグア・コルドバ	Nicaraguan córdoba	Q207312	ni	ニカラグア・コルドバ
+NOK	ノルウェー・クローネ	Norwegian krone	Q132643	bv,no,sj	ノルウェー・クローネ
+NPR	ネパール・ルピー	Nepalese rupee	Q202895	np	ネパール・ルピー
+NZD	ニュージーランド・ドル	New Zealand dollar	Q1472704	ck,nu,nz,pn,tk	ニュージーランド・ドル
+OMR	オマーン・リアル	Omani rial	Q272290	om	オマーン・リアル
+PAB	バルボア	Panamanian balboa	Q210472	pa	バルボア (通貨)
+PEN	ペルー・ソル	Nuevo sol	Q204656	pe	ペルー・ソル
+PGK	キナ	kina	Q200759	pg	キナ (通貨)
+PHP	フィリピン・ペソ	Philippine peso	Q17193	ph	フィリピン・ペソ
+PKR	パキスタン・ルピー	Pakistani rupee	Q188289	pk	パキスタン・ルピー
+PLN	ズウォティ	złoty	Q123213	pl	ズウォティ
+PYG	グアラニー	Paraguayan guaraní	Q207514	py	グアラニー (通貨)
+QAR	カタール・リヤル	Qatari riyal	Q206386	qa	カタール・リヤル
+RON	ルーマニア・レウ	Romanian leu	Q131645	ro	ルーマニア・レウ
+RSD	セルビア・ディナール	Serbian dinar	Q172524	rs	セルビア・ディナール
+RUB	ロシア・ルーブル	Russian ruble	Q41044	ru	ロシア・ルーブル
+RWF	ルワンダ・フラン	Rwandan franc	Q4741	rw	ルワンダ・フラン
+SAR	サウジアラビア・リヤル	Saudi riyal	Q199857	sa	サウジアラビア・リヤル
+SBD	ソロモン諸島ドル	Solomon Islands dollar	Q4597	sb	ソロモン諸島ドル
+SCR	セーシェル・ルピー	Seychellois rupee	Q4595	sc	セーシェル・ルピー
+SDG	スーダン・ポンド	Sudanese pound	Q271206	sd	スーダン・ポンド
+SEK	スウェーデン・クローナ	Swedish krona	Q122922	se	スウェーデン・クローナ
+SGD	シンガポールドル	Singapore dollar	Q190951	sg	シンガポールドル
+SHP	セントヘレナ・ポンド	Saint Helena pound	Q374453	sh	セントヘレナ・ポンド
+SLE	レオン	leone	Q4587	sl	レオン (通貨)
+SOS	ソマリア・シリング	Somali shilling	Q4603	so	ソマリア・シリング
+SRD	スリナム・ドル	Surinamese dollar	Q202036	sr	スリナム・ドル
+SSP	南スーダン・ポンド	South Sudanese pound	Q244366	ss	南スーダン・ポンド
+STN	ドブラ	São Tomé and Príncipe dobra	Q193712	st	ドブラ
+SYP	シリア・ポンド	Syrian pound	Q240468	sy	シリア・ポンド
+SZL	リランゲニ	lilangeni	Q4823	sz	リランゲニ
+THB	バーツ	baht	Q177882	th	バーツ
+TJS	ソモニ	Tajikistani somoni	Q199886	tj	ソモニ
+TMT	トルクメニスタン・マナト	Turkmenistan new manat	Q486637	tm	トルクメニスタン・マナト
+TND	チュニジア・ディナール	Tunisian dinar	Q4602	tn	チュニジア・ディナール
+TOP	パアンガ	Tongan paʻanga	Q4613	to	パアンガ
+TRY	トルコリラ	Turkish lira	Q172872	tr	トルコリラ
+TTD	トリニダード・トバゴ・ドル	Trinidad and Tobago dollar	Q242890	tt	トリニダード・トバゴ・ドル
+TWD	新台湾ドル	New Taiwan dollar	Q208526	tw	新台湾ドル
+TZS	タンザニア・シリング	Tanzanian shilling	Q4589	tz	タンザニア・シリング
+UAH	フリヴニャ	hryvnia	Q81893	ua	フリヴニャ
+UGX	ウガンダ・シリング	Ugandan shilling	Q4598	ug	ウガンダ・シリング
+USD	アメリカ合衆国ドル	United States dollar	Q4917	as,bq,ec,fm,gu,ht,io,lr,mh,mp,nl,pa,pr,pw,sv,tc,tl,um,us,vg,vi,zw	アメリカ合衆国ドル
+UYU	ウルグアイ・ペソ	Uruguayan peso	Q209272	uy	ウルグアイ・ペソ
+UZS	スム	Uzbek som	Q487888	uz	スム
+VES	ボリバル・ソベラノ	sovereign bolivar	Q56349362	ve	ボリバル・ソベラノ
+VND	ドン	Vietnamese đồng	Q192090	vn	ドン (通貨)
+VUV	バツ	Vanuatu vatus	Q207523	vu	バツ (通貨)
+WST	タラ	Samoan tālā	Q4588	ws	タラ (通貨)
+XAF	中央アフリカCFAフラン	Central African CFA franc	Q847739	cf,cg,cm,ga,gq,td	中央アフリカCFAフラン
+XCD	東カリブ・ドル	Eastern Caribbean dollar	Q26365	ag,ai,dm,gd,kn,lc,ms,vc	東カリブ・ドル
+XCG	カリブ・ギルダー	Caribbean guilder	Q737779	cw,nl,sx	カリブ・ギルダー
+XOF	西アフリカCFAフラン	West African CFA franc	Q861690	bf,bj,ci,gw,ml,ne,sn,tg	西アフリカCFAフラン
+XPF	CFPフラン	CFP Franc	Q214393	fr,nc,pf,wf	CFPフラン
+YER	イエメン・リアル	Yemeni rial	Q240512	ye	イエメン・リアル
+ZAR	ランド	rand	Q181907	ls,na,za,zw	ランド (通貨)
+ZMW	ザンビア・クワチャ	Zambian Kwacha	Q73408	zm	ザンビア・クワチャ
+ZWG	ジンバブエ・ゴールド	Zimbabwe ZiG	Q125352135	zw	ジンバブエ・ゴールド

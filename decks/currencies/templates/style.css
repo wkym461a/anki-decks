@@ -1,0 +1,5 @@
+/* 世界の通貨のデッキだけの見た目。硬貨・紙幣の画像は小さめに（各国の通貨の複製の決まりに配慮して） */
+.q-money img, .s-fig.money img { max-width: 78%; max-height: 260px; height: auto !important; width: auto;
+  object-fit: contain !important; }
+.q-money { padding: 18px 0; text-align: center; }
+.ans-rate .a-rate, .ans-denom .a-denom { color: var(--ans); background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }

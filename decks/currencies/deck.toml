@@ -1,0 +1,57 @@
+# 世界の通貨デッキの設定。key・deck_id・model_id は変えない（変えると学習の記録が切れる）。
+# fields と templates は末尾にだけ足す（順番を変えない）。
+# 1つのノートの型で、通貨（単位）のノートと貨幣（硬貨・紙幣1つ）のノートを作り分ける（IsUnit・IsMoney）。
+key = "currencies"
+deck_id = 1767100001
+model_id = 1767100002
+deck_name = "世界の通貨"
+model_name = "世界の通貨（スライド）"
+output = "currencies.apkg"
+back = "back.html"
+fields = [
+  "ID",
+  "Name",        # 通貨の名前（円、アメリカ合衆国ドル）
+  "Code",        # ISO 4217 のコード
+  "Countries",   # 使っている国・地域（裏面）
+  "CountriesShort",  # 問いの面に小さく出す国（3つまで）
+  "Amount",      # 単位: 問う量（「1アメリカ合衆国ドル」「100大韓民国ウォン」）
+  "Rate",        # 単位: 答え（「約160円」）
+  "RateDetail",  # 単位: 細かいレート（1単位あたり）
+  "RateDate",    # レートの日付
+  "Image",       # 貨幣: 硬貨・紙幣の画像
+  "Denom",       # 貨幣: 答え（「1,000円」「50ペンス」）
+  "MoneyKind",   # 貨幣: 紙幣・硬貨
+  "Issuer",      # 貨幣: 発行したところ（日本銀行、スコットランド銀行など）
+  "Series",      # 貨幣: 券種・シリーズ（F号券など）
+  "Yen",         # 貨幣: 円にするとどのくらいか
+  "Credit",      # 画像の作者とライセンス
+  "Note",        # 補足
+  "Source",
+  "IsUnit",      # 単位のノートなら 1
+  "IsMoney",     # 貨幣のノートなら 1
+]
+
+[[templates]]
+name = "通貨単位→円との為替レート"
+front = "front_unit.html"
+deck = "単位"
+answer = ["rate"]
+deck_id = 1767100011
+
+[[templates]]
+name = "硬貨・紙幣→額面"
+front = "front_money.html"
+deck = "貨幣"
+answer = ["denom"]
+deck_id = 1767100012
+
+# サイト（GitHub Pages）のページ。書き方は ankigen/site.py の先頭。slug は URL になるので変えない。
+[site]
+slug = "currencies"
+order = 13
+lead = "世界の通貨。通貨の単位から円との為替レート（だいたい何円か）を、硬貨・紙幣の画像から額面を答える。"
+status = "為替レートはデッキを作った日の値で、日々変わります（ExchangeRate-API の配信）。通貨の一覧は Wikidata、硬貨・紙幣の選び方と画像は AI が調べたもので、確かめていません。画像は Wikimedia Commons のものと、Commons に無いものは各国の中央銀行・造幣局などの公式サイトからの引用です。"
+mode = "slide"
+group = "Name"
+index = '<span class="ix-name">{{#IsUnit}}{{Name}}{{/IsUnit}}{{#IsMoney}}{{Denom}}（{{MoneyKind}}）{{/IsMoney}}</span>'
+search = ["Name", "Code", "Countries", "Denom", "Issuer", "Series"]

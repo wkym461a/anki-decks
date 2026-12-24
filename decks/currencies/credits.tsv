@@ -1,0 +1,13 @@
+# 画像の出どころ（自動で書かれる。手で直さない）。
+# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
+file	commons_title	author	license	license_url	source_url
+cur_jp-c-1.jpg	1JPY.JPG	Misogi	Public domain		https://commons.wikimedia.org/wiki/File:1JPY.JPG
+cur_jp-c-10.jpg	10JPY.JPG	Bank of Japan	Public domain		https://commons.wikimedia.org/wiki/File:10JPY.JPG
+cur_jp-c-100.jpg	100JPY.JPG	Misogi	Public domain		https://commons.wikimedia.org/wiki/File:100JPY.JPG
+cur_jp-c-5.jpg	5JPY.JPG		Public domain		https://commons.wikimedia.org/wiki/File:5JPY.JPG
+cur_jp-c-50.jpg	50JPY.JPG		Public domain		https://commons.wikimedia.org/wiki/File:50JPY.JPG
+cur_jp-c-500-r3.jpg	500 yen bicolor clad coin obverse.jpg	Heavy Frisker	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	https://commons.wikimedia.org/wiki/File:500_yen_bicolor_clad_coin_obverse.jpg
+cur_jp-n-1000-f.jpg	Series F 1,000 yen note front.jpg	RegoParkRen	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Series_F_1,000_yen_note_front.jpg
+cur_jp-n-10000-f.jpg	Series F 10000 yen front.jpg	RegoParkRen	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Series_F_10000_yen_front.jpg
+cur_jp-n-2000-d.jpg	Series D 2K Yen Bank of Japan note - front.jpg	Eclipse2009	Public domain		https://commons.wikimedia.org/wiki/File:Series_D_2K_Yen_Bank_of_Japan_note_-_front.jpg
+cur_jp-n-5000-f.jpg	Series F 5000 yen front.jpg	RegoParkRen	CC BY 4.0	https://creativecommons.org/licenses/by/4.0	https://commons.wikimedia.org/wiki/File:Series_F_5000_yen_front.jpg

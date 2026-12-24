@@ -1,0 +1,15 @@
+# 硬貨・紙幣（貨幣のノート。1行が1種類）。現行の（いま発行されている）ものだけ。同じ額面でも発行したところや種類が違えば別の行にする。
+# id=変えない識別子 / code=通貨（currencies.tsv の code）/ kind=紙幣・硬貨 / value=額面（通貨の単位で。50セントなら 0.5）/ denom=答えに出す額面
+# issuer=発行したところ / series=券種・シリーズ / image=Wikimedia Commons のファイル名 / image_url・page_url=Commons に無いとき、公式サイトの画像とそれが載っているページ
+# note=補足 / 選び方と画像は AI が調べたもので未確認
+id	code	kind	value	denom	issuer	series	image	image_url	page_url	note
+jp-n-10000-f	JPY	紙幣	10000	10,000円	日本銀行	F号券（2024年から）	Series F 10000 yen front.jpg			
+jp-n-5000-f	JPY	紙幣	5000	5,000円	日本銀行	F号券（2024年から）	Series F 5000 yen front.jpg			
+jp-n-2000-d	JPY	紙幣	2000	2,000円	日本銀行	D号券（2000年から）	Series D 2K Yen Bank of Japan note - front.jpg			
+jp-n-1000-f	JPY	紙幣	1000	1,000円	日本銀行	F号券（2024年から）	Series F 1,000 yen note front.jpg			
+jp-c-500-r3	JPY	硬貨	500	500円	日本国政府（造幣局が製造）	バイカラー・クラッド貨（2021年から）	500 yen bicolor clad coin obverse.jpg			
+jp-c-100	JPY	硬貨	100	100円	日本国政府（造幣局が製造）	白銅貨（1967年から）	100JPY.JPG			
+jp-c-50	JPY	硬貨	50	50円	日本国政府（造幣局が製造）	白銅貨（1967年から）	50JPY.JPG			
+jp-c-10	JPY	硬貨	10	10円	日本国政府（造幣局が製造）	青銅貨（1951年から）	10JPY.JPG			
+jp-c-5	JPY	硬貨	5	5円	日本国政府（造幣局が製造）	黄銅貨（1959年から）	5JPY.JPG			
+jp-c-1	JPY	硬貨	1	1円	日本国政府（造幣局が製造）	アルミニウム貨（1955年から）	1JPY.JPG			

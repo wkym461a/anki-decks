@@ -1,0 +1,24 @@
+<div class="slide">
+  {{#IsUnit}}
+  <div class="s-title">{{Name}}</div>
+  <div class="s-en">{{Code}}</div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>{{Amount}}</dt><dd><span class="s-big a-rate">{{Rate}}</span>{{#RateDate}}<div class="s-small">{{RateDate}}</div>{{/RateDate}}</dd></div>
+    {{#RateDetail}}<div class="s-row"><dt>レート</dt><dd>{{RateDetail}}</dd></div>{{/RateDetail}}
+    {{#Countries}}<div class="s-row"><dt>使う国・地域</dt><dd>{{Countries}}</dd></div>{{/Countries}}
+  </dl>
+  {{/IsUnit}}
+  {{#IsMoney}}
+  <div class="s-title"><span class="a-denom">{{Denom}}</span></div>
+  <div class="s-en">{{Name}}（{{Code}}）の{{MoneyKind}}</div>
+  {{#Image}}<div class="s-figs"><div class="s-fig money">{{Image}}</div></div>{{/Image}}
+  <dl class="s-facts">
+    {{#Yen}}<div class="s-row"><dt>円にすると</dt><dd>{{Yen}}{{#RateDate}}<span class="s-small">（{{RateDate}}）</span>{{/RateDate}}</dd></div>{{/Yen}}
+    {{#Issuer}}<div class="s-row"><dt>発行</dt><dd>{{Issuer}}</dd></div>{{/Issuer}}
+    {{#Series}}<div class="s-row"><dt>種類</dt><dd>{{Series}}</dd></div>{{/Series}}
+    {{#Countries}}<div class="s-row"><dt>使う国・地域</dt><dd>{{Countries}}</dd></div>{{/Countries}}
+    {{#Note}}<div class="s-row"><dt>補足</dt><dd>{{Note}}</dd></div>{{/Note}}
+  </dl>
+  {{/IsMoney}}
+  <div class="s-foot">{{#Credit}}画像: {{Credit}}　{{/Credit}}{{Source}}</div>
+</div>
