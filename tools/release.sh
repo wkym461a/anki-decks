@@ -48,6 +48,7 @@ export ANKI_RELEASE="$tag"   # サイトのページの「.apkg」のリンク�
 .venv/bin/python decks/sp500/build.py
 .venv/bin/python decks/organisms/build.py
 .venv/bin/python decks/space/build.py
+.venv/bin/python decks/currencies/build.py
 # デッキの中身の指紋の表。リリースに添えて、次の版のサイトで「更新」の札を付けるのに使う（ankigen/site.py の changes）
 .venv/bin/python tools/site.py --digests build/digests.json
 
@@ -78,6 +79,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - sp500.apkg: S&P500（いまの構成銘柄499社。企業名→分野）
 - organisms.apkg: 生物（一般教養として知っておきたい1,116件。写真→名前。裏面にドメインから種までの分類）
 - space-constellations.apkg: 宇宙::星座（88星座。星図→名前、名前→いちばん明るい星、名前→季節）
+- currencies.apkg: 世界の通貨（単位: 通貨→円との為替レート。貨幣: 硬貨・紙幣の画像→額面）
 
 国旗・市町村章・美術作品の画像と写真の一部は Wikimedia Commons のもので、作者とライセンスは各カードと、
 リポジトリの decks/*/credits.tsv にあります。世界遺産の写真の一部はユネスコ世界遺産センターの
@@ -92,6 +94,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 宇宙の星図は自作で、星の位置・星座線・星座の境界と日本語名は d3-celestial（Olaf Frohn、BSD 3-Clause）のデータによります。
 音楽理論の五線譜の図は自作で、記号は Bravura フォント（SIL Open Font License）です。
 元素の数値と分類は PubChem の周期表データによります。
+世界の通貨の為替レートは ExchangeRate-API（https://www.exchangerate-api.com）の配信のリリースの日の値、通貨の一覧は Wikidata とウィキペディア日本語版、硬貨・紙幣の画像は Wikimedia Commons と、Commons に無いものは各国の中央銀行・造幣局などの公式サイトからの引用です（出どころは各カードの下）。
 美術作品の一覧と作品名・作者・年・所蔵先は Wikidata と、ウィキペディア日本語版の「国宝絵画の一覧」「国宝彫刻の一覧」によります。
 人体の図は BodyParts3D（© ライフサイエンス統合データベースセンター、CC 表示 4.0 国際）の 3D データから描いたものです。
 女性の器官の図は HuBMAP Human Reference Atlas の 3D Reference Organs（CC BY 4.0）から描いたものです。
@@ -101,7 +104,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg build/digests.json \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg build/currencies.apkg build/digests.json \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

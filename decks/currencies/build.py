@@ -28,7 +28,7 @@ USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"
 RATES_URL = "https://open.er-api.com/v6/latest/JPY"
 RATES_CACHE = ROOT / "cache" / "currencies_rates.json"
 RATES_MAX_AGE = 6 * 3600       # これより古い配信の値は取り直す
-IMAGE_WIDTH = 640
+IMAGE_WIDTH = 500           # Commons の標準の幅から（公式サイトの画像もこの幅の2倍までに縮める）
 JST = timezone(timedelta(hours=9))
 SOURCE = ("為替レート: ExchangeRate-API（https://www.exchangerate-api.com）　通貨の一覧: Wikidata、ウィキペディア日本語版　"
           "硬貨・紙幣の選び方は AI が調べたもの（未確認）")
@@ -50,6 +50,17 @@ def rates():
     when = datetime.fromtimestamp(cached["time_last_update_unix"], JST)
     yen = {c: 1 / v for c, v in cached["rates"].items() if v}
     return yen, f"{when:%Y年%-m月%-d日}の値"
+
+
+def shrink(path, width):
+    """公式サイトから取った画像を、幅 width までに縮める（大きな画像でデッキが重くならないように）。"""
+    from PIL import Image
+    with Image.open(path) as im:
+        if im.width <= width:
+            return
+        im = im.copy()
+    im.thumbnail((width, width * 4))
+    im.save(path)
 
 
 def sig(x, digits=2):
@@ -107,7 +118,11 @@ def main():
     media = commons.Media(DECK_DIR)
     money = data.read_tsv(DECK_DIR / "money.tsv")
     media.prefetch([(f'cur_{m["id"]}', m["image"]) for m in money if m["image"]], IMAGE_WIDTH)
+    no_image = 0
     for m in money:
+        if not m["image"] and not m["image_url"]:
+            no_image += 1   # 画像の無い種類は、表に残すがカードにしない（あとで画像を探す）
+            continue
         r = currencies.get(m["code"])
         if not r:
             print(f'[warn] {m["id"]}: 通貨 {m["code"]} が currencies.tsv に無い')
@@ -118,14 +133,19 @@ def main():
                 name = media.ensure(f'cur_{m["id"]}', m["image"], IMAGE_WIDTH)
             elif m["image_url"]:
                 host = urllib.parse.urlparse(m["page_url"] or m["image_url"]).netloc.removeprefix("www.")
-                name = media.ensure_url(f'cur_{m["id"]}', m["image_url"],
+                url = urllib.parse.quote(m["image_url"], safe=":/?&=%#+,;@~")   # 空白や日本語などの入った URL
+                name = media.ensure_url(f'cur_{m["id"]}', url,
                                         {"author": m["issuer"], "license": f"公式サイトから引用（{host}）",
                                          "source_url": m["page_url"]})
         except urllib.error.HTTPError as e:
-            if e.code == 429:
+            if e.code == 429 and m["image"]:
                 media.save()
                 raise SystemExit(f'{m["id"]}: Commons に断られた（HTTP 429）。時間をおいてやり直す')
             print(f'[warn] {m["id"]}: HTTP {e.code}')
+        except Exception as e:  # noqa: BLE001  公式サイトがつながらないなど
+            print(f'[warn] {m["id"]}: {e}')
+        if name and not m["image"]:
+            shrink(media.dir / name, IMAGE_WIDTH * 2)
         if not name:
             print(f'[warn] {m["id"]}: 画像が無いので作らない')
             continue
@@ -146,6 +166,7 @@ def main():
             "tags": ["貨幣", f"貨幣::{m['kind']}"],
         })
     media.save()
+    print(f"貨幣: 画像が無くてカードにしなかった種類 {no_image}")
     deck.build(config, notes)
 
 
