@@ -277,7 +277,7 @@ def jawiki_heritage_names(refresh=False):
                 continue
             cells = [c for c in re.split(r"\|\||\n\|", row) if c.strip()]
             # 1マス目が画像、2マス目が登録名
-            names = [c for c in cells if "ファイル:" not in c and "File:" not in c]
+            names = [c for c in cells if not re.search(r"\[\[(?:ファイル|画像|File|Image):", c)]
             if names:
                 name = _wikitext_plain(names[0].lstrip("|"))
                 if name and not re.fullmatch(r"[\d\s年]*", name):
