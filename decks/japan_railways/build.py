@@ -46,6 +46,14 @@ def bullets(items):
     return '<ul class="flag-list">' + "".join(f'<li><span class="flag-item">{t}</span></li>' for t in items) + "</ul>"
 
 
+def all_list(names, majors):
+    """全駅の箇条書き（主要駅は太字）。"""
+    items = [f"<b>{html.escape(n)}</b>" if n in majors else html.escape(n) for n in names]
+    if not items:
+        return ""
+    return '<ul class="station-list">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
+
+
 def people(n):
     n = int(n)
     if n >= 10_000:
@@ -61,8 +69,8 @@ def draw_job(job):
     import draw
     kind = job[0]
     if kind == "line":
-        _, lid, start, end, majors, quiz, answer, name = job
-        draw.render_line(lid, start, end, majors, quiz, answer, name)
+        _, lid, start, end, majors, quiz, answer, name, all_majors = job
+        draw.render_line(lid, start, end, majors, quiz, answer, name, all_majors)
     else:
         _, lon, lat, name, pref, others, quiz, answer = job
         draw.render_station(lon, lat, name, pref, others, quiz, answer)
@@ -94,6 +102,9 @@ def main():
             on_line.setdefault(lid, []).append(s)
 
     jobs, line_notes, station_notes = [], [], []
+    import draw
+    all_majors = [pt[s] for s in stations]
+    major_names = {r["name"] for r in stations.values()}
     for r in lines:
         lid = r["id"]
         if only and r["line"] not in only and r["name"] not in only:
@@ -105,7 +116,7 @@ def main():
         majors = sorted(on_line.get(lid, []), key=lambda s: math.hypot(pt[s][1] - sx, pt[s][2] - sy))
         if args.maps or not all((MEDIA / f).exists() for f in (quiz, answer)):
             jobs.append(("line", lid, pt[r["start"]], pt[r["end"]], [pt[s] for s in majors],
-                         str(MEDIA / quiz), str(MEDIA / answer), r["name"]))
+                         str(MEDIA / quiz), str(MEDIA / answer), r["name"], all_majors))
         loop = r["start"] == r["end"]
         n_st = len({n for n, _, _ in geo["stations"].get(lid, [])})
         fields = {
@@ -121,6 +132,8 @@ def main():
             "MapAnswer": deck.img(answer),
             "Region": REGION_OF.get(start["pref"], ""),
             "Source": SOURCE,
+            # その路線の全駅（起点から順。主要駅は太字。2026-12-24 に利用者の指示）
+            "AllStations": all_list(draw.station_order(lid, pt[r["start"]], pt[r["end"]]), {pt[s][0][:-1] for s in majors}),
         }
         tags = [r["kind"], REGION_OF.get(start["pref"], "").replace("・", "_")]
         line_notes.append({"id": lid, "fields": fields, "tags": tags, "media": [MEDIA / quiz, MEDIA / answer]})

@@ -7,6 +7,9 @@
 - 主要駅の図: 問いの駅の四角を赤く塗って太い枠で囲み、まわりの駅も描く。答えの図には駅名を添える。
   図の広さは、まわりに主要駅が NEIGHBORS 個以上映るまで VIEW_LADDER の順に引いて決める。
 - どちらの図も、狭い図には隅に日本の全体の小さな図を添え、映している範囲を赤い枠で示す。
+- 答えの図には、映っている路線に路線名（通称。「東海道本線」）を添える。ほかの路線の駅は、図の引き具合（横幅）に
+  応じて、主要駅の四角 → 主要駅の駅名 → 普通駅の丸 → 普通駅の駅名、の順に寄るほど足して描く（LOD。2026-12-24 に
+  利用者の指示）。路線の図の問いの路線は、どの引き具合でも主要駅の四角と駅名、普通駅の丸まで描く。
 - 問いの図には、路線名・駅名を出さない。都道府県名は出すが、答えに含まれるもの（駅の都道府県、
   路線名に含まれる県名）は出さない。
 """
@@ -26,6 +29,32 @@ from ankigen import jpmaps, jpterrain, maps  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 GEO = ROOT / "cache" / "japan_railways" / "geo.pkl"
+LINES_TSV = Path(__file__).resolve().parent / "lines.tsv"
+
+# ほかの路線の駅をどこまで描くかは、図の広さではなく、図の上での込み具合で決める（2026-12-24 に利用者の指示。
+# 奥羽本線のような広い図でも地方なら主要駅は描けるし、東京の都心は寄った図でも主要駅名が入りきらないため）:
+# - 主要駅の四角は、乗降客数の多い順に、四角どうしが MAJOR_SEP_PX より近くならないものだけ描く
+# - 主要駅の名前は、描いた四角について、乗降客数の多い順に、ほかの文字や印と重ならない所にだけ置く
+# - 普通駅の丸は、映る普通駅が MINOR_MAX 以下で、すぐ隣（MINOR_GAP_PX 以内）に別の丸がある丸が
+#   MINOR_CROWD の割合より少ないときだけ描く
+# - 普通駅の名前は出さない（丸だけで足りるとの利用者の指示）
+MINOR_MAX = 150
+MINOR_GAP_PX = 8
+MINOR_CROWD = 0.2
+LINE_NAME_PX = 70        # 路線名を添える、図に映る長さ（画素）の下限
+# 引いた図で主要駅が込み入るとき（飯田線の図の名古屋のあたりなど）は、ほかの路線の主要駅を、乗降客数の多い順に
+# 四角どうしがこれより近くならないものだけ描く（2026-12-24 に利用者の指摘）
+MAJOR_SEP_PX = 22
+# 主要駅の名前（ほかの路線の主要駅。問いの路線の駅名は必ず書く）: 重要度（選出の理由の数→乗降客数）の高い順に
+# NAME_MAX 個まで。まわり NAME_CLEAR_PX 以内にほかの駅の印がある駅は、理由が NAME_KEEP_RANK 個以上の駅だけ書く
+NAME_MAX = 22
+NAME_CLEAR_PX = 18
+NAME_KEEP_RANK = 3
+# 文字の描き分け（2026-12-24 に利用者の指摘。駅名・路線名・都道府県名が同じ書き方で煩雑だったため）:
+# 駅名は黒の文字、路線名は青みの小さめの文字、都道府県名は薄い灰色で字の間を空けた文字
+STATION_TEXT = (7.0, "#222")
+LINE_TEXT = (6.3, "#2f5f86")
+PREF_TEXT = (8.5, "#9a9a9a")
 
 # ほかの路線の描き方。市区町村デッキより会社の色を残し、太めにする（鉄道が主役の地図のため）
 jpterrain.RAIL_MUTE = 0.35
@@ -210,8 +239,9 @@ def _pref_names(ax, lab, extent, hide=()):
         bx0, by0, bx1, by1 = big.bounds
         cand = [p] + sorted((Point(bx0 + (bx1 - bx0) * i / 6, by0 + (by1 - by0) * j / 6)
                              for i in range(1, 6) for j in range(1, 6)), key=lambda q: q.distance(p))
+        label = " ".join(name)   # 字の間を空けて、地名の文字と見分ける
         for q in cand:
-            if big.contains(q) and lab.put(q.x, q.y, name, 8, "#555"):
+            if big.contains(q) and lab.put(q.x, q.y, label, *PREF_TEXT):
                 break
 
 
@@ -245,6 +275,322 @@ def all_stations():
     return _cache["all"]
 
 
+def line_labels():
+    """路線ごとの通称（lines.tsv の line の列。「東海道本線」）。lid → 名前。"""
+    if "labels" not in _cache:
+        from ankigen import data
+        _cache["labels"] = {r["id"]: r["line"] for r in data.read_tsv(LINES_TSV)}
+    return _cache["labels"]
+
+
+def _major_index(majors):
+    """主要駅の [(「○○駅」, 経度, 緯度)] を、駅名（「駅」なし）ごとの座標の表にする（_is_major を速くするため）。"""
+    idx = {}
+    for n, x, y in majors:
+        idx.setdefault(n[:-1] if n.endswith("駅") else n, []).append((x, y))
+    return idx
+
+
+def _is_major_ix(name, x, y, idx):
+    return any(abs(mx - x) < 0.02 and abs(my - y) < 0.02 for mx, my in idx.get(name, ()))
+
+
+def _pax_index():
+    """主要駅の重要度（stations.tsv）。駅名（「駅」なし）→ [(経度, 緯度, (選出の理由の数, 乗降客数))]。"""
+    if "pax" not in _cache:
+        from ankigen import data
+        out = {}
+        for r in data.read_tsv(Path(__file__).resolve().parent / "stations.tsv"):
+            rank = (len([x for x in r["reasons"].split(",") if x]), int(r["pax"] or 0))
+            out.setdefault(r["name"], []).append((float(r["lon"]), float(r["lat"]), rank))
+        _cache["pax"] = out
+    return _cache["pax"]
+
+
+def _pax(name, x, y):
+    """主要駅の重要度（選出の理由（タグ）の数が多いほど高く、同じなら乗降客数の多いほうが高い。2026-12-24 に利用者の指示）。"""
+    n = name[:-1] if name.endswith("駅") else name
+    return max((p for mx, my, p in _pax_index().get(n, ()) if abs(mx - x) < 0.02 and abs(my - y) < 0.02),
+               default=(0, 0))
+
+
+def _neg(rank):
+    return (-rank[0], -rank[1])
+
+
+def _thin_majors(ax, extent, items, taken=()):
+    """主要駅を乗降客数の多い順に、四角どうしが MAJOR_SEP_PX より近くならないものだけ残す。
+    items は [(駅名, 経度, 緯度, …)]。taken（[(経度, 緯度)]）は先に描く駅（問いの路線など）。"""
+    sep = MAJOR_SEP_PX
+    tr = ax.transData.transform
+    kept, placed = [], [tuple(tr((x, y))) for x, y in taken]
+    for it in sorted(items, key=lambda t: _neg(_pax(t[0], t[1], t[2]))):
+        px, py = tr((it[1], it[2]))
+        if all(math.hypot(px - a, py - b) >= sep for a, b in placed):
+            kept.append(it)
+            placed.append((px, py))
+    return kept
+
+
+def _other_stations(extent, idx, skip_lid=None, skip_pts=()):
+    """図に映る、ほかの路線の駅: [(駅名, 経度, 緯度, 主要駅か)]（同じ名前で近い駅は1つ）。
+    skip_pts（[(経度, 緯度)]。問いの路線の駅など）に重なる駅は除く。"""
+    seen, out = set(), []
+    for lid, pts in geo()["stations"].items():
+        if lid == skip_lid:
+            continue
+        for n, x, y in pts:
+            if not (extent[0] < x < extent[1] and extent[2] < y < extent[3]):
+                continue
+            k = (n, round(x, 2), round(y, 2))
+            if k in seen or any(abs(x - a) < 0.002 and abs(y - b) < 0.002 for a, b in skip_pts):
+                continue
+            seen.add(k)
+            out.append((n, x, y, _is_major_ix(n, x, y, idx)))
+    return out
+
+
+def _minor_ok(ax, pts):
+    """普通駅の丸を描くか（図の上で込み入っていないとき）。pts は [(経度, 緯度)]。"""
+    import numpy as np
+    if not pts:
+        return False
+    if len(pts) > MINOR_MAX:
+        return False
+    xy = ax.transData.transform(np.array(pts, dtype=float))
+    d = np.hypot(xy[:, None, 0] - xy[None, :, 0], xy[:, None, 1] - xy[None, :, 1])
+    np.fill_diagonal(d, 1e9)
+    return float((d.min(axis=1) < MINOR_GAP_PX).mean()) < MINOR_CROWD
+
+
+def _draw_others(ax, extent, others):
+    """ほかの路線の駅の印を、図の上での込み具合に応じて描く（主要駅は _thin_majors で間引いたもの）。
+    描く普通駅がなければ、others から普通駅を除いた並びを返す。"""
+    minor_ok = _minor_ok(ax, [(x, y) for _, x, y, m in others if not m])
+    out = []
+    for n, x, y, major in others:
+        if major:
+            _dot(ax, x, y, size=MAJOR_MARK[1], z=7.9, marker=MAJOR_MARK[0])
+        elif minor_ok:
+            _dot(ax, x, y, size=MINOR_MARK[1], z=7.8, marker=MINOR_MARK[0])
+        else:
+            continue
+        out.append((n, x, y, major))
+    return out
+
+
+def _block_others(lab, extent, others):
+    for n, x, y, major in others:
+        lab.block(x, y, 5 if major else 3)
+
+
+def _line_names(ax, lab, extent, skip=None):
+    """映っている路線に路線名（通称）を添える。図に長く映る路線から置く。skip（lid）の路線と、それと同じ名前の路線
+    （路線の図の問いの路線。名前はスライドの見出しにあるので書かない。2026-12-24 に利用者の指示）には書かない。"""
+    vb = box(extent[0], extent[2], extent[1], extent[3]).buffer(-(extent[1] - extent[0]) * 0.02)
+    names = line_labels()
+    ppd = maps._px_per_deg(ax)[0]
+    rows = []
+    for lid, geom in geo()["lines"].items():
+        if lid not in names or not geom.intersects(vb) or (skip and names[lid] == names.get(skip)):
+            continue
+        part = geom.intersection(vb)
+        if part.length * ppd < LINE_NAME_PX:
+            continue
+        rows.append((-part.length, lid, part))
+    done = set()
+    for _, lid, part in sorted(rows):
+        label = names[lid]
+        if (label, round(part.centroid.x, 1), round(part.centroid.y, 1)) in done:
+            continue   # 同じ名前の線が重なって走るもの（会社の区間で分けた線）は1つ
+        pieces = sorted([q for q in _lparts(part) if q.geom_type == "LineString"], key=lambda q: -q.length)
+        for piece in pieces[:2]:
+            for f in (0.5, 0.35, 0.65, 0.2, 0.8):
+                p = piece.interpolate(f, normalized=True)
+                if lab.put(p.x, p.y, label, *LINE_TEXT):
+                    done.add((label, round(part.centroid.x, 1), round(part.centroid.y, 1)))
+                    break
+            else:
+                continue
+            break
+
+
+def _put_major_names(ax, lab, items, marks, limit=NAME_MAX):
+    """主要駅の名前を、重要度の高い順に置く（地図で見たいのは名前より位置関係なので、全部には書かない。
+    2026-12-24 に利用者の指示）。items は [(駅名, 経度, 緯度)]、marks は図に描いた駅の印の [(経度, 緯度)]。
+    - 置くのは limit 個まで
+    - まわり NAME_CLEAR_PX 以内にほかの駅の印がある駅は、どの印の名前か分かりにくいので、重要度が NAME_KEEP_RANK
+      （選出の理由の数）より低ければ書かない
+    - ほかの文字や印と重なる所には置かない"""
+    tr = ax.transData.transform
+    pts = [tuple(tr(p)) for p in marks]
+    n_put = 0
+    for n, x, y in sorted(items, key=lambda t: _neg(_pax(t[0], t[1], t[2]))):
+        if n_put >= limit:
+            break
+        px, py = tr((x, y))
+        crowded = sum(1 for a, b in pts if 0.5 < math.hypot(px - a, py - b) < NAME_CLEAR_PX)
+        if crowded and _pax(n, x, y)[0] < NAME_KEEP_RANK:
+            continue
+        # 重要な駅は、すぐ横が埋まっていても少し離して置く
+        gaps = (4, 10, 16) if _pax(n, x, y)[0] >= NAME_KEEP_RANK else (4,)
+        if any(lab.put_beside(x, y, n, *STATION_TEXT, gap=g) for g in gaps):
+            n_put += 1
+
+
+def _other_names(ax, lab, others, marks):
+    """ほかの路線の主要駅の名前（_put_major_names）。"""
+    _put_major_names(ax, lab, [(n + "駅", x, y) for n, x, y, m in others if m], marks)
+
+
+def _lparts(geom):
+    """形を、ばらばらの部分の並びにする（GeometryCollection・Multi… の中身）。"""
+    out = []
+    for q in getattr(geom, "geoms", [geom]):
+        out += _lparts(q) if hasattr(q, "geoms") else [q]
+    return out
+
+
+def _main_path(geom, a, b):
+    """線（MultiLineString）の上で、点 a から点 b までの最短の道筋（LineString）。線の切れ目は、つながるまで
+    0.003 → 0.01 → 0.03 度と広げてつなぐ。"""
+    for tol in (0.003, 0.01, 0.03):
+        path = _main_path_(geom, a, b, tol)
+        if path is not None:
+            return path
+    return None
+
+
+def _main_path_(geom, a, b, tol):
+    import heapq
+    from shapely.geometry import LineString
+    parts = [q for q in _lparts(geom) if q.geom_type == "LineString"]
+    key = lambda c: (round(c[0], 5), round(c[1], 5))
+    adj = {}
+
+    def link(u, v):
+        d = math.hypot(u[0] - v[0], u[1] - v[1])
+        adj.setdefault(u, []).append((v, d))
+        adj.setdefault(v, []).append((u, d))
+    ends = []
+    for q in parts:
+        cs = [key(c) for c in q.coords]
+        for u, v in zip(cs, cs[1:]):
+            link(u, v)
+        ends += [cs[0], cs[-1]]
+    for i, u in enumerate(ends):
+        for v in ends[i + 1:]:
+            if u != v and math.hypot(u[0] - v[0], u[1] - v[1]) < tol:
+                link(u, v)
+    nodes = list(adj)
+    src = min(nodes, key=lambda n: math.hypot(n[0] - a[0], n[1] - a[1]))
+    dst = min(nodes, key=lambda n: math.hypot(n[0] - b[0], n[1] - b[1]))
+    dist, prev, heap = {src: 0.0}, {}, [(0.0, src)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if u == dst:
+            break
+        if d > dist.get(u, 1e18):
+            continue
+        for v, w in adj[u]:
+            if d + w < dist.get(v, 1e18):
+                dist[v], prev[v] = d + w, u
+                heapq.heappush(heap, (d + w, v))
+    if dst not in dist or src == dst:
+        return None
+    path = [dst]
+    while path[-1] != src:
+        path.append(prev[path[-1]])
+    return LineString(path[::-1])
+
+
+def _order_pieces(merged, pts, start):
+    """離れた区間に分かれた線（信越本線・鹿児島本線など）の駅の並び。起点にいちばん近い区間から、
+    区間ごとに線に沿って並べ（区間の中の道筋は _main_path）、前の区間の端にいちばん近い区間へ続ける。"""
+    from shapely.geometry import MultiLineString
+    pieces = [q for q in _lparts(merged) if q.geom_type == "LineString" and q.length > 0]
+    if not pieces:
+        return [n for n, _, _ in pts]
+    # 0.01 度より近い端でつながる線を、1つの区間にまとめる
+    parent = list(range(len(pieces)))
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+    for a in range(len(pieces)):
+        for c in range(a + 1, len(pieces)):
+            if pieces[a].distance(pieces[c]) < 0.01:
+                parent[find(a)] = find(c)
+    groups = {}
+    for k, q in enumerate(pieces):
+        groups.setdefault(find(k), []).append(q)
+    comps = [MultiLineString(v) if len(v) > 1 else v[0] for v in groups.values()]
+    own = {k: [] for k in range(len(comps))}
+    for n, x, y in pts:
+        k = min(range(len(comps)), key=lambda c: comps[c].distance(Point(x, y)))
+        own[k].append((n, x, y))
+    out, cur, left = [], Point(start), set(range(len(comps)))
+    while left:
+        k = min(left, key=lambda c: comps[c].distance(cur))
+        left.discard(k)
+        comp = comps[k]
+        ends = [Point(c) for q in _lparts(comp) for c in (q.coords[0], q.coords[-1])]
+        a = min(ends, key=lambda e: e.distance(cur))
+        b = max(ends, key=lambda e: e.distance(a))
+        path = comp if comp.geom_type == "LineString" else (_main_path(comp, (a.x, a.y), (b.x, b.y)) or
+                                                              max(_lparts(comp), key=lambda q: q.length))
+        d0 = path.project(a)
+        L = path.length
+        keys = []
+        for n, x, y in own[k]:
+            p = Point(x, y)
+            v = path.project(p)
+            off = path.distance(p)
+            keys.append(((L - v) if d0 > L / 2 else v) + (off * 1e-3 if off > 0.004 else 0))
+        out += [n for _, n in sorted(zip(keys, [n for n, _, _ in own[k]]))]
+        cur = b
+    return out
+
+
+def station_order(lid, start, end=None):
+    """路線の駅を、起点から順に並べた駅名（「駅」なし）の並び（裏面の全駅の欄）。
+    線に沿って並べる。枝分かれする線は、起点から終点までの道筋に沿って並べ、枝の駅は分かれる所の後に置く。"""
+    from shapely.ops import linemerge
+    pts, seen = [], set()
+    for n, x, y in geo()["stations"].get(lid, []):
+        if n not in seen:
+            seen.add(n)
+            pts.append((n, x, y))
+    if not pts:
+        return []
+    geom = geo()["lines"][lid]
+    merged = linemerge(geom) if geom.geom_type == "MultiLineString" else geom
+    sx, sy = start[1], start[2]
+    if merged.geom_type == "LineString":
+        path = merged
+    else:
+        path = _main_path(geom, (sx, sy), (end[1], end[2])) if end and end != start else None
+        # 道筋が見つからない（離れた区間に分かれた線）か、道筋から遠い駅がある（起点〜終点の外の離れた区間。
+        # 鹿児島本線の川内〜鹿児島）ときは、区間ごとに並べる
+        if path is None or any(path.distance(Point(x, y)) > 0.03 for _, x, y in pts):
+            return _order_pieces(merged, pts, (sx, sy))
+    L = path.length
+    d0 = path.project(Point(sx, sy))
+    keys = []
+    for n, x, y in pts:
+        p = Point(x, y)
+        v = path.project(p)
+        if path.is_ring:   # 環状線は起点から一回り
+            k = (v - d0) % L
+        else:
+            k = (L - v) if d0 > L / 2 else v
+        off = path.distance(p)
+        keys.append((k + (off * 1e-3 if off > 0.004 else 0), n))   # 枝の駅は、分かれる所のすぐ後に、近い順
+    return [n for _, n in sorted(keys)]
+
+
 def _save_pair(fig, quiz_path, answer_path, add_names):
     """問いの図を保存し、名前を描き足して答えの図を保存する。"""
     if str(quiz_path).endswith(".webp"):
@@ -264,8 +610,9 @@ def _hide_prefs(text):
     return out
 
 
-def render_line(lid, start, end, majors, quiz_path, answer_path, answer_name=""):
-    """路線の図。start・end は (駅名, 経度, 緯度)。majors はこの路線の主要駅の [(駅名, 経度, 緯度)]。"""
+def render_line(lid, start, end, majors, quiz_path, answer_path, answer_name="", all_majors=()):
+    """路線の図。start・end は (駅名, 経度, 緯度)。majors はこの路線の主要駅の [(駅名, 経度, 緯度)]。
+    all_majors はデッキのすべての主要駅（ほかの路線の駅を主要駅の四角で描くため）。"""
     g = geo()
     geom = g["lines"][lid]
     x0, y0, x1, y1 = geom.bounds
@@ -283,6 +630,12 @@ def render_line(lid, start, end, majors, quiz_path, answer_path, answer_name="")
         _dot(ax, x, y, size=size, edge="#7a1f1a", z=7.2 if major else 7, marker=m)
     for _, x, y in (start, end):
         _dot(ax, x, y, size=END_MARK[1], edge="#7a1f1a", z=7.5, marker=END_MARK[0])
+    idx = _major_index(all_majors or majors)
+    mine = [(x, y) for _, x, y in g["stations"][lid]]
+    others = _other_stations(extent, idx, skip_lid=lid, skip_pts=mine)
+    kept = _thin_majors(ax, extent, [o for o in others if o[3]], taken=[(x, y) for _, x, y in majors])
+    others = kept + [o for o in others if not o[3]]
+    others = _draw_others(ax, extent, others)
     inset = None
     if extent[1] - extent[0] < LOCATOR_UNDER:
         inset = _corner(ax, extent, geom)
@@ -296,13 +649,21 @@ def render_line(lid, start, end, majors, quiz_path, answer_path, answer_name="")
         _locator(fig, inset, extent)
 
     def names():
+        # 問いの路線の起点・終点と主要駅の名前を先に置く（必ず出すもの）。次にほかの主要駅、路線名、普通駅の名前
         for name, x, y in (start, end) if start != end else (start,):
             for gap in (7, 16, 26):   # 起点と終点が隣り合う環状線（大阪環状線）でも出すよう、離して置いてみる
                 if lab.put_beside(x, y, name, 10.5, "#111", gap=gap):
                     break
         for name, x, y in majors:
             if (name, x, y) not in (start, end):
-                lab.put_beside(x, y, name, 7.5, "#333", gap=4)
+                for gap in (4, 10, 16):
+                    if lab.put_beside(x, y, name, 7.8, "#111", gap=gap):
+                        break
+        # ほかの路線の駅の印は、問いの路線の名前を置いてから避ける（問いの路線の駅名を必ず出すため）
+        _block_others(lab, extent, others)
+        _other_names(ax, lab, others, [(x, y) for _, x, y, _ in others] + [(x, y) for _, x, y in g["stations"][lid]])
+        _line_names(ax, lab, extent, skip=lid)
+
     _save_pair(fig, quiz_path, answer_path, names)
 
 
@@ -325,12 +686,21 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
     near = [(n, x, y) for n, x, y in inview
             if math.hypot(*(ax.transData.transform((x, y)) - (tx, ty))) < CLOSE_PX]
     inview = [t for t in inview if t not in near]
+    inview = [t[:3] for t in _thin_majors(ax, extent, inview, taken=[(lon, lat)])]
     minor = []
+    idx = _major_index(others)
+    minor_names = []
     for n, x, y in all_stations():
-        if extent[0] < x < extent[1] and extent[2] < y < extent[3] and not _is_major(n, x, y, others):
+        if extent[0] < x < extent[1] and extent[2] < y < extent[3] and not _is_major_ix(n, x, y, idx):
             minor.append((x, y))
+            # 普通駅の丸は、寄った図だけ（引き具合に応じて。2026-12-24 に利用者の指示）
             if math.hypot(x - lon, y - lat) > 0.003:
-                _dot(ax, x, y, size=MINOR_MARK[1], z=7.9, marker=MINOR_MARK[0])
+                minor_names.append((n, x, y, False))
+    if _minor_ok(ax, [(x, y) for _, x, y, _ in minor_names]):
+        for _, x, y, _ in minor_names:
+            _dot(ax, x, y, size=MINOR_MARK[1], z=7.9, marker=MINOR_MARK[0])
+    else:
+        minor_names = []
     for _, x, y in inview:
         _dot(ax, x, y, size=MAJOR_MARK[1], marker=MAJOR_MARK[0])
     # 問いの駅は、その駅の四角の印を赤く塗り、太い枠で囲むだけ（赤い丸と輪は重ねない。2026-12-23 に利用者の指示）
@@ -354,6 +724,8 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
     lab.block(lon, lat, RING_PX + 3)
     for _, x, y in inview:
         lab.block(x, y, 5)
+    for _, x, y, _ in minor_names:
+        lab.block(x, y, 3)
     _pref_names(ax, lab, extent, hide={pref})
     if inset:
         _locator(fig, inset, extent)
@@ -363,6 +735,6 @@ def render_station(lon, lat, name, pref, others, quiz_path, answer_path):
         zoom_names()
         # 問いの駅の名前は描かない（スライドの見出しにあり、札がまわりの主要駅を隠すため。2026-12-23 に利用者の指示）。
         # まわりの主要駅の名前は、主要駅の印に重ならない所にだけ置く
-        for n, x, y in sorted(inview, key=lambda t: math.hypot(t[1] - lon, t[2] - lat)):
-            lab.put_beside(x, y, n, 7.5, "#333", gap=4)
+        _put_major_names(ax, lab, inview, [(x, y) for _, x, y in inview] + [(x, y) for _, x, y, _ in minor_names])
+        _line_names(ax, lab, extent)
     _save_pair(fig, quiz_path, answer_path, names)
