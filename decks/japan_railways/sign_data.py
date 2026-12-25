@@ -9,6 +9,15 @@ lines=rd(ROOT/'decks/japan_railways/lines.tsv'); stations=rd(ROOT/'decks/japan_r
 wiki2line={}
 for r in lines:
     wiki2line.setdefault(r['wiki'],[]).append(r['id'])
+# 情報欄の路線（運転系統の記事）→ デッキの路線（正式な線名）。記事に正式な線名が出てこないもの
+ALIAS={'東海道線 (JR東日本)':['東日本旅客鉄道/東海道線'],'京浜東北線':['東日本旅客鉄道/東北線','東日本旅客鉄道/東海道線'],
+ '京浜東北・根岸線':['東日本旅客鉄道/東北線','東日本旅客鉄道/東海道線','東日本旅客鉄道/根岸線'],
+ '宇都宮線':['東日本旅客鉄道/東北線'],'上野東京ライン':['東日本旅客鉄道/東北線','東日本旅客鉄道/東海道線'],
+ '中央線快速':['東日本旅客鉄道/中央線'],'中央・総武緩行線':['東日本旅客鉄道/中央線','東日本旅客鉄道/総武線'],
+ '横須賀・総武快速線':['東日本旅客鉄道/総武線','東日本旅客鉄道/横須賀線'],'常磐快速線':['東日本旅客鉄道/常磐線'],
+ '常磐線各駅停車':['東日本旅客鉄道/常磐線'],'埼京線':['東日本旅客鉄道/赤羽線'],
+ '東海道線 (名古屋地区)':['東海旅客鉄道/東海道線'],'東海道線 (静岡地区)':['東海旅客鉄道/東海道線'],
+ '神戸市営地下鉄山手線':['神戸市/西神・山手線'],'神戸市営地下鉄西神線':['神戸市/西神・山手線'],'のと鉄道七尾線':['のと鉄道/七尾線']}
 def fields(b):
     f={};cur=None
     for l in b.split('\n'):
@@ -54,7 +63,7 @@ def main():
             for i in idx:
                 ln=f.get('所属路線'+i,'')
                 links=[x.split('|')[0] for x in re.findall(r'\[\[([^\]]+)\]\]',clean(ln))]
-                lid=[l for x in links for l in wiki2line.get(x,[]) if l in want]
+                lid=[l for x in links for l in wiki2line.get(x,[])+ALIAS.get(x,[]) if l in want]
                 res.append({'lines':sorted(set(lid)),'link':links[:1],'kana':kana,'roma':ro,'tlc':tlc[:1],'num':nums(clean(f.get('駅番号'+i,''))),
                             'prev':nb(f.get('前の駅'+i)),'next':nb(f.get('次の駅'+i)),'company':clean(f.get('所属事業者',''))[:80],'through':'直通' in ln,'efn':re.findall(r'name="?([^"|}]+)',ln)})
         th={n for x in res if x['through'] for n in x['efn']}

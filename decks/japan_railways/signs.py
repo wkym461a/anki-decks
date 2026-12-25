@@ -108,19 +108,22 @@ def sign_data(sid, line):
     op = line.split("/")[0]
     me = dict(s["num"][0], op=op) if s["num"] else None
     nbs = [dict(x, op=op) for x in (s["prev"], s["next"]) if x]
-    if not me:   # 駅番号の欄が空なら、前後の駅の番号から決める
+    shinkansen = "新幹線" in line
+    if shinkansen:   # 新幹線には駅番号が無い（在来線の番号を借りない）
+        me = None
+    if not me and not shinkansen:   # 駅番号の欄が空なら、前後の駅の番号から決める
         ns = [x for x in nbs if x["num"]]
         if len(ns) == 2 and ns[0]["code"] == ns[1]["code"] and abs(n2i(ns[0]["num"]) - n2i(ns[1]["num"])) == 2:
             w = len(ns[0]["num"])
             me = {"code": ns[0]["code"], "num": str((n2i(ns[0]["num"]) + n2i(ns[1]["num"])) // 2).zfill(w),
                   "color": "", "op": op}
-    if not me:   # 支線の起点など: 同じ会社の別の線の駅番号をこの駅の番号として出す（名鉄の太田川 TA09 など）
+    if not me and not shinkansen:   # 支線の起点など: 同じ会社の別の線の駅番号をこの駅の番号として出す（名鉄の太田川 TA09 など）
         for o in st["signs"]:
             if o is not s and o["num"] and op_of(o) in ("", op):
                 me = dict(o["num"][0], op=op)
                 break
     extra = []
-    if s.get("through"):   # 直通する他社線: その駅番号も出し、空いた側にその線の隣の駅を出す
+    if s.get("through") and not shinkansen:   # 直通する他社線: その駅番号も出し、空いた側にその線の隣の駅を出す
         for o in st["signs"]:
             if o is not s and o.get("through") and o["num"] and o["num"][0]["code"] != (me or {}).get("code"):
                 extra.append(dict(o["num"][0], op=op_of(o)))
