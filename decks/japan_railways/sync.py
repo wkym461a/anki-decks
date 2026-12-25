@@ -10,7 +10,7 @@
 - 複数の会社にまたがる路線は会社ごとに分ける（JR東日本・JR東海・JR西日本 の東海道線は別。起終点も会社の区間で）。
 - 入れるのは普通の鉄道と、モノレール・新交通。路面電車・ケーブルカー・トロリーバスは入れない。
   境目の京阪京津線・石山坂本線、嵐電、東急世田谷線、ガイドウェイバス（ゆとりーとライン）は入れる。貨物専用の線は入れない。
-- 駅名は「駅名＋都道府県」（「名古屋駅（愛知県）」）。それでも重なれば会社名を前に付ける。
+- 駅名は「駅名」（「名古屋駅」）。同じ名前の駅がほかの都道府県にもあれば都道府県を付ける（「伏見駅（愛知県）」。全駅で比べる）。同じ都道府県で重なれば会社名を前に付ける。
 - 主要駅（どれか1つ以上）: 起終点（入れる路線の起点・終点）、乗換駅、高速鉄道駅（新幹線の駅）、
   乗降客数TOP100（同じ駅の会社を合算した順位）。
 - 乗換駅（2026-12-23 に利用者が決めた）: 日本語版ウィキペディアの駅の記事の情報欄（駅情報）の「乗換」の欄で、
@@ -740,10 +740,14 @@ def main():
                     "pax": str(pax.get(sid, "")) if sid in pax else "", "pax_rank": str(top.get(sid, "")),
                     "reasons": ",".join(reasons), "transfer": sorted(partners[sid]),
                     "wiki": "|".join(v["articles"])})
-    # 表示する名前: 駅名＋都道府県。全駅（主要駅でないものも）で重なるときは会社名を前に付ける
+    # 表示する名前: 駅名。同じ名前の駅がほかの都道府県にもある（全駅で比べる）ときだけ都道府県を付ける。
+    # 同じ都道府県に同じ名前の駅がほかにもある（全駅で比べる）ときは会社名を前に付ける
     allkey = collections.Counter((v["name"], v["pref"]) for v in stations.values())
+    name_prefs = collections.defaultdict(set)   # 駅名 → その名前の駅がある都道府県（全駅）
+    for v in stations.values():
+        name_prefs[v["name"]].add(v["pref"])
     for o in out:
-        label = f"{o['name']}駅（{o['pref']}）"
+        label = f"{o['name']}駅" + (f"（{o['pref']}）" if len(name_prefs[o["name"]]) > 1 else "")
         if allkey[(o["name"], o["pref"])] > 1:
             label = "・".join(OP_NAME.get(x, x) for x in o["ops"]) + " " + label
         o["label"] = label
