@@ -136,10 +136,12 @@ def sign_data(sid, line):
     left = right = None
     mynum = n2i(me["num"]) if me else 0
     same = [x for x in nbs if me and x["num"] and x["code"] == me["code"]]
-    for x in same:
-        k = n2i(x["num"])
-        if len(same) == 2 and abs(k - mynum) > 1:   # 環状線などで番号が一回りする所（M01 と M28）
-            k = -k if k > mynum else k
+    ks = [n2i(x["num"]) for x in same]
+    # 環状線などで番号が一回りする所（JY01 の隣の JY02 と JY30）: 両方が同じ側に来るときだけ、遠い方を反対側にする
+    wrap = len(same) == 2 and (ks[0] < mynum) == (ks[1] < mynum)
+    for x, k in zip(same, ks):
+        if wrap and abs(k - mynum) > 1:
+            k = -k if k > mynum else mynum + (mynum - k)
         if k < mynum:
             left = x
         else:
