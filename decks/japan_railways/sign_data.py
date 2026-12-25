@@ -25,9 +25,26 @@ def fields(b):
         if m: cur=m.group(1).strip(); f[cur]=m.group(2).strip()
         elif cur: f[cur]+='\n'+l
     return f
+NOTE_T=('Efn3','Efn2','efn2','efn','Efn','Refnest','refnest','R','sfn','Sfn')
+def strip_notes(s):
+    """注釈のテンプレート（入れ子のものも）を取り除く。"""
+    out=[];i=0
+    while i<len(s):
+        m=re.match(r'\{\{\s*([^|{}]+?)\s*[|}]',s[i:])
+        if m and m.group(1) in NOTE_T:
+            d=0;j=i
+            while j<len(s):
+                if s.startswith('{{',j): d+=1;j+=2
+                elif s.startswith('}}',j):
+                    d-=1;j+=2
+                    if d==0: break
+                else: j+=1
+            i=j;continue
+        out.append(s[i]);i+=1
+    return ''.join(out)
 def clean(s):
     s=re.sub(r'<ref[^>]*/>|<ref.*?</ref>','',s,flags=re.S); s=re.sub(r'<!--.*?-->','',s,flags=re.S)
-    s=re.sub(r'\{\{(Efn3|efn|Refnest|R|sfn)[^{}]*(\{\{[^{}]*\}\}[^{}]*)*\}\}','',s); return s
+    return strip_notes(s)
 NUMT=r'\{\{(駅番号r|駅番号c|駅番号C|駅番号s|駅番号b|駅番号|名鉄駅番号|近鉄駅番号|JR九駅番号|JR海駅番号|京阪電気鉄道駅番号|南海泉北駅番号|西鉄駅番号|三岐駅番号)\|([^{}]*)\}\}'
 def nums(s):
     out=[]
@@ -43,10 +60,17 @@ def nums(s):
 def nb(s):
     s=clean(s or '')
     m=re.search(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]',s)
-    if not m: return None
     rest=re.sub(r'\[\[[^\]]*\]\]','',s); rest=re.sub(r'\{\{[^{}]*\}\}','',rest)
     c=re.search(r'([A-Z]{1,3})\s*-?\s*(\d{1,3})',rest)
-    return {'article':m.group(1),'name':m.group(2) or re.sub(r'駅.*','',m.group(1)),'code':c.group(1) if c else '','num':c.group(2) if c else ''}
+    code,num=(c.group(1),c.group(2)) if c else ('','')
+    if m: return {'article':m.group(1),'name':m.group(2) or re.sub(r'駅.*','',m.group(1)),'code':code,'num':num}
+    # リンクの無い駅名（「神田 JC 02」「JO 18 新橋」など）
+    t=re.sub(r'\([^)]*\)|（[^）]*）|<[^>]*>|&nbsp;',' ',rest)
+    t=re.sub(r'[A-Z]{1,3}\s*-?\s*\d{1,3}','',t)
+    w=[x for x in re.split(r'[\s・]+',t) if re.search(r'[\u3040-\u30ff\u4e00-\u9fff]',x)]
+    if not w: return None
+    name=re.sub(r'駅$','',w[0])
+    return {'article':name+'駅','name':name,'code':code,'num':num}
 def roma1(s):
     s=clean(s); s=re.sub(r'\{\{[^{}]*\}\}','',s); return [x.strip() for x in re.split(r'<br\s*/?>',s) if x.strip()]
 def main():

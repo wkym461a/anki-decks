@@ -104,7 +104,7 @@ def sign_data(sid, line):
     cand = [x for x in st["signs"] if line in x["lines"]]
     if not cand:
         return None
-    s = cand[0]
+    s = min(cand, key=lambda x: len(x["lines"]))   # その路線だけの欄を優先（東京駅の東北線は JT より JU）
     op = line.split("/")[0]
     me = dict(s["num"][0], op=op) if s["num"] else None
     nbs = [dict(x, op=op) for x in (s["prev"], s["next"]) if x]
@@ -125,7 +125,8 @@ def sign_data(sid, line):
     extra = []
     if s.get("through") and not shinkansen:   # 直通する他社線: その駅番号も出し、空いた側にその線の隣の駅を出す
         for o in st["signs"]:
-            if o is not s and o.get("through") and o["num"] and o["num"][0]["code"] != (me or {}).get("code"):
+            if (o is not s and o.get("through") and o["num"] and o["num"][0]["code"] != (me or {}).get("code")
+                    and op_of(o) not in ("", op)):   # 同じ会社の別の運転系統は直通先として扱わない
                 extra.append(dict(o["num"][0], op=op_of(o)))
                 if len(nbs) < 2:
                     nbs += [dict(x, op=op_of(o)) for x in (o["prev"], o["next"]) if x]
