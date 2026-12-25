@@ -1,0 +1,255 @@
+"""駅名標と駅番号の札を、会社・路線ごとの図案で SVG に描き、PNG にする。
+
+図案は sign_styles/<会社>.py に1社ずつ書く。各ファイルが持つもの:
+- OPS: その図案を使う会社（lines.tsv の id の「/」より前、N02 の会社名）のリスト
+- sign(d, line) -> SVG の文字列: 駅名標。d は sign_data() の結果、line は路線の id。
+  同じ路線では同じ図案にする（路線ごとに手本の写真で最もよく見る型）。
+- num(n, x, y, size) -> SVG の断片: その会社の駅番号の札（左上が x,y、幅が size）。
+
+駅の情報は sign_data.py が作る cache/japan_railways/signs.json。手本の写真は
+cache/japan_railways/ekimeihyo/img/（見て図案を決めるためだけに使う。カードには入れない）。
+"""
+import base64
+import html
+import importlib.util
+import json
+import re
+from pathlib import Path
+
+DECK = Path(__file__).resolve().parent
+ROOT = DECK.parent.parent
+CACHE = ROOT / "cache" / "japan_railways"
+FONT = ROOT / "cache" / "fonts" / "NotoSansJP-VF.ttf"
+LOGOS = CACHE / "logos"
+
+_DB = _SIGNS = None
+
+
+def db():
+    global _DB
+    if _DB is None:
+        _DB = json.load(open(CACHE / "jawiki_infobox.json", encoding="utf-8"))
+    return _DB
+
+
+def signs():
+    global _SIGNS
+    if _SIGNS is None:
+        _SIGNS = json.load(open(CACHE / "signs.json", encoding="utf-8"))
+    return _SIGNS
+
+
+# ── 文字の下ごしらえ ──
+def esc(s):
+    return html.escape(html.unescape(s or ""))
+
+
+def clean(s):
+    s = re.sub(r"<ref[^>]*/>|<ref.*?</ref>", "", s or "", flags=re.S)
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    return re.sub(r"\{\{[^{}]*\}\}", "", s)
+
+
+def spaced(name, sep="　"):
+    """2文字の駅名は字の間をあける（多くの駅名標でそうなっている）。"""
+    return name[0] + sep + name[1] if len(name) == 2 else name
+
+
+def pick_roma(r, upper):
+    """ローマ字の候補（記事に会社ごとに複数あることがある）から、大文字か小文字まじりの方を選ぶ。"""
+    if not r:
+        return ""
+    r = [html.unescape(x) for x in r]
+    up = [x for x in r if x.isupper()]
+    lo = [x for x in r if not x.isupper()]
+    return (up or [r[0].upper()])[0] if upper else (lo or [r[0].title()])[0]
+
+
+def text_w(text, fs, latin=0.58):
+    """文字列のおおよその幅（全角は fs、半角は fs*latin）。札の置き場所を決めるのに使う。"""
+    t = html.unescape(text or "")
+    return sum(fs if ord(c) > 0x2E7F else fs * (0.3 if c == " " else latin) for c in t)
+
+
+def fit(text, fs, maxw, latin=0.58):
+    """幅 maxw に収まる字の大きさ（収まるなら fs のまま）。"""
+    w = text_w(text, fs, latin)
+    return fs if w <= maxw else fs * maxw / w
+
+
+def n2i(n):
+    return int(re.sub(r"\D", "", n or "") or 0)
+
+
+def article_info(article):
+    b = (db().get(article) or {}).get("box") or ""
+    f = dict(re.findall(r"\n\|\s*(よみがな|ローマ字)\s*=\s*([^\n]*)", b))
+    roma = [x.strip() for x in re.split(r"<br\s*/?>", clean(f.get("ローマ字", ""))) if x.strip()]
+    return {"kana": clean(f.get("よみがな", "")).strip(), "roma": roma}
+
+
+def op_of(sign):
+    return sign["lines"][0].split("/")[0] if sign.get("lines") else ""
+
+
+# ── 駅名標に載せるもの ──
+def sign_data(sid, line):
+    """駅 sid の、路線 line の駅名標に載せるもの。
+
+    name・kana・roma（候補のリスト）・tlc（JR東日本などの3文字の略号）・num（自駅の駅番号）・
+    extra（直通する他社線の駅番号）・left・right（隣の駅。駅番号の小さい方が left）。
+    駅番号の dict は code・num・color・style（駅番号r の形の番号）・t（テンプレート名）・op（会社）。
+    """
+    st = signs()[sid]
+    cand = [x for x in st["signs"] if line in x["lines"]]
+    if not cand:
+        return None
+    s = cand[0]
+    op = line.split("/")[0]
+    me = dict(s["num"][0], op=op) if s["num"] else None
+    nbs = [dict(x, op=op) for x in (s["prev"], s["next"]) if x]
+    if not me:   # 駅番号の欄が空なら、前後の駅の番号から決める
+        ns = [x for x in nbs if x["num"]]
+        if len(ns) == 2 and ns[0]["code"] == ns[1]["code"] and abs(n2i(ns[0]["num"]) - n2i(ns[1]["num"])) == 2:
+            w = len(ns[0]["num"])
+            me = {"code": ns[0]["code"], "num": str((n2i(ns[0]["num"]) + n2i(ns[1]["num"])) // 2).zfill(w),
+                  "color": "", "op": op}
+    if not me:   # 支線の起点など: 同じ会社の別の線の駅番号をこの駅の番号として出す（名鉄の太田川 TA09 など）
+        for o in st["signs"]:
+            if o is not s and o["num"] and op_of(o) in ("", op):
+                me = dict(o["num"][0], op=op)
+                break
+    extra = []
+    if s.get("through"):   # 直通する他社線: その駅番号も出し、空いた側にその線の隣の駅を出す
+        for o in st["signs"]:
+            if o is not s and o.get("through") and o["num"] and o["num"][0]["code"] != (me or {}).get("code"):
+                extra.append(dict(o["num"][0], op=op_of(o)))
+                if len(nbs) < 2:
+                    nbs += [dict(x, op=op_of(o)) for x in (o["prev"], o["next"]) if x]
+                break
+    for x in nbs:
+        x.update(article_info(x["article"]))
+    left = right = None
+    mynum = n2i(me["num"]) if me else 0
+    same = [x for x in nbs if me and x["num"] and x["code"] == me["code"]]
+    for x in same:
+        k = n2i(x["num"])
+        if len(same) == 2 and abs(k - mynum) > 1:   # 環状線などで番号が一回りする所（M01 と M28）
+            k = -k if k > mynum else k
+        if k < mynum:
+            left = x
+        else:
+            right = x
+    for x in nbs:
+        if x in same:
+            continue
+        if left is None:
+            left = x
+        elif right is None:
+            right = x
+    for x in (left, right):   # 隣の駅の札は、同じ記号の駅番号（自駅か直通先）の形と色にする
+        if x and x["num"]:
+            for n in [me] + extra:
+                if n and n["code"] == x["code"]:
+                    x["style_of"] = n
+    return {"name": st["name"], "kana": s["kana"], "roma": s["roma"], "tlc": s["tlc"], "num": me,
+            "extra": extra, "left": left, "right": right, "line": line}
+
+
+def nb_num(x):
+    """隣の駅の駅番号を、num_icon に渡せる dict にする。"""
+    b = dict(x.get("style_of") or {"op": x.get("op", "")})
+    b.update(code=x["code"], num=x["num"])
+    return b
+
+
+# ── 図案の呼び出し ──
+_MODS = None
+
+
+def modules():
+    global _MODS
+    if _MODS is None:
+        _MODS = {}
+        import sys
+        sys.path.insert(0, str(DECK))
+        sys.modules.setdefault("signs", sys.modules[__name__])
+        for p in sorted((DECK / "sign_styles").glob("*.py")):
+            if p.name.startswith("_"):
+                continue
+            spec = importlib.util.spec_from_file_location(f"sign_styles.{p.stem}", p)
+            m = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            for op in m.OPS:
+                _MODS[op] = m
+    return _MODS
+
+
+def num_icon(n, x, y, size):
+    """会社の決まりに合わせた駅番号の札（左上 x,y、幅 size）。会社の図案が無ければ汎用の札。"""
+    m = modules().get(n.get("op", ""))
+    if m and hasattr(m, "num"):
+        return m.num(n, x, y, size)
+    return generic_num(n, x, y, size)
+
+
+def generic_num(n, x, y, size):
+    c = n.get("color") or "#666"
+    h = size
+    if n.get("style") == "4":
+        r = size / 2
+        return (f'<g><circle cx="{x+r}" cy="{y+r}" r="{r*0.92}" fill="#fff" stroke="{c}" stroke-width="{r*0.16}"/>'
+                f'<text x="{x+r}" y="{y+r*0.9}" font-size="{r*0.72}" text-anchor="middle" font-weight="700" fill="#111">{esc(n["code"])}</text>'
+                f'<text x="{x+r}" y="{y+r*1.6}" font-size="{r*0.72}" text-anchor="middle" font-weight="700" fill="#111">{esc(n["num"])}</text></g>')
+    return (f'<g><rect x="{x+size*0.04}" y="{y+size*0.04}" width="{size*0.92}" height="{h*0.92}" rx="{size*0.12}" fill="#fff" stroke="{c}" stroke-width="{size*0.08}"/>'
+            f'<text x="{x+size/2}" y="{y+h*0.45}" font-size="{size*0.36}" text-anchor="middle" font-weight="700" fill="#111">{esc(n["code"])}</text>'
+            f'<text x="{x+size/2}" y="{y+h*0.84}" font-size="{size*0.38}" text-anchor="middle" font-weight="700" fill="#111">{esc(n["num"])}</text></g>')
+
+
+def sign_svg(sid, line):
+    d = sign_data(sid, line)
+    if not d:
+        return None
+    m = modules().get(line.split("/")[0])
+    return m.sign(d, line) if m else None
+
+
+def num_svg(n, size=120):
+    """駅番号の札だけの SVG（裏面に並べる用）。"""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}" '
+            f'font-family="NJP">{num_icon(n, 0, 0, size)}</svg>')
+
+
+# ── 画像 ──
+def data_uri(p):
+    p = Path(p)
+    mt = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ttf": "font/ttf"}[p.suffix.lower()]
+    return f"data:{mt};base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def logo(name):
+    """cache/japan_railways/logos/ のロゴを data URI で。無ければ None（そのときは描かない）。"""
+    p = LOGOS / name
+    return data_uri(p) if p.exists() and p.stat().st_size else None
+
+
+def render(items, scale=1):
+    """items: [(SVG の文字列, 出力する PNG のパス)]。字は Noto Sans JP（OFL）。"""
+    import os
+    import sys
+    from playwright.sync_api import sync_playwright
+    sys.path.insert(0, str(ROOT / "tools"))
+    from shot import browser_env
+    os.environ.update(browser_env())
+    face = f"@font-face{{font-family:NJP;src:url('{data_uri(FONT)}');font-weight:100 900}}"
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(device_scale_factor=scale)
+        for svg, out in items:
+            w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
+            pg.set_viewport_size({"width": int(float(w)), "height": int(float(h))})
+            pg.set_content(f"<html><head><style>{face}body{{margin:0}}</style></head><body>{svg}</body></html>")
+            pg.evaluate("document.fonts.ready")
+            pg.wait_for_timeout(100)
+            pg.locator("svg").screenshot(path=str(out))
+        b.close()
