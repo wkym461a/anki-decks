@@ -281,8 +281,8 @@ def render(items, scale=1):
         for svg, out in items:
             w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
             pg.set_viewport_size({"width": int(float(w)), "height": int(float(h))})
-            pg.set_content(f"<html><head><style>{face}body{{margin:0}}</style></head><body>{svg}</body></html>")
+            pg.set_content(f"<html><head><style>{face}body{{margin:0;background:transparent}}</style></head><body>{svg}</body></html>")
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(100)
-            pg.locator("svg").screenshot(path=str(out))
+            pg.locator("svg").screenshot(path=str(out), omit_background=True)
         b.close()
