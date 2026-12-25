@@ -27,6 +27,9 @@ SOURCE = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）
 SOURCE_JP = ("衛星画像: NASA Earth Observatory（Blue Marble Next Generation）　位置: 日本語版ウィキペディア・Wikidata　"
              "川の線、湖・湾の面: © OpenStreetMap contributors　海岸線・県境: 国土数値情報（行政区域）　"
              "標高: Mapzen Terrain Tiles（JAXA AW3D30 など）　範囲は機械的に出しためやす　都道府県: AI が書いたもの（未確認）")
+# Natural Earth に無く、位置を足したもの（EXTRA・EXTRA_LINES。2026-12-25 に足した）
+SOURCE_X = SOURCE + ("　位置: 日本語版ウィキペディア・Wikidata（一部は AI が書いたもの）　"
+                     "海溝・海嶺の線: AI が書いた道すじを Mapzen Terrain Tiles の海底の深さに寄せたもの")
 _prefs = None
 _names = None
 DIVISION_COUNTRIES = {v: k for k, v in divisions.COUNTRIES.items()}   # 州・省などまで答える国の日本語名: コード
@@ -159,7 +162,7 @@ def main():
             "fields": {
                 "ID": r["id"], "Name": r["name"], "NameEn": r["name_en"], "Kind": r["kind"],
                 "MapQuiz": deck.img(q), "MapAnswer": deck.img(a),
-                "Countries": countries, "Size": r["size"], "Source": SOURCE_JP if r["layer"] == "jp" else SOURCE,
+                "Countries": countries, "Size": r["size"], "Source": SOURCE_JP if r["layer"] == "jp" else SOURCE_X if r["id"].startswith("x-") else SOURCE,
                 "AskCountry": "1" if countries else "",
                 "CountryFlags": flags.listing(flagged),
                 "Area": area, "AreaList": listing(area), "Prefectures": r["prefs"], "PrefList": listing(r["prefs"]),

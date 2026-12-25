@@ -492,6 +492,126 @@ ne1159116455	川	ウルグアイ川	Uruguay	line	ne_50m_rivers_lake_centerlines	
 ne1159129239	川	ガロンヌ川	Garonne	line	ne_50m_rivers_lake_centerlines	ガロンヌ川			フランス		長さ 約650 km	Q5077			西ヨーロッパ			
 ne1159114439	川	ドニエストル川	Dniester	line	ne_50m_rivers_lake_centerlines	ドニエストル川			ウクライナ、モルドバ		長さ 約1,350 km	Q131210			東ヨーロッパ			
 ne1159112595	川	エブロ川	Ebro	line	ne_50m_rivers_lake_centerlines	エブロ川			スペイン		長さ 約910 km	Q10965			南ヨーロッパ			
+ne1159105165	岬・海岸	喜望峰	Cape of Good Hope	point	ne_50m_geography_regions_points	喜望峰	18.4413	-34.3072	南アフリカ			Q4092			南部アフリカ			
+ne1159105049	岬・海岸	ホーン岬	Cape Horn	point	ne_50m_geography_regions_points	ホーン岬	-67.1694	-55.8628	チリ			Q4078			南アメリカ			
+ne1159104883	岬・海岸	アガラス岬	Cape Agulhas	point	ne_50m_geography_regions_points	アガラス岬	19.9934	-34.8011	南アフリカ			Q4085			南部アフリカ			
+ne1159105171	岬・海岸	ヴェルデ岬	Cap-Vert	point	ne_50m_geography_regions_points	ヴェルデ岬	-17.4717	14.7325	セネガル			Q216889			西アフリカ			
+ne1159104885	岬・海岸	グアルダフィ岬	Cape Guardafui	point	ne_50m_geography_regions_points	グアルダフィ岬	51.2583	11.8220	ソマリア			Q1145030			東アフリカ			
+ne1159104929	岬・海岸	コモリン岬	Cape Comorin	point	ne_50m_geography_regions_points	コモリン岬	77.5121	8.0853	インド			Q946721			南アジア			
+ne1159104971	岬・海岸	ノールカップ	North Cape	point	ne_50m_geography_regions_points	ノールカップ	25.6607	71.1545	ノルウェー			Q4069			北ヨーロッパ			
+ne1159104689	岬・海岸	ランズ・エンド	Land's End	point	ne_50m_geography_regions_points	ランズ・エンド	-5.6686	50.0697	イギリス			Q169532			北ヨーロッパ			
+ne1159104973	岬・海岸	サン・ヴィセンテ岬	Cape St. Vincent	point	ne_50m_geography_regions_points	サン・ヴィセンテ岬	-8.9694	37.0383	ポルトガル			Q4103			南ヨーロッパ			
+ne1159104975	岬・海岸	フィニステレ岬	Cape Finisterre	point	ne_50m_geography_regions_points	フィニステレ岬	-9.2700	42.9287	スペイン			Q1136198			南ヨーロッパ			
+ne1159104881	岬・海岸	ボハドール岬	Cape Bojador	point	ne_50m_geography_regions_points	カボ・ボハドール	-14.4732	26.1580	モロッコ			Q185222			北アフリカ			
+ne1159105163	岬・海岸	ブラン岬	Ras Nouadhibou	point	ne_50m_geography_regions_points	カップ・ブラン	-17.0529	20.8221	モーリタニア、西サハラ						北アフリカ、西アフリカ			
+ne1159105169	岬・海岸	パルマス岬	Cape Palmas	point	ne_50m_geography_regions_points	パルマス岬	-7.4574	4.3740	コートジボワール			Q1034489			西アフリカ			
+ne1159105159	岬・海岸	ロペス岬	Cape Lopez	point	ne_50m_geography_regions_points	ロペス岬	8.7273	-0.6151	ガボン						中部アフリカ			
+ne1159105173	岬・海岸	ボン岬	Cap Bon	point	ne_50m_geography_regions_points	ボン岬半島	11.0242	37.0740	チュニジア			Q849879			北アフリカ			
+ne1159105111	岬・海岸	デルガド岬	Cape Delgado	point	ne_50m_geography_regions_points	デルガド岬	40.6244	-10.6701	モザンビーク			Q1728307			東アフリカ			
+ne1159105139	岬・海岸	サンタンドレ岬	Tanjona Vilanandro	point	ne_50m_geography_regions_points	サンタンドレ岬	44.4673	-16.1745	マダガスカル			Q2937092			東アフリカ			
+ne1159105161	岬・海岸	ブバオンビ岬	Cap d'Ambre	point	ne_50m_geography_regions_points	ブバオンビ岬	49.2628	-11.9665	マダガスカル			Q2937135			東アフリカ			
+ne1159104711	岬・海岸	ボヒメナ岬	Cape Saint Marie	point	ne_50m_geography_regions_points	ボヒメナ岬	45.1587	-25.5463	マダガスカル			Q1352197			東アフリカ			
+ne1159104709	岬・海岸	エスト岬	Tanjona Angontsy	point	ne_50m_geography_regions_points	キャップ・エスト	50.4998	-15.2750	マダガスカル						東アフリカ			
+ne1159105143	岬・海岸	セント・フランシス岬	Cape St. Francis	point	ne_50m_geography_regions_points	セント・フランシス岬	24.8414	-34.1886	南アフリカ						南部アフリカ			
+ne1159105141	岬・海岸	セント・ルチア岬	Cape Vidal	point	ne_50m_geography_regions_points	セント・ルチア岬	32.3673	-28.5527	南アフリカ						南部アフリカ			
+ne1159105115	岬・海岸	バーラ岬	Ponta da Barra	point	ne_50m_geography_regions_points	バーラ岬	35.5156	-23.8300	モザンビーク						東アフリカ			
+ne1159105117	岬・海岸	サン・セバスティアン岬	Ponta São Sebastião	point	ne_50m_geography_regions_points	セバスティオ岬	35.4802	-22.1188	モザンビーク						東アフリカ			
+ne1159104877	岬・海岸	パルメイリナス岬	Ponta das Palmeirinhas	point	ne_50m_geography_regions_points	パルメイリナス岬	13.0338	-9.0999	アンゴラ						中部アフリカ			
+ne1159104875	岬・海岸	サリナス岬	Ponta das Salinas	point	ne_50m_geography_regions_points	サリナス岬	12.9687	-12.8557	アンゴラ						中部アフリカ			
+ne1159104963	岬・海岸	ハッド岬	Ras al Hadd	point	ne_50m_geography_regions_points	ラス・アル・ハッド	59.7995	22.5187	オマーン			Q1329208			西アジア			
+ne1159104961	岬・海岸	シャルバタト岬	Ras ash Sharbatat	point	ne_50m_geography_regions_points	ラスシャルバタト	56.5582	18.1670	オマーン						西アジア			
+ne1159104959	岬・海岸	ファルタク岬	Ra’s Fartak	point	ne_50m_geography_regions_points	ラスファルタク	52.2390	15.6580	イエメン						西アジア			
+ne1159104873	岬・海岸	バナス岬	Ras Banas	point	ne_50m_geography_regions_points	ラスバナス	35.7781	23.9506	エジプト						北アフリカ			
+ne1159105121	岬・海岸	カサール岬	Ras Kasar	point	ne_50m_geography_regions_points	ラスカサール	38.5803	18.0752	スーダン						北アフリカ			
+ne1159105119	岬・海岸	カンタン岬	Ras Cantin	point	ne_50m_geography_regions_points	ラスカンタン	-9.2739	32.5816	モロッコ			Q18214270			北アフリカ			
+ne1159104957	岬・海岸	インジェ岬	Cape İnce	point	ne_50m_geography_regions_points	インジェ岬	34.9833	42.0842	トルコ						西アジア			
+ne1159104931	岬・海岸	ドンドラ岬	Dondra Head	point	ne_50m_geography_regions_points	ドンドラヘッド	80.5918	5.9296	スリランカ			Q2426307			南アジア			
+ne1159104941	岬・海岸	アニワ岬（中知床岬）	Cape Aniva	point	ne_50m_geography_regions_points	中知床岬	143.4348	46.0818	ロシア			Q1083875			北アジア			
+ne1159104943	岬・海岸	テルペニヤ岬（北知床岬）	Terpeniya Peninsula	point	ne_50m_geography_regions_points	北知床岬	144.7125	48.6694	ロシア			Q4309490			北アジア			
+ne1159104935	岬・海岸	エリザヴェータ岬	Cape Elizabeth	point	ne_50m_geography_regions_points	エリザベス岬	142.7206	54.4162	ロシア			Q2469144			北アジア			
+ne1159104945	岬・海岸	ロパートカ岬	Cape Lopatka	point	ne_50m_geography_regions_points	ロパートカ岬@156.65,50.91	156.6516	50.9141	ロシア			Q1199044			北アジア			
+ne1159104937	岬・海岸	ユージヌイ岬	Mys Yuzhnyy	point	ne_50m_geography_regions_points	ユザニー岬	156.7966	57.7335	ロシア						北アジア			
+ne1159104947	岬・海岸	オジョールノイ岬	Ozernoy Peninsula	point	ne_50m_geography_regions_points	オジョールノイ岬	163.2468	57.7709	ロシア						北アジア			
+ne1159104949	岬・海岸	オリュトルスキー岬	Cape Olyutorsky	point	ne_50m_geography_regions_points	オリュトルスキー岬	170.3129	59.9608	ロシア			Q3463471			北アジア			
+ne1159104953	岬・海岸	ナバリン岬	Cape Navarin	point	ne_50m_geography_regions_points	ナバリン岬	179.0742	62.3273	ロシア			Q3562501			北アジア			
+ne1159104669	岬・海岸	ヨーク岬（オーストラリア）	Cape York	point	ne_50m_geography_regions_points	ヨーク岬@142.52,-10.71	142.5217	-10.7107	オーストラリア			Q1728345			オセアニア			
+ne1159104671	岬・海岸	メルビル岬	Cape Melville	point	ne_50m_geography_regions_points	メルビル岬	144.5066	-14.1635	オーストラリア						オセアニア			
+ne1159104673	岬・海岸	アーネム岬	Cape Arnhem	point	ne_50m_geography_regions_points	アーネム岬	136.9148	-12.2957	オーストラリア						オセアニア			
+ne1159104683	岬・海岸	ロンドンデリー岬	Cape Londonderry	point	ne_50m_geography_regions_points	ロンドンデリー岬	126.9413	-13.7429	オーストラリア						オセアニア			
+ne1159104687	岬・海岸	ノースウェスト岬	North West Cape	point	ne_50m_geography_regions_points	ノース・ウェスト岬	114.1601	-21.8015	オーストラリア						オセアニア			
+ne1159104685	岬・海岸	スティープ岬	Steep Point	point	ne_50m_geography_regions_points	スティープ・ポイント	113.1452	-26.1575	オーストラリア			Q1999953			オセアニア			
+ne1159104677	岬・海岸	ルーウィン岬	Cape Leeuwin	point	ne_50m_geography_regions_points	ルーウィン岬	115.1280	-34.3280	オーストラリア			Q1536418			オセアニア			
+ne1159104675	岬・海岸	ウェスト・ケープ・ハウ	West Cape Howe	point	ne_50m_geography_regions_points	ウェスト・ケープ・ハウ	117.5969	-35.1043	オーストラリア						オセアニア			
+ne1159104679	岬・海岸	パスリー岬	Cape Pasley	point	ne_50m_geography_regions_points	パスリー岬	123.5172	-33.9289	オーストラリア						オセアニア			
+ne1159104661	岬・海岸	カーノット岬	Cape Carnot	point	ne_50m_geography_regions_points	カーノット岬	135.6538	-34.9387	オーストラリア						オセアニア			
+ne1159104659	岬・海岸	ジャファ岬	Cape Jaffa	point	ne_50m_geography_regions_points	ジャファ岬	139.6806	-36.9562	オーストラリア						オセアニア			
+ne1159104657	岬・海岸	オトウェイ岬	Cape Otway	point	ne_50m_geography_regions_points	ケープ・オトウェイ	143.5370	-38.8547	オーストラリア			Q838457			オセアニア			
+ne1159104655	岬・海岸	ハウ岬	Cape Howe	point	ne_50m_geography_regions_points	ハウ岬	149.9584	-37.4889	オーストラリア						オセアニア			
+ne1159104653	岬・海岸	サウスウェスト岬	South West Cape	point	ne_50m_geography_regions_points	サウス・ウェスト岬	146.0338	-43.5404	オーストラリア			Q7568836			オセアニア			
+ne1159104665	岬・海岸	バイロン岬	Cape Byron	point	ne_50m_geography_regions_points	バイロン岬	153.6280	-28.6620	オーストラリア			Q1034320			オセアニア			
+ne1159104667	岬・海岸	マニフォールド岬	Cape Manifold	point	ne_50m_geography_regions_points	マニフォールド岬	150.8112	-22.7021	オーストラリア						オセアニア			
+ne1159104727	岬・海岸	クレティン岬	Cape Cretin	point	ne_50m_geography_regions_points	クレティン岬	147.8524	-6.6373	パプアニューギニア						オセアニア			
+ne1159104781	岬・海岸	レインガ岬	Cape Reinga / Te Rerenga Wairua	point	ne_50m_geography_regions_points	レインガ岬	172.7056	-34.4204	ニュージーランド			Q1034494			オセアニア			
+ne1159105003	岬・海岸	バロー岬	Point Barrow	point	ne_50m_geography_regions_points	ポイント・バロー	-156.4719	71.4059	アメリカ合衆国			Q1343019			北アメリカ			
+ne1159105001	岬・海岸	ホープ岬	Point Hope	point	ne_50m_geography_regions_points	ホープ岬	-166.8132	68.3538	アメリカ合衆国			Q7208042			北アメリカ			
+ne1159105009	岬・海岸	メンドシーノ岬	Cape Mendocino	point	ne_50m_geography_regions_points	メンドシーノ岬	-124.3920	40.4422	アメリカ合衆国			Q780339			北アメリカ			
+ne1159104995	岬・海岸	コンセプション岬	Point Conception	point	ne_50m_geography_regions_points	ポイント・コンセプション	-120.4636	34.4603	アメリカ合衆国			Q3307973			北アメリカ			
+ne1159104993	岬・海岸	エウヘニア岬	Punta Eugenia	point	ne_50m_geography_regions_points	エウヘニア岬	-115.0462	27.8429	メキシコ						中央アメリカ			
+ne1159105011	岬・海岸	サンルーカス岬	Cabo San Lucas	point	ne_50m_geography_regions_points	サンルーカス岬	-109.9698	22.8878	メキシコ			Q1020776			中央アメリカ			
+ne1159104991	岬・海岸	コリエンテス岬（メキシコ）	Cabo Corrientes	point	ne_50m_geography_regions_points	コリエンテス岬@-105.68,20.42	-105.6780	20.4204	メキシコ			Q2932434			中央アメリカ			
+ne1159105013	岬・海岸	チャーチル岬	Cape Churchill	point	ne_50m_geography_regions_points	チャーチル岬	-93.1821	58.7521	カナダ						北アメリカ			
+ne1159105015	岬・海岸	ケープコッド	Cape Cod	point	ne_50m_geography_regions_points	ケープコッド	-70.0369	41.9915	アメリカ合衆国			Q49152			北アメリカ			
+ne1159105017	岬・海岸	メイ岬	Cape May	point	ne_50m_geography_regions_points	メイ岬	-74.9512	38.9297	アメリカ合衆国			Q2065437			北アメリカ			
+ne1159104997	岬・海岸	ハッテラス岬	Cape Hatteras	point	ne_50m_geography_regions_points	ハッテラス岬	-75.5403	35.2448	アメリカ合衆国			Q978032			北アメリカ			
+ne1159104983	岬・海岸	フィア岬	Cape Fear	point	ne_50m_geography_regions_points	ケープフェア	-77.9906	33.8680	アメリカ合衆国			Q1034413			北アメリカ			
+ne1159105007	岬・海岸	ケープ・カナベラル	Cape Canaveral	point	ne_50m_geography_regions_points	ケープ・カナベラル	-80.5363	28.4731	アメリカ合衆国			Q193401			北アメリカ			
+ne1159104999	岬・海岸	セーブル岬（フロリダ）	Cape Sable	point	ne_50m_geography_regions_points	サブレ岬	-81.0904	25.1248	アメリカ合衆国			Q2937102			北アメリカ			
+ne1159104977	岬・海岸	サン・ブラス岬	Cape San Blas	point	ne_50m_geography_regions_points	サン・ブラス岬	-85.2709	29.7140	アメリカ合衆国			Q5035028			北アメリカ			
+ne1159104979	岬・海岸	セーブル岬（ノバスコシア）	Cape Sable	point	ne_50m_geography_regions_points	セーブル岬	-65.6108	43.4690	カナダ						北アメリカ			
+ne1159104981	岬・海岸	ボールド岬	Cape Bauld	point	ne_50m_geography_regions_points	ボールド岬	-55.4303	51.5685	カナダ						北アメリカ			
+ne1159104697	岬・海岸	ヨーク岬（グリーンランド）	Cape York	point	ne_50m_geography_regions_points	ヨーク岬@-68.22,76.22	-68.2186	76.2189	デンマーク（グリーンランド）			Q1636266			北アメリカ			
+ne1159104695	岬・海岸	モリス・ジェサップ岬	Cape Morris Jesup	point	ne_50m_geography_regions_points	モリス・ジェサップ岬	-32.4915	83.6263	デンマーク（グリーンランド）			Q917353			北アメリカ			
+ne1159104701	岬・海岸	ファーベル岬	Cape Farewell	point	ne_50m_geography_regions_points	ファーベル岬	-43.9008	59.8627	デンマーク（グリーンランド）			Q128097			北アメリカ			
+ne1159104693	岬・海岸	ブリュースター岬	Cape Brewster	point	ne_50m_geography_regions_points	ブリュースター岬	-22.1227	70.1509	デンマーク（グリーンランド）			Q3657109			北アメリカ			
+ne1159104691	岬・海岸	グラシアス・ア・ディオス岬	Cabo Gracias a Dios	point	ne_50m_geography_regions_points	グラシアス・ア・ディオス岬	-83.1587	14.9942	ニカラグア、ホンジュラス						中央アメリカ			
+ne1159105157	岬・海岸	ガレラ岬	Punta Galera	point	ne_50m_geography_regions_points	プンタ・ガレラ	-80.0621	0.7312	エクアドル						南アメリカ			
+ne1159105045	岬・海岸	ネグラ岬	Punta Negra	point	ne_50m_geography_regions_points	プンタ・ネグラ	-81.1083	-5.9487	ペルー			Q987098			南アメリカ			
+ne1159105047	岬・海岸	ラバピエ岬	Punta Lavapié	point	ne_50m_geography_regions_points	プンタ・ラバピエ	-73.6030	-37.1712	チリ						南アメリカ			
+ne1159105029	岬・海岸	オランジェ岬	Cape Orange	point	ne_50m_geography_regions_points	オランジェ岬	-51.2629	4.1356	ブラジル			Q963259			南アメリカ			
+ne1159105123	岬・海岸	ジェリコアコアラ岬	Jericoacoara	point	ne_50m_geography_regions_points	ジェリコアコアラ岬	-39.9916	-2.8518	ブラジル						南アメリカ			
+ne1159105125	岬・海岸	サンロケ岬	Cape São Roque	point	ne_50m_geography_regions_points	サンロケ岬	-35.5099	-5.1569	ブラジル			Q2535130			南アメリカ			
+ne1159105127	岬・海岸	バレイア岬	Ponta da Baleia	point	ne_50m_geography_regions_points	バレイア岬	-39.1456	-17.6788	ブラジル						南アメリカ			
+ne1159105129	岬・海岸	サントメ岬	Cabo de São Tomé	point	ne_50m_geography_regions_points	サントメ岬	-40.9876	-21.9718	ブラジル			Q8254538			南アメリカ			
+ne1159105133	岬・海岸	フリオ岬	Cabo Frio	point	ne_50m_geography_regions_points	フリオ岬	-41.8902	-22.7597	ブラジル						南アメリカ			
+ne1159105031	岬・海岸	サンタマルタ・グランデ岬	Cabo de Santa Marta Grande	point	ne_50m_geography_regions_points	サンタマルタ・グランデ岬	-48.8034	-28.5720	ブラジル						南アメリカ			
+ne1159105033	岬・海岸	プンタ・デル・エステ	Punta del Este	point	ne_50m_geography_regions_points	プンタ・デル・エステ	-54.9463	-34.9666	ウルグアイ						南アメリカ			
+ne1159105035	岬・海岸	サンアントニオ岬	Cape San Antonio	point	ne_50m_geography_regions_points	サンアントニオ岬	-56.7168	-36.4096	アルゼンチン						南アメリカ			
+ne1159105037	岬・海岸	コリエンテス岬（アルゼンチン）	Cabo Corrientes	point	ne_50m_geography_regions_points	コリエンテス岬@-57.56,-38.07	-57.5625	-38.0664	アルゼンチン						南アメリカ			
+ne1159105039	岬・海岸	ラサ岬	Punta Rasa	point	ne_50m_geography_regions_points	プンタ・ラサ	-62.2591	-40.7263	アルゼンチン						南アメリカ			
+ne1159105043	岬・海岸	ドス・バイアス岬	Cabo Dos Bahías	point	ne_50m_geography_regions_points	ドス・バイアス岬	-65.5438	-44.8944	アルゼンチン						南アメリカ			
+ne1159105137	岬・海岸	トレスプンタス岬	Cape Tres Puntas	point	ne_50m_geography_regions_points	トレスプンタス岬	-65.7444	-47.3288	アルゼンチン						南アメリカ			
+ne1159105135	岬・海岸	サンディエゴ岬	Cabo San Diego	point	ne_50m_geography_regions_points	サンディエゴ岬	-65.2136	-54.6407	アルゼンチン			Q5738394			南アメリカ			
+ne1159105019	滝	ナイアガラの滝	Niagara Falls	point	ne_50m_geography_regions_points	ナイアガラの滝	-79.0441	43.0877	アメリカ合衆国、カナダ		落差 約51 m	Q34221			北アメリカ			
+ne1159104887	滝	ヴィクトリアの滝	Victoria Falls	point	ne_50m_geography_regions_points	ヴィクトリアの滝	25.8528	-17.9280	ザンビア、ジンバブエ		落差 約108 m	Q43278			東アフリカ			
+ne1159105053	滝	イグアスの滝	Iguaçu Falls	point	ne_50m_geography_regions_points	イグアスの滝	-54.5830	-25.5683	アルゼンチン、ブラジル		落差 約82 m	Q36332			南アメリカ			
+ne1159105051	滝	エンジェルフォール	Angel Falls	point	ne_50m_geography_regions_points	エンジェルフォール	-62.0618	5.6869	ベネズエラ		落差 約979 m	Q80299			南アメリカ			
+ne1159104779	サンゴ礁・環礁	ビキニ環礁	Bikini Atoll	point	ne_50m_geography_regions_points	ビキニ島	165.5504	11.6393	マーシャル諸島			Q27577613			オセアニア			
+ne1159104775	サンゴ礁・環礁	クェゼリン環礁	Kwajalein Island	point	ne_50m_geography_regions_points	クェゼリン	167.7351	8.7467	マーシャル諸島						オセアニア			
+ne1159104769	サンゴ礁・環礁	マジュロ環礁	Majuro Island	point	ne_50m_geography_regions_points	マジュロ	171.1598	7.1180	マーシャル諸島			Q27577464			オセアニア			
+ne1159104831	サンゴ礁・環礁	フナフティ環礁	Fongafale	point	ne_50m_geography_regions_points	フォンガファレ島	179.1984	-8.4916	ツバル			Q731947			オセアニア			
+ne1159104829	サンゴ礁・環礁	ランギロア環礁	Rangiroa	point	ne_50m_geography_regions_points	ランギロア環礁	-147.7740	-15.2048	フランス（仏領ポリネシア）			Q757399			オセアニア			
+ne1159104755	サンゴ礁・環礁	ウェーク島	Wake Island	point	ne_50m_geography_regions_points	ウェーク島	166.6362	19.3036	アメリカ合衆国（ウェーク島）						オセアニア			
+ne1159103743	盆地・谷	三峡	Three Gorges	poly	ne_50m_geography_regions_polys	三峡			中国			Q673287			東アジア			
+ne1159103747	盆地・谷	ヤルンツァンポ大峡谷	Yarlung Tsangpo Grand Canyon	poly	ne_50m_geography_regions_polys	雅鲁蔵布大峡谷			中国			Q19742			東アジア			
+ne1159103981	平野・低地	ヴォルガデルタ	Volga Delta	poly	ne_50m_geography_regions_polys	ヴォルガ・デルタ			ロシア			Q1431507			東ヨーロッパ			
+ne1159103983	平野・低地	ドナウデルタ	Danube Delta	poly	ne_50m_geography_regions_polys	ドナウ・デルタ			ルーマニア、ウクライナ			Q184429			東ヨーロッパ			
+ne1730073521	平野・低地	アマゾンデルタ	Amazon Delta	poly	ne_50m_geography_regions_polys	アマゾン・デルタ			ブラジル			Q10264912			南アメリカ			
+ne1730072537	平野・低地	ザンベジデルタ	Zambezi Delta	poly	ne_50m_geography_regions_polys	ザンベジ・デルタ			モザンビーク						東アフリカ			
+ne1159103507	平野・低地	レナデルタ	Lena Delta	poly	ne_50m_geography_regions_polys	レナ・デルタ			ロシア			Q2298744			北アジア			
+ne1159103509	平野・低地	インダスデルタ	Indus River Delta	poly	ne_50m_geography_regions_polys	インダス・デルタ			パキスタン			Q1277365			南アジア			
+ne1730072555	平野・低地	エーヤワディーデルタ	Irrawaddy Delta	poly	ne_50m_geography_regions_polys	イラワジ・デルタ			ミャンマー			Q3705234			東南アジア			
+ne1159104111	平野・低地	スッド	Sudd	poly	ne_50m_geography_regions_polys	スッド			南スーダン			Q654544			東アフリカ			
+ne1159105289	特殊な地形	リシャット構造	Richat Structure	point	ne_50m_geography_regions_elevation_points	リシャット構造	-11.3730	21.2055	モーリタニア						西アフリカ			
 x-mount-fuji	山・低地点	富士山	Mount Fuji	point			138.7274	35.3606	日本		標高 3,776 m				東アジア		静岡県、山梨県	
 x-kangchenjunga	山・低地点	カンチェンジュンガ	Kangchenjunga	point			88.1470	27.7030	インド、ネパール		標高 8,586 m				南アジア			
 x-mount-ararat	山・低地点	アララト山	Mount Ararat	point			44.2983	39.7019	トルコ		標高 5,137 m				西アジア			
@@ -534,6 +654,169 @@ x-luzon-strait	海峡・運河	ルソン海峡	Luzon Strait	point			121.5000	20.
 x-suez-canal	海峡・運河	スエズ運河	Suez Canal	point			32.3500	30.6000	エジプト						北アフリカ			
 x-panama-canal	海峡・運河	パナマ運河	Panama Canal	point			-79.7500	9.1000	パナマ						中央アメリカ			
 x-kiel-canal	海峡・運河	キール運河	Kiel Canal	point			9.5000	54.2000	ドイツ						西ヨーロッパ			
+x-challenger-deep	海底地形	チャレンジャー海淵	Challenger Deep	point			142.5917	11.3733			水深 約10,900 m				オセアニア			
+x-hunga-tonga-hunga-haapai	海底地形	フンガ・トンガ＝フンガ・ハアパイ	Hunga Tonga-Hunga Haapai	point			-175.3937	-20.5453							オセアニア			
+x-kamaehuakanaloa-seamount	海底地形	ロイヒ（カマエフアカナロア）	Kamaʻehuakanaloa Seamount	point			-155.2700	18.9200			山頂の水深 約980 m				北アメリカ			
+x-ferdinandea	海底地形	フェルディナンデア	Ferdinandea	point			12.7167	37.1667			山頂の水深 約10 m				南ヨーロッパ			
+x-tamu-massif	海底地形	タム山塊	Tamu Massif	point			158.0000	33.0000			山頂の水深 約1,980 m				太平洋			
+x-kerguelen-plateau	海底地形	ケルゲレン海台	Kerguelen Plateau	point			72.0000	-51.0000							インド洋			
+x-ontong-java-plateau	海底地形	オントンジャワ海台	Ontong Java Plateau	point			160.3833	-3.0500							オセアニア			
+x-argentine-basin	海底地形	アルゼンチン海盆	Argentine Basin	point			-43.0000	-40.0000							南アメリカ			
+x-yamato-bank	海底地形	大和堆	Yamato Bank	point			134.5000	39.3000			最も浅い所の水深 約240 m				東アジア			
+x-teide	火山・カルデラ	テイデ山	Teide	point			-16.6394	28.2731	スペイン		標高 3,715 m				南ヨーロッパ			
+x-mount-st-helens	火山・カルデラ	セント・ヘレンズ山	Mount St. Helens	point			-122.1944	46.1912	アメリカ合衆国		標高 2,549 m				北アメリカ			
+x-kilauea	火山・カルデラ	キラウエア山	Kilauea	point			-155.2868	19.4211	アメリカ合衆国		標高 1,247 m				北アメリカ			
+x-mount-merapi	火山・カルデラ	ムラピ山	Mount Merapi	point			110.4448	-7.5408	インドネシア		標高 2,968 m				東南アジア			
+x-mount-tambora	火山・カルデラ	タンボラ山	Mount Tambora	point			118.0000	-8.2500	インドネシア		標高 2,722 m				東南アジア			
+x-krakatoa	火山・カルデラ	クラカタウ	Krakatoa	point			105.4167	-6.1000	インドネシア		標高 813 m				東南アジア			
+x-mount-pinatubo	火山・カルデラ	ピナトゥボ山	Mount Pinatubo	point			120.3500	15.1417	フィリピン		標高 1,486 m				東南アジア			
+x-mayon	火山・カルデラ	マヨン山	Mayon	point			123.6850	13.2567	フィリピン		標高 2,462 m				東南アジア			
+x-taal-volcano	火山・カルデラ	タール火山	Taal Volcano	point			120.9975	14.0100	フィリピン		標高 311 m				東南アジア			
+x-mount-erebus	火山・カルデラ	エレバス山	Mount Erebus	point			167.2833	-77.5333	南極		標高 3,794 m				南極			
+x-mount-pelee	火山・カルデラ	プレー山	Mount Pelee	point			-61.1667	14.8167	フランス（マルティニーク）		標高 1,397 m				カリブ海地域			
+x-eyjafjallajokull	火山・カルデラ	エイヤフィヤトラヨークトル	Eyjafjallajokull	point			-19.6000	63.6333	アイスランド		標高 1,651 m				北ヨーロッパ			
+x-mount-nyiragongo	火山・カルデラ	ニーラゴンゴ山	Mount Nyiragongo	point			29.2500	-1.5167	コンゴ民主共和国		標高 3,470 m				中部アフリカ			
+x-erta-ale	火山・カルデラ	エルタ・アレ	Erta Ale	point			40.6667	13.6000	エチオピア		標高 613 m				東アフリカ			
+x-stromboli	火山・カルデラ	ストロンボリ島	Stromboli	point			15.2111	38.7939	イタリア		標高 926 m				南ヨーロッパ			
+x-paricutin	火山・カルデラ	パリクティン山	Paricutin	point			-102.2510	19.4930	メキシコ		標高 2,800 m				中央アメリカ			
+x-nevado-del-ruiz	火山・カルデラ	ネバド・デル・ルイス山	Nevado del Ruiz	point			-75.3225	4.8953	コロンビア		標高 5,389 m				南アメリカ			
+x-mount-bromo	火山・カルデラ	ブロモ山	Mount Bromo	point			112.9500	-7.9417	インドネシア		標高 2,329 m				東南アジア			
+x-mount-ruapehu	火山・カルデラ	ルアペフ山	Mount Ruapehu	point			175.5667	-39.2833	ニュージーランド		標高 2,797 m				オセアニア			
+x-mount-agung	火山・カルデラ	アグン山	Mount Agung	point			115.5033	-8.3408	インドネシア		標高 3,031 m				東南アジア			
+x-campi-flegrei	火山・カルデラ	カンピ・フレグレイ（フレグレイ平野）	Campi Flegrei	point			14.1390	40.8270	イタリア		標高 458 m				南ヨーロッパ			
+x-santorini-caldera	火山・カルデラ	サントリーニ・カルデラ	Santorini caldera	point			25.4592	36.3956	ギリシャ						南ヨーロッパ			
+x-yellowstone-caldera	火山・カルデラ	イエローストーン	Yellowstone Caldera	point			-110.5000	44.6000	アメリカ合衆国						北アメリカ			
+x-crater-lake	火山・カルデラ	クレーターレイク	Crater Lake	point			-122.1000	42.9500	アメリカ合衆国		標高 1,883 m				北アメリカ			
+x-ngorongoro-crater	火山・カルデラ	ンゴロンゴロ・クレーター	Ngorongoro Crater	point			35.4628	-3.2089	タンザニア						東アフリカ			
+x-lake-toba	火山・カルデラ	トバ湖	Lake Toba	point			98.8756	2.6845	インドネシア						東南アジア			
+x-laacher-see	火山・カルデラ	ラーハー湖	Laacher See	point			7.2700	50.4125	ドイツ						西ヨーロッパ			
+x-rhine-falls	滝	ライン滝	Rhine Falls	point			8.6156	47.6778	スイス		落差 約23 m				西ヨーロッパ			
+x-gullfoss	滝	グトルフォス	Gullfoss	point			-20.1211	64.3261	アイスランド		落差 約32 m				北ヨーロッパ			
+x-khone-phapheng-falls	滝	コーンパペンの滝	Khone Phapheng Falls	point			105.9867	13.9597	ラオス		落差 約21 m				東南アジア			
+x-reichenbach-falls	滝	ライヘンバッハの滝	Reichenbach Falls	point			8.1831	46.7136	スイス		落差 約250 m				西ヨーロッパ			
+x-huangguoshu-waterfall	滝	黄果樹瀑布	Huangguoshu Waterfall	point			105.6660	25.9920	中国		落差 約78 m				東アジア			
+x-ban-gioc-detian-falls	滝	徳天瀑布（バンゾック滝）	Ban Gioc-Detian Falls	point			106.7233	22.8555	ベトナム、中国		落差 約30 m				東アジア、東南アジア			
+x-augrabies-falls	滝	オーグラビーズ滝	Augrabies Falls	point			20.3408	-28.5914	南アフリカ		落差 約56 m				南部アフリカ			
+x-multnomah-falls	滝	マルトノマ滝	Multnomah Falls	point			-122.1160	45.5762	アメリカ合衆国		落差 約189 m				北アメリカ			
+x-kalambo-falls	滝	カランボ滝	Kalambo Falls	point			31.2403	-8.5964	ザンビア、タンザニア		落差 約235 m				東アフリカ			
+x-kuang-si-falls	滝	クアンシーの滝	Kuang Si Falls	point			101.9917	19.7492	ラオス		落差 約60 m				東南アジア			
+x-antelope-canyon	盆地・谷	アンテロープ・キャニオン	Antelope Canyon	point			-111.3743	36.8618	アメリカ合衆国						北アメリカ			
+x-tiger-leaping-gorge	盆地・谷	虎跳峡	Tiger Leaping Gorge	point			100.1325	27.2359	中国						東アジア			
+x-samaria-gorge	盆地・谷	サマリア峡谷	Samaria Gorge	point			23.9614	35.2711	ギリシャ						南ヨーロッパ			
+x-sumidero-canyon	盆地・谷	スミデロ峡谷	Sumidero Canyon	point			-93.1056	16.8483	メキシコ						中央アメリカ			
+x-columbia-river-gorge	盆地・谷	コロンビア川峡谷	Columbia River Gorge	point			-121.7917	45.7047	アメリカ合衆国						北アメリカ			
+x-thingvellir-rift-valley	盆地・谷	ギャオ（シンクヴェトリル）	Thingvellir rift valley	point			-21.0373	64.2538	アイスランド						北ヨーロッパ			
+x-perito-moreno-glacier	氷河・フィヨルド	ペリト・モレノ氷河	Perito Moreno Glacier	point			-73.0500	-50.4833	アルゼンチン		面積 約250 km²				南アメリカ			
+x-southern-patagonian-ice-field	氷河・フィヨルド	南パタゴニア氷原	Southern Patagonian Ice Field	point			-73.2706	-49.4940	チリ、アルゼンチン						南アメリカ			
+x-aletsch-glacier	氷河・フィヨルド	アレッチ氷河	Aletsch Glacier	point			8.0772	46.4422	スイス		面積 約118 km²				西ヨーロッパ			
+x-mer-de-glace	氷河・フィヨルド	メール・ド・グラース氷河	Mer de Glace	point			6.9372	45.9133	フランス		面積 約40 km²				西ヨーロッパ			
+x-pasterze-glacier	氷河・フィヨルド	パステルツェ氷河	Pasterze Glacier	point			12.7233	47.0856	オーストリア						西ヨーロッパ			
+x-vatnajokull	氷河・フィヨルド	ヴァトナヨークトル	Vatnajokull	point			-16.8000	64.4000	アイスランド		面積 約7,700 km²				北ヨーロッパ			
+x-siachen-glacier	氷河・フィヨルド	シアチェン氷河	Siachen Glacier	point			77.2014	35.1986	インド						南アジア			
+x-fedchenko-glacier	氷河・フィヨルド	フェドチェンコ氷河	Fedchenko Glacier	point			72.2830	38.7670	タジキスタン						中央アジア			
+x-gangotri-glacier	氷河・フィヨルド	ガンゴートリー氷河	Gangotri Glacier	point			79.1667	30.8333	インド						南アジア			
+x-franz-josef-glacier	氷河・フィヨルド	フランツ・ジョセフ氷河	Franz Josef Glacier	point			170.2000	-43.4750	ニュージーランド						オセアニア			
+x-hubbard-glacier	氷河・フィヨルド	ハバード氷河	Hubbard Glacier	point			-139.3708	60.3139	アメリカ合衆国						北アメリカ			
+x-columbia-icefield	氷河・フィヨルド	コロンビア氷原	Columbia Icefield	point			-117.3139	52.1572	カナダ						北アメリカ			
+x-jakobshavn-glacier	氷河・フィヨルド	イルリサット氷河（ヤコブスハブン氷河）	Jakobshavn Glacier	point			-49.8333	69.1667	デンマーク（グリーンランド）						北アメリカ			
+x-thwaites-glacier	氷河・フィヨルド	スウェイツ氷河	Thwaites Glacier	point			-106.7500	-75.5000	南極		面積 約120,000 km²				南極			
+x-shirase-glacier	氷河・フィヨルド	白瀬氷河	Shirase Glacier	point			38.7500	-70.0833	南極						南極			
+x-ross-ice-shelf	氷河・フィヨルド	ロス棚氷	Ross Ice Shelf	point			-175.0000	-81.5000	南極		面積 約487,000 km²				南極			
+x-larsen-ice-shelf	氷河・フィヨルド	ラーセン棚氷	Larsen Ice Shelf	point			-62.5000	-67.5000	南極						南極			
+x-filchner-ronne-ice-shelf	氷河・フィヨルド	フィルヒナー・ロンネ棚氷	Filchner-Ronne Ice Shelf	point			-61.2992	-77.8592	南極						南極			
+x-geirangerfjord	氷河・フィヨルド	ガイランゲルフィヨルド	Geirangerfjord	point			7.0806	62.0944	ノルウェー						北ヨーロッパ			
+x-sognefjord	氷河・フィヨルド	ソグネフィヨルド	Sognefjord	point			5.1667	61.1000	ノルウェー						北ヨーロッパ			
+x-hardangerfjord	氷河・フィヨルド	ハルダンゲルフィヨルド	Hardangerfjord	point			6.4369	60.4013	ノルウェー		長さ 約179 km				北ヨーロッパ			
+x-lysefjord	氷河・フィヨルド	リーセフィヨルド	Lysefjord	point			6.2333	59.0000	ノルウェー		長さ 約42 km				北ヨーロッパ			
+x-milford-sound	氷河・フィヨルド	ミルフォード・サウンド	Milford Sound	point			167.9056	-44.6481	ニュージーランド						オセアニア			
+x-doubtful-sound	氷河・フィヨルド	ダウトフル・サウンド	Doubtful Sound	point			166.9833	-45.3000	ニュージーランド						オセアニア			
+x-jokulsarlon	湖	ヨークルスアゥルロゥン	Jokulsarlon	point			-16.2117	64.0703	アイスランド		面積 約18 km²				北ヨーロッパ			
+x-atolls-of-the-maldives	サンゴ礁・環礁	モルディブ諸島	Atolls of the Maldives	point			73.5089	4.1750	モルディブ						南アジア			
+x-bora-bora	サンゴ礁・環礁	ボラボラ島	Bora Bora	point			-151.7364	-16.4944	フランス（仏領ポリネシア）						オセアニア			
+x-enewetak-atoll	サンゴ礁・環礁	エニウェトク環礁	Enewetak Atoll	point			162.3333	11.5000	マーシャル諸島						オセアニア			
+x-tarawa	サンゴ礁・環礁	タラワ環礁	Tarawa	point			173.0333	1.4167	キリバス						オセアニア			
+x-aldabra	サンゴ礁・環礁	アルダブラ環礁	Aldabra	point			46.4166	-9.4167	セーシェル						東アフリカ			
+x-moruroa	サンゴ礁・環礁	ムルロア環礁	Moruroa	point			-138.9167	-21.8333	フランス（仏領ポリネシア）						オセアニア			
+x-palmyra-atoll	サンゴ礁・環礁	パルミラ環礁	Palmyra Atoll	point			-162.0833	5.8833	アメリカ合衆国（パルミラ環礁）						オセアニア			
+x-midway-atoll	サンゴ礁・環礁	ミッドウェー環礁	Midway Atoll	point			-177.3500	28.2000	アメリカ合衆国（ミッドウェー環礁）						オセアニア			
+x-kiritimati	サンゴ礁・環礁	キリスィマスィ島（クリスマス島）	Kiritimati	point			-157.4000	1.8833	キリバス						オセアニア			
+x-clipperton-island	サンゴ礁・環礁	クリッパートン島	Clipperton Island	point			-109.2167	10.3000	フランス（クリッパートン島）						中央アメリカ			
+x-rocas-atoll	サンゴ礁・環礁	ロカス環礁	Rocas Atoll	point			-33.8167	-3.8667	ブラジル						南アメリカ			
+x-diego-garcia	サンゴ礁・環礁	ディエゴガルシア島	Diego Garcia	point			72.4000	-7.3000	イギリス（英領インド洋地域）						東アフリカ			
+x-cocos-keeling-islands	サンゴ礁・環礁	ココス諸島	Cocos (Keeling) Islands	point			96.8950	-12.1175	オーストラリア（ココス諸島）						オセアニア			
+x-tubbataha-reef	サンゴ礁・環礁	トゥバタハ岩礁	Tubbataha Reef	point			119.8675	8.9533	フィリピン						東南アジア			
+x-guilin	カルスト・洞窟	桂林	Guilin	point			110.2833	25.2667	中国						東アジア			
+x-ha-long-bay	カルスト・洞窟	ハロン湾	Ha Long Bay	point			107.2000	20.9000	ベトナム						東南アジア			
+x-stone-forest	カルスト・洞窟	石林	Stone Forest	point			103.3236	24.8253	中国						東アジア			
+x-wulingyuan	カルスト・洞窟	張家界（武陵源）	Wulingyuan	point			110.5000	29.3333	中国						東アジア			
+x-the-burren	カルスト・洞窟	バレン	The Burren	point			-9.1000	53.0500	アイルランド						北ヨーロッパ			
+x-cenotes-of-yucatan	カルスト・洞窟	ユカタン半島のセノーテ	Cenotes of Yucatán	point			-88.5700	20.6800	メキシコ						中央アメリカ			
+x-great-blue-hole	カルスト・洞窟	グレート・ブルーホール	Great Blue Hole	point			-87.5344	17.3153	ベリーズ						中央アメリカ			
+x-son-doong-cave	カルスト・洞窟	ソンドン洞	Son Doong Cave	point			106.2875	17.4569	ベトナム						東南アジア			
+x-postojna-cave	カルスト・洞窟	ポストイナ鍾乳洞	Postojna Cave	point			14.2038	45.7830	スロベニア						南ヨーロッパ			
+x-mammoth-cave	カルスト・洞窟	マンモス・ケーブ	Mammoth Cave	point			-86.1011	37.1869	アメリカ合衆国						北アメリカ			
+x-carlsbad-caverns	カルスト・洞窟	カールズバッド洞窟群	Carlsbad Caverns	point			-104.4439	32.1753	アメリカ合衆国						北アメリカ			
+x-blue-grotto	カルスト・洞窟	青の洞窟（カプリ島）	Blue Grotto	point			14.2057	40.5610	イタリア						南ヨーロッパ			
+x-fingals-cave	カルスト・洞窟	フィンガルの洞窟	Fingal's Cave	point			-6.3414	56.4314	イギリス						北ヨーロッパ			
+x-waitomo-caves	カルスト・洞窟	ワイトモ洞窟	Waitomo Caves	point			175.1033	-38.2606	ニュージーランド						オセアニア			
+x-krubera-cave	カルスト・洞窟	クルベラ洞窟	Krubera Cave	point			40.3622	43.4097	ジョージア						西アジア			
+x-puerto-princesa-subterranean-river	カルスト・洞窟	プエルト・プリンセサ地下河川	Puerto Princesa Subterranean River	point			118.9167	10.1667	フィリピン						東南アジア			
+x-manjanggul-cave	カルスト・洞窟	万丈窟	Manjanggul Cave	point			126.7701	33.5282	韓国						東アジア			
+x-jeita-grotto	カルスト・洞窟	ジェイタ洞窟	Jeita Grotto	point			35.6414	33.9434	レバノン						西アジア			
+x-giants-causeway	特殊な地形	ジャイアンツ・コーズウェー	Giant's Causeway	point			-6.5117	55.2408	イギリス						北ヨーロッパ			
+x-pamukkale	特殊な地形	パムッカレ	Pamukkale	point			29.1258	37.9250	トルコ						西アジア			
+x-huanglong	特殊な地形	黄龍	Huanglong	point			103.8300	32.7500	中国						東アジア			
+x-plitvice-lakes	特殊な地形	プリトヴィツェ湖群	Plitvice Lakes	point			15.6160	44.8804	クロアチア						南ヨーロッパ			
+x-salar-de-uyuni	特殊な地形	ウユニ塩原	Salar de Uyuni	point			-67.7000	-20.3333	ボリビア						南アメリカ			
+x-bonneville-salt-flats	特殊な地形	ボンネビル・ソルトフラッツ	Bonneville Salt Flats	point			-113.8000	40.8000	アメリカ合衆国						北アメリカ			
+x-lake-hillier	特殊な地形	ヒリアー湖	Lake Hillier	point			123.2028	-34.0958	オーストラリア						オセアニア			
+x-lencois-maranhenses	特殊な地形	レンソイス・マラニャンセス	Lençóis Maranhenses	point			-43.1167	-2.5333	ブラジル						南アメリカ			
+x-bryce-canyon	特殊な地形	ブライス・キャニオン	Bryce Canyon	point			-112.1833	37.5833	アメリカ合衆国						北アメリカ			
+x-monument-valley	特殊な地形	モニュメント・バレー	Monument Valley	point			-110.1000	36.9833	アメリカ合衆国						北アメリカ			
+x-arches	特殊な地形	アーチーズ	Arches	point			-109.5667	38.6833	アメリカ合衆国						北アメリカ			
+x-cappadocia	特殊な地形	カッパドキア	Cappadocia	point			34.8392	38.6706	トルコ						西アジア			
+x-mount-roraima	特殊な地形	ロライマ山	Mount Roraima	point			-60.7625	5.1433	ベネズエラ						南アメリカ			
+x-auyan-tepuy	特殊な地形	アウヤンテプイ	Auyán Tepuy	point			-62.4675	5.8042	ベネズエラ						南アメリカ			
+x-table-mountain	特殊な地形	テーブルマウンテン（南アフリカ）	Table Mountain	point			18.4031	-33.9573	南アフリカ						南部アフリカ			
+x-sugarloaf-mountain	特殊な地形	シュガーローフ（ポン・ヂ・アスーカル）	Sugarloaf Mountain	point			-43.1572	-22.9486	ブラジル						南アメリカ			
+x-meteor-crater	特殊な地形	バリンジャー・クレーター	Meteor Crater	point			-111.0233	35.0281	アメリカ合衆国						北アメリカ			
+x-vredefort-crater	特殊な地形	フレデフォート・ドーム	Vredefort crater	point			27.5000	-27.0000	南アフリカ						南部アフリカ			
+x-chicxulub-crater	特殊な地形	チクシュルーブ・クレーター	Chicxulub crater	point			-89.5167	21.4000	メキシコ						中央アメリカ			
+x-nordlinger-ries	特殊な地形	ネルトリンガー・リース	Nordlinger Ries	point			10.5667	48.8833	ドイツ						西ヨーロッパ			
+x-wolfe-creek-crater	特殊な地形	ウルフクリーク・クレーター	Wolfe Creek Crater	point			127.8000	-19.1660	オーストラリア						オセアニア			
+x-strokkur	特殊な地形	ストロックル間欠泉	Strokkur	point			-20.3008	64.3127	アイスランド						北ヨーロッパ			
+x-valley-of-geysers	特殊な地形	間欠泉の谷	Valley of Geysers	point			160.1390	54.4310	ロシア						北アジア			
+x-meteora	特殊な地形	メテオラ	Meteora	point			21.6311	39.7142	ギリシャ						南ヨーロッパ			
+x-the-pinnacles	特殊な地形	ピナクルズ	The Pinnacles	point			115.1700	-30.5761	オーストラリア						オセアニア			
+x-bay-of-mont-saint-michel	特殊な地形	モン・サン＝ミシェル湾	Bay of Mont-Saint-Michel	point			-1.5111	48.6361	フランス						西ヨーロッパ			
+x-lake-assal	山・低地点	アサル湖	Lake Assal	point			42.4167	11.6500	ジブチ		海面下 153 m				東アフリカ			
+x-danakil-desert	砂漠	ダナキル砂漠	Danakil Desert	point			40.3000	14.2417	エチオピア						東アフリカ			
+x-everglades	平野・低地	エバーグレーズ	Everglades	point			-80.7000	26.0000	アメリカ合衆国						北アメリカ			
+x-okavango-delta	平野・低地	オカバンゴデルタ	Okavango Delta	point			22.9000	-19.4000	ボツワナ						南部アフリカ			
+x-mariana-trench	海底地形	マリアナ海溝	Mariana Trench	line	extra_line	マリアナ海溝					最大水深 約10,900 m				オセアニア			
+x-japan-trench	海底地形	日本海溝	Japan Trench	line	extra_line	日本海溝					最大水深 約8,410 m				東アジア			
+x-kuril-kamchatka-trench	海底地形	千島・カムチャツカ海溝	Kuril-Kamchatka Trench	line	extra_line	千島・カムチャツカ海溝					最大水深 約9,600 m				東アジア、北アジア			
+x-izu-ogasawara-trench	海底地形	伊豆・小笠原海溝	Izu-Ogasawara Trench	line	extra_line	伊豆・小笠原海溝					最大水深 約9,830 m				東アジア			
+x-ryukyu-trench	海底地形	南西諸島海溝（琉球海溝）	Ryukyu Trench	line	extra_line	南西諸島海溝（琉球海溝）					最大水深 約7,530 m				東アジア			
+x-nankai-trough	海底地形	南海トラフ	Nankai Trough	line	extra_line	南海トラフ									東アジア			
+x-philippine-trench	海底地形	フィリピン海溝	Philippine Trench	line	extra_line	フィリピン海溝					最大水深 約10,540 m				東南アジア			
+x-tonga-trench	海底地形	トンガ海溝	Tonga Trench	line	extra_line	トンガ海溝					最大水深 約10,820 m				オセアニア			
+x-kermadec-trench	海底地形	ケルマデック海溝	Kermadec Trench	line	extra_line	ケルマデック海溝					最大水深 約10,050 m				オセアニア			
+x-aleutian-trench	海底地形	アリューシャン海溝	Aleutian Trench	line	extra_line	アリューシャン海溝					最大水深 約7,820 m				北アメリカ、北アジア			
+x-sunda-trench	海底地形	ジャワ海溝（スンダ海溝）	Sunda Trench	line	extra_line	ジャワ海溝（スンダ海溝）					最大水深 約7,290 m				東南アジア			
+x-puerto-rico-trench	海底地形	プエルトリコ海溝	Puerto Rico Trench	line	extra_line	プエルトリコ海溝					最大水深 約8,380 m				カリブ海地域			
+x-peru-chile-trench	海底地形	ペルー・チリ海溝	Peru-Chile Trench	line	extra_line	ペルー・チリ海溝					最大水深 約8,070 m				南アメリカ			
+x-middle-america-trench	海底地形	中央アメリカ海溝	Middle America Trench	line	extra_line	中央アメリカ海溝					最大水深 約6,550 m				中央アメリカ			
+x-south-sandwich-trench	海底地形	サウスサンドウィッチ海溝	South Sandwich Trench	line	extra_line	サウスサンドウィッチ海溝					最大水深 約8,270 m				南アメリカ			
+x-mid-atlantic-ridge	海底地形	大西洋中央海嶺	Mid-Atlantic Ridge	line	extra_line	大西洋中央海嶺									大西洋			
+x-east-pacific-rise	海底地形	東太平洋海膨	East Pacific Rise	line	extra_line	東太平洋海膨									太平洋			
+x-central-indian-ridge	海底地形	中央インド洋海嶺	Central Indian Ridge	line	extra_line	中央インド洋海嶺									インド洋			
+x-southwest-indian-ridge	海底地形	南西インド洋海嶺	Southwest Indian Ridge	line	extra_line	南西インド洋海嶺									インド洋			
+x-southeast-indian-ridge	海底地形	南東インド洋海嶺	Southeast Indian Ridge	line	extra_line	南東インド洋海嶺									インド洋			
+x-pacific-antarctic-ridge	海底地形	太平洋南極海嶺	Pacific-Antarctic Ridge	line	extra_line	太平洋南極海嶺									太平洋			
+x-kyushu-palau-ridge	海底地形	九州・パラオ海嶺	Kyushu-Palau Ridge	line	extra_line	九州・パラオ海嶺									東アジア、オセアニア			
+x-emperor-seamounts	海底地形	天皇海山列	Emperor Seamounts	line	extra_line	天皇海山列									太平洋			
+x-lomonosov-ridge	海底地形	ロモノーソフ海嶺	Lomonosov Ridge	line	extra_line	ロモノーソフ海嶺									北極海			
 jp-33b1d177	山・低地点	大雪山（旭岳）		point	jp		142.8542	43.6636	日本		標高 2,291 m	Q2271725			東アジア		北海道	
 jp-afae5151	山・低地点	十勝岳		point	jp		142.6863	43.4178	日本		標高 2,077 m	Q2620173			東アジア		北海道	
 jp-e2eafbfa	山・低地点	羊蹄山		point	jp		140.8114	42.8267	日本		標高 1,898 m	Q713619			東アジア		北海道	
@@ -960,3 +1243,27 @@ jp-11145ad6	諸島	宮古列島		poly	jp		125.2000	24.8000	日本			Q27121			東
 jp-96d7930d	諸島	八重山列島		poly	jp		123.8000	24.3500	日本			Q696496			東アジア		沖縄県	r=0.5
 jp-056293a1	諸島	大東諸島		poly	jp		131.2000	25.8000	日本			Q697792			東アジア		沖縄県	r=0.4
 jp-c1aa9ffe	諸島	尖閣諸島		poly	jp		123.6000	25.8000	日本			Q29460			東アジア		沖縄県	r=0.25
+jp-b5271d09	火山・カルデラ	姶良カルデラ		point	jp		130.7000	31.6500	日本			Q1198576			東アジア		鹿児島県	
+jp-3ef4d329	火山・カルデラ	鬼界カルデラ		point	jp		130.3100	30.7900	日本			Q1475670			東アジア		鹿児島県	
+jp-bd0b24ac	火山・カルデラ	昭和新山		point	jp		140.8644	42.5425	日本		標高 398 m	Q1138090			東アジア		北海道	
+jp-1c3a9159	火山・カルデラ	鬼押出し		point	jp		138.5333	36.4444	日本			Q11673482			東アジア		群馬県	
+jp-56975a07	海底地形	明神礁		point	jp		140.0217	31.9183	日本			Q1761242			東アジア		東京都	
+jp-bd41babe	海底地形	海徳海山		point	jp		141.1019	26.1269	日本			Q12768779			東アジア		東京都	
+jp-13d163f8	海底地形	福徳岡ノ場		point	jp		141.4817	24.2850	日本			Q3045211			東アジア		東京都	
+jp-ca3a0321	滝	華厳の滝		point	jp		139.5020	36.7379	日本		落差 約97 m	Q37580			東アジア		栃木県	
+jp-6237a7da	滝	那智の滝		point	jp		135.8875	33.6753	日本		落差 約133 m	Q1365882			東アジア		和歌山県	
+jp-fe510da4	滝	袋田の滝		point	jp		140.4074	36.7642	日本			Q37321			東アジア		茨城県	
+jp-4dcb977b	滝	称名滝		point	jp		137.5233	36.5753	日本		落差 約350 m	Q731954			東アジア		富山県	
+jp-121bbead	滝	白糸の滝		point	jp		138.5873	35.3129	日本		落差 約20 m	Q38411			東アジア		静岡県	
+jp-1534fd6c	盆地・谷	黒部峡谷		point	jp		137.6833	36.6444	日本			Q11179607			東アジア		富山県	
+jp-fe5af716	盆地・谷	清津峡		point	jp		138.7516	36.9678	日本			Q11561258			東アジア		新潟県	
+jp-c8193e5e	盆地・谷	大杉谷		point	jp		136.1611	34.2125	日本			Q11435955			東アジア		三重県	
+jp-65e29c3f	盆地・谷	高千穂峡		point	jp		131.2989	32.7082	日本			Q2027215			東アジア		宮崎県	
+jp-8915e3c8	盆地・谷	層雲峡		point	jp		142.9772	43.7191	日本			Q3511708			東アジア		北海道	
+jp-75a849d6	盆地・谷	大歩危		point	jp		133.7606	33.8867	日本			Q11436747			東アジア		徳島県	
+jp-0a838524	カルスト・洞窟	秋芳洞		point	jp		131.3039	34.2278	日本			Q11595801			東アジア		山口県	
+jp-e1471cc4	カルスト・洞窟	龍泉洞		point	jp		141.7973	39.8605	日本			Q7385643			東アジア		岩手県	
+jp-76c337cc	カルスト・洞窟	龍河洞		point	jp		133.7452	33.6032	日本			Q11180557			東アジア		高知県	
+jp-48966e26	サンゴ礁・環礁	石西礁湖		point	jp		124.0000	24.2500	日本			Q11587172			東アジア		沖縄県	
+jp-0cabcada	特殊な地形	鬼の洗濯板		point	jp		131.4838	31.7739	日本			Q136525403			東アジア		宮崎県	
+jp-93b75477	特殊な地形	玄武洞		point	jp		134.8049	35.5884	日本			Q11572293			東アジア		兵庫県	

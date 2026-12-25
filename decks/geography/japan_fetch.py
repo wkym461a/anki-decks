@@ -3,7 +3,7 @@
     .venv/bin/python decks/geography/japan_fetch.py
 
 - 位置（経度・緯度）: 日本語版ウィキペディアの記事の座標。無ければ Wikidata の P625 → cache/geography_jp/pages.json・wikidata.json
-- 大きさ: Wikidata の標高（P2044）・長さ（P2043）・面積（P2046）
+- 大きさ: Wikidata の標高（P2044）・長さ（P2043）・面積（P2046）・高さ（P2048。滝の落差）
 - 湖・湾・海・海峡の面の形: OpenStreetMap（Nominatim の検索。あるものだけ）→ cache/geography_jp/osm/<名前>.area.json
 - 川の線: OpenStreetMap（Nominatim の検索。川1本ごとに1回、間をあけて問い合わせる）→ cache/geography_jp/osm/ に置き、
   粗くして decks/geography/rivers_jp.json にまとめる（© OpenStreetMap contributors、ODbL）。同じ名前の川は、いちばん長いもの
@@ -33,7 +33,8 @@ def get(url, body=None, timeout=120):
                 return res.read()
         except Exception as e:  # noqa: BLE001
             print("[やり直す]", e, flush=True)
-            time.sleep(20 * (attempt + 1))
+            # 多すぎると言われた（HTTP 429）ときは、長めに待つ（2026-12-25 に足した）
+            time.sleep((60 if getattr(e, "code", None) == 429 else 20) * (attempt + 1))
     return None
 
 
@@ -78,7 +79,7 @@ def wikidata(qids):
             continue
         for q, e in json.loads(raw)["entities"].items():
             o = {}
-            for p in ("P625", "P2044", "P2043", "P2046"):
+            for p in ("P625", "P2044", "P2043", "P2046", "P2048"):
                 for c in e.get("claims", {}).get(p, []):
                     v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
                     if v and c.get("rank") != "deprecated":
