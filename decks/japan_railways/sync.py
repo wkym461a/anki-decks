@@ -129,6 +129,7 @@ ENDS_FIX = {
     "山万/ユーカリが丘線": ("ユーカリが丘", "公園"),
     "阿佐海岸鉄道/阿佐東線": ("阿波海南", "甲浦"),
     "西日本旅客鉄道/大阪環状線": ("天王寺", "新今宮"),
+    "東日本旅客鉄道/京葉線": ("東京", "蘇我"),   # 記事の起点は東京。西船橋は支線の端
 }
 # 旅客の列車が止まらない駅（貨物の駅）: (N02 の会社, N02 の路線, 駅名)
 STATION_DROP = {("三岐鉄道", "三岐線", "富田"), ("三岐鉄道", "三岐線", "大矢知")}
@@ -576,6 +577,37 @@ def nearest(points, p):
     return min(points, key=lambda q: (q[0] - p.x) ** 2 + (q[1] - p.y) ** 2)
 
 
+def borrow_track(lid, order, stations, line_stations, shapes, ring=False):
+    """駅の並びで隣り合う2駅のあいだに、この路線の線が無いとき（走っている区間で足した駅）、
+    その2駅の近くを通るほかの路線の線から、2駅のあいだの部分を借りる。"""
+    from shapely.ops import substring
+    own = shapes[lid]
+    pts = {}
+    for s in line_stations[tuple(lid.split("/", 1))]:
+        pts.setdefault(stations[s]["name"], stations[s]["pt"])
+    out = []
+    for a, b in zip(order, order[1:] + (order[:1] if ring else [])):   # 環状線は最後の駅から起点へも
+        pa, pb = pts.get(a), pts.get(b)
+        if pa is None or pb is None or (own.distance(pa) < 0.002 and own.distance(pb) < 0.002
+                                        and own.distance(Point((pa.x + pb.x) / 2, (pa.y + pb.y) / 2)) < 0.004):
+            continue
+        best = None
+        for other, geom in shapes.items():
+            if other == lid or geom.distance(pa) > 0.002 or geom.distance(pb) > 0.002:
+                continue
+            m = linemerge(geom) if geom.geom_type == "MultiLineString" else geom
+            for part in (m.geoms if hasattr(m, "geoms") else [m]):
+                if part.distance(pa) > 0.002 or part.distance(pb) > 0.002:
+                    continue
+                d1, d2 = part.project(pa), part.project(pb)
+                seg = substring(part, min(d1, d2), max(d1, d2))
+                if best is None or seg.length < best.length:
+                    best = seg
+        if best is not None and best.length < 3 * pa.distance(pb) + 0.01:
+            out.append(best)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="ウィキペディアの記事を取り直す")
@@ -640,6 +672,18 @@ def main():
         if "pref" not in v:   # 海沿いで陸の形から外れる駅は、いちばん近い都道府県
             v["pref"] = min(prefs.index, key=lambda p: prefs.loc[p].geometry.distance(v["pt"]))
     print(f"駅 {len(stations)}")
+    # 列車が実際に走っている区間の駅も、その路線の駅にする（山手線の東京駅など。2026-12-25 に利用者の指示）。
+    # 駅の記事の情報欄（その駅の欄）に、その路線の欄があって、その路線の駅番号があるもの（running.py）
+    import running
+    added = collections.Counter()
+    for sid, v in stations.items():
+        for lid in running.extra_lines(v["articles"], v["name"]):
+            k = tuple(lid.split("/", 1))
+            if k in groups and k not in v["lines"]:
+                v["lines"] = sorted(v["lines"] + [k])
+                v.setdefault("running", []).append(lid)
+                added[lid] += 1
+    print(f"走っている区間で足した駅: {sum(added.values())}（{len(added)} 路線）")
 
     # 乗降客数（会社ごとの駅に付いた数を、まとめた駅で合算する。重複コード 1 の行だけに数がある）
     pax = collections.Counter()
@@ -765,6 +809,19 @@ def main():
                    comment=LINES_HEADER)
     # 地図用の形
     shapes = {f"{op}/{ln}": unary_union(list(g.geometry)) for (op, ln), g in groups.items()}
+    # 駅の並び（前後の駅をつないだ道筋。つながらない路線は draw.station_order が線の形から並べる）と、
+    # 走っている区間で足した駅のあいだの線（ほかの路線の線路の形から借りる）
+    sname = {s: stations[s]["name"] for s in stations}
+    orders = {}
+    for r in line_rows:
+        lid = r["id"]
+        names = {sname[s] for s in line_stations[tuple(lid.split("/", 1))]}
+        o = running.order(lid, names, sname[r["start"]], sname[r["end"]], ring=r["start"] == r["end"])
+        if o:
+            orders[lid] = o
+            shapes[lid] = unary_union([shapes[lid]] + borrow_track(lid, o, stations, line_stations, shapes,
+                                                                        ring=r["start"] == r["end"]))
+    print(f"前後の駅で並べられた路線: {len(orders)}/{len(line_rows)}")
     own = {f"{op}/{ln}": [stations[s]["pt"] for s in line_stations[(op, ln)]] for (op, ln) in groups}
     shapes = prune_spurs(shapes, own)
     geo = {"lines": shapes,
@@ -772,7 +829,9 @@ def main():
            "n02": {f"{op}/{ln}": (op, sorted(set(g.line))) for (op, ln), g in groups.items()},
            # 路線の全駅（地図に白い点で描く）: [(駅名, 経度, 緯度)]
            "stations": {f"{op}/{ln}": [(stations[s]["name"], stations[s]["pt"].x, stations[s]["pt"].y)
-                                       for s in line_stations[(op, ln)]] for (op, ln) in groups}}
+                                       for s in line_stations[(op, ln)]] for (op, ln) in groups},
+           # 路線の駅の並び（起点から。前後の駅をつないだもの）: [駅名]
+           "order": orders}
     pd.to_pickle(geo, CACHE / "geo.pkl")
     c = collections.Counter(x for o in out for x in o["reasons"].split(","))
     print(f"路線 {len(line_rows)}、主要駅 {len(out)}（{dict(c)}）")

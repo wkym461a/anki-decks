@@ -559,6 +559,8 @@ def station_order(lid, start, end=None):
     """路線の駅を、起点から順に並べた駅名（「駅」なし）の並び（裏面の全駅の欄）。
     線に沿って並べる。枝分かれする線は、起点から終点までの道筋に沿って並べ、枝の駅は分かれる所の後に置く。"""
     from shapely.ops import linemerge
+    if geo().get("order", {}).get(lid):   # 前後の駅をつないだ並び（sync.py が running.py で作る）があればそれ
+        return list(geo()["order"][lid])
     pts, seen = [], set()
     for n, x, y in geo()["stations"].get(lid, []):
         if n not in seen:
