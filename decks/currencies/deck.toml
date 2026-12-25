@@ -29,6 +29,7 @@ fields = [
   "Source",
   "IsUnit",      # 単位のノートなら 1
   "IsMoney",     # 貨幣のノートなら 1
+  "ImageBack",   # 貨幣: 裏の画像（Image に両面が写っているときと、片面しか無いときは空）
 ]
 
 [[templates]]

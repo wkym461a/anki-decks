@@ -11,7 +11,7 @@
   {{#IsMoney}}
   <div class="s-title"><span class="a-denom">{{Denom}}</span></div>
   <div class="s-en">{{Name}}（{{Code}}）の{{MoneyKind}}</div>
-  {{#Image}}<div class="s-figs"><div class="s-fig money">{{Image}}</div></div>{{/Image}}
+  {{#Image}}<div class="s-figs"><div class="s-fig money kind-{{MoneyKind}}">{{Image}}{{ImageBack}}</div></div>{{/Image}}
   <dl class="s-facts">
     {{#Yen}}<div class="s-row"><dt>円にすると</dt><dd>{{Yen}}{{#RateDate}}<span class="s-small">（{{RateDate}}）</span>{{/RateDate}}</dd></div>{{/Yen}}
     {{#Issuer}}<div class="s-row"><dt>発行</dt><dd>{{Issuer}}</dd></div>{{/Issuer}}

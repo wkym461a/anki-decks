@@ -4,7 +4,7 @@
 
 ノートは2種類（同じノートの型で、IsUnit・IsMoney で作り分ける）:
     単位  通貨（currencies.tsv の1行）  →  円との為替レート（「100大韓民国ウォンはおよそ何円？」→「約11円」）
-    貨幣  硬貨・紙幣（money.tsv の1行）の画像  →  額面（「1,000円」）
+    貨幣  硬貨・紙幣（money.tsv の1行）の表と裏の画像  →  額面（「1,000円」）
 為替レートは、ビルドのたびに ExchangeRate-API の無料の配信（円が基準）から取る（できるだけ新しい値にするため。
 2026-12-24 に利用者の指示）。同じ日のうちは cache/currencies_rates.json を使う。
 """
@@ -28,6 +28,7 @@ USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"
 RATES_URL = "https://open.er-api.com/v6/latest/JPY"
 RATES_CACHE = ROOT / "cache" / "currencies_rates.json"
 RATES_MAX_AGE = 6 * 3600       # これより古い配信の値は取り直す
+COLLECTED = DECK_DIR / "collected"   # 人が集めた画像（collect.py で取り込む）
 IMAGE_WIDTH = 500           # Commons の標準の幅から（公式サイトの画像もこの幅の2倍までに縮める）
 JST = timezone(timedelta(hours=9))
 SOURCE = ("為替レート: ExchangeRate-API（https://www.exchangerate-api.com）　通貨の一覧: Wikidata、ウィキペディア日本語版　"
@@ -82,6 +83,43 @@ def amount(per_unit):
     return 10 ** k
 
 
+official = set()   # 公式サイトからの引用の画像（media のファイル名）
+
+
+def side_image(media, m, side):
+    """硬貨・紙幣の片面（side は front か back）の画像を media/ に用意し、ファイル名を返す。無ければ None。
+
+    人が集めた画像（collected/）、Commons、公式サイト（自動で取る）の順に探す。
+    """
+    stem = f'cur_{m["id"]}' + ("" if side == "front" else "_b")
+    title, url, page = (m["image"], m["image_url"], m["page_url"]) if side == "front" \
+        else (m["back"], m["back_url"], m["back_page"])
+    local = sorted(COLLECTED.glob(f'{m["id"]}_{side}.*'))
+    host = urllib.parse.urlparse(page or url).netloc.removeprefix("www.")
+    credit = {"author": m["issuer"], "license": f"公式サイトから引用（{host}）", "source_url": page}
+    name = None
+    try:
+        if local:
+            name = media.ensure_file(stem, local[0], url or page, credit)
+        elif title:
+            name = media.ensure(stem, title, IMAGE_WIDTH)
+        elif url:
+            url = urllib.parse.quote(url, safe=":/?&=%#+,;@~")   # 空白や日本語などの入った URL
+            name = media.ensure_url(stem, url, credit)
+            if name:
+                shrink(media.dir / name, IMAGE_WIDTH * 2)
+    except urllib.error.HTTPError as e:
+        if e.code == 429 and title:
+            media.save()
+            raise SystemExit(f'{m["id"]}: Commons に断られた（HTTP 429）。時間をおいてやり直す')
+        print(f'[warn] {m["id"]} {side}: HTTP {e.code}')
+    except Exception as e:  # noqa: BLE001  公式サイトがつながらないなど
+        print(f'[warn] {m["id"]} {side}: {e}')
+    if name and not title:
+        official.add(name)
+    return name
+
+
 def main():
     config = deck.load_config(DECK_DIR)
     yen, date = rates()
@@ -117,52 +155,42 @@ def main():
 
     media = commons.Media(DECK_DIR)
     money = data.read_tsv(DECK_DIR / "money.tsv")
-    media.prefetch([(f'cur_{m["id"]}', m["image"]) for m in money if m["image"]], IMAGE_WIDTH)
+    media.prefetch([(f'cur_{m["id"]}', m["image"]) for m in money if m["image"]]
+                   + [(f'cur_{m["id"]}_b', m["back"]) for m in money if m["back"] not in ("", "=")], IMAGE_WIDTH)
     no_image = 0
     for m in money:
-        if not m["image"] and not m["image_url"]:
-            no_image += 1   # 画像の無い種類は、表に残すがカードにしない（あとで画像を探す）
-            continue
         r = currencies.get(m["code"])
         if not r:
             print(f'[warn] {m["id"]}: 通貨 {m["code"]} が currencies.tsv に無い')
             continue
-        name = None
-        try:
-            if m["image"]:
-                name = media.ensure(f'cur_{m["id"]}', m["image"], IMAGE_WIDTH)
-            elif m["image_url"]:
-                host = urllib.parse.urlparse(m["page_url"] or m["image_url"]).netloc.removeprefix("www.")
-                url = urllib.parse.quote(m["image_url"], safe=":/?&=%#+,;@~")   # 空白や日本語などの入った URL
-                name = media.ensure_url(f'cur_{m["id"]}', url,
-                                        {"author": m["issuer"], "license": f"公式サイトから引用（{host}）",
-                                         "source_url": m["page_url"]})
-        except urllib.error.HTTPError as e:
-            if e.code == 429 and m["image"]:
-                media.save()
-                raise SystemExit(f'{m["id"]}: Commons に断られた（HTTP 429）。時間をおいてやり直す')
-            print(f'[warn] {m["id"]}: HTTP {e.code}')
-        except Exception as e:  # noqa: BLE001  公式サイトがつながらないなど
-            print(f'[warn] {m["id"]}: {e}')
-        if name and not m["image"]:
-            shrink(media.dir / name, IMAGE_WIDTH * 2)
-        if not name:
-            print(f'[warn] {m["id"]}: 画像が無いので作らない')
+        front = side_image(media, m, "front")
+        back = None if m["back"] == "=" else side_image(media, m, "back")
+        if not front and back:
+            front, back = back, None      # 裏の画像しか無いときは、それだけで問う
+        if not front:
+            no_image += 1   # 画像の無い種類は、表に残すがカードにしない（あとで画像を探す）
             continue
         value = float(m["value"])
         yen_value = "" if m["code"] == "JPY" else f"約{sig(value * yen[m['code']])}円"
+        credits = [media.credit_line(n) + ("" if n in official else "（Wikimedia Commons）")
+                   for n in (front, back) if n]
+        if len(credits) == 2 and credits[0] == credits[1]:
+            credits = credits[:1]
+        elif len(credits) == 2:
+            credits = [f"表: {credits[0]}", f"裏: {credits[1]}"]
         notes.append({
             "id": "money-" + m["id"],
             "fields": {
                 "ID": "money-" + m["id"], "Name": html.escape(r["name_ja"]), "Code": m["code"],
                 "Countries": deck.listing("、".join(country_names(r))),
-                "Image": deck.img(name), "Denom": html.escape(m["denom"]), "MoneyKind": m["kind"],
+                "Image": deck.img(front), "ImageBack": deck.img(back) if back else "",
+                "Denom": html.escape(m["denom"]), "MoneyKind": m["kind"],
                 "Issuer": html.escape(m["issuer"]), "Series": html.escape(m["series"]),
                 "Yen": yen_value, "RateDate": date if yen_value else "",
-                "Credit": media.credit_line(name) + ("（Wikimedia Commons）" if m["image"] else ""),
+                "Credit": "　".join(credits),
                 "Note": html.escape(m["note"]), "Source": SOURCE, "IsMoney": "1",
             },
-            "media": [media.dir / name],
+            "media": [media.dir / n for n in (front, back) if n],
             "tags": ["貨幣", f"貨幣::{m['kind']}"],
         })
     media.save()

@@ -1,5 +1,10 @@
 /* 世界の通貨のデッキだけの見た目。硬貨・紙幣の画像は小さめに（各国の通貨の複製の決まりに配慮して） */
-.q-money img, .s-fig.money img { max-width: 78%; max-height: 260px; height: auto !important; width: auto;
-  object-fit: contain !important; }
+/* 表と裏の2枚を並べる。硬貨は横に、紙幣は縦に。1枚だけ（両面が1枚に写っている・片面しか無い）なら大きめに */
+.q-money, .s-fig.money { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.q-money img, .s-fig.money img { height: auto !important; width: auto; object-fit: contain !important; }
+.kind-硬貨 img { max-width: 45%; max-height: 220px; }
+.kind-紙幣 { flex-direction: column; }
+.kind-紙幣 img { max-width: 86%; max-height: 190px; }
+.q-money img:only-child, .s-fig.money img:only-child { max-width: 78%; max-height: 260px; }
 .q-money { padding: 18px 0; text-align: center; }
 .ans-rate .a-rate, .ans-denom .a-denom { color: var(--ans); background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }

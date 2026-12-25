@@ -3,5 +3,7 @@
 cache/
 build/
 decks/*/media/
+# 作り直せないもの（人が集めた画像。消さないこと）だが、大きいので git に入れない
+decks/currencies/collected/
 assets/fonts/
 __pycache__/

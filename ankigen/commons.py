@@ -202,6 +202,30 @@ class Media:
         time.sleep(1.0)
         return name
 
+    def ensure_file(self, stem, path, key, credit):
+        """手元にあるファイル（人が集めた画像など）を media/<stem>.<拡張子> に写す。
+
+        key は credits.tsv の commons_title に書く出どころ（元の URL など）。credit は ensure_url と同じ。
+        中身が同じなら写し直さない。
+        """
+        path = Path(path)
+        name = f"{stem}.{path.suffix.lstrip('.').lower().replace('jpeg', 'jpg')}"
+        body = path.read_bytes()
+        dest = self.dir / name
+        same = name in self.credits and self.credits[name]["commons_title"] == key \
+            and dest.exists() and dest.read_bytes() == body
+        if not same:
+            for old in [n for n in self.credits if n.rsplit(".", 1)[0] == stem]:
+                (self.dir / old).unlink(missing_ok=True)
+                del self.credits[old]
+            for old in self.dir.glob(f"{stem}.*"):
+                old.unlink()
+            dest.write_bytes(body)
+        self.credits[name] = {"file": name, "commons_title": key, "author": credit.get("author", ""),
+                              "license": credit.get("license", ""), "license_url": credit.get("license_url", ""),
+                              "source_url": credit.get("source_url", "")}
+        return name
+
     def credit_line(self, name):
         """スライドに出す「作者 / ライセンス」の1行。"""
         c = self.credits.get(name)
