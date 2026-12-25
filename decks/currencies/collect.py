@@ -44,6 +44,10 @@ EXCLUDE = {
     "mk-c-1": "旧国名「マケドニア」銘の古い図柄で、表の「北マケドニア」銘の硬貨と違う",
     "mk-c-2": "旧国名「マケドニア」銘の古い図柄で、表の「北マケドニア」銘の硬貨と違う",
     "mk-c-5": "旧国名「マケドニア」銘の古い図柄で、表の「北マケドニア」銘の硬貨と違う",
+    # 2回目（2026-12-25）。「<id>:<面>」はその面だけ使わない
+    "sz-n-50:back": "旧国名「スワジランド」銘の版（いまはエスワティニ銘）",
+    "sz-n-100:back": "旧国名「スワジランド」銘の版（いまはエスワティニ銘）",
+    "sz-n-200:back": "旧国名「スワジランド」銘の版で、表（エスワティニ銘）と版が違う",
 }
 # 画像の一部を切り取る（左, 上, 右, 下 の割合）。ポーランド国立銀行の硬貨の画像は左上に銀行のロゴがある
 CROP = {"pl-c-": (0, 0.15, 1, 1)}
@@ -116,9 +120,9 @@ def main(folder):
         if i not in by_id:
             print(f"[warn] money.tsv に無い: {i}")
             continue
-        why = excluded(i)
+        why = excluded(i) or EXCLUDE.get(f"{i}:{side}")
         if why:
-            skipped[i] = why
+            skipped[i if why == excluded(i) else f"{i}:{side}"] = why
             continue
         src = files.get((i, side))
         if not src:
