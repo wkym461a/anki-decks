@@ -32,6 +32,29 @@ def db():
     return _DB
 
 
+_ORDER = None
+
+
+def line_order(line):
+    """路線の駅の並び（起点から。cache/japan_railways/geo.pkl の order）と、環状線かどうか。
+    {駅名の key: 何番目か}, 環状線なら True。"""
+    global _ORDER
+    if _ORDER is None:
+        import csv
+        import pickle
+        geo = pickle.load(open(CACHE / "geo.pkl", "rb"))
+        rows = [r for r in csv.DictReader([x for x in open(DECK / "lines.tsv", encoding="utf-8")
+                                           if not x.startswith("#")], delimiter="\t")]
+        _ORDER = {r["id"]: ({_key(n): i for i, n in enumerate(geo.get("order", {}).get(r["id"], []))},
+                            r["start"] == r["end"]) for r in rows}
+    return _ORDER.get(line, ({}, False))
+
+
+def _key(name):
+    n = re.sub(r"\s*\(.*?\)$", "", name or "").strip()
+    return n.replace("ヶ", "ケ").replace("ヵ", "カ").replace(" ", "")
+
+
 def signs():
     global _SIGNS
     if _SIGNS is None:
@@ -123,14 +146,17 @@ def sign_data(sid, line):
                 me = dict(o["num"][0], op=op)
                 break
     extra = []
-    if s.get("through") and not shinkansen:   # 直通する他社線: その駅番号も出し、空いた側にその線の隣の駅を出す
-        for o in st["signs"]:
-            if (o is not s and o.get("through") and o["num"] and o["num"][0]["code"] != (me or {}).get("code")
-                    and op_of(o) not in ("", op)):   # 同じ会社の別の運転系統は直通先として扱わない
-                extra.append(dict(o["num"][0], op=op_of(o)))
-                if len(nbs) < 2:
-                    nbs += [dict(x, op=op_of(o)) for x in (o["prev"], o["next"]) if x]
-                break
+    # 直通する他社線（2026-12-25 に利用者の指示: 赤池駅の鶴舞線のように、この路線の終点で他社線へ直通するとき）:
+    # 隣の駅が片側にしか無いときだけ、直通先の線の隣の駅と、その線のこの駅の駅番号を出す。
+    # 直通の相手は、同じ注釈を指す欄を先に、次に文に相手の路線名が出てくる欄
+    if s.get("through") and not shinkansen and len(nbs) < 2:
+        cands = [o for o in st["signs"]
+                 if o is not s and o.get("through") and o["num"] and o["num"][0]["code"] != (me or {}).get("code")
+                 and op_of(o) not in ("", op) and through_pair(s, o)]   # 同じ会社の別の運転系統は直通先にしない
+        cands.sort(key=lambda o: 0 if set(s.get("efn", [])) & set(o.get("efn", [])) else 1)
+        for o in cands[:1]:
+            extra.append(dict(o["num"][0], op=op_of(o)))
+            nbs += [dict(x, op=op_of(o)) for x in (o["prev"], o["next"]) if x]
     for x in nbs:
         x.update(article_info(x["article"]))
     left = right = None
@@ -146,10 +172,27 @@ def sign_data(sid, line):
             left = x
         else:
             right = x
-    for x in nbs:
-        if x in same:
+    # 駅番号で決まらない隣の駅（駅番号の無い路線など）: 左が起点の方、右が終点の方（路線の駅の並びで。2026-12-25 に
+    # 利用者の指示）。環状線は、並びの最初と最後がつながる（一回りする向きに続ける）
+    idx, ring = line_order(line)
+    mine = idx.get(_key(st["name"]))
+    rest = [x for x in nbs if x not in same]
+    own = [x for x in rest if x.get("op") == op]
+    for x in own:
+        k = idx.get(_key(x.get("name", "")))
+        if mine is None or k is None:
             continue
-        if left is None:
+        if ring and abs(k - mine) > 1:
+            k = mine + 1 if k < mine else mine - 1
+        if k < mine and left is None:
+            left = x
+        elif k > mine and right is None:
+            right = x
+    # 残り（並びで決まらない駅と、直通する他社線の隣の駅）は、空いている側に
+    for x in rest:
+        if x is left or x is right:
+            continue
+        if left is None and right is not None or (left is None and right is None and x.get("op") == op):
             left = x
         elif right is None:
             right = x
@@ -160,6 +203,15 @@ def sign_data(sid, line):
                     x["style_of"] = n
     return {"name": st["name"], "kana": s["kana"], "roma": s["roma"], "tlc": s["tlc"], "num": me,
             "extra": extra, "left": left, "right": right, "line": line}
+
+
+def through_pair(a, b):
+    """情報欄の2つの路線の欄が、互いに直通する相手か。同じ注釈（「両線で相互直通運転実施」の name）を
+    指しているか、どちらかの欄の文に相手の路線の記事名が出てくるもの（西船橋駅の東西線と東葉高速線など）。"""
+    if set(a.get("efn", [])) & set(b.get("efn", [])):
+        return True
+    la, lb = (a.get("link") or [""])[0], (b.get("link") or [""])[0]
+    return bool(lb and lb in a.get("note", "")) or bool(la and la in b.get("note", ""))
 
 
 def nb_num(x):
