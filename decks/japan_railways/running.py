@@ -88,7 +88,8 @@ def box_entries(article, name=None):
             if not cands:
                 continue
             p, n = sd.nb(f.get("前の駅" + i)), sd.nb(f.get("次の駅" + i))
-            ns = sd.nums(sd.clean(f.get("駅番号" + i, "")))
+            # 路線ごとの欄が空なら、情報欄に1つだけの「駅番号」（京急蒲田駅の本線・空港線の KK11 など）
+            ns = sd.nums(sd.clean(f.get("駅番号" + i, ""))) or sd.nums(sd.clean(f.get("駅番号", "")))
             num = next((int(x["num"]) for x in ns if str(x.get("num", "")).isdigit()), None)
             out.append((cands, bool(ns), p and p["article"], n and n["article"], ops, num))
     return out

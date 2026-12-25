@@ -92,7 +92,8 @@ def main():
                 ln=f.get('所属路線'+i,'')
                 links=[x.split('|')[0] for x in re.findall(r'\[\[([^\]]+)\]\]',clean(ln))]
                 lid=[l for x in links for l in wiki2line.get(x,[])+ALIAS.get(x,[]) if l in want]
-                res.append({'lines':sorted(set(lid)),'link':links[:1],'kana':kana,'roma':ro,'tlc':tlc[:1],'num':nums(clean(f.get('駅番号'+i,''))),
+                res.append({'lines':sorted(set(lid)),'link':links[:1],'kana':kana,'roma':ro,'tlc':tlc[:1],'num':nums(clean(f.get('駅番号'+i,''))) or nums(clean(f.get('駅番号',''))),  # 欄が空なら情報欄に1つだけの番号（京急蒲田駅など）
+                            
                             'prev':nb(f.get('前の駅'+i)),'next':nb(f.get('次の駅'+i)),'company':clean(f.get('所属事業者',''))[:80],'through':'直通' in ln,'efn':re.findall(r'name="?([^"|}]+)',ln),'note':ln[:800]})
         th={n for x in res if x['through'] for n in x['efn']}
         for x in res:
