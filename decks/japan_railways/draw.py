@@ -435,8 +435,7 @@ def _put_major_names(ax, lab, items, marks, limit=NAME_MAX):
             continue
         # 重要な駅は、すぐ横が埋まっていても少し離して置く
         gaps = (4, 10, 16) if _pax(n, x, y)[0] >= NAME_KEEP_RANK else (4,)
-        shown = n.replace("駅駅", "駅")   # 「福井駅」（福井鉄道）は名前が駅で終わる
-        if any(lab.put_beside(x, y, shown, *STATION_TEXT, gap=g) for g in gaps):
+        if any(lab.put_beside(x, y, n, *STATION_TEXT, gap=g) for g in gaps):
             n_put += 1
 
 

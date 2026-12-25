@@ -747,7 +747,7 @@ def main():
     for v in stations.values():
         name_prefs[v["name"]].add(v["pref"])
     for o in out:
-        label = o["name"] + ("" if o["name"].endswith("駅") else "駅") + (f"（{o['pref']}）" if len(name_prefs[o["name"]]) > 1 else "")
+        label = o["name"] + "駅" + (f"（{o['pref']}）" if len(name_prefs[o["name"]]) > 1 else "")  # 「湖遊館新駅駅」「福井駅駅」（福井鉄道）は正式な名前も駅が重なる
         if allkey[(o["name"], o["pref"])] > 1:
             label = "・".join(OP_NAME.get(x, x) for x in o["ops"]) + " " + label
         o["label"] = label

@@ -48,8 +48,8 @@ def bullets(items):
 
 def all_list(names, majors):
     """全駅の箇条書き（主要駅は太字）。名前は「○○駅」（会社名・都道府県は付けない。2026-12-25 に利用者の指示）。"""
-    eki = lambda n: html.escape(n if n.endswith("駅") else n + "駅")  # noqa: E731  「福井駅」（福井鉄道）などは名前が駅で終わる
-    items = [f"<b>{eki(n)}</b>" if n in majors else eki(n) for n in names]
+    # 名前が「駅」で終わる駅も「駅」を付ける（正式な名前が「湖遊館新駅駅」「福井駅駅」（福井鉄道）のため）
+    items = [f"<b>{html.escape(n)}駅</b>" if n in majors else f"{html.escape(n)}駅" for n in names]
     if not items:
         return ""
     return '<ul class="station-list">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
@@ -128,7 +128,7 @@ def main():
             "End": "" if loop else html.escape(end["label"]),
             "Loop": "1" if loop else "",
             "Stations": f"{n_st}駅" if n_st else "",
-            "Majors": bullets([html.escape(pt[s][0].replace("駅駅", "駅")) for s in majors]),   # 「福井駅」（福井鉄道）
+            "Majors": bullets([html.escape(pt[s][0]) for s in majors]),
             "MapQuiz": deck.img(quiz),
             "MapAnswer": deck.img(answer),
             "Region": REGION_OF.get(start["pref"], ""),
