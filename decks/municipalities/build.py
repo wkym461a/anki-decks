@@ -146,9 +146,27 @@ def main():
     ward_area = {c: v[1] for c, v in ranks([r for r in wards if r["area"]], "area").items()}
     in_pref = Counter(r["pref"] for r in munis)
     in_city = Counter(r["pref"] for r in wards)
-    same = defaultdict(list)
+    # 同じ名前（表記）と同じ読み（2026-12-25 に利用者の指示）。政令指定都市の区は市の名前を除いた区の名前で比べる
+    # （横浜市西区と名古屋市西区、札幌市中央区と東京都中央区は同じ名前。同じ市の区どうしは比べない）
+    def own_name(r):
+        """(名前, 読み, 区なら市のコード)。区は市の名前と読みを頭から除く。"""
+        if r["kind"] != "行政区":
+            return r["name"], r["kana"], None
+        c = by_code[ward_city[r["code"][:5]]]
+        if not (r["name"].startswith(c["name"]) and r["kana"].startswith(c["kana"])):
+            print(f"[warn] {r['code']} {r['name']}: 市の名前・読みで始まらない")
+            return r["name"], r["kana"], c["code"]
+        return r["name"][len(c["name"]):], r["kana"][len(c["kana"]):], c["code"]
+    own = {r["code"]: own_name(r) for r in rows}
+    same, same_kana, same_quiz = defaultdict(list), defaultdict(list), defaultdict(list)
     for r in rows:
-        same[r["name"]].append(r)
+        same[own[r["code"]][0]].append(r)
+        same_kana[own[r["code"]][1]].append(r)
+        same_quiz[r["name"]].append(r)     # 問いの面（市区町村名→都道府県）の「同じ名前がある」は、書いたとおりの名前で
+
+    def others_of(group, r):
+        city = own[r["code"]][2]
+        return [x for x in group if x["code"] != r["code"] and not (city and own[x["code"]][2] == city)]
     neighbors, ward_neighbors = jpmaps.neighbors(), jpmaps.neighbors(with_wards=True)
     order = {r["code"][:5]: i for i, r in enumerate(rows)}
 
@@ -202,7 +220,8 @@ def main():
             near_html = '<ul class="flag-list m-near">' + "".join(f"<li>{t}</li>" for t in near_items) + "</ul>"
         else:
             near_html = "".join(near_items)
-        others = [x for x in same[r["name"]] if x["code"] != code]
+        others = others_of(same[own[code][0]], r)
+        others_kana = [x for x in others_of(same_kana[own[code][1]], r) if own[x["code"]][0] != own[code][0]]
         badges = "".join(f'<span class="tag">{t}</span>' for t, on in (
             ("政令指定都市", r["designated"]), ("都道府県庁の所在地", r["capital"])) if on)
 
@@ -245,6 +264,8 @@ def main():
                 "Density": density,
                 "Neighbors": near_html,
                 "SameName": deck.listing("、".join(f'{x["pref"]}{x["name"]}（{x["kana"]}）' for x in others)),
+                "SameKana": deck.listing("、".join(f'{x["pref"]}{x["name"]}（{x["kana"]}）' for x in others_kana)),
+                "SameNameQuiz": "1" if len(same_quiz[r["name"]]) > 1 else "",
                 "Hard": "1" if r["hard"] == "1" else "",
                 "Points": bullets(r.get("points", "")),
                 "Source": SOURCE,

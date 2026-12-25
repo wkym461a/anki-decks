@@ -16,6 +16,8 @@ fields = [
   "Emblem", "EmblemName", "EmblemDate", "EmblemCredit",
   "Retired",   # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
   "AskPref",   # 「市区町村名→都道府県」を作るものは 1。政令指定都市の区は空（名前に市が入っていて問いにならない）
+  "SameKana",  # 読みが同じで表記の違う市区町村（2026-12-25 に足した。SameName は表記が同じもの。区は区の名前で比べる）
+  "SameNameQuiz",  # 書いたとおりの名前が同じ市町村がほかにあれば 1（問いの面の「すべて答える」に使う）
 ]
 
 # サブデッキ名は、問いに出すものの名前にする

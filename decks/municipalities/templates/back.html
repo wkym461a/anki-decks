@@ -19,7 +19,8 @@
     </dl>
     <dl class="s-facts s-col">
       <div class="s-row"><dt>隣の市区町村</dt><dd>{{#Neighbors}}{{Neighbors}}{{/Neighbors}}{{^Neighbors}}<span class="s-small">陸で接する市区町村はない</span>{{/Neighbors}}</dd></div>
-      {{#SameName}}<div class="s-row"><dt>同じ名前</dt><dd>{{SameName}}</dd></div>{{/SameName}}
+      {{#SameName}}<div class="s-row"><dt>同じ表記</dt><dd>{{SameName}}</dd></div>{{/SameName}}
+      {{#SameKana}}<div class="s-row"><dt>同じ読み</dt><dd>{{SameKana}}</dd></div>{{/SameKana}}
       {{#EmblemDate}}<div class="s-row"><dt>{{EmblemName}}</dt><dd>{{EmblemDate}}</dd></div>{{/EmblemDate}}
     </dl>
   </div>
