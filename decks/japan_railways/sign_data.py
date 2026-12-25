@@ -56,6 +56,10 @@ def nums(s):
             v=a[-1]; out.append({'code':re.sub(r'[\d\s]+$','',v),'num':re.sub(r'^\D+','',v),'color':a[0],'t':t})
         elif t=='駅番号b': out.append({'code':a[2],'num':a[3] if len(a)>3 else '','color':a[0],'t':t})
         else: out.append({'code':a[0],'num':a[1] if len(a)>1 else '','color':'','t':t})
+    if not out:   # テンプレートを使わず字で書いた番号（JR西日本の「'''JR-E02'''」など）
+        t=re.sub(r'\{\{[^{}]*\}\}|<[^>]*>',' ',s).replace("'",'')
+        for c,n in re.findall(r'(?:JR-)?\b([A-Z]{1,3})\s*-?\s*(\d{1,3})\b',t):
+            out.append({'code':c,'num':n,'color':'','t':'text'})
     return out
 def nb(s):
     s=clean(s or '')
