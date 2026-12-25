@@ -2,10 +2,10 @@
 （読み・ローマ字・駅番号・前後の駅）を路線ごとに抜き出す → cache/japan_railways/signs.json。"""
 import json,re,csv,os
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent.parent.parent; os.chdir(ROOT)
-db=json.load(open('cache/japan_railways/jawiki_infobox.json'))
+ROOT=Path(__file__).resolve().parent.parent.parent
+db=json.load(open(ROOT/'cache/japan_railways/jawiki_infobox.json'))
 def rd(p): return list(csv.DictReader([l for l in open(p,encoding='utf-8') if not l.startswith('#')],delimiter='\t'))
-lines=rd('decks/japan_railways/lines.tsv'); stations=rd('decks/japan_railways/stations.tsv')
+lines=rd(ROOT/'decks/japan_railways/lines.tsv'); stations=rd(ROOT/'decks/japan_railways/stations.tsv')
 wiki2line={}
 for r in lines:
     wiki2line.setdefault(r['wiki'],[]).append(r['id'])
@@ -40,26 +40,31 @@ def nb(s):
     return {'article':m.group(1),'name':m.group(2) or re.sub(r'駅.*','',m.group(1)),'code':c.group(1) if c else '','num':c.group(2) if c else ''}
 def roma1(s):
     s=clean(s); s=re.sub(r'\{\{[^{}]*\}\}','',s); return [x.strip() for x in re.split(r'<br\s*/?>',s) if x.strip()]
-out={}
-for st in stations:
-    e=db.get(st['wiki']) or {}
-    bs=e.get('boxes') or ([e['box']] if e.get('box') else [])
-    want=set(st['lines'].split('|'))
-    res=[]
-    for b in bs:
-        f=fields(b); kana=clean(f.get('よみがな','')); ro=roma1(f.get('ローマ字',''))
-        tlc=re.findall(r'駅番号s\|black\|#ffffff\|([A-Z]{3})',f.get('ローマ字',''))
-        idx=sorted({re.sub(r'\D','',k) for k in f if re.match(r'(所属路線|前の駅|次の駅|駅番号)\d*$',k)})
-        for i in idx:
-            ln=f.get('所属路線'+i,'')
-            links=[x.split('|')[0] for x in re.findall(r'\[\[([^\]]+)\]\]',clean(ln))]
-            lid=[l for x in links for l in wiki2line.get(x,[]) if l in want]
-            res.append({'lines':sorted(set(lid)),'link':links[:1],'kana':kana,'roma':ro,'tlc':tlc[:1],'num':nums(clean(f.get('駅番号'+i,''))),
-                        'prev':nb(f.get('前の駅'+i)),'next':nb(f.get('次の駅'+i)),'company':clean(f.get('所属事業者',''))[:80],'through':'直通' in ln,'efn':re.findall(r'name="?([^"|}]+)',ln)})
-    th={n for x in res if x['through'] for n in x['efn']}
-    for x in res:
-        if set(x['efn'])&th: x['through']=True
-    out[st['id']]={'name':st['name'],'wiki':st['wiki'],'want':sorted(want),'signs':res}
-json.dump(out,open('cache/japan_railways/signs.json','w'),ensure_ascii=False,indent=0)
-tot=sum(len(v['want']) for v in out.values()); hit=sum(len({l for s in v['signs'] for l in s['lines']}) for v in out.values())
-print('station-lines',tot,'matched',hit)
+def main():
+    out={}
+    for st in stations:
+        e=db.get(st['wiki']) or {}
+        bs=e.get('boxes') or ([e['box']] if e.get('box') else [])
+        want=set(st['lines'].split('|'))
+        res=[]
+        for b in bs:
+            f=fields(b); kana=clean(f.get('よみがな','')); ro=roma1(f.get('ローマ字',''))
+            tlc=re.findall(r'駅番号s\|black\|#ffffff\|([A-Z]{3})',f.get('ローマ字',''))
+            idx=sorted({re.sub(r'\D','',k) for k in f if re.match(r'(所属路線|前の駅|次の駅|駅番号)\d*$',k)})
+            for i in idx:
+                ln=f.get('所属路線'+i,'')
+                links=[x.split('|')[0] for x in re.findall(r'\[\[([^\]]+)\]\]',clean(ln))]
+                lid=[l for x in links for l in wiki2line.get(x,[]) if l in want]
+                res.append({'lines':sorted(set(lid)),'link':links[:1],'kana':kana,'roma':ro,'tlc':tlc[:1],'num':nums(clean(f.get('駅番号'+i,''))),
+                            'prev':nb(f.get('前の駅'+i)),'next':nb(f.get('次の駅'+i)),'company':clean(f.get('所属事業者',''))[:80],'through':'直通' in ln,'efn':re.findall(r'name="?([^"|}]+)',ln)})
+        th={n for x in res if x['through'] for n in x['efn']}
+        for x in res:
+            if set(x['efn'])&th: x['through']=True
+        out[st['id']]={'name':st['name'],'wiki':st['wiki'],'want':sorted(want),'signs':res}
+    json.dump(out,open(ROOT/'cache/japan_railways/signs.json','w'),ensure_ascii=False,indent=0)
+    tot=sum(len(v['want']) for v in out.values()); hit=sum(len({l for s in v['signs'] for l in s['lines']}) for v in out.values())
+    print('station-lines',tot,'matched',hit)
+
+
+if __name__ == '__main__':
+    main()

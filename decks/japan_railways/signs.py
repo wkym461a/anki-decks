@@ -193,9 +193,42 @@ def num_icon(n, x, y, size):
     return generic_num(n, x, y, size)
 
 
+# 会社のテンプレートが色を決めている駅番号（ウィキペディアの Template:JR海駅番号 などのとおり）
+TEMPLATE_COLOR = {
+    "JR海駅番号": {"CA": "#f47920", "CB": "#477543", "CC": "#773c97", "CD": "#6fa3d7", "CE": "#8c5a38",
+                   "CF": "#327198", "CG": "#9e1813", "CI": "#c8ba45", "CJ": "#16b68f"},
+    "JR九駅番号": {"JA": "#ee3d49", "JB": "#ee3d49", "JC": "#faaf18", "JH": "#faaf18", "JD": "#0095d9",
+                   "JE": "#0095d9", "JF": "#0095d9", "JG": "#36b558", "JI": "#b96f30", "JJ": "#8f3e97", "JK": "#8f3e97"},
+    "近鉄駅番号": {"A": "#d21644", "G": "#d21644", "B": "#fab202", "H": "#fab202", "I": "#fab202", "C": "#019a66",
+                   "D": "#4694d1", "J": "#4694d1", "E": "#153f97", "K": "#153f97", "L": "#153f97", "M": "#00b3c1",
+                   "F": "#028e46", "N": "#028e46", "O": "#028e46", "P": "#028e46", "Y": "#dd9966", "Z": "#dd9966"},
+    "京阪電気鉄道駅番号": {"KH": "#1d2088", "OT": "#1d2088"},
+    "南海泉北駅番号": {"NK": "#000000", "SB": "#0057bf"},
+    "西鉄駅番号": {"T": "#1065ab", "D": "#1065ab", "A": "#1065ab", "NK": "#1065ab"},
+    "三岐駅番号": {"S": "#009900", "H": "#3366ff"},
+}
+
+
+def split_num(code, num, c, x, y, w):
+    """上が色地に白の記号、下が白地に黒の数字の角丸の札（名鉄・JR東海・JR九州などの型）。"""
+    h = w * 0.9
+    r = w * 0.12
+    sw = w * 0.06
+    return (f'<g transform="translate({x},{y})"><rect x="{sw/2}" y="{sw/2}" width="{w-sw}" height="{h-sw}" rx="{r}" fill="{c}"/>'
+            f'<rect x="{sw*1.6}" y="{h*0.47}" width="{w-sw*3.2}" height="{h*0.53-sw*1.6}" rx="{r*0.5}" fill="#fff"/>'
+            f'<text x="{w/2}" y="{h*0.4}" font-size="{w*0.4}" fill="#fff" text-anchor="middle" font-weight="700">{esc(code)}</text>'
+            f'<text x="{w/2}" y="{h*0.88}" font-size="{w*0.42}" fill="#111" text-anchor="middle" font-weight="700">{esc(num)}</text></g>')
+
+
 def generic_num(n, x, y, size):
+    tc = TEMPLATE_COLOR.get(n.get("t", ""), {})
+    if n["code"] in tc:
+        return split_num(n["code"], n["num"], tc[n["code"]], x, y, size)
     c = n.get("color") or "#666"
     h = size
+    if not n["code"]:   # 番号だけ（愛知環状鉄道など）
+        return (f'<g><rect x="{x+size*0.06}" y="{y+size*0.06}" width="{size*0.88}" height="{size*0.88}" rx="{size*0.16}" fill="#fff" stroke="{c}" stroke-width="{size*0.1}"/>'
+                f'<text x="{x+size/2}" y="{y+size*0.68}" font-size="{size*0.5}" text-anchor="middle" font-weight="700" fill="#111">{esc(n["num"])}</text></g>')
     if n.get("style") == "4":
         r = size / 2
         return (f'<g><circle cx="{x+r}" cy="{y+r}" r="{r*0.92}" fill="#fff" stroke="{c}" stroke-width="{r*0.16}"/>'

@@ -3,7 +3,7 @@
 白地に灰色の縁。左上に名鉄のマーク、中央に駅名・ひらがな・大文字のローマ字、右上に駅番号の札。
 その下に青緑・赤・紺の3色の斜めの帯、下の左右に隣の駅（名前の横に小さい札、下に大文字のローマ字）。
 """
-from signs import esc, spaced, pick_roma, num_icon, nb_num, logo
+from signs import esc, spaced, pick_roma, num_icon, nb_num, logo, split_num
 
 OPS = ["名古屋鉄道"]
 COLOR = {"NH": "#ce1929", "TK": "#ce1929", "GN": "#6558a5", "MU": "#6558a5", "MY": "#9aab43", "TT": "#9aab43",
@@ -13,14 +13,7 @@ COLOR = {"NH": "#ce1929", "TK": "#ce1929", "GN": "#6558a5", "MU": "#6558a5", "MY
 
 def num(n, x, y, w):
     """路線の色の角丸の札。上に白の記号、下は白地に黒の数字。"""
-    c = COLOR.get(n["code"], "#888")
-    h = w * 0.9
-    r = w * 0.12
-    sw = w * 0.06
-    return (f'<g transform="translate({x},{y})"><rect x="{sw/2}" y="{sw/2}" width="{w-sw}" height="{h-sw}" rx="{r}" fill="{c}"/>'
-            f'<rect x="{sw*1.6}" y="{h*0.47}" width="{w-sw*3.2}" height="{h*0.53-sw*1.6}" rx="{r*0.5}" fill="#fff"/>'
-            f'<text x="{w/2}" y="{h*0.4}" font-size="{w*0.4}" fill="#fff" text-anchor="middle" font-weight="700">{esc(n["code"])}</text>'
-            f'<text x="{w/2}" y="{h*0.88}" font-size="{w*0.42}" fill="#111" text-anchor="middle" font-weight="700">{esc(n["num"])}</text></g>')
+    return split_num(n["code"], n["num"], COLOR.get(n["code"], "#888"), x, y, w)
 
 
 def sign(d, line):
