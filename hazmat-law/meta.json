@@ -1,0 +1,37 @@
+{
+ "slug": "hazmat-law",
+ "order": 6,
+ "name": "消防法危険物（法令）",
+ "lead": "危険物の法令。類別（第1〜6類の名称）、製造所等の12の区分（図から名称、保安距離が必要か不要か。スライドには保安監督者・施設保安員・予防規程・定期点検が必要かも）、保安距離（対象から距離）、消火設備（名称から第何種か。スライドは第1種〜第5種の5枚）、同時貯蔵（類の違う危険物を同時に貯蔵できる組合せと理由）、掲示板（禁水・火気注意・火気厳禁と、該当する危険物）。Anki では「消防法危険物::法令」に入ります。",
+ "status": "名称・定義・数字は、消防法と危険物の規制に関する政令・規則の条文（e-Gov）と照らして確かめました。図は説明用に自作した模式図で、実物の形や寸法のとおりではありません。類別の「状態」「燃え方」は AI の下書きです。同時貯蔵の「理由」は条文に書かれておらず、テキストの説明を参考にしたものです。同時貯蔵の組合せは、条文の7組のうちテキストにある6組です。",
+ "mode": "slide",
+ "group": "Group",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Sub",
+  "Define",
+  "Members",
+  "PairA",
+  "PairB"
+ ],
+ "notes": 54,
+ "cards": 78,
+ "ways": [
+  "類別 番号→名称",
+  "製造所等 図→名称",
+  "製造所等 名称→保安距離の要否",
+  "保安距離 対象→距離",
+  "消火設備 名称→第何種",
+  "同時貯蔵 片方→もう一方",
+  "同時貯蔵 組合せ→理由",
+  "掲示板 該当危険物の条件→種類",
+  "掲示板 種類→該当危険物",
+  "同時貯蔵 もう一方→片方"
+ ],
+ "output": "hazmat-law.apkg",
+ "size": "1 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"4\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"4\" class=\"tr-d0\">消防法危険物</th><td class=\"tr-c tr-sum\">計 78</td></tr><tr><td class=\"tr-pad\" rowspan=\"15\"></td><th scope=\"row\" colspan=\"3\" class=\"tr-d1\">法令</th><td class=\"tr-c tr-sum\">計 78</td></tr><tr><td class=\"tr-pad\" rowspan=\"14\"></td><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">類別</th><td class=\"tr-c tr-sum\">計 6</td></tr><tr><td class=\"tr-pad\" rowspan=\"1\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">6</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">製造所等</th><td class=\"tr-c tr-sum\">計 24</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">名称</th><td class=\"tr-c tr-n\">12</td></tr><tr><th scope=\"row\" class=\"tr-d3\">保安距離</th><td class=\"tr-c tr-n\">12</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">保安距離</th><td class=\"tr-c tr-n\">6</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">消火設備</th><td class=\"tr-c tr-sum\">計 14</td></tr><tr><td class=\"tr-pad\" rowspan=\"1\"></td><th scope=\"row\" class=\"tr-d3\">分類</th><td class=\"tr-c tr-n\">14</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">同時貯蔵</th><td class=\"tr-c tr-sum\">計 18</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">組合せ</th><td class=\"tr-c tr-n\">12</td></tr><tr><th scope=\"row\" class=\"tr-d3\">理由</th><td class=\"tr-c tr-n\">6</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d2\">掲示板</th><td class=\"tr-c tr-sum\">計 10</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d3\">種類</th><td class=\"tr-c tr-n\">7</td></tr><tr><th scope=\"row\" class=\"tr-d3\">該当危険物</th><td class=\"tr-c tr-n\">3</td></tr></tbody></table></div>",
+ "digest": "4f71b4621aa51654a35e45a9ea5103ceb2880e42",
+ "dir": "hazmat"
+}

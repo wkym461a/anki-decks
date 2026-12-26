@@ -1,0 +1,29 @@
+{
+ "slug": "world-airports",
+ "order": 3.3,
+ "lead": "世界の主要空港。年間の利用者数の多い空港、いろいろな地域に国際線の直行便を持つハブ空港、各国で旅客数がいちばん多い空港（自国首位）。空港名から所在国（日本の空港は都道府県）、地図の地点から空港名。",
+ "status": "選び方は機械的です（利用者数は国際空港評議会（ACI）の2025年の順位と各空港の記事の旅客数、ハブ空港は英語版ウィキペディアの各空港の記事にある就航地の表から、国際線の行き先のある国連の地理区分の数を数えたもの、自国首位は各国で記事の旅客数がいちばん多い空港で、年がそろっていない国があります）。日本語名・座標・所在国は Wikidata と日本語版ウィキペディアから機械的に取ったものです。",
+ "mode": "slide",
+ "group": "Region",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "IATA",
+  "Location",
+  "City",
+  "Reasons"
+ ],
+ "name": "世界の主要空港",
+ "notes": 268,
+ "cards": 536,
+ "ways": [
+  "空港名→所在地",
+  "地図→空港名"
+ ],
+ "output": "world-airports.apkg",
+ "size": "31 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">世界の主要空港</th><td class=\"tr-c tr-sum\">計 536</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">所在地</th><td class=\"tr-c tr-n\">268</td></tr><tr><th scope=\"row\" class=\"tr-d1\">地図</th><td class=\"tr-c tr-n\">268</td></tr></tbody></table></div>",
+ "digest": "6bb9e0b78e5074175bcf71ebe6041f928ebf1937",
+ "dir": "world_airports"
+}

@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消防法危険物（物理化学） | 暗記用 Anki デッキ</title>
+<style>
+/* 全デッキ共通の見た目。裏面の「1枚スライド」と表面の問いの両方をここで決める。
+   直すのはこのファイルだけ。ビルドすると全デッキのカードに効く。 */
+
+.card {
+  --ans: #c2410c;          /* 問いの答えにあたる欄の色 */
+  --ans-bg: #fdecd8;       /* その下地 */
+  margin: 0;
+  padding: 12px;
+  background: #f3f1ec;
+  color: #22252a;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.slide, .q {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+
+/* ---- 裏面: 1枚スライド ---- */
+.s-title { font-size: 1.55em; font-weight: 700; line-height: 1.3; }
+.s-en    { font-size: 0.8em; color: #7b7f86; margin-top: 2px; }
+.s-en .s-native { color: #4a4f57; }
+.s-en .s-native::after { content: " ／ "; color: #b9b5aa; }
+.s-sub   { margin-top: 6px; color: #4a4f57; }
+.s-sub .tag {
+  display: inline-block; padding: 0 8px; margin-right: 6px;
+  border-radius: 0.9em; background: #ece7db; font-size: 0.85em;  /* 999px にしない（国が多くて折り返すと字が角に切れる） */
+  margin-bottom: 4px;
+}
+.s-sub .tag.danger { background: #b3261e; color: #fff; }
+
+/* 縦長の画面（スマホ）: 写真、地図、文字の順に縦に並べる */
+.s-figs { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.s-fig  { flex: 1 1 0; min-width: 0; text-align: center; }
+.s-fig img {
+  display: block; width: 100%; height: auto; max-height: 46vh;
+  object-fit: contain; border-radius: 6px;
+}
+.s-fig.map img { background: #eaf2f8; }  /* 地図の余白は海の色でつなぐ */
+/* 写真が複数あるとき: 大きい写真の下に説明、その下に小さい写真を横に並べる（押すと入れ替わる） */
+.g-maincap { margin-top: 4px; font-size: 0.85em; line-height: 1.4; text-align: left; }
+.g-maincap .g-cr, .s-gal .g-cr { display: block; color: #8a8e95; font-size: 0.8em; }
+.s-gal { display: flex; gap: 6px; margin: 6px 0 0; overflow-x: auto; padding-bottom: 4px;
+         -webkit-overflow-scrolling: touch; }
+.s-gal figure { flex: 0 0 auto; margin: 0; cursor: pointer; border-radius: 6px; border: 3px solid transparent; }
+.s-gal figure.on { border-color: var(--ans); }
+.s-gal figure img { display: block; width: 104px; height: 78px; object-fit: cover; border-radius: 3px; }
+.s-gal figcaption { display: none; }  /* 説明は、選んだときに大きい写真の下へ出す */
+/* 国旗は元の縦横比のまま出す。切り取り（cover）や引き伸ばしをしない。
+   幅も高さも auto にし、上限だけ決める（比は <img> の width / height 属性から決まる） */
+.s-fig.flag img, .q-flag img {
+  display: block; margin: 0 auto; width: auto; height: auto;
+  object-fit: contain; box-sizing: content-box;
+  border: 1px solid #cfcabd; border-radius: 2px; background: none;
+}
+.s-fig.flag img { max-width: calc(100% - 2px); max-height: 180px; }
+
+.s-facts { margin: 0; }
+.s-row   { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid #ebe7de; }
+.s-row dt { flex: 0 0 5.5em; color: #7b7f86; font-size: 0.85em; padding-top: 0.15em; }
+.s-row dd { flex: 1 1 0; margin: 0; }
+.s-big   { font-size: 1.25em; font-weight: 700; }
+.s-small { font-size: 0.8em; color: #7b7f86; line-height: 1.5; margin-top: 2px; }
+.s-row .num { font-weight: 700; }
+.s-row .rank { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
+               background: #ece7db; font-size: 0.85em; white-space: nowrap; }
+/* 2列に分ける事実の欄（縦長の画面では1列に重なる） */
+.s-cols { display: flex; flex-direction: column; }
+.s-col  { min-width: 0; }
+/* 箇条書きの備考 */
+.s-notes { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #f6f3ec; }
+.s-notes-h { font-size: 0.8em; color: #7b7f86; margin-bottom: 2px; }
+.s-notes ul { margin: 0; padding-left: 1.2em; }
+.s-notes li { margin: 3px 0; line-height: 1.55; }
+/* 構成資産の一覧。見出し（地域など）ごとに、名前・場所・概要を並べる */
+.s-comp { margin-top: 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid #ebe7de; }
+.s-comp-note { font-size: 0.9em; font-weight: 700; margin-bottom: 4px; }
+/* 一覧は折りたたみ（<details>）。見出しを押すと開く。開いている間は見出しの字を「閉じる」に替える */
+.s-comp-fold > summary {
+  display: inline-block; margin-top: 2px; padding: 3px 12px; border-radius: 999px;
+  background: #ece7db; font-size: 0.85em; cursor: pointer; list-style: none; user-select: none;
+}
+.s-comp-fold > summary::-webkit-details-marker { display: none; }
+.s-comp-fold > summary::before { content: "＋ "; }
+.s-comp-fold[open] > summary::before { content: "－ "; }
+.s-comp-fold[open] > summary { margin-bottom: 6px; }
+/* 登録基準ごとの理由（世界遺産） */
+.s-crit-item { display: flex; gap: 8px; margin: 6px 0 10px; text-align: left; }
+.s-crit-no { flex: 0 0 2.6em; font-weight: 700; }
+.s-crit-body { flex: 1; min-width: 0; }
+.s-crit-ja { font-size: 0.92em; line-height: 1.6; }
+.s-crit-fold { margin-top: 4px; }
+.s-crit-fold > summary { font-size: 0.78em; }
+.s-crit-en { font-size: 0.8em; line-height: 1.5; color: #7b7f86; }
+.s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
+            font-size: 0.8em; font-weight: 700; break-after: avoid; }
+.s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
+.s-comp li { margin: 2px 0; line-height: 1.45; font-size: 0.9em; break-inside: avoid; }
+.s-comp .c-name { font-weight: 700; }
+.s-comp .c-place { margin-left: 6px; color: #7b7f86; font-size: 0.85em; }
+.s-comp .c-desc { display: block; color: #4a4f57; font-size: 0.88em; }
+
+/* ---- 答えの強調 ----
+   裏面はどの問い方でも同じスライドなので、問いの答えにあたる欄だけ色を付ける。
+   問い方ごとの枠（ans-◯◯。deck.toml の answer）の中で、対応する欄（a-◯◯）に効く。 */
+.ans-name .a-name, .ans-capital .a-capital, .ans-location .a-location, .ans-hinmei .a-hinmei, .ans-criteria .a-criteria {
+  color: var(--ans);
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);  /* 下半分に蛍光ペン風の下地 */
+  display: inline; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* 構成資産の一覧の中で、問いに出した1件 */
+.ans-component .s-comp li.hit { background: var(--ans-bg); border-left: 4px solid var(--ans);
+                                border-radius: 4px; padding: 2px 8px; list-style: none; margin-left: -1.2em; }
+.ans-component .s-comp li.hit .c-name { color: var(--ans); }
+.ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
+/* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
+.ans-summary .s-row.a-summary {
+  background: var(--ans-bg); border-top-color: transparent;
+  border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
+}
+.ans-summary .s-row.a-summary dt { color: var(--ans); font-weight: 700; }
+.ans-summary .s-row.a-summary + .s-row { border-top-color: transparent; }
+
+/* 行の中に置く図（首都の位置を描いた拡大図など） */
+.s-rowfig { margin: 6px 0 4px; }
+.s-rowfig img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 6px; }
+/* 縦長の画面では、見出しの列の下まで使って図を広く出す（4.675em = 見出しの幅 5.5em × 0.85） */
+@media (max-width: 699px) {
+  .s-rowfig { margin-left: calc(-4.675em - 12px); }
+  .s-cols .s-col + .s-col .s-row:first-child { border-top: 1px solid #ebe7de; }
+}
+.s-foot  { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ebe7de;
+           color: #8a8e95; font-size: 0.7em; line-height: 1.5; word-break: break-all; }
+
+/* 横に広い画面（PC・タブレット横向き）: 写真と地図を横に並べる */
+@media (min-width: 700px) {
+  .s-figs { flex-direction: row; align-items: stretch; }
+  .s-fig img { height: 300px; max-height: none; object-fit: cover; }
+  .s-fig.map img { object-fit: contain; }
+  .s-fig.flag { flex: 0 0 30%; align-self: center; }
+  .s-fig.flag img { height: auto; max-height: 220px; object-fit: contain; }
+  /* 国旗の隣の地図は、欄の幅いっぱいに出す（地名の文字を読みやすくするため） */
+  .s-fig.flag + .s-fig.map img { height: auto; }
+  .s-cols { flex-direction: row; gap: 24px; }
+  .s-col  { flex: 1 1 0; }
+  .s-comp-body { columns: 2; column-gap: 28px; }
+  .s-comp-body > .s-comp-g:first-child { margin-top: 0; }
+}
+
+/* ---- 表面: 問い ---- */
+.q        { text-align: center; }
+.q-label  { color: #7b7f86; font-size: 0.9em; margin-bottom: 12px; }
+.q-title  { font-size: 1.7em; font-weight: 700; line-height: 1.35; padding: 24px 0; }
+.q-title + .q-sub { margin-top: -18px; padding-bottom: 20px; color: #7b7f86; }
+.q-map img { max-width: 100%; max-height: 70vh; border-radius: 6px; background: #eaf2f8; }
+.q-photo img { max-width: 100%; max-height: 62vh; border-radius: 6px; }
+.q-flag img  { max-width: 80%; max-height: 40vh; }
+
+/* ---- 夜間モード（Anki が付ける印に合わせる） ---- */
+.card.nightMode, .card.night_mode, .nightMode .card, .night_mode .card {
+  --ans: #ffa94d; --ans-bg: #4a3520;
+  background: #1d1f23; color: #e6e3dc;
+}
+.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
+.nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
+.nightMode .s-comp-g, .night_mode .s-comp-g,
+.nightMode .s-comp-fold > summary, .night_mode .s-comp-fold > summary { background: #3d4149; }
+.nightMode .s-comp .c-desc, .night_mode .s-comp .c-desc { color: #c2c0b8; }
+.nightMode .slide, .night_mode .slide, .nightMode .q, .night_mode .q {
+  background: #2a2d33; border-color: #3d4149;
+}
+.nightMode .s-sub, .night_mode .s-sub { color: #c2c0b8; }
+.nightMode .s-sub .tag, .night_mode .s-sub .tag { background: #3d4149; }
+.nightMode .s-sub .tag.danger, .night_mode .s-sub .tag.danger { background: #b3261e; }
+.nightMode .s-row, .night_mode .s-row, .nightMode .s-foot, .night_mode .s-foot { border-color: #3d4149; }
+.nightMode .s-notes, .night_mode .s-notes { background: #33363d; }
+.nightMode .s-row .rank, .night_mode .s-row .rank { background: #3d4149; }
+.nightMode .s-en .s-native, .night_mode .s-en .s-native { color: #c2c0b8; }
+
+/* ---- 検定の形式の問題（4択） ----
+   表面は問いと選択肢。裏面は同じ問いに答えの色を付け、その下に遺産のスライドを出す。 */
+.q.x-q { text-align: left; }
+.x-q .q-label { margin-bottom: 8px; }
+.x-stem { font-size: 1.05em; font-weight: 700; line-height: 1.7; }
+.x-ph { text-decoration: underline; text-underline-offset: 3px; }
+.x-choices { list-style: none; margin: 12px 0 0; padding: 0; }
+.x-choices li {
+  display: flex; gap: 8px; margin: 8px 0; padding: 9px 12px; cursor: pointer;
+  border: 1px solid #dcd8ce; border-radius: 8px; line-height: 1.5;
+}
+.x-choices .x-no { flex: 0 0 auto; color: #7b7f86; }
+.x-choices li.pick { border-color: #22252a; box-shadow: inset 0 0 0 1px #22252a; }
+/* 裏面: 答えの選択肢に色。選んだものが違っていたら、それに取り消しの色 */
+.x-back .x-choices li { cursor: default; }
+.x-back .x-choices li[data-ok] { border-color: var(--ans); background: var(--ans-bg); font-weight: 700; }
+.x-back .x-choices li[data-ok] .x-no { color: var(--ans); }
+.x-back .x-choices li.pick:not([data-ok]) { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e;
+                                            color: #b3261e; text-decoration: line-through; }
+.x-result { font-weight: 700; margin-top: 6px; }
+.x-result.ok { color: #1a7f37; }
+.x-result.ng { color: #b3261e; }
+.x-explain { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f6f3ec; font-size: 0.95em; }
+.x-hint { margin-top: 8px; color: #7b7f86; font-size: 0.8em; }
+.x-back { margin-bottom: 12px; }
+/* スライドの中の、問いの根拠にあたる箇所 */
+mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
+          border-bottom: 2px solid var(--ans);
+          -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s-title mark.hl, .s-big mark.hl { color: var(--ans); }
+.s-sub .tag mark.hl { background: var(--ans); color: #fff; border: 0; border-radius: 999px; padding: 0 6px; font-weight: 700; }
+.s-notes li:has(mark.hl), .s-comp li:has(mark.hl) { list-style: none; margin-left: -1.2em; padding: 2px 8px;
+                                                    border-left: 4px solid var(--ans); border-radius: 4px; }
+.nightMode .x-choices li, .night_mode .x-choices li { border-color: #3d4149; }
+.nightMode .x-choices li.pick, .night_mode .x-choices li.pick { border-color: #e6e3dc; box-shadow: inset 0 0 0 1px #e6e3dc; }
+.nightMode .x-explain, .night_mode .x-explain { background: #33363d; }
+.nightMode .s-sub .tag mark.hl, .night_mode .s-sub .tag mark.hl { color: #1d1f23; }
+
+/* 国名の前の小さい国旗（文字と同じ高さ。絵文字のように並べる） */
+.flag-item { white-space: nowrap; }
+img.flag-ico { height: 1em; width: auto; max-width: none; vertical-align: -0.12em; margin-right: 0.3em;
+               border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 2px; display: inline-block; }
+/* 国が2つ以上のときの箇条書き。答えの強調は1行ずつ付ける */
+ul.flag-list { margin: 0; padding-left: 1.2em; }
+ul.flag-list li { margin: 2px 0; }
+ul.flag-list ul.heritage-parts { margin: 1px 0 3px; padding-left: 1.4em; list-style: circle; font-size: 0.82em; color: #555; }
+.ans-location .a-location .flag-list .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+/* 画像が本物そのものでないとき（複製・部分など）の断り書き */
+.s-imgnote { font-size: 0.8em; color: #7b7f86; text-align: center; margin-top: 4px; }
+/* 箇条書きを包む外側には下地を付けない（付けると、箇条書きの前後に空の下地だけが出る） */
+.a-location:has(.flag-list), .a-countries:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+
+/* 消防法危険物デッキだけの見た目 */
+.hz-photo img { max-height: 260px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 6px; }
+/* 構造式の図。幅は図ごとにタグで決める。枠に収まらない大きい図は、縦横比を保ったまま縮める */
+.hz-photo img.hz-figure { height: auto; object-fit: contain; border-radius: 0; }
+
+/* 「比重」の問い: 答え（水より軽い／重い）の札を強調する */
+.ans-gravity .s-row .rank.a-gravity { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-gravity .s-row .rank.a-gravity, .night_mode .ans-gravity .s-row .rank.a-gravity { color: #1d1f23; }
+.ans-vapor .s-row .rank.a-vapor { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-vapor .s-row .rank.a-vapor, .night_mode .ans-vapor .s-row .rank.a-vapor { color: #1d1f23; }
+
+/* 指定数量・引火点・発火点の問い: 答えの欄を、品名の答えと同じ見た目で強調する */
+.ans-quantity .a-quantity, .ans-flash .a-flash, .ans-ignition .a-ignition {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
+  display: inline; padding: 0 2px;
+}
+
+/* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
+.hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
+.q-photo.hz-law img { max-height: none; }
+.ans-safety .a-safety, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
+.ans-paira .a-paira, .ans-pairb .a-pairb, .ans-reason .a-reason, .ans-target .a-target, .ans-fires .a-fires, .ans-effects .a-effects {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
+  display: inline; padding: 0 2px;
+}
+.s-fig.hz-law img { height: auto; max-height: none; object-fit: contain; }
+/* 問いが文のとき（分類基準→名称）は、字を少し小さくする */
+.q-title.hz-q-long { font-size: 1.25em; }
+/* 消火設備の裏面（第1種消火設備 など）: その種に分類される設備の一覧。問われた設備は太字 */
+.hz-members { margin: 0; padding-left: 1.2em; }
+.hz-members li { margin: 2px 0; }
+.hz-members li.hz-asked { font-weight: 700; }
+.hz-members small { color: #777; font-weight: 400; }
+/* 製造所等の裏面: 危険物保安監督者の選任が要るかの表（指定数量の倍数 × 引火点） */
+.hz-need { border-collapse: collapse; font-size: 0.9em; margin: 2px 0 4px; }
+.hz-need th, .hz-need td { border: 1px solid #cfc9bb; padding: 2px 10px; text-align: center; white-space: nowrap; }
+.hz-need th { font-weight: 400; color: #7b7f86; background: #f6f3ec; }
+.hz-need td.yes { font-weight: 700; }
+.hz-need td.no { color: #7b7f86; }
+.hz-need-note { font-size: 0.8em; color: #7b7f86; }
+.nightMode .hz-need th, .night_mode .hz-need th { background: #2c2f36; color: #a9adb5; }
+.nightMode .hz-need th, .night_mode .hz-need th, .nightMode .hz-need td, .night_mode .hz-need td { border-color: #4a4e57; }
+@media (max-width: 600px) {
+  .hz-need { font-size: 0.76em; }
+  .hz-need th, .hz-need td { padding: 2px 3px; }
+}
+/* 掲示板の「種類→該当危険物」: 答えの一覧を強調する */
+.ans-members .a-members { color: var(--ans); font-weight: 700; }
+.hz-sign { display: inline-block; padding: 1px 10px; border-radius: 3px; color: #fff; font-weight: 700; margin-right: 8px; }
+
+/* 答えが箇条書きのとき（適応火災・消火効果）: 強調は1行ずつ付ける */
+.a-fires:has(.flag-list), .a-effects:has(.flag-list), .a-quantity:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+.ans-fires .a-fires .flag-item, .ans-effects .a-effects .flag-item, .ans-quantity .a-quantity .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+</style>
+<link rel="stylesheet" href="../site.css">
+</head><body>
+<header class="st-bar"><a class="st-home" href="../">暗記用 Anki デッキ</a><nav><a href="../world-heritage/">世界遺産</a><a href="../countries/">世界の国</a><a href="../world-cities/">世界の主要都市</a><a href="../world-airports/">世界の主要空港</a><a href="../japan-railways/">日本の鉄道</a><a href="../geography/">自然地理</a><a href="../elements/">元素</a><a href="../artworks/">美術作品</a><a href="../municipalities/">市区町村</a><a href="../hazmat-law/">消防法危険物（法令）</a><a href="../anatomy/">人体</a><a href="../hazmat-chem/" class="on">消防法危険物（物理化学）</a><a href="../hazmat-c4/">消防法危険物（第4類）</a><a href="../music-theory/">音楽理論</a><a href="../nikkei225/">日経225</a><a href="../sp500/">S&amp;P500</a><a href="../organisms/">生物</a><a href="../space-constellations/">宇宙・星座</a><a href="../currencies/">世界の通貨</a></nav></header>
+<main class="st-main">
+<div class="st-head">
+  <h1>消防法危険物（物理化学）</h1>
+  <p class="st-lead">危険物の物理化学のうち、燃焼と消火。燃焼の三要素、燃焼の種類（定常燃焼・非定常燃焼、蒸発燃焼・表面燃焼など）、消火の要素（除去・窒息・冷却・抑制）、火災区分（A・B・C）、消火器の区分ごとの適応する火災と消火効果。Anki では「消防法危険物::物理化学」に入ります。</p>
+  <p class="st-status">内容は AI の下書きで、試験のテキストとは照らし合わせていません。消火器の適応する火災と消火効果は、資料によって書き方が少し違います。</p>
+  <p class="st-get"><a class="st-btn" href="https://github.com/wkym461a/anki-decks/releases/download/v0.63.0/hazmat-chem.apkg">Anki 用のデッキ（.apkg・0 MB）</a>
+  <span>41 ノート・70 カード（三要素 説明→名称、三要素 名称→説明、燃焼の種類 説明→名称、燃焼の種類 名称→説明、燃焼の種類 物質例→名称、消火の要素 説明→名称、消火の要素 名称→説明、消火の要素 名称→取り除く要素、火災区分 説明→名称、火災区分 名称→説明、消火器区分 区分→適応する火災、消火器区分 区分→消火効果）</span></p>
+</div>
+<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary><div class="st-treewrap"><table class="st-tree"><thead><tr><th colspan="5">デッキ</th><th class="tr-c"><span class="tr-full">カードの数</span><span class="tr-short">枚数</span></th></tr></thead><tbody><tr><th scope="row" colspan="5" class="tr-d0">消防法危険物</th><td class="tr-c tr-sum">計 70</td></tr><tr><td class="tr-pad" rowspan="20"></td><th scope="row" colspan="4" class="tr-d1">物理化学</th><td class="tr-c tr-sum">計 70</td></tr><tr><td class="tr-pad" rowspan="19"></td><th scope="row" colspan="3" class="tr-d2">燃焼</th><td class="tr-c tr-sum">計 35</td></tr><tr><td class="tr-pad" rowspan="7"></td><th scope="row" colspan="2" class="tr-d3">三要素</th><td class="tr-c tr-sum">計 6</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">3</td></tr><tr><th scope="row" class="tr-d3">説明</th><td class="tr-c tr-n">3</td></tr><tr><th scope="row" colspan="2" class="tr-d3">種類</th><td class="tr-c tr-sum">計 29</td></tr><tr><td class="tr-pad" rowspan="3"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">7</td></tr><tr><th scope="row" class="tr-d3">説明</th><td class="tr-c tr-n">7</td></tr><tr><th scope="row" class="tr-d3">物質</th><td class="tr-c tr-n">15</td></tr><tr><th scope="row" colspan="3" class="tr-d2">消火</th><td class="tr-c tr-sum">計 35</td></tr><tr><td class="tr-pad" rowspan="10"></td><th scope="row" colspan="2" class="tr-d3">要素</th><td class="tr-c tr-sum">計 11</td></tr><tr><td class="tr-pad" rowspan="3"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">4</td></tr><tr><th scope="row" class="tr-d3">説明</th><td class="tr-c tr-n">4</td></tr><tr><th scope="row" class="tr-d3">除去対象</th><td class="tr-c tr-n">3</td></tr><tr><th scope="row" colspan="2" class="tr-d3">火災区分</th><td class="tr-c tr-sum">計 6</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">3</td></tr><tr><th scope="row" class="tr-d3">説明</th><td class="tr-c tr-n">3</td></tr><tr><th scope="row" colspan="2" class="tr-d3">消火器区分</th><td class="tr-c tr-sum">計 18</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">適応する火災</th><td class="tr-c tr-n">9</td></tr><tr><th scope="row" class="tr-d3">消火効果</th><td class="tr-c tr-n">9</td></tr></tbody></table></div></details>
+<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
+<nav class="st-index ix-hazmat-chem"><div class="st-grp"><h2 class="st-gh" data-id="g-0">燃焼の三要素<span>3</span></h2><div class="ix-list"><a class="ix" href="#chem-el-fuel" data-k="可燃物 燃えるもの。酸素と結び付いて、熱と光を出す    木材    紙    ガソリン    水素   "><span class="ix-name">可燃物</span></a><a class="ix" href="#chem-el-oxygen" data-k="酸素供給源 燃焼に使う酸素を与えるもの    空気    酸化剤（第1類・第6類）    物質の中の酸素（第5類）   "><span class="ix-name">酸素供給源</span></a><a class="ix" href="#chem-el-heat" data-k="点火源 燃焼を始めるエネルギーを与えるもの    火気    火花    静電気    摩擦熱   "><span class="ix-name">点火源</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-1">燃焼の種類<span>7</span></h2><div class="ix-list"><a class="ix" href="#chem-burn-steady" data-k="定常燃焼 炎が安定して、同じ状態で燃え続ける    ライター    ガスコンロ   "><span class="ix-name">定常燃焼（気体）</span></a><a class="ix" href="#chem-burn-unsteady" data-k="非定常燃焼 可燃性ガスと空気の混合気に火がつき、爆発的に一気に燃える ガソリンエンジン"><span class="ix-name">非定常燃焼（気体）</span></a><a class="ix" href="#chem-burn-evap" data-k="蒸発燃焼 液面から蒸発した可燃性の蒸気が、空気と混ざって燃える    ガソリン    アルコール    灯油   "><span class="ix-name">蒸発燃焼（液体）</span></a><a class="ix" href="#chem-burn-surface" data-k="表面燃焼 熱分解も蒸発もせず、固体の表面で酸素と反応して燃える    木炭    コークス   "><span class="ix-name">表面燃焼（固体）</span></a><a class="ix" href="#chem-burn-decomp" data-k="分解燃焼 加熱で熱分解して出た可燃性ガスが燃える    木材    石炭    プラスチック   "><span class="ix-name">分解燃焼（固体）</span></a><a class="ix" href="#chem-burn-self" data-k="自己燃焼 加熱で熱分解して出た可燃性ガスが、物質の中に含まれる酸素で燃える    ニトロセルロース    セルロイド   "><span class="ix-name">自己燃焼（固体）</span></a><a class="ix" href="#chem-burn-evap-solid" data-k="蒸発燃焼 加熱で蒸発（昇華）した可燃性の蒸気が燃える    硫黄    ナフタレン   "><span class="ix-name">蒸発燃焼（固体）</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-2">消火の要素<span>4</span></h2><div class="ix-list"><a class="ix" href="#chem-ext-remove" data-k="除去消火 可燃物を取り除いて消す    ガスの元栓を閉める    ろうそくの火を吹き消す   "><span class="ix-name">除去消火</span></a><a class="ix" href="#chem-ext-smother" data-k="窒息消火 酸素の供給を断って消す    泡や二酸化炭素でおおう    ふたをする    砂をかける   "><span class="ix-name">窒息消火</span></a><a class="ix" href="#chem-ext-cool" data-k="冷却消火 熱を奪い、温度を下げて消す 水をかける"><span class="ix-name">冷却消火</span></a><a class="ix" href="#chem-ext-inhibit" data-k="抑制消火 燃焼の連鎖反応を抑えて消す    ハロゲン化物消火剤    粉末消火剤   "><span class="ix-name">抑制消火</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-3">火災区分<span>3</span></h2><div class="ix-list"><a class="ix" href="#chem-fire-a" data-k="a火災（普通火災） 木材、紙、繊維などの、普通の可燃物の火災 "><span class="ix-name">A火災（普通火災）</span></a><a class="ix" href="#chem-fire-b" data-k="b火災（油火災） 引火性液体などの、油類の火災 "><span class="ix-name">B火災（油火災）</span></a><a class="ix" href="#chem-fire-c" data-k="c火災（電気火災） 電線、モーター、変圧器などの、電気設備の火災 "><span class="ix-name">C火災（電気火災）</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-4">消火器区分<span>9</span></h2><div class="ix-list"><a class="ix" href="#chem-fx-water-rod" data-k="水（棒状）  "><span class="ix-name">水（棒状）</span></a><a class="ix" href="#chem-fx-water-fog" data-k="水（霧状）  "><span class="ix-name">水（霧状）</span></a><a class="ix" href="#chem-fx-kyoka-rod" data-k="強化液（棒状）  "><span class="ix-name">強化液（棒状）</span></a><a class="ix" href="#chem-fx-kyoka-fog" data-k="強化液（霧状）  "><span class="ix-name">強化液（霧状）</span></a><a class="ix" href="#chem-fx-foam" data-k="泡  "><span class="ix-name">泡</span></a><a class="ix" href="#chem-fx-co2" data-k="二酸化炭素  "><span class="ix-name">二酸化炭素</span></a><a class="ix" href="#chem-fx-halon" data-k="ハロゲン化物  "><span class="ix-name">ハロゲン化物</span></a><a class="ix" href="#chem-fx-powder-abc" data-k="粉末（リン酸塩類）  "><span class="ix-name">粉末（リン酸塩類）</span></a><a class="ix" href="#chem-fx-powder-bc" data-k="粉末（炭酸水素塩類）  "><span class="ix-name">粉末（炭酸水素塩類）</span></a></div></div></nav>
+
+<div class="st-entries"><div class="st-grp"><h2 class="st-gh" id="g-0">燃焼の三要素<span>3</span></h2><section class="st-entry" id="chem-el-fuel" data-k="可燃物 燃えるもの。酸素と結び付いて、熱と光を出す    木材    紙    ガソリン    水素   "><div class="card"><div class="slide">
+  <div class="s-title a-name">可燃物</div>
+  <div class="s-sub"><span class="tag">燃焼の三要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">燃えるもの。酸素と結び付いて、熱と光を出す</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">木材</span></li><li><span class="flag-item">紙</span></li><li><span class="flag-item">ガソリン</span></li><li><span class="flag-item">水素</span></li></ul></dd></div>
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-el-oxygen" data-k="酸素供給源 燃焼に使う酸素を与えるもの    空気    酸化剤（第1類・第6類）    物質の中の酸素（第5類）   "><div class="card"><div class="slide">
+  <div class="s-title a-name">酸素供給源</div>
+  <div class="s-sub"><span class="tag">燃焼の三要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">燃焼に使う酸素を与えるもの</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">空気</span></li><li><span class="flag-item">酸化剤（第1類・第6類）</span></li><li><span class="flag-item">物質の中の酸素（第5類）</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>支燃物ともいう</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-el-heat" data-k="点火源 燃焼を始めるエネルギーを与えるもの    火気    火花    静電気    摩擦熱   "><div class="card"><div class="slide">
+  <div class="s-title a-name">点火源</div>
+  <div class="s-sub"><span class="tag">燃焼の三要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">燃焼を始めるエネルギーを与えるもの</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">火気</span></li><li><span class="flag-item">火花</span></li><li><span class="flag-item">静電気</span></li><li><span class="flag-item">摩擦熱</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>熱源ともいう</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-1">燃焼の種類<span>7</span></h2><section class="st-entry" id="chem-burn-steady" data-k="定常燃焼 炎が安定して、同じ状態で燃え続ける    ライター    ガスコンロ   "><div class="card"><div class="slide">
+  <div class="s-title a-name">定常燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>気体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">炎が安定して、同じ状態で燃え続ける</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">ライター</span></li><li><span class="flag-item">ガスコンロ</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>バーナー燃焼ともいう</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-burn-unsteady" data-k="非定常燃焼 可燃性ガスと空気の混合気に火がつき、爆発的に一気に燃える ガソリンエンジン"><div class="card"><div class="slide">
+  <div class="s-title a-name">非定常燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>気体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">可燃性ガスと空気の混合気に火がつき、爆発的に一気に燃える</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd>ガソリンエンジン</dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>爆発燃焼ともいう</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-burn-evap" data-k="蒸発燃焼 液面から蒸発した可燃性の蒸気が、空気と混ざって燃える    ガソリン    アルコール    灯油   "><div class="card"><div class="slide">
+  <div class="s-title a-name">蒸発燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>液体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">液面から蒸発した可燃性の蒸気が、空気と混ざって燃える</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">ガソリン</span></li><li><span class="flag-item">アルコール</span></li><li><span class="flag-item">灯油</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>液体そのものが燃えるのではない</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-burn-surface" data-k="表面燃焼 熱分解も蒸発もせず、固体の表面で酸素と反応して燃える    木炭    コークス   "><div class="card"><div class="slide">
+  <div class="s-title a-name">表面燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>固体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">熱分解も蒸発もせず、固体の表面で酸素と反応して燃える</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">木炭</span></li><li><span class="flag-item">コークス</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>炎を出さない</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-burn-decomp" data-k="分解燃焼 加熱で熱分解して出た可燃性ガスが燃える    木材    石炭    プラスチック   "><div class="card"><div class="slide">
+  <div class="s-title a-name">分解燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>固体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">加熱で熱分解して出た可燃性ガスが燃える</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">木材</span></li><li><span class="flag-item">石炭</span></li><li><span class="flag-item">プラスチック</span></li></ul></dd></div>
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-burn-self" data-k="自己燃焼 加熱で熱分解して出た可燃性ガスが、物質の中に含まれる酸素で燃える    ニトロセルロース    セルロイド   "><div class="card"><div class="slide">
+  <div class="s-title a-name">自己燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>固体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">加熱で熱分解して出た可燃性ガスが、物質の中に含まれる酸素で燃える</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">ニトロセルロース</span></li><li><span class="flag-item">セルロイド</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>内部燃焼ともいう。分解燃焼の1つ</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-burn-evap-solid" data-k="蒸発燃焼 加熱で蒸発（昇華）した可燃性の蒸気が燃える    硫黄    ナフタレン   "><div class="card"><div class="slide">
+  <div class="s-title a-name">蒸発燃焼</div>
+  <div class="s-sub"><span class="tag">燃焼の種類</span></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>三態</dt><dd>固体</dd></div>
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">加熱で蒸発（昇華）した可燃性の蒸気が燃える</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">硫黄</span></li><li><span class="flag-item">ナフタレン</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>熱分解はしない</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-2">消火の要素<span>4</span></h2><section class="st-entry" id="chem-ext-remove" data-k="除去消火 可燃物を取り除いて消す    ガスの元栓を閉める    ろうそくの火を吹き消す   "><div class="card"><div class="slide">
+  <div class="s-title a-name">除去消火</div>
+  <div class="s-sub"><span class="tag">消火の要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">可燃物を取り除いて消す</span></dd></div>
+    <div class="s-row"><dt>取り除く要素</dt><dd><span class="s-big a-target">可燃物</span></dd></div>
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">ガスの元栓を閉める</span></li><li><span class="flag-item">ろうそくの火を吹き消す</span></li></ul></dd></div>
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-ext-smother" data-k="窒息消火 酸素の供給を断って消す    泡や二酸化炭素でおおう    ふたをする    砂をかける   "><div class="card"><div class="slide">
+  <div class="s-title a-name">窒息消火</div>
+  <div class="s-sub"><span class="tag">消火の要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">酸素の供給を断って消す</span></dd></div>
+    <div class="s-row"><dt>取り除く要素</dt><dd><span class="s-big a-target">酸素供給源</span></dd></div>
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">泡や二酸化炭素でおおう</span></li><li><span class="flag-item">ふたをする</span></li><li><span class="flag-item">砂をかける</span></li></ul></dd></div>
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-ext-cool" data-k="冷却消火 熱を奪い、温度を下げて消す 水をかける"><div class="card"><div class="slide">
+  <div class="s-title a-name">冷却消火</div>
+  <div class="s-sub"><span class="tag">消火の要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">熱を奪い、温度を下げて消す</span></dd></div>
+    <div class="s-row"><dt>取り除く要素</dt><dd><span class="s-big a-target">点火源</span></dd></div>
+    
+    
+    <div class="s-row"><dt>例</dt><dd>水をかける</dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>点火源（熱源）を取り除く</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-ext-inhibit" data-k="抑制消火 燃焼の連鎖反応を抑えて消す    ハロゲン化物消火剤    粉末消火剤   "><div class="card"><div class="slide">
+  <div class="s-title a-name">抑制消火</div>
+  <div class="s-sub"><span class="tag">消火の要素</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">燃焼の連鎖反応を抑えて消す</span></dd></div>
+    
+    
+    
+    <div class="s-row"><dt>例</dt><dd><ul class="flag-list"><li><span class="flag-item">ハロゲン化物消火剤</span></li><li><span class="flag-item">粉末消火剤</span></li></ul></dd></div>
+    <div class="s-row"><dt>メモ</dt><dd>負触媒消火ともいう。燃焼の三要素のどれかを取り除く消火ではない</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-3">火災区分<span>3</span></h2><section class="st-entry" id="chem-fire-a" data-k="a火災（普通火災） 木材、紙、繊維などの、普通の可燃物の火災 "><div class="card"><div class="slide">
+  <div class="s-title a-name">A火災（普通火災）</div>
+  <div class="s-sub"><span class="tag">火災区分</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">木材、紙、繊維などの、普通の可燃物の火災</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>メモ</dt><dd>消火器の標識は白</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fire-b" data-k="b火災（油火災） 引火性液体などの、油類の火災 "><div class="card"><div class="slide">
+  <div class="s-title a-name">B火災（油火災）</div>
+  <div class="s-sub"><span class="tag">火災区分</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">引火性液体などの、油類の火災</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>メモ</dt><dd>消火器の標識は黄</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fire-c" data-k="c火災（電気火災） 電線、モーター、変圧器などの、電気設備の火災 "><div class="card"><div class="slide">
+  <div class="s-title a-name">C火災（電気火災）</div>
+  <div class="s-sub"><span class="tag">火災区分</span></div>
+  <dl class="s-facts">
+    
+    <div class="s-row"><dt>説明</dt><dd><span class="a-define">電線、モーター、変圧器などの、電気設備の火災</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>メモ</dt><dd>消火器の標識は青。感電のおそれがある</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-4">消火器区分<span>9</span></h2><section class="st-entry" id="chem-fx-water-rod" data-k="水（棒状）  "><div class="card"><div class="slide">
+  <div class="s-title a-name">水（棒状）</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires">A火災（普通）</span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects">冷却</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-water-fog" data-k="水（霧状）  "><div class="card"><div class="slide">
+  <div class="s-title a-name">水（霧状）</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">A火災（普通）</span></li><li><span class="flag-item">C火災（電気）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects">冷却</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-kyoka-rod" data-k="強化液（棒状）  "><div class="card"><div class="slide">
+  <div class="s-title a-name">強化液（棒状）</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires">A火災（普通）</span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects">冷却</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-kyoka-fog" data-k="強化液（霧状）  "><div class="card"><div class="slide">
+  <div class="s-title a-name">強化液（霧状）</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">A火災（普通）</span></li><li><span class="flag-item">B火災（油）</span></li><li><span class="flag-item">C火災（電気）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects"><ul class="flag-list"><li><span class="flag-item">冷却</span></li><li><span class="flag-item">抑制</span></li></ul></span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-foam" data-k="泡  "><div class="card"><div class="slide">
+  <div class="s-title a-name">泡</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">A火災（普通）</span></li><li><span class="flag-item">B火災（油）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects"><ul class="flag-list"><li><span class="flag-item">窒息</span></li><li><span class="flag-item">冷却</span></li></ul></span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-co2" data-k="二酸化炭素  "><div class="card"><div class="slide">
+  <div class="s-title a-name">二酸化炭素</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">B火災（油）</span></li><li><span class="flag-item">C火災（電気）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects"><ul class="flag-list"><li><span class="flag-item">窒息</span></li><li><span class="flag-item">冷却</span></li></ul></span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-halon" data-k="ハロゲン化物  "><div class="card"><div class="slide">
+  <div class="s-title a-name">ハロゲン化物</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">B火災（油）</span></li><li><span class="flag-item">C火災（電気）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects"><ul class="flag-list"><li><span class="flag-item">抑制</span></li><li><span class="flag-item">窒息</span></li></ul></span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-powder-abc" data-k="粉末（リン酸塩類）  "><div class="card"><div class="slide">
+  <div class="s-title a-name">粉末（リン酸塩類）</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">A火災（普通）</span></li><li><span class="flag-item">B火災（油）</span></li><li><span class="flag-item">C火災（電気）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects"><ul class="flag-list"><li><span class="flag-item">抑制</span></li><li><span class="flag-item">窒息</span></li></ul></span></dd></div>
+    
+    <div class="s-row"><dt>メモ</dt><dd>ABC 消火器</dd></div>
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section><section class="st-entry" id="chem-fx-powder-bc" data-k="粉末（炭酸水素塩類）  "><div class="card"><div class="slide">
+  <div class="s-title a-name">粉末（炭酸水素塩類）</div>
+  <div class="s-sub"><span class="tag">消火器区分</span></div>
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>適応火災</dt><dd><span class="a-fires"><ul class="flag-list"><li><span class="flag-item">B火災（油）</span></li><li><span class="flag-item">C火災（電気）</span></li></ul></span></dd></div>
+    <div class="s-row"><dt>消火効果</dt><dd><span class="a-effects"><ul class="flag-list"><li><span class="flag-item">抑制</span></li><li><span class="flag-item">窒息</span></li></ul></span></dd></div>
+    
+    
+  </dl>
+  <div class="s-foot">内容は AI の下書き（テキストとは未照合）</div>
+</div>
+</div></section></div></div>
+</main>
+<a class="st-top" href="#" aria-label="上へ">↑</a>
+<footer class="st-foot"><a href="https://github.com/wkym461a/anki-decks">GitHub のリポジトリ</a>（生データと作り方）</footer>
+<script src="../site.js"></script>
+</body></html>

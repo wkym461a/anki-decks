@@ -1,0 +1,29 @@
+{
+ "slug": "japan-railways",
+ "order": 3.4,
+ "section": "路線",
+ "lead": "日本の鉄道（JR・私鉄・地下鉄・モノレール・新交通。貨物線と路面電車・ケーブルカーは除く）。地図の路線や起点・終点の駅から路線名、地図の地点から主要駅の名前。",
+ "status": "路線と駅は国土数値情報（鉄道データ 2025年）から機械的に作り、名前は駅や路線図の案内で使われる名前に手で寄せました。起点・終点は日本語版ウィキペディアの各路線の記事の情報欄から取り、会社の区間の端を機械的に選んだものです（いくつかは手で直しました）。",
+ "mode": "slide",
+ "group": "Region",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Start",
+  "End",
+  "Kind"
+ ],
+ "name": "日本の鉄道",
+ "notes": 1834,
+ "cards": 2346,
+ "ways": [
+  "地図→路線名",
+  "起終点→路線名",
+  "地図→駅名"
+ ],
+ "output": "japan-railways.apkg",
+ "size": "293 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"3\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"3\" class=\"tr-d0\">日本の鉄道</th><td class=\"tr-c tr-sum\">計 2346</td></tr><tr><td class=\"tr-pad\" rowspan=\"5\"></td><th scope=\"row\" colspan=\"2\" class=\"tr-d1\">路線</th><td class=\"tr-c tr-sum\">計 1024</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d2\">地図</th><td class=\"tr-c tr-n\">512</td></tr><tr><th scope=\"row\" class=\"tr-d2\">起終点</th><td class=\"tr-c tr-n\">512</td></tr><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d1\">主要駅</th><td class=\"tr-c tr-sum\">計 1322</td></tr><tr><td class=\"tr-pad\" rowspan=\"1\"></td><th scope=\"row\" class=\"tr-d2\">地図</th><td class=\"tr-c tr-n\">1322</td></tr></tbody></table></div>",
+ "digest": "ea698e2c4ed905c71812e4dcb3fadfa43d76595e",
+ "dir": "japan_railways"
+}

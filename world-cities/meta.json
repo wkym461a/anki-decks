@@ -1,0 +1,27 @@
+{
+ "slug": "world-cities",
+ "order": 3.2,
+ "lead": "世界の主要都市。人口の多い都市、観光で人気の都市、各国の首都、歴史上の都、世界遺産の名前に出てくる都市。都市名から所在国（日本の都市は都道府県）、地図の地点から都市名。",
+ "status": "選び方は機械的です（人口は国連の都市圏人口の推計、観光は Euromonitor の訪問者数の順位、首都は Wikidata、世界遺産はユネスコの登録名との突き合わせ）。古都の選び方と説明は AI の下書きで、確かめていません。日本語名・人口・座標は Wikidata と日本語版ウィキペディアから機械的に取ったものです。",
+ "mode": "slide",
+ "group": "Region",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "Location",
+  "Reasons"
+ ],
+ "name": "世界の主要都市",
+ "notes": 781,
+ "cards": 1553,
+ "ways": [
+  "都市名→所在地",
+  "地図→都市名"
+ ],
+ "output": "world-cities.apkg",
+ "size": "90 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">世界の主要都市</th><td class=\"tr-c tr-sum\">計 1553</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">所在地</th><td class=\"tr-c tr-n\">772</td></tr><tr><th scope=\"row\" class=\"tr-d1\">地図</th><td class=\"tr-c tr-n\">781</td></tr></tbody></table></div>",
+ "digest": "34c0190096f77f1c0c4e5e01a9c7baff7fec5605",
+ "dir": "world_cities"
+}

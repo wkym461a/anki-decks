@@ -1,0 +1,27 @@
+{
+ "slug": "sp500",
+ "order": 11,
+ "lead": "アメリカの株価指数 S&P 500 のいまの構成銘柄。企業名から GICS の分野を答える。裏面にティッカー・ロゴ・概要・設立・指数に入った時期。",
+ "status": "一覧と採用の日付は英語版ウィキペディア、設立日・ロゴは Wikidata によります（未確認）。採用の日付が分からない会社は「?」です。概要の多くは AI が書いたものです。指数から外れた会社は入っていません。",
+ "mode": "slide",
+ "group": "Sector",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameSub",
+  "Code",
+  "Sector",
+  "Summary"
+ ],
+ "name": "S&P500",
+ "notes": 499,
+ "cards": 499,
+ "ways": [
+  "企業名→分野"
+ ],
+ "output": "sp500.apkg",
+ "size": "4 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">S&amp;P500</th><td class=\"tr-c tr-sum\">計 499</td></tr><tr><td class=\"tr-pad\" rowspan=\"1\"></td><th scope=\"row\" class=\"tr-d1\">分野</th><td class=\"tr-c tr-n\">499</td></tr></tbody></table></div>",
+ "digest": "c2e9ce9880ec9da350ed93a0fdd72ff5219f1744",
+ "dir": "sp500"
+}

@@ -1,0 +1,29 @@
+{
+ "slug": "currencies",
+ "order": 13,
+ "lead": "世界の通貨。通貨の単位から円との為替レート（だいたい何円か）を、硬貨・紙幣の画像から額面を答える。",
+ "status": "為替レートはデッキを作った日の値で、日々変わります（ExchangeRate-API の配信）。通貨の一覧は Wikidata、硬貨・紙幣の選び方と画像は AI が調べたもので、確かめていません。画像は Wikimedia Commons のものと、Commons に無いものは各国の中央銀行・造幣局などの公式サイトからの引用です。",
+ "mode": "slide",
+ "group": "Name",
+ "index": "<span class=\"ix-name\">{{#IsUnit}}{{Name}}{{/IsUnit}}{{#IsMoney}}{{Denom}}（{{MoneyKind}}）{{/IsMoney}}</span>",
+ "search": [
+  "Name",
+  "Code",
+  "Countries",
+  "Denom",
+  "Issuer",
+  "Series"
+ ],
+ "name": "世界の通貨",
+ "notes": 1813,
+ "cards": 1813,
+ "ways": [
+  "通貨単位→円との為替レート",
+  "硬貨・紙幣→額面"
+ ],
+ "output": "currencies.apkg",
+ "size": "501 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">世界の通貨</th><td class=\"tr-c tr-sum\">計 1813</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">単位</th><td class=\"tr-c tr-n\">151</td></tr><tr><th scope=\"row\" class=\"tr-d1\">貨幣</th><td class=\"tr-c tr-n\">1662</td></tr></tbody></table></div>",
+ "digest": "b328bd454f3e69297aabb142c7d94eed1f8c5ec8",
+ "dir": "currencies"
+}

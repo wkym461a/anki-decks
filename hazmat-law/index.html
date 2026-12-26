@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消防法危険物（法令） | 暗記用 Anki デッキ</title>
+<style>
+/* 全デッキ共通の見た目。裏面の「1枚スライド」と表面の問いの両方をここで決める。
+   直すのはこのファイルだけ。ビルドすると全デッキのカードに効く。 */
+
+.card {
+  --ans: #c2410c;          /* 問いの答えにあたる欄の色 */
+  --ans-bg: #fdecd8;       /* その下地 */
+  margin: 0;
+  padding: 12px;
+  background: #f3f1ec;
+  color: #22252a;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.slide, .q {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+
+/* ---- 裏面: 1枚スライド ---- */
+.s-title { font-size: 1.55em; font-weight: 700; line-height: 1.3; }
+.s-en    { font-size: 0.8em; color: #7b7f86; margin-top: 2px; }
+.s-en .s-native { color: #4a4f57; }
+.s-en .s-native::after { content: " ／ "; color: #b9b5aa; }
+.s-sub   { margin-top: 6px; color: #4a4f57; }
+.s-sub .tag {
+  display: inline-block; padding: 0 8px; margin-right: 6px;
+  border-radius: 0.9em; background: #ece7db; font-size: 0.85em;  /* 999px にしない（国が多くて折り返すと字が角に切れる） */
+  margin-bottom: 4px;
+}
+.s-sub .tag.danger { background: #b3261e; color: #fff; }
+
+/* 縦長の画面（スマホ）: 写真、地図、文字の順に縦に並べる */
+.s-figs { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.s-fig  { flex: 1 1 0; min-width: 0; text-align: center; }
+.s-fig img {
+  display: block; width: 100%; height: auto; max-height: 46vh;
+  object-fit: contain; border-radius: 6px;
+}
+.s-fig.map img { background: #eaf2f8; }  /* 地図の余白は海の色でつなぐ */
+/* 写真が複数あるとき: 大きい写真の下に説明、その下に小さい写真を横に並べる（押すと入れ替わる） */
+.g-maincap { margin-top: 4px; font-size: 0.85em; line-height: 1.4; text-align: left; }
+.g-maincap .g-cr, .s-gal .g-cr { display: block; color: #8a8e95; font-size: 0.8em; }
+.s-gal { display: flex; gap: 6px; margin: 6px 0 0; overflow-x: auto; padding-bottom: 4px;
+         -webkit-overflow-scrolling: touch; }
+.s-gal figure { flex: 0 0 auto; margin: 0; cursor: pointer; border-radius: 6px; border: 3px solid transparent; }
+.s-gal figure.on { border-color: var(--ans); }
+.s-gal figure img { display: block; width: 104px; height: 78px; object-fit: cover; border-radius: 3px; }
+.s-gal figcaption { display: none; }  /* 説明は、選んだときに大きい写真の下へ出す */
+/* 国旗は元の縦横比のまま出す。切り取り（cover）や引き伸ばしをしない。
+   幅も高さも auto にし、上限だけ決める（比は <img> の width / height 属性から決まる） */
+.s-fig.flag img, .q-flag img {
+  display: block; margin: 0 auto; width: auto; height: auto;
+  object-fit: contain; box-sizing: content-box;
+  border: 1px solid #cfcabd; border-radius: 2px; background: none;
+}
+.s-fig.flag img { max-width: calc(100% - 2px); max-height: 180px; }
+
+.s-facts { margin: 0; }
+.s-row   { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid #ebe7de; }
+.s-row dt { flex: 0 0 5.5em; color: #7b7f86; font-size: 0.85em; padding-top: 0.15em; }
+.s-row dd { flex: 1 1 0; margin: 0; }
+.s-big   { font-size: 1.25em; font-weight: 700; }
+.s-small { font-size: 0.8em; color: #7b7f86; line-height: 1.5; margin-top: 2px; }
+.s-row .num { font-weight: 700; }
+.s-row .rank { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
+               background: #ece7db; font-size: 0.85em; white-space: nowrap; }
+/* 2列に分ける事実の欄（縦長の画面では1列に重なる） */
+.s-cols { display: flex; flex-direction: column; }
+.s-col  { min-width: 0; }
+/* 箇条書きの備考 */
+.s-notes { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #f6f3ec; }
+.s-notes-h { font-size: 0.8em; color: #7b7f86; margin-bottom: 2px; }
+.s-notes ul { margin: 0; padding-left: 1.2em; }
+.s-notes li { margin: 3px 0; line-height: 1.55; }
+/* 構成資産の一覧。見出し（地域など）ごとに、名前・場所・概要を並べる */
+.s-comp { margin-top: 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid #ebe7de; }
+.s-comp-note { font-size: 0.9em; font-weight: 700; margin-bottom: 4px; }
+/* 一覧は折りたたみ（<details>）。見出しを押すと開く。開いている間は見出しの字を「閉じる」に替える */
+.s-comp-fold > summary {
+  display: inline-block; margin-top: 2px; padding: 3px 12px; border-radius: 999px;
+  background: #ece7db; font-size: 0.85em; cursor: pointer; list-style: none; user-select: none;
+}
+.s-comp-fold > summary::-webkit-details-marker { display: none; }
+.s-comp-fold > summary::before { content: "＋ "; }
+.s-comp-fold[open] > summary::before { content: "－ "; }
+.s-comp-fold[open] > summary { margin-bottom: 6px; }
+/* 登録基準ごとの理由（世界遺産） */
+.s-crit-item { display: flex; gap: 8px; margin: 6px 0 10px; text-align: left; }
+.s-crit-no { flex: 0 0 2.6em; font-weight: 700; }
+.s-crit-body { flex: 1; min-width: 0; }
+.s-crit-ja { font-size: 0.92em; line-height: 1.6; }
+.s-crit-fold { margin-top: 4px; }
+.s-crit-fold > summary { font-size: 0.78em; }
+.s-crit-en { font-size: 0.8em; line-height: 1.5; color: #7b7f86; }
+.s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
+            font-size: 0.8em; font-weight: 700; break-after: avoid; }
+.s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
+.s-comp li { margin: 2px 0; line-height: 1.45; font-size: 0.9em; break-inside: avoid; }
+.s-comp .c-name { font-weight: 700; }
+.s-comp .c-place { margin-left: 6px; color: #7b7f86; font-size: 0.85em; }
+.s-comp .c-desc { display: block; color: #4a4f57; font-size: 0.88em; }
+
+/* ---- 答えの強調 ----
+   裏面はどの問い方でも同じスライドなので、問いの答えにあたる欄だけ色を付ける。
+   問い方ごとの枠（ans-◯◯。deck.toml の answer）の中で、対応する欄（a-◯◯）に効く。 */
+.ans-name .a-name, .ans-capital .a-capital, .ans-location .a-location, .ans-hinmei .a-hinmei, .ans-criteria .a-criteria {
+  color: var(--ans);
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);  /* 下半分に蛍光ペン風の下地 */
+  display: inline; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* 構成資産の一覧の中で、問いに出した1件 */
+.ans-component .s-comp li.hit { background: var(--ans-bg); border-left: 4px solid var(--ans);
+                                border-radius: 4px; padding: 2px 8px; list-style: none; margin-left: -1.2em; }
+.ans-component .s-comp li.hit .c-name { color: var(--ans); }
+.ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
+/* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
+.ans-summary .s-row.a-summary {
+  background: var(--ans-bg); border-top-color: transparent;
+  border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
+}
+.ans-summary .s-row.a-summary dt { color: var(--ans); font-weight: 700; }
+.ans-summary .s-row.a-summary + .s-row { border-top-color: transparent; }
+
+/* 行の中に置く図（首都の位置を描いた拡大図など） */
+.s-rowfig { margin: 6px 0 4px; }
+.s-rowfig img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 6px; }
+/* 縦長の画面では、見出しの列の下まで使って図を広く出す（4.675em = 見出しの幅 5.5em × 0.85） */
+@media (max-width: 699px) {
+  .s-rowfig { margin-left: calc(-4.675em - 12px); }
+  .s-cols .s-col + .s-col .s-row:first-child { border-top: 1px solid #ebe7de; }
+}
+.s-foot  { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ebe7de;
+           color: #8a8e95; font-size: 0.7em; line-height: 1.5; word-break: break-all; }
+
+/* 横に広い画面（PC・タブレット横向き）: 写真と地図を横に並べる */
+@media (min-width: 700px) {
+  .s-figs { flex-direction: row; align-items: stretch; }
+  .s-fig img { height: 300px; max-height: none; object-fit: cover; }
+  .s-fig.map img { object-fit: contain; }
+  .s-fig.flag { flex: 0 0 30%; align-self: center; }
+  .s-fig.flag img { height: auto; max-height: 220px; object-fit: contain; }
+  /* 国旗の隣の地図は、欄の幅いっぱいに出す（地名の文字を読みやすくするため） */
+  .s-fig.flag + .s-fig.map img { height: auto; }
+  .s-cols { flex-direction: row; gap: 24px; }
+  .s-col  { flex: 1 1 0; }
+  .s-comp-body { columns: 2; column-gap: 28px; }
+  .s-comp-body > .s-comp-g:first-child { margin-top: 0; }
+}
+
+/* ---- 表面: 問い ---- */
+.q        { text-align: center; }
+.q-label  { color: #7b7f86; font-size: 0.9em; margin-bottom: 12px; }
+.q-title  { font-size: 1.7em; font-weight: 700; line-height: 1.35; padding: 24px 0; }
+.q-title + .q-sub { margin-top: -18px; padding-bottom: 20px; color: #7b7f86; }
+.q-map img { max-width: 100%; max-height: 70vh; border-radius: 6px; background: #eaf2f8; }
+.q-photo img { max-width: 100%; max-height: 62vh; border-radius: 6px; }
+.q-flag img  { max-width: 80%; max-height: 40vh; }
+
+/* ---- 夜間モード（Anki が付ける印に合わせる） ---- */
+.card.nightMode, .card.night_mode, .nightMode .card, .night_mode .card {
+  --ans: #ffa94d; --ans-bg: #4a3520;
+  background: #1d1f23; color: #e6e3dc;
+}
+.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
+.nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
+.nightMode .s-comp-g, .night_mode .s-comp-g,
+.nightMode .s-comp-fold > summary, .night_mode .s-comp-fold > summary { background: #3d4149; }
+.nightMode .s-comp .c-desc, .night_mode .s-comp .c-desc { color: #c2c0b8; }
+.nightMode .slide, .night_mode .slide, .nightMode .q, .night_mode .q {
+  background: #2a2d33; border-color: #3d4149;
+}
+.nightMode .s-sub, .night_mode .s-sub { color: #c2c0b8; }
+.nightMode .s-sub .tag, .night_mode .s-sub .tag { background: #3d4149; }
+.nightMode .s-sub .tag.danger, .night_mode .s-sub .tag.danger { background: #b3261e; }
+.nightMode .s-row, .night_mode .s-row, .nightMode .s-foot, .night_mode .s-foot { border-color: #3d4149; }
+.nightMode .s-notes, .night_mode .s-notes { background: #33363d; }
+.nightMode .s-row .rank, .night_mode .s-row .rank { background: #3d4149; }
+.nightMode .s-en .s-native, .night_mode .s-en .s-native { color: #c2c0b8; }
+
+/* ---- 検定の形式の問題（4択） ----
+   表面は問いと選択肢。裏面は同じ問いに答えの色を付け、その下に遺産のスライドを出す。 */
+.q.x-q { text-align: left; }
+.x-q .q-label { margin-bottom: 8px; }
+.x-stem { font-size: 1.05em; font-weight: 700; line-height: 1.7; }
+.x-ph { text-decoration: underline; text-underline-offset: 3px; }
+.x-choices { list-style: none; margin: 12px 0 0; padding: 0; }
+.x-choices li {
+  display: flex; gap: 8px; margin: 8px 0; padding: 9px 12px; cursor: pointer;
+  border: 1px solid #dcd8ce; border-radius: 8px; line-height: 1.5;
+}
+.x-choices .x-no { flex: 0 0 auto; color: #7b7f86; }
+.x-choices li.pick { border-color: #22252a; box-shadow: inset 0 0 0 1px #22252a; }
+/* 裏面: 答えの選択肢に色。選んだものが違っていたら、それに取り消しの色 */
+.x-back .x-choices li { cursor: default; }
+.x-back .x-choices li[data-ok] { border-color: var(--ans); background: var(--ans-bg); font-weight: 700; }
+.x-back .x-choices li[data-ok] .x-no { color: var(--ans); }
+.x-back .x-choices li.pick:not([data-ok]) { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e;
+                                            color: #b3261e; text-decoration: line-through; }
+.x-result { font-weight: 700; margin-top: 6px; }
+.x-result.ok { color: #1a7f37; }
+.x-result.ng { color: #b3261e; }
+.x-explain { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f6f3ec; font-size: 0.95em; }
+.x-hint { margin-top: 8px; color: #7b7f86; font-size: 0.8em; }
+.x-back { margin-bottom: 12px; }
+/* スライドの中の、問いの根拠にあたる箇所 */
+mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
+          border-bottom: 2px solid var(--ans);
+          -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s-title mark.hl, .s-big mark.hl { color: var(--ans); }
+.s-sub .tag mark.hl { background: var(--ans); color: #fff; border: 0; border-radius: 999px; padding: 0 6px; font-weight: 700; }
+.s-notes li:has(mark.hl), .s-comp li:has(mark.hl) { list-style: none; margin-left: -1.2em; padding: 2px 8px;
+                                                    border-left: 4px solid var(--ans); border-radius: 4px; }
+.nightMode .x-choices li, .night_mode .x-choices li { border-color: #3d4149; }
+.nightMode .x-choices li.pick, .night_mode .x-choices li.pick { border-color: #e6e3dc; box-shadow: inset 0 0 0 1px #e6e3dc; }
+.nightMode .x-explain, .night_mode .x-explain { background: #33363d; }
+.nightMode .s-sub .tag mark.hl, .night_mode .s-sub .tag mark.hl { color: #1d1f23; }
+
+/* 国名の前の小さい国旗（文字と同じ高さ。絵文字のように並べる） */
+.flag-item { white-space: nowrap; }
+img.flag-ico { height: 1em; width: auto; max-width: none; vertical-align: -0.12em; margin-right: 0.3em;
+               border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 2px; display: inline-block; }
+/* 国が2つ以上のときの箇条書き。答えの強調は1行ずつ付ける */
+ul.flag-list { margin: 0; padding-left: 1.2em; }
+ul.flag-list li { margin: 2px 0; }
+ul.flag-list ul.heritage-parts { margin: 1px 0 3px; padding-left: 1.4em; list-style: circle; font-size: 0.82em; color: #555; }
+.ans-location .a-location .flag-list .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+/* 画像が本物そのものでないとき（複製・部分など）の断り書き */
+.s-imgnote { font-size: 0.8em; color: #7b7f86; text-align: center; margin-top: 4px; }
+/* 箇条書きを包む外側には下地を付けない（付けると、箇条書きの前後に空の下地だけが出る） */
+.a-location:has(.flag-list), .a-countries:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+
+/* 消防法危険物デッキだけの見た目 */
+.hz-photo img { max-height: 260px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 6px; }
+/* 構造式の図。幅は図ごとにタグで決める。枠に収まらない大きい図は、縦横比を保ったまま縮める */
+.hz-photo img.hz-figure { height: auto; object-fit: contain; border-radius: 0; }
+
+/* 「比重」の問い: 答え（水より軽い／重い）の札を強調する */
+.ans-gravity .s-row .rank.a-gravity { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-gravity .s-row .rank.a-gravity, .night_mode .ans-gravity .s-row .rank.a-gravity { color: #1d1f23; }
+.ans-vapor .s-row .rank.a-vapor { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-vapor .s-row .rank.a-vapor, .night_mode .ans-vapor .s-row .rank.a-vapor { color: #1d1f23; }
+
+/* 指定数量・引火点・発火点の問い: 答えの欄を、品名の答えと同じ見た目で強調する */
+.ans-quantity .a-quantity, .ans-flash .a-flash, .ans-ignition .a-ignition {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
+  display: inline; padding: 0 2px;
+}
+
+/* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
+.hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
+.q-photo.hz-law img { max-height: none; }
+.ans-safety .a-safety, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
+.ans-paira .a-paira, .ans-pairb .a-pairb, .ans-reason .a-reason, .ans-target .a-target, .ans-fires .a-fires, .ans-effects .a-effects {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
+  display: inline; padding: 0 2px;
+}
+.s-fig.hz-law img { height: auto; max-height: none; object-fit: contain; }
+/* 問いが文のとき（分類基準→名称）は、字を少し小さくする */
+.q-title.hz-q-long { font-size: 1.25em; }
+/* 消火設備の裏面（第1種消火設備 など）: その種に分類される設備の一覧。問われた設備は太字 */
+.hz-members { margin: 0; padding-left: 1.2em; }
+.hz-members li { margin: 2px 0; }
+.hz-members li.hz-asked { font-weight: 700; }
+.hz-members small { color: #777; font-weight: 400; }
+/* 製造所等の裏面: 危険物保安監督者の選任が要るかの表（指定数量の倍数 × 引火点） */
+.hz-need { border-collapse: collapse; font-size: 0.9em; margin: 2px 0 4px; }
+.hz-need th, .hz-need td { border: 1px solid #cfc9bb; padding: 2px 10px; text-align: center; white-space: nowrap; }
+.hz-need th { font-weight: 400; color: #7b7f86; background: #f6f3ec; }
+.hz-need td.yes { font-weight: 700; }
+.hz-need td.no { color: #7b7f86; }
+.hz-need-note { font-size: 0.8em; color: #7b7f86; }
+.nightMode .hz-need th, .night_mode .hz-need th { background: #2c2f36; color: #a9adb5; }
+.nightMode .hz-need th, .night_mode .hz-need th, .nightMode .hz-need td, .night_mode .hz-need td { border-color: #4a4e57; }
+@media (max-width: 600px) {
+  .hz-need { font-size: 0.76em; }
+  .hz-need th, .hz-need td { padding: 2px 3px; }
+}
+/* 掲示板の「種類→該当危険物」: 答えの一覧を強調する */
+.ans-members .a-members { color: var(--ans); font-weight: 700; }
+.hz-sign { display: inline-block; padding: 1px 10px; border-radius: 3px; color: #fff; font-weight: 700; margin-right: 8px; }
+
+/* 答えが箇条書きのとき（適応火災・消火効果）: 強調は1行ずつ付ける */
+.a-fires:has(.flag-list), .a-effects:has(.flag-list), .a-quantity:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+.ans-fires .a-fires .flag-item, .ans-effects .a-effects .flag-item, .ans-quantity .a-quantity .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+</style>
+<link rel="stylesheet" href="../site.css">
+</head><body>
+<header class="st-bar"><a class="st-home" href="../">暗記用 Anki デッキ</a><nav><a href="../world-heritage/">世界遺産</a><a href="../countries/">世界の国</a><a href="../world-cities/">世界の主要都市</a><a href="../world-airports/">世界の主要空港</a><a href="../japan-railways/">日本の鉄道</a><a href="../geography/">自然地理</a><a href="../elements/">元素</a><a href="../artworks/">美術作品</a><a href="../municipalities/">市区町村</a><a href="../hazmat-law/" class="on">消防法危険物（法令）</a><a href="../anatomy/">人体</a><a href="../hazmat-chem/">消防法危険物（物理化学）</a><a href="../hazmat-c4/">消防法危険物（第4類）</a><a href="../music-theory/">音楽理論</a><a href="../nikkei225/">日経225</a><a href="../sp500/">S&amp;P500</a><a href="../organisms/">生物</a><a href="../space-constellations/">宇宙・星座</a><a href="../currencies/">世界の通貨</a></nav></header>
+<main class="st-main">
+<div class="st-head">
+  <h1>消防法危険物（法令）</h1>
+  <p class="st-lead">危険物の法令。類別（第1〜6類の名称）、製造所等の12の区分（図から名称、保安距離が必要か不要か。スライドには保安監督者・施設保安員・予防規程・定期点検が必要かも）、保安距離（対象から距離）、消火設備（名称から第何種か。スライドは第1種〜第5種の5枚）、同時貯蔵（類の違う危険物を同時に貯蔵できる組合せと理由）、掲示板（禁水・火気注意・火気厳禁と、該当する危険物）。Anki では「消防法危険物::法令」に入ります。</p>
+  <p class="st-status">名称・定義・数字は、消防法と危険物の規制に関する政令・規則の条文（e-Gov）と照らして確かめました。図は説明用に自作した模式図で、実物の形や寸法のとおりではありません。類別の「状態」「燃え方」は AI の下書きです。同時貯蔵の「理由」は条文に書かれておらず、テキストの説明を参考にしたものです。同時貯蔵の組合せは、条文の7組のうちテキストにある6組です。</p>
+  <p class="st-get"><a class="st-btn" href="https://github.com/wkym461a/anki-decks/releases/download/v0.63.0/hazmat-law.apkg">Anki 用のデッキ（.apkg・1 MB）</a>
+  <span>54 ノート・78 カード（類別 番号→名称、製造所等 図→名称、製造所等 名称→保安距離の要否、保安距離 対象→距離、消火設備 名称→第何種、同時貯蔵 片方→もう一方、同時貯蔵 組合せ→理由、掲示板 該当危険物の条件→種類、掲示板 種類→該当危険物、同時貯蔵 もう一方→片方）</span></p>
+</div>
+<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary><div class="st-treewrap"><table class="st-tree"><thead><tr><th colspan="4">デッキ</th><th class="tr-c"><span class="tr-full">カードの数</span><span class="tr-short">枚数</span></th></tr></thead><tbody><tr><th scope="row" colspan="4" class="tr-d0">消防法危険物</th><td class="tr-c tr-sum">計 78</td></tr><tr><td class="tr-pad" rowspan="15"></td><th scope="row" colspan="3" class="tr-d1">法令</th><td class="tr-c tr-sum">計 78</td></tr><tr><td class="tr-pad" rowspan="14"></td><th scope="row" colspan="2" class="tr-d2">類別</th><td class="tr-c tr-sum">計 6</td></tr><tr><td class="tr-pad" rowspan="1"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">6</td></tr><tr><th scope="row" colspan="2" class="tr-d2">製造所等</th><td class="tr-c tr-sum">計 24</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">12</td></tr><tr><th scope="row" class="tr-d3">保安距離</th><td class="tr-c tr-n">12</td></tr><tr><th scope="row" colspan="2" class="tr-d2">保安距離</th><td class="tr-c tr-n">6</td></tr><tr><th scope="row" colspan="2" class="tr-d2">消火設備</th><td class="tr-c tr-sum">計 14</td></tr><tr><td class="tr-pad" rowspan="1"></td><th scope="row" class="tr-d3">分類</th><td class="tr-c tr-n">14</td></tr><tr><th scope="row" colspan="2" class="tr-d2">同時貯蔵</th><td class="tr-c tr-sum">計 18</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">組合せ</th><td class="tr-c tr-n">12</td></tr><tr><th scope="row" class="tr-d3">理由</th><td class="tr-c tr-n">6</td></tr><tr><th scope="row" colspan="2" class="tr-d2">掲示板</th><td class="tr-c tr-sum">計 10</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">種類</th><td class="tr-c tr-n">7</td></tr><tr><th scope="row" class="tr-d3">該当危険物</th><td class="tr-c tr-n">3</td></tr></tbody></table></div></details>
+<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
+<nav class="st-index ix-hazmat-law"><div class="st-grp"><h2 class="st-gh" data-id="g-0">類別<span>6</span></h2><div class="ix-list"><a class="ix" href="#law-class-1" data-k="酸化性固体 第1類    "><span class="ix-name">酸化性固体</span></a><a class="ix" href="#law-class-2" data-k="可燃性固体 第2類    "><span class="ix-name">可燃性固体</span></a><a class="ix" href="#law-class-3" data-k="自然発火性物質及び禁水性物質 第3類    "><span class="ix-name">自然発火性物質及び禁水性物質</span></a><a class="ix" href="#law-class-4" data-k="引火性液体 第4類    "><span class="ix-name">引火性液体</span></a><a class="ix" href="#law-class-5" data-k="自己反応性物質 第5類    "><span class="ix-name">自己反応性物質</span></a><a class="ix" href="#law-class-6" data-k="酸化性液体 第6類    "><span class="ix-name">酸化性液体</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-1">製造所等<span>12</span></h2><div class="ix-list"><a class="ix" href="#law-fac-seizo" data-k="製造所 製造所 危険物を製造する施設   "><span class="ix-name">製造所</span></a><a class="ix" href="#law-fac-okunai" data-k="屋内貯蔵所 貯蔵所 屋内の場所で、危険物を貯蔵し、または取り扱う貯蔵所   "><span class="ix-name">屋内貯蔵所</span></a><a class="ix" href="#law-fac-okugai-tank" data-k="屋外タンク貯蔵所 貯蔵所 屋外にあるタンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><span class="ix-name">屋外タンク貯蔵所</span></a><a class="ix" href="#law-fac-okunai-tank" data-k="屋内タンク貯蔵所 貯蔵所 屋内にあるタンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><span class="ix-name">屋内タンク貯蔵所</span></a><a class="ix" href="#law-fac-chika-tank" data-k="地下タンク貯蔵所 貯蔵所 地盤面下に埋めたタンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><span class="ix-name">地下タンク貯蔵所</span></a><a class="ix" href="#law-fac-kani-tank" data-k="簡易タンク貯蔵所 貯蔵所 簡易タンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><span class="ix-name">簡易タンク貯蔵所</span></a><a class="ix" href="#law-fac-ido-tank" data-k="移動タンク貯蔵所 貯蔵所 車両に固定されたタンクで、危険物を貯蔵し、または取り扱う貯蔵所（タンクローリー）   "><span class="ix-name">移動タンク貯蔵所</span></a><a class="ix" href="#law-fac-okugai" data-k="屋外貯蔵所 貯蔵所 屋外の場所で、決められた危険物（硫黄、引火点が 0℃ 以上の第1石油類、アルコール類、第2〜第4石油類、動植物油類など）を貯蔵し、または取り扱う貯蔵所   "><span class="ix-name">屋外貯蔵所</span></a><a class="ix" href="#law-fac-kyuyu" data-k="給油取扱所 取扱所 給油設備で、自動車などの燃料タンクに直接給油する取扱所（ガソリンスタンド）   "><span class="ix-name">給油取扱所</span></a><a class="ix" href="#law-fac-hanbai" data-k="販売取扱所 取扱所 店舗で、容器入りのまま販売するために危険物を取り扱う取扱所   "><span class="ix-name">販売取扱所</span></a><a class="ix" href="#law-fac-iso" data-k="移送取扱所 取扱所 配管とポンプなどで、危険物を移送する取扱所（パイプライン。敷地の中だけで終わるものは除く）   "><span class="ix-name">移送取扱所</span></a><a class="ix" href="#law-fac-ippan" data-k="一般取扱所 取扱所 給油取扱所・販売取扱所・移送取扱所のどれでもない取扱所（ボイラーで燃料として使う、タンクローリーに詰める、塗装するなど）   "><span class="ix-name">一般取扱所</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-2">保安距離<span>6</span></h2><div class="ix-list"><a class="ix" href="#law-dist-house" data-k="住居（ふつうの住宅）     "><span class="ix-name">住居（ふつうの住宅）</span></a><a class="ix" href="#law-dist-school" data-k="学校・病院・劇場など     "><span class="ix-name">学校・病院・劇場など</span></a><a class="ix" href="#law-dist-cultural" data-k="重要文化財     "><span class="ix-name">重要文化財</span></a><a class="ix" href="#law-dist-gas" data-k="高圧ガスの施設     "><span class="ix-name">高圧ガスの施設</span></a><a class="ix" href="#law-dist-line-low" data-k="特別高圧架空電線（7,000 v を超え 35,000 v 以下）     "><span class="ix-name">特別高圧架空電線（7,000 V を超え 35,000 V 以下）</span></a><a class="ix" href="#law-dist-line-high" data-k="特別高圧架空電線（35,000 v を超える）     "><span class="ix-name">特別高圧架空電線（35,000 V を超える）</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-3">消火設備<span>5</span></h2><div class="ix-list"><a class="ix" href="#law-ext-okunai-sen" data-k="第1種消火設備     屋内消火栓設備  屋外消火栓設備    "><span class="ix-name">第1種消火設備</span></a><a class="ix" href="#law-ext-sprinkler" data-k="第2種消火設備     スプリンクラー設備    "><span class="ix-name">第2種消火設備</span></a><a class="ix" href="#law-ext-steam" data-k="第3種消火設備     水蒸気消火設備  水噴霧消火設備  泡消火設備  不活性ガス消火設備 （二酸化炭素や窒素などを放射する）   ハロゲン化物消火設備  粉末消火設備    "><span class="ix-name">第3種消火設備</span></a><a class="ix" href="#law-ext-large" data-k="第4種消火設備     大型消火器    "><span class="ix-name">第4種消火設備</span></a><a class="ix" href="#law-ext-small" data-k="第5種消火設備     小型消火器  水バケツ・水槽  乾燥砂  膨張ひる石・膨張真珠岩    "><span class="ix-name">第5種消火設備</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-4">同時貯蔵<span>6</span></h2><div class="ix-list"><a class="ix" href="#law-mix-1-5" data-k="第1類（アルカリ金属の過酸化物を除く） と 第5類    第1類（アルカリ金属の過酸化物を除く） 第5類"><span class="ix-name">第1類（アルカリ金属の過酸化物を除く） と 第5類</span></a><a class="ix" href="#law-mix-1-6" data-k="第1類 と 第6類    第1類 第6類"><span class="ix-name">第1類 と 第6類</span></a><a class="ix" href="#law-mix-2-p" data-k="第2類 と 黄りん    第2類 第3類の黄りん（その含有品を含む）"><span class="ix-name">第2類 と 黄りん</span></a><a class="ix" href="#law-mix-2-4" data-k="引火性固体 と 第4類    第2類の引火性固体 第4類"><span class="ix-name">引火性固体 と 第4類</span></a><a class="ix" href="#law-mix-3-4" data-k="アルキルアルミニウム等 と その含有品（第4類）    アルキルアルミニウム等 第4類のうち、アルキルアルミニウム等の含有品"><span class="ix-name">アルキルアルミニウム等 と その含有品（第4類）</span></a><a class="ix" href="#law-mix-4-5-po" data-k="有機過酸化物の含有品（第4類 と 第5類）    第4類のうち、有機過酸化物の含有品 第5類のうち、有機過酸化物の含有品"><span class="ix-name">有機過酸化物の含有品（第4類 と 第5類）</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-5">掲示板<span>3</span></h2><div class="ix-list"><a class="ix" href="#law-sign-1" data-k="禁水     第1類のうち、アルカリ金属の過酸化物  第3類のうち、禁水性物品    "><span class="ix-name">禁水</span></a><a class="ix" href="#law-sign-2" data-k="火気注意     第2類（引火性固体を除く）    "><span class="ix-name">火気注意</span></a><a class="ix" href="#law-sign-3" data-k="火気厳禁     第2類のうち、引火性固体  第3類のうち、自然発火性物品  第4類  第5類    "><span class="ix-name">火気厳禁</span></a></div></div></nav>
+
+<div class="st-entries"><div class="st-grp"><h2 class="st-gh" id="g-0">類別<span>6</span></h2><section class="st-entry" id="law-class-1" data-k="酸化性固体 第1類    "><div class="card"><div class="slide">
+  <div class="s-title a-name">酸化性固体</div>
+  <div class="s-en">第1類</div>
+  <div class="s-sub"><span class="tag">類別</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>類</dt><dd class="s-big">第1類</dd></div>
+    <div class="s-row"><dt>状態</dt><dd>固体</dd></div>
+    <div class="s-row"><dt>燃え方</dt><dd>自分は燃えない（ほかの物を燃えやすくする）</dd></div>
+    <div class="s-row"><dt>品名の例</dt><dd><ul class="flag-list"><li><span class="flag-item">塩素酸塩類</span></li><li><span class="flag-item">過マンガン酸塩類</span></li><li><span class="flag-item">硝酸塩類</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-class-2" data-k="可燃性固体 第2類    "><div class="card"><div class="slide">
+  <div class="s-title a-name">可燃性固体</div>
+  <div class="s-en">第2類</div>
+  <div class="s-sub"><span class="tag">類別</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>類</dt><dd class="s-big">第2類</dd></div>
+    <div class="s-row"><dt>状態</dt><dd>固体</dd></div>
+    <div class="s-row"><dt>燃え方</dt><dd>燃える</dd></div>
+    <div class="s-row"><dt>品名の例</dt><dd><ul class="flag-list"><li><span class="flag-item">硫化りん</span></li><li><span class="flag-item">赤りん</span></li><li><span class="flag-item">硫黄</span></li><li><span class="flag-item">鉄粉</span></li><li><span class="flag-item">マグネシウム</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-class-3" data-k="自然発火性物質及び禁水性物質 第3類    "><div class="card"><div class="slide">
+  <div class="s-title a-name">自然発火性物質及び禁水性物質</div>
+  <div class="s-en">第3類</div>
+  <div class="s-sub"><span class="tag">類別</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>類</dt><dd class="s-big">第3類</dd></div>
+    <div class="s-row"><dt>状態</dt><dd>固体または液体</dd></div>
+    <div class="s-row"><dt>燃え方</dt><dd>燃える（空気や水に触れると発火するものがある）</dd></div>
+    <div class="s-row"><dt>品名の例</dt><dd><ul class="flag-list"><li><span class="flag-item">カリウム</span></li><li><span class="flag-item">ナトリウム</span></li><li><span class="flag-item">黄りん</span></li><li><span class="flag-item">アルキルアルミニウム</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-class-4" data-k="引火性液体 第4類    "><div class="card"><div class="slide">
+  <div class="s-title a-name">引火性液体</div>
+  <div class="s-en">第4類</div>
+  <div class="s-sub"><span class="tag">類別</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>類</dt><dd class="s-big">第4類</dd></div>
+    <div class="s-row"><dt>状態</dt><dd>液体</dd></div>
+    <div class="s-row"><dt>燃え方</dt><dd>燃える</dd></div>
+    <div class="s-row"><dt>品名の例</dt><dd><ul class="flag-list"><li><span class="flag-item">特殊引火物</span></li><li><span class="flag-item">第1石油類</span></li><li><span class="flag-item">アルコール類</span></li><li><span class="flag-item">動植物油類</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-class-5" data-k="自己反応性物質 第5類    "><div class="card"><div class="slide">
+  <div class="s-title a-name">自己反応性物質</div>
+  <div class="s-en">第5類</div>
+  <div class="s-sub"><span class="tag">類別</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>類</dt><dd class="s-big">第5類</dd></div>
+    <div class="s-row"><dt>状態</dt><dd>固体または液体</dd></div>
+    <div class="s-row"><dt>燃え方</dt><dd>燃える（自分の中の酸素で燃えるものが多い）</dd></div>
+    <div class="s-row"><dt>品名の例</dt><dd><ul class="flag-list"><li><span class="flag-item">有機過酸化物</span></li><li><span class="flag-item">硝酸エステル類</span></li><li><span class="flag-item">ニトロ化合物</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-class-6" data-k="酸化性液体 第6類    "><div class="card"><div class="slide">
+  <div class="s-title a-name">酸化性液体</div>
+  <div class="s-en">第6類</div>
+  <div class="s-sub"><span class="tag">類別</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>類</dt><dd class="s-big">第6類</dd></div>
+    <div class="s-row"><dt>状態</dt><dd>液体</dd></div>
+    <div class="s-row"><dt>燃え方</dt><dd>自分は燃えない（ほかの物を燃えやすくする）</dd></div>
+    <div class="s-row"><dt>品名の例</dt><dd><ul class="flag-list"><li><span class="flag-item">過塩素酸</span></li><li><span class="flag-item">過酸化水素</span></li><li><span class="flag-item">硝酸</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一（条文と照らして確認）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-1">製造所等<span>12</span></h2><section class="st-entry" id="law-fac-seizo" data-k="製造所 製造所 危険物を製造する施設   "><div class="card"><div class="slide">
+  <div class="s-title a-name">製造所</div>
+  <div class="s-en">製造所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-seizo.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">危険物を製造する施設</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">必要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>必要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="yes">必要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のものと、地下タンクを有するもの</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上で屋内にあるもの、延べ面積 500 m² 以上のもの。高引火点危険物だけを 100℃ 未満で取り扱うものは、延べ面積 500 m² 以上のものだけ</div></dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>保有空地: 指定数量の10倍以下は 3 m 以上、10倍を超えると 5 m 以上</li><li>避雷設備: 指定数量の10倍以上</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-okunai" data-k="屋内貯蔵所 貯蔵所 屋内の場所で、危険物を貯蔵し、または取り扱う貯蔵所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">屋内貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-okunai.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">屋内の場所で、危険物を貯蔵し、または取り扱う貯蔵所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">必要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>必要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合。ほかの類の危険物も扱うなら必要</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量の150倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量の150倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>同時貯蔵</dt><dd>可能<div class="hz-need-note">※ただし類別ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</div></dd></div>
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上のもの、貯蔵倉庫の延べ面積が 150 m² を超えるもの、軒高 6 m 以上の平家建てのもの、建築物の一部に設けるもの。区画や危険物の種類による例外がある</div></dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>軒高 6 m 未満の平家建て</li><li>床面積 1,000 m² 以下</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第1号、第10条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-okugai-tank" data-k="屋外タンク貯蔵所 貯蔵所 屋外にあるタンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">屋外タンク貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-okugai-tank.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">屋外にあるタンクで、危険物を貯蔵し、または取り扱う貯蔵所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">必要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>必要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="yes">必要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量の200倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量の200倍以上のもの</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>必要<div class="hz-need-note">岩盤タンクのもの</div></dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>防油堤の容量: タンクの容量の 110% 以上</li><li>防油堤の高さ: 0.5 m 以上</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第2号、第11条、規則 第22条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-okunai-tank" data-k="屋内タンク貯蔵所 貯蔵所 屋内にあるタンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">屋内タンク貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-okunai-tank.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">屋内にあるタンクで、危険物を貯蔵し、または取り扱う貯蔵所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="no">不要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合。ほかの類の危険物も扱うなら必要</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>不要</dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>必要<div class="hz-need-note">タンク専用室を平家建て以外の建築物に設けるもののうち、液表面積 40 m² 以上のもの、高さ 6 m 以上のもの、引火点 40℃ 以上 70℃ 未満の危険物のものなど</div></dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>タンクの容量: 指定数量の40倍以下（第4石油類・動植物油類以外の第4類は 20,000 L 以下）</li><li>タンクと壁の間: 0.5 m 以上</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第3号、第12条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-chika-tank" data-k="地下タンク貯蔵所 貯蔵所 地盤面下に埋めたタンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">地下タンク貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-chika-tank.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">地盤面下に埋めたタンクで、危険物を貯蔵し、または取り扱う貯蔵所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合。ほかの類の危険物も扱うなら必要</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量に関わらず</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>タンクの頂部: 地盤面から 0.6 m 以上下</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第4号、第13条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-kani-tank" data-k="簡易タンク貯蔵所 貯蔵所 簡易タンクで、危険物を貯蔵し、または取り扱う貯蔵所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">簡易タンク貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-kani-tank.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">簡易タンクで、危険物を貯蔵し、または取り扱う貯蔵所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>必要<div class="hz-need-note">屋外に設ける場合。タンクの周囲に 1 m 以上</div></dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="no">不要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合。ほかの類の危険物も扱うなら必要</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>不要</dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>タンクの容量: 1基 600 L 以下</li><li>タンクの数: 3基以内（同じ品質の危険物は1基だけ）</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第5号、第14条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-ido-tank" data-k="移動タンク貯蔵所 貯蔵所 車両に固定されたタンクで、危険物を貯蔵し、または取り扱う貯蔵所（タンクローリー）   "><div class="card"><div class="slide">
+  <div class="s-title a-name">移動タンク貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-ido-tank.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">車両に固定されたタンクで、危険物を貯蔵し、または取り扱う貯蔵所（タンクローリー）</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="no">不要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="no">不要</td><td class="no">不要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量に関わらず</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>不要<div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>タンクの容量: 30,000 L 以下</li><li>間仕切り: 4,000 L 以下ごと</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第6号、第15条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-okugai" data-k="屋外貯蔵所 貯蔵所 屋外の場所で、決められた危険物（硫黄、引火点が 0℃ 以上の第1石油類、アルコール類、第2〜第4石油類、動植物油類など）を貯蔵し、または取り扱う貯蔵所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">屋外貯蔵所</div>
+  <div class="s-en">貯蔵所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-okugai.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">屋外の場所で、決められた危険物（硫黄、引火点が 0℃ 以上の第1石油類、アルコール類、第2〜第4石油類、動植物油類など）を貯蔵し、または取り扱う貯蔵所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">必要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>必要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="no">不要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上のもの</div></dd></div>
+    <div class="s-row"><dt>同時貯蔵</dt><dd>可能<div class="hz-need-note">※ただし類別ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</div></dd></div>
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>架台の高さ: 6 m 未満</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第2条第7号、第16条、規則 第24条の10、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-kyuyu" data-k="給油取扱所 取扱所 給油設備で、自動車などの燃料タンクに直接給油する取扱所（ガソリンスタンド）   "><div class="card"><div class="slide">
+  <div class="s-title a-name">給油取扱所</div>
+  <div class="s-en">取扱所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-kyuyu.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">給油設備で、自動車などの燃料タンクに直接給油する取扱所（ガソリンスタンド）</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>不要<div class="hz-need-note">代わりに給油空地が必要</div></dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="yes">必要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量に関わらず。自家用で屋外の給油取扱所は不要</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">地下タンクを有するもの</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>必要<div class="hz-need-note">屋内給油取扱所のうち、一方だけが開放されたものと、上部に上階があるもの</div></dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>給油空地: 間口 10 m 以上、奥行 6 m 以上</li><li>廃油タンク: 10,000 L 以下</li><li>周囲の塀: 高さ 2 m 以上</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第3条第1号、第17条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-hanbai" data-k="販売取扱所 取扱所 店舗で、容器入りのまま販売するために危険物を取り扱う取扱所   "><div class="card"><div class="slide">
+  <div class="s-title a-name">販売取扱所</div>
+  <div class="s-en">取扱所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-hanbai.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">店舗で、容器入りのまま販売するために危険物を取り扱う取扱所</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="no">不要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="no">不要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合。ほかの類の危険物も扱うなら必要</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>不要</dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>不要</dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>第1種: 指定数量の15倍以下</li><li>第2種: 指定数量の15倍を超え40倍以下</li><li>建築物の1階に設ける</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第3条第2号、第18条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-iso" data-k="移送取扱所 取扱所 配管とポンプなどで、危険物を移送する取扱所（パイプライン。敷地の中だけで終わるものは除く）   "><div class="card"><div class="slide">
+  <div class="s-title a-name">移送取扱所</div>
+  <div class="s-en">取扱所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-iso.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">配管とポンプなどで、危険物を移送する取扱所（パイプライン。敷地の中だけで終わるものは除く）</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">不要</span></dd></div>
+    
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="yes">必要</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>必要<div class="hz-need-note">指定数量に関わらず</div></dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量に関わらず</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量に関わらず。配管の延長が 15 km を超えるものなど、保安検査を受ける特定の移送取扱所は除く</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量に関わらず。移送取扱所の基準として、告示で定める警報設備を設ける</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>不要</dd></div>
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第3条第3号、第18条の2、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section><section class="st-entry" id="law-fac-ippan" data-k="一般取扱所 取扱所 給油取扱所・販売取扱所・移送取扱所のどれでもない取扱所（ボイラーで燃料として使う、タンクローリーに詰める、塗装するなど）   "><div class="card"><div class="slide">
+  <div class="s-title a-name">一般取扱所</div>
+  <div class="s-en">取扱所</div>
+  <div class="s-sub"><span class="tag">製造所等</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-law"><img loading="lazy" src="media/hzlaw_law-fac-ippan.png"></div></div>
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>定義</dt><dd><span class="a-define">給油取扱所・販売取扱所・移送取扱所のどれでもない取扱所（ボイラーで燃料として使う、タンクローリーに詰める、塗装するなど）</span></dd></div>
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">必要</span></dd></div>
+    <div class="s-row"><dt>保有空地</dt><dd>必要</dd></div>
+    <div class="s-row"><dt>保安監督者</dt><dd><table class="hz-need"><tr><th>倍数 ＼ 引火点</th><th>40℃ 未満</th><th>40℃ 以上</th></tr><tr><th>30倍以下</th><td class="yes">必要</td><td class="no">不要※</td></tr><tr><th>30倍を超える</th><td class="yes">必要</td><td class="yes">必要</td></tr></table><div class="hz-need-note">第4類の危険物だけを扱う場合。ほかの類の危険物も扱うなら必要</div><div class="hz-need-note">※ ボイラー・バーナーなどで危険物を消費するものと、容器に詰め替えるものだけ。ほかの一般取扱所は必要</div></dd></div>
+    <div class="s-row"><dt>施設保安員</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上のもの。ボイラー・バーナーなどで危険物を消費するもの、タンクローリーなどに注入するもの、容器に詰め替えるもの、油圧装置・潤滑油循環装置などで取り扱うものは不要</div></dd></div>
+    <div class="s-row"><dt>予防規程</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。30倍以下で、引火点 40℃ 以上の第4類だけを容器に詰め替えるものは不要</div></dd></div>
+    <div class="s-row"><dt>定期点検</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のものと、地下タンクを有するもの。10倍以上でも、30倍以下で引火点 40℃ 以上の第4類だけを容器に詰め替えるものは、地下タンクが無ければ不要</div></dd></div>
+    
+    <div class="s-row"><dt>警報設備</dt><dd>必要<div class="hz-need-note">指定数量の10倍以上のもの。自動火災報知設備が必要なものはそれを、ほかは、消防機関に報知ができる電話・非常ベル装置・拡声装置・警鐘のうち1種類以上</div><div class="hz-need-note">指定数量が10倍以上の製造所等のうち、移動タンク貯蔵所以外の施設は警報設備を設ける必要がある。</div></dd></div>
+    <div class="s-row"><dt>自動火災報知設備</dt><dd>必要<div class="hz-need-note">指定数量の100倍以上で屋内にあるもの、延べ面積 500 m² 以上のもの、ほかの用途の部分がある建築物に設けるもの。高引火点危険物だけを 100℃ 未満で取り扱うものは、延べ面積 500 m² 以上のものだけ</div></dd></div>
+    <div class="s-row"><dt>覚える数字</dt><dd><ul><li>基準は製造所と同じ（政令 第9条第1項を準用）</li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第3条第4号、第19条、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条、規則 第60条（条文と照らして確認）　図: 自作の模式図</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-2">保安距離<span>6</span></h2><section class="st-entry" id="law-dist-house" data-k="住居（ふつうの住宅）     "><div class="card"><div class="slide">
+  <div class="s-title a-name">住居（ふつうの住宅）</div>
+  
+  <div class="s-sub"><span class="tag">保安距離</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">10 m 以上</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>対象</dt><dd>住居に使う建築物など。製造所等と同じ敷地の中にあるものは除く</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条第1項第1号イ（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-dist-school" data-k="学校・病院・劇場など     "><div class="card"><div class="slide">
+  <div class="s-title a-name">学校・病院・劇場など</div>
+  
+  <div class="s-sub"><span class="tag">保安距離</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">30 m 以上</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>対象</dt><dd>多くの人を収容する施設（総務省令で定めるもの）</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条第1項第1号ロ（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-dist-cultural" data-k="重要文化財     "><div class="card"><div class="slide">
+  <div class="s-title a-name">重要文化財</div>
+  
+  <div class="s-sub"><span class="tag">保安距離</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">50 m 以上</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>対象</dt><dd>重要文化財、重要有形民俗文化財、史跡、重要美術品などの建造物</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条第1項第1号ハ（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-dist-gas" data-k="高圧ガスの施設     "><div class="card"><div class="slide">
+  <div class="s-title a-name">高圧ガスの施設</div>
+  
+  <div class="s-sub"><span class="tag">保安距離</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">20 m 以上</span></dd></div>
+    
+    
+    
+    
+    <div class="s-row"><dt>対象</dt><dd>高圧ガスなど、災害を起こすおそれのある物を貯蔵し、または取り扱う施設（総務省令で定めるもの）</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条第1項第1号ニ、規則 第12条（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-dist-line-low" data-k="特別高圧架空電線（7,000 v を超え 35,000 v 以下）     "><div class="card"><div class="slide">
+  <div class="s-title a-name">特別高圧架空電線（7,000 V を超え 35,000 V 以下）</div>
+  
+  <div class="s-sub"><span class="tag">保安距離</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">水平距離 3 m 以上</span></dd></div>
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条第1項第1号ホ（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-dist-line-high" data-k="特別高圧架空電線（35,000 v を超える）     "><div class="card"><div class="slide">
+  <div class="s-title a-name">特別高圧架空電線（35,000 V を超える）</div>
+  
+  <div class="s-sub"><span class="tag">保安距離</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-meters">水平距離 5 m 以上</span></dd></div>
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 第9条第1項第1号ヘ（条文と照らして確認）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-3">消火設備<span>5</span></h2><section class="st-entry" id="law-ext-okunai-sen" data-k="第1種消火設備     屋内消火栓設備  屋外消火栓設備    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">第1種消火設備</span></div>
+  
+  <div class="s-sub"><span class="tag">消火設備</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>分類される消火設備</dt><dd class="a-members"><ul class="hz-members"><li>屋内消火栓設備</li><li>屋外消火栓設備</li></ul></dd></div>
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 別表第五（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-ext-sprinkler" data-k="第2種消火設備     スプリンクラー設備    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">第2種消火設備</span></div>
+  
+  <div class="s-sub"><span class="tag">消火設備</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>分類される消火設備</dt><dd class="a-members"><ul class="hz-members"><li>スプリンクラー設備</li></ul></dd></div>
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 別表第五（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-ext-steam" data-k="第3種消火設備     水蒸気消火設備  水噴霧消火設備  泡消火設備  不活性ガス消火設備 （二酸化炭素や窒素などを放射する）   ハロゲン化物消火設備  粉末消火設備    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">第3種消火設備</span></div>
+  
+  <div class="s-sub"><span class="tag">消火設備</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>分類される消火設備</dt><dd class="a-members"><ul class="hz-members"><li>水蒸気消火設備</li><li>水噴霧消火設備</li><li>泡消火設備</li><li>不活性ガス消火設備<small>（二酸化炭素や窒素などを放射する）</small></li><li>ハロゲン化物消火設備</li><li>粉末消火設備</li></ul></dd></div>
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 別表第五（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-ext-large" data-k="第4種消火設備     大型消火器    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">第4種消火設備</span></div>
+  
+  <div class="s-sub"><span class="tag">消火設備</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>分類される消火設備</dt><dd class="a-members"><ul class="hz-members"><li>大型消火器</li></ul></dd></div>
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 別表第五（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-ext-small" data-k="第5種消火設備     小型消火器  水バケツ・水槽  乾燥砂  膨張ひる石・膨張真珠岩    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">第5種消火設備</span></div>
+  
+  <div class="s-sub"><span class="tag">消火設備</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>分類される消火設備</dt><dd class="a-members"><ul class="hz-members"><li>小型消火器</li><li>水バケツ・水槽</li><li>乾燥砂</li><li>膨張ひる石・膨張真珠岩</li></ul></dd></div>
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 政令 別表第五（条文と照らして確認）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-4">同時貯蔵<span>6</span></h2><section class="st-entry" id="law-mix-1-5" data-k="第1類（アルカリ金属の過酸化物を除く） と 第5類    第1類（アルカリ金属の過酸化物を除く） 第5類"><div class="card"><div class="slide">
+  <div class="s-title a-name">第1類（アルカリ金属の過酸化物を除く） と 第5類</div>
+  
+  <div class="s-sub"><span class="tag">同時貯蔵</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">第1類（アルカリ金属の過酸化物を除く）</span></li><li><span class="a-pairb">第5類</span></li></ul></dd></div>
+    <div class="s-row"><dt>理由</dt><dd><span class="a-reason">どちらも水で消火できる（消火方法が同じ）</span></dd></div>
+    <div class="s-row"><dt>条件</dt><dd>屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第26条第1項第1号の2、規則 第39条（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-mix-1-6" data-k="第1類 と 第6類    第1類 第6類"><div class="card"><div class="slide">
+  <div class="s-title a-name">第1類 と 第6類</div>
+  
+  <div class="s-sub"><span class="tag">同時貯蔵</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">第1類</span></li><li><span class="a-pairb">第6類</span></li></ul></dd></div>
+    <div class="s-row"><dt>理由</dt><dd><span class="a-reason">どちらも酸化性で、互いに反応しない</span></dd></div>
+    <div class="s-row"><dt>条件</dt><dd>屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第26条第1項第1号の2、規則 第39条（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-mix-2-p" data-k="第2類 と 黄りん    第2類 第3類の黄りん（その含有品を含む）"><div class="card"><div class="slide">
+  <div class="s-title a-name">第2類 と 黄りん</div>
+  
+  <div class="s-sub"><span class="tag">同時貯蔵</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">第2類</span></li><li><span class="a-pairb">第3類の黄りん（その含有品を含む）</span></li></ul></dd></div>
+    <div class="s-row"><dt>理由</dt><dd><span class="a-reason">互いに反応しない</span></dd></div>
+    <div class="s-row"><dt>条件</dt><dd>屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第26条第1項第1号の2、規則 第39条（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-mix-2-4" data-k="引火性固体 と 第4類    第2類の引火性固体 第4類"><div class="card"><div class="slide">
+  <div class="s-title a-name">引火性固体 と 第4類</div>
+  
+  <div class="s-sub"><span class="tag">同時貯蔵</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">第2類の引火性固体</span></li><li><span class="a-pairb">第4類</span></li></ul></dd></div>
+    <div class="s-row"><dt>理由</dt><dd><span class="a-reason">どちらも窒息消火ができる（消火方法が同じ）</span></dd></div>
+    <div class="s-row"><dt>条件</dt><dd>屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第26条第1項第1号の2、規則 第39条（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-mix-3-4" data-k="アルキルアルミニウム等 と その含有品（第4類）    アルキルアルミニウム等 第4類のうち、アルキルアルミニウム等の含有品"><div class="card"><div class="slide">
+  <div class="s-title a-name">アルキルアルミニウム等 と その含有品（第4類）</div>
+  
+  <div class="s-sub"><span class="tag">同時貯蔵</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">アルキルアルミニウム等</span></li><li><span class="a-pairb">第4類のうち、アルキルアルミニウム等の含有品</span></li></ul></dd></div>
+    <div class="s-row"><dt>理由</dt><dd><span class="a-reason">互いに反応しない</span></dd></div>
+    <div class="s-row"><dt>条件</dt><dd>屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第26条第1項第1号の2、規則 第39条（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-mix-4-5-po" data-k="有機過酸化物の含有品（第4類 と 第5類）    第4類のうち、有機過酸化物の含有品 第5類のうち、有機過酸化物の含有品"><div class="card"><div class="slide">
+  <div class="s-title a-name">有機過酸化物の含有品（第4類 と 第5類）</div>
+  
+  <div class="s-sub"><span class="tag">同時貯蔵</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">第4類のうち、有機過酸化物の含有品</span></li><li><span class="a-pairb">第5類のうち、有機過酸化物の含有品</span></li></ul></dd></div>
+    <div class="s-row"><dt>理由</dt><dd><span class="a-reason">互いに反応しない</span></dd></div>
+    <div class="s-row"><dt>条件</dt><dd>屋内貯蔵所・屋外貯蔵所で、類ごとにとりまとめて貯蔵し、相互に 1 m 以上の間隔を置く場合</dd></div>
+  </dl>
+  <div class="s-foot">根拠: 政令 第26条第1項第1号の2、規則 第39条（条文と照らして確認）</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-5">掲示板<span>3</span></h2><section class="st-entry" id="law-sign-1" data-k="禁水     第1類のうち、アルカリ金属の過酸化物  第3類のうち、禁水性物品    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">禁水</span></div>
+  
+  <div class="s-sub"><span class="tag">掲示板</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>該当危険物</dt><dd class="a-members"><ul class="hz-members"><li>第1類のうち、アルカリ金属の過酸化物</li><li>第3類のうち、禁水性物品</li></ul></dd></div>
+    <div class="s-row"><dt>色</dt><dd><span class="hz-sign" style="background:#1f5fae">禁水</span>地は青色、文字は白色</dd></div>
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 規則 第18条第1項第4号・第5号（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-sign-2" data-k="火気注意     第2類（引火性固体を除く）    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">火気注意</span></div>
+  
+  <div class="s-sub"><span class="tag">掲示板</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>該当危険物</dt><dd class="a-members"><ul class="hz-members"><li>第2類（引火性固体を除く）</li></ul></dd></div>
+    <div class="s-row"><dt>色</dt><dd><span class="hz-sign" style="background:#c62828">火気注意</span>地は赤色、文字は白色</dd></div>
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 規則 第18条第1項第4号・第5号（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="law-sign-3" data-k="火気厳禁     第2類のうち、引火性固体  第3類のうち、自然発火性物品  第4類  第5類    "><div class="card"><div class="slide">
+  <div class="s-title"><span class="a-kind">火気厳禁</span></div>
+  
+  <div class="s-sub"><span class="tag">掲示板</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="s-row"><dt>該当危険物</dt><dd class="a-members"><ul class="hz-members"><li>第2類のうち、引火性固体</li><li>第3類のうち、自然発火性物品</li><li>第4類</li><li>第5類</li></ul></dd></div>
+    <div class="s-row"><dt>色</dt><dd><span class="hz-sign" style="background:#c62828">火気厳禁</span>地は赤色、文字は白色</dd></div>
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 規則 第18条第1項第4号・第5号（条文と照らして確認）</div>
+</div>
+</div></section></div></div>
+</main>
+<a class="st-top" href="#" aria-label="上へ">↑</a>
+<footer class="st-foot"><a href="https://github.com/wkym461a/anki-decks">GitHub のリポジトリ</a>（生データと作り方）</footer>
+<script src="../site.js"></script>
+</body></html>

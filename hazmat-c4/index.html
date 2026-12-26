@@ -1,0 +1,1895 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消防法危険物（第4類） | 暗記用 Anki デッキ</title>
+<style>
+/* 全デッキ共通の見た目。裏面の「1枚スライド」と表面の問いの両方をここで決める。
+   直すのはこのファイルだけ。ビルドすると全デッキのカードに効く。 */
+
+.card {
+  --ans: #c2410c;          /* 問いの答えにあたる欄の色 */
+  --ans-bg: #fdecd8;       /* その下地 */
+  margin: 0;
+  padding: 12px;
+  background: #f3f1ec;
+  color: #22252a;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.slide, .q {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+
+/* ---- 裏面: 1枚スライド ---- */
+.s-title { font-size: 1.55em; font-weight: 700; line-height: 1.3; }
+.s-en    { font-size: 0.8em; color: #7b7f86; margin-top: 2px; }
+.s-en .s-native { color: #4a4f57; }
+.s-en .s-native::after { content: " ／ "; color: #b9b5aa; }
+.s-sub   { margin-top: 6px; color: #4a4f57; }
+.s-sub .tag {
+  display: inline-block; padding: 0 8px; margin-right: 6px;
+  border-radius: 0.9em; background: #ece7db; font-size: 0.85em;  /* 999px にしない（国が多くて折り返すと字が角に切れる） */
+  margin-bottom: 4px;
+}
+.s-sub .tag.danger { background: #b3261e; color: #fff; }
+
+/* 縦長の画面（スマホ）: 写真、地図、文字の順に縦に並べる */
+.s-figs { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.s-fig  { flex: 1 1 0; min-width: 0; text-align: center; }
+.s-fig img {
+  display: block; width: 100%; height: auto; max-height: 46vh;
+  object-fit: contain; border-radius: 6px;
+}
+.s-fig.map img { background: #eaf2f8; }  /* 地図の余白は海の色でつなぐ */
+/* 写真が複数あるとき: 大きい写真の下に説明、その下に小さい写真を横に並べる（押すと入れ替わる） */
+.g-maincap { margin-top: 4px; font-size: 0.85em; line-height: 1.4; text-align: left; }
+.g-maincap .g-cr, .s-gal .g-cr { display: block; color: #8a8e95; font-size: 0.8em; }
+.s-gal { display: flex; gap: 6px; margin: 6px 0 0; overflow-x: auto; padding-bottom: 4px;
+         -webkit-overflow-scrolling: touch; }
+.s-gal figure { flex: 0 0 auto; margin: 0; cursor: pointer; border-radius: 6px; border: 3px solid transparent; }
+.s-gal figure.on { border-color: var(--ans); }
+.s-gal figure img { display: block; width: 104px; height: 78px; object-fit: cover; border-radius: 3px; }
+.s-gal figcaption { display: none; }  /* 説明は、選んだときに大きい写真の下へ出す */
+/* 国旗は元の縦横比のまま出す。切り取り（cover）や引き伸ばしをしない。
+   幅も高さも auto にし、上限だけ決める（比は <img> の width / height 属性から決まる） */
+.s-fig.flag img, .q-flag img {
+  display: block; margin: 0 auto; width: auto; height: auto;
+  object-fit: contain; box-sizing: content-box;
+  border: 1px solid #cfcabd; border-radius: 2px; background: none;
+}
+.s-fig.flag img { max-width: calc(100% - 2px); max-height: 180px; }
+
+.s-facts { margin: 0; }
+.s-row   { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid #ebe7de; }
+.s-row dt { flex: 0 0 5.5em; color: #7b7f86; font-size: 0.85em; padding-top: 0.15em; }
+.s-row dd { flex: 1 1 0; margin: 0; }
+.s-big   { font-size: 1.25em; font-weight: 700; }
+.s-small { font-size: 0.8em; color: #7b7f86; line-height: 1.5; margin-top: 2px; }
+.s-row .num { font-weight: 700; }
+.s-row .rank { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
+               background: #ece7db; font-size: 0.85em; white-space: nowrap; }
+/* 2列に分ける事実の欄（縦長の画面では1列に重なる） */
+.s-cols { display: flex; flex-direction: column; }
+.s-col  { min-width: 0; }
+/* 箇条書きの備考 */
+.s-notes { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #f6f3ec; }
+.s-notes-h { font-size: 0.8em; color: #7b7f86; margin-bottom: 2px; }
+.s-notes ul { margin: 0; padding-left: 1.2em; }
+.s-notes li { margin: 3px 0; line-height: 1.55; }
+/* 構成資産の一覧。見出し（地域など）ごとに、名前・場所・概要を並べる */
+.s-comp { margin-top: 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid #ebe7de; }
+.s-comp-note { font-size: 0.9em; font-weight: 700; margin-bottom: 4px; }
+/* 一覧は折りたたみ（<details>）。見出しを押すと開く。開いている間は見出しの字を「閉じる」に替える */
+.s-comp-fold > summary {
+  display: inline-block; margin-top: 2px; padding: 3px 12px; border-radius: 999px;
+  background: #ece7db; font-size: 0.85em; cursor: pointer; list-style: none; user-select: none;
+}
+.s-comp-fold > summary::-webkit-details-marker { display: none; }
+.s-comp-fold > summary::before { content: "＋ "; }
+.s-comp-fold[open] > summary::before { content: "－ "; }
+.s-comp-fold[open] > summary { margin-bottom: 6px; }
+/* 登録基準ごとの理由（世界遺産） */
+.s-crit-item { display: flex; gap: 8px; margin: 6px 0 10px; text-align: left; }
+.s-crit-no { flex: 0 0 2.6em; font-weight: 700; }
+.s-crit-body { flex: 1; min-width: 0; }
+.s-crit-ja { font-size: 0.92em; line-height: 1.6; }
+.s-crit-fold { margin-top: 4px; }
+.s-crit-fold > summary { font-size: 0.78em; }
+.s-crit-en { font-size: 0.8em; line-height: 1.5; color: #7b7f86; }
+.s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
+            font-size: 0.8em; font-weight: 700; break-after: avoid; }
+.s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
+.s-comp li { margin: 2px 0; line-height: 1.45; font-size: 0.9em; break-inside: avoid; }
+.s-comp .c-name { font-weight: 700; }
+.s-comp .c-place { margin-left: 6px; color: #7b7f86; font-size: 0.85em; }
+.s-comp .c-desc { display: block; color: #4a4f57; font-size: 0.88em; }
+
+/* ---- 答えの強調 ----
+   裏面はどの問い方でも同じスライドなので、問いの答えにあたる欄だけ色を付ける。
+   問い方ごとの枠（ans-◯◯。deck.toml の answer）の中で、対応する欄（a-◯◯）に効く。 */
+.ans-name .a-name, .ans-capital .a-capital, .ans-location .a-location, .ans-hinmei .a-hinmei, .ans-criteria .a-criteria {
+  color: var(--ans);
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);  /* 下半分に蛍光ペン風の下地 */
+  display: inline; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* 構成資産の一覧の中で、問いに出した1件 */
+.ans-component .s-comp li.hit { background: var(--ans-bg); border-left: 4px solid var(--ans);
+                                border-radius: 4px; padding: 2px 8px; list-style: none; margin-left: -1.2em; }
+.ans-component .s-comp li.hit .c-name { color: var(--ans); }
+.ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
+/* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
+.ans-summary .s-row.a-summary {
+  background: var(--ans-bg); border-top-color: transparent;
+  border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
+}
+.ans-summary .s-row.a-summary dt { color: var(--ans); font-weight: 700; }
+.ans-summary .s-row.a-summary + .s-row { border-top-color: transparent; }
+
+/* 行の中に置く図（首都の位置を描いた拡大図など） */
+.s-rowfig { margin: 6px 0 4px; }
+.s-rowfig img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 6px; }
+/* 縦長の画面では、見出しの列の下まで使って図を広く出す（4.675em = 見出しの幅 5.5em × 0.85） */
+@media (max-width: 699px) {
+  .s-rowfig { margin-left: calc(-4.675em - 12px); }
+  .s-cols .s-col + .s-col .s-row:first-child { border-top: 1px solid #ebe7de; }
+}
+.s-foot  { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ebe7de;
+           color: #8a8e95; font-size: 0.7em; line-height: 1.5; word-break: break-all; }
+
+/* 横に広い画面（PC・タブレット横向き）: 写真と地図を横に並べる */
+@media (min-width: 700px) {
+  .s-figs { flex-direction: row; align-items: stretch; }
+  .s-fig img { height: 300px; max-height: none; object-fit: cover; }
+  .s-fig.map img { object-fit: contain; }
+  .s-fig.flag { flex: 0 0 30%; align-self: center; }
+  .s-fig.flag img { height: auto; max-height: 220px; object-fit: contain; }
+  /* 国旗の隣の地図は、欄の幅いっぱいに出す（地名の文字を読みやすくするため） */
+  .s-fig.flag + .s-fig.map img { height: auto; }
+  .s-cols { flex-direction: row; gap: 24px; }
+  .s-col  { flex: 1 1 0; }
+  .s-comp-body { columns: 2; column-gap: 28px; }
+  .s-comp-body > .s-comp-g:first-child { margin-top: 0; }
+}
+
+/* ---- 表面: 問い ---- */
+.q        { text-align: center; }
+.q-label  { color: #7b7f86; font-size: 0.9em; margin-bottom: 12px; }
+.q-title  { font-size: 1.7em; font-weight: 700; line-height: 1.35; padding: 24px 0; }
+.q-title + .q-sub { margin-top: -18px; padding-bottom: 20px; color: #7b7f86; }
+.q-map img { max-width: 100%; max-height: 70vh; border-radius: 6px; background: #eaf2f8; }
+.q-photo img { max-width: 100%; max-height: 62vh; border-radius: 6px; }
+.q-flag img  { max-width: 80%; max-height: 40vh; }
+
+/* ---- 夜間モード（Anki が付ける印に合わせる） ---- */
+.card.nightMode, .card.night_mode, .nightMode .card, .night_mode .card {
+  --ans: #ffa94d; --ans-bg: #4a3520;
+  background: #1d1f23; color: #e6e3dc;
+}
+.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
+.nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
+.nightMode .s-comp-g, .night_mode .s-comp-g,
+.nightMode .s-comp-fold > summary, .night_mode .s-comp-fold > summary { background: #3d4149; }
+.nightMode .s-comp .c-desc, .night_mode .s-comp .c-desc { color: #c2c0b8; }
+.nightMode .slide, .night_mode .slide, .nightMode .q, .night_mode .q {
+  background: #2a2d33; border-color: #3d4149;
+}
+.nightMode .s-sub, .night_mode .s-sub { color: #c2c0b8; }
+.nightMode .s-sub .tag, .night_mode .s-sub .tag { background: #3d4149; }
+.nightMode .s-sub .tag.danger, .night_mode .s-sub .tag.danger { background: #b3261e; }
+.nightMode .s-row, .night_mode .s-row, .nightMode .s-foot, .night_mode .s-foot { border-color: #3d4149; }
+.nightMode .s-notes, .night_mode .s-notes { background: #33363d; }
+.nightMode .s-row .rank, .night_mode .s-row .rank { background: #3d4149; }
+.nightMode .s-en .s-native, .night_mode .s-en .s-native { color: #c2c0b8; }
+
+/* ---- 検定の形式の問題（4択） ----
+   表面は問いと選択肢。裏面は同じ問いに答えの色を付け、その下に遺産のスライドを出す。 */
+.q.x-q { text-align: left; }
+.x-q .q-label { margin-bottom: 8px; }
+.x-stem { font-size: 1.05em; font-weight: 700; line-height: 1.7; }
+.x-ph { text-decoration: underline; text-underline-offset: 3px; }
+.x-choices { list-style: none; margin: 12px 0 0; padding: 0; }
+.x-choices li {
+  display: flex; gap: 8px; margin: 8px 0; padding: 9px 12px; cursor: pointer;
+  border: 1px solid #dcd8ce; border-radius: 8px; line-height: 1.5;
+}
+.x-choices .x-no { flex: 0 0 auto; color: #7b7f86; }
+.x-choices li.pick { border-color: #22252a; box-shadow: inset 0 0 0 1px #22252a; }
+/* 裏面: 答えの選択肢に色。選んだものが違っていたら、それに取り消しの色 */
+.x-back .x-choices li { cursor: default; }
+.x-back .x-choices li[data-ok] { border-color: var(--ans); background: var(--ans-bg); font-weight: 700; }
+.x-back .x-choices li[data-ok] .x-no { color: var(--ans); }
+.x-back .x-choices li.pick:not([data-ok]) { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e;
+                                            color: #b3261e; text-decoration: line-through; }
+.x-result { font-weight: 700; margin-top: 6px; }
+.x-result.ok { color: #1a7f37; }
+.x-result.ng { color: #b3261e; }
+.x-explain { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f6f3ec; font-size: 0.95em; }
+.x-hint { margin-top: 8px; color: #7b7f86; font-size: 0.8em; }
+.x-back { margin-bottom: 12px; }
+/* スライドの中の、問いの根拠にあたる箇所 */
+mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
+          border-bottom: 2px solid var(--ans);
+          -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s-title mark.hl, .s-big mark.hl { color: var(--ans); }
+.s-sub .tag mark.hl { background: var(--ans); color: #fff; border: 0; border-radius: 999px; padding: 0 6px; font-weight: 700; }
+.s-notes li:has(mark.hl), .s-comp li:has(mark.hl) { list-style: none; margin-left: -1.2em; padding: 2px 8px;
+                                                    border-left: 4px solid var(--ans); border-radius: 4px; }
+.nightMode .x-choices li, .night_mode .x-choices li { border-color: #3d4149; }
+.nightMode .x-choices li.pick, .night_mode .x-choices li.pick { border-color: #e6e3dc; box-shadow: inset 0 0 0 1px #e6e3dc; }
+.nightMode .x-explain, .night_mode .x-explain { background: #33363d; }
+.nightMode .s-sub .tag mark.hl, .night_mode .s-sub .tag mark.hl { color: #1d1f23; }
+
+/* 国名の前の小さい国旗（文字と同じ高さ。絵文字のように並べる） */
+.flag-item { white-space: nowrap; }
+img.flag-ico { height: 1em; width: auto; max-width: none; vertical-align: -0.12em; margin-right: 0.3em;
+               border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 2px; display: inline-block; }
+/* 国が2つ以上のときの箇条書き。答えの強調は1行ずつ付ける */
+ul.flag-list { margin: 0; padding-left: 1.2em; }
+ul.flag-list li { margin: 2px 0; }
+ul.flag-list ul.heritage-parts { margin: 1px 0 3px; padding-left: 1.4em; list-style: circle; font-size: 0.82em; color: #555; }
+.ans-location .a-location .flag-list .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+/* 画像が本物そのものでないとき（複製・部分など）の断り書き */
+.s-imgnote { font-size: 0.8em; color: #7b7f86; text-align: center; margin-top: 4px; }
+/* 箇条書きを包む外側には下地を付けない（付けると、箇条書きの前後に空の下地だけが出る） */
+.a-location:has(.flag-list), .a-countries:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+
+/* 消防法危険物デッキだけの見た目 */
+.hz-photo img { max-height: 260px; width: auto; max-width: 100%; display: block; margin: 0 auto; border-radius: 6px; }
+/* 構造式の図。幅は図ごとにタグで決める。枠に収まらない大きい図は、縦横比を保ったまま縮める */
+.hz-photo img.hz-figure { height: auto; object-fit: contain; border-radius: 0; }
+
+/* 「比重」の問い: 答え（水より軽い／重い）の札を強調する */
+.ans-gravity .s-row .rank.a-gravity { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-gravity .s-row .rank.a-gravity, .night_mode .ans-gravity .s-row .rank.a-gravity { color: #1d1f23; }
+.ans-vapor .s-row .rank.a-vapor { background: var(--ans); color: #fff; font-weight: 700; }
+.nightMode .ans-vapor .s-row .rank.a-vapor, .night_mode .ans-vapor .s-row .rank.a-vapor { color: #1d1f23; }
+
+/* 指定数量・引火点・発火点の問い: 答えの欄を、品名の答えと同じ見た目で強調する */
+.ans-quantity .a-quantity, .ans-flash .a-flash, .ans-ignition .a-ignition {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
+  display: inline; padding: 0 2px;
+}
+
+/* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
+.hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
+.q-photo.hz-law img { max-height: none; }
+.ans-safety .a-safety, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
+.ans-paira .a-paira, .ans-pairb .a-pairb, .ans-reason .a-reason, .ans-target .a-target, .ans-fires .a-fires, .ans-effects .a-effects {
+  color: var(--ans); font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
+  display: inline; padding: 0 2px;
+}
+.s-fig.hz-law img { height: auto; max-height: none; object-fit: contain; }
+/* 問いが文のとき（分類基準→名称）は、字を少し小さくする */
+.q-title.hz-q-long { font-size: 1.25em; }
+/* 消火設備の裏面（第1種消火設備 など）: その種に分類される設備の一覧。問われた設備は太字 */
+.hz-members { margin: 0; padding-left: 1.2em; }
+.hz-members li { margin: 2px 0; }
+.hz-members li.hz-asked { font-weight: 700; }
+.hz-members small { color: #777; font-weight: 400; }
+/* 製造所等の裏面: 危険物保安監督者の選任が要るかの表（指定数量の倍数 × 引火点） */
+.hz-need { border-collapse: collapse; font-size: 0.9em; margin: 2px 0 4px; }
+.hz-need th, .hz-need td { border: 1px solid #cfc9bb; padding: 2px 10px; text-align: center; white-space: nowrap; }
+.hz-need th { font-weight: 400; color: #7b7f86; background: #f6f3ec; }
+.hz-need td.yes { font-weight: 700; }
+.hz-need td.no { color: #7b7f86; }
+.hz-need-note { font-size: 0.8em; color: #7b7f86; }
+.nightMode .hz-need th, .night_mode .hz-need th { background: #2c2f36; color: #a9adb5; }
+.nightMode .hz-need th, .night_mode .hz-need th, .nightMode .hz-need td, .night_mode .hz-need td { border-color: #4a4e57; }
+@media (max-width: 600px) {
+  .hz-need { font-size: 0.76em; }
+  .hz-need th, .hz-need td { padding: 2px 3px; }
+}
+/* 掲示板の「種類→該当危険物」: 答えの一覧を強調する */
+.ans-members .a-members { color: var(--ans); font-weight: 700; }
+.hz-sign { display: inline-block; padding: 1px 10px; border-radius: 3px; color: #fff; font-weight: 700; margin-right: 8px; }
+
+/* 答えが箇条書きのとき（適応火災・消火効果）: 強調は1行ずつ付ける */
+.a-fires:has(.flag-list), .a-effects:has(.flag-list), .a-quantity:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+.ans-fires .a-fires .flag-item, .ans-effects .a-effects .flag-item, .ans-quantity .a-quantity .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+</style>
+<link rel="stylesheet" href="../site.css">
+</head><body>
+<header class="st-bar"><a class="st-home" href="../">暗記用 Anki デッキ</a><nav><a href="../world-heritage/">世界遺産</a><a href="../countries/">世界の国</a><a href="../world-cities/">世界の主要都市</a><a href="../world-airports/">世界の主要空港</a><a href="../japan-railways/">日本の鉄道</a><a href="../geography/">自然地理</a><a href="../elements/">元素</a><a href="../artworks/">美術作品</a><a href="../municipalities/">市区町村</a><a href="../hazmat-law/">消防法危険物（法令）</a><a href="../anatomy/">人体</a><a href="../hazmat-chem/">消防法危険物（物理化学）</a><a href="../hazmat-c4/" class="on">消防法危険物（第4類）</a><a href="../music-theory/">音楽理論</a><a href="../nikkei225/">日経225</a><a href="../sp500/">S&amp;P500</a><a href="../organisms/">生物</a><a href="../space-constellations/">宇宙・星座</a><a href="../currencies/">世界の通貨</a></nav></header>
+<main class="st-main">
+<div class="st-head">
+  <h1>消防法危険物（第4類）</h1>
+  <p class="st-lead">消防法の危険物のうち、第4類（引火性液体）。52物質（物質名から品名と指定数量）と、7つの品名（分類基準と名称）。Anki では「消防法危険物::第4類」に入ります。法令と物理化学は別の .apkg です。</p>
+  <p class="st-status">物質の選び方・品名・数値（引火点など）は AI の下書きで、試験のテキストとは照らし合わせていません。数値は資料によって少し違います。蒸気比重は、混合物でない物質は分子量÷29 で計算した値、混合物は未確認の値です。動植物油類のヨウ素価も AI の下書きで、資料によって幅があります。画像は51物質にあります（混合物でない31物質は自作の構造式の図、15物質は Wikimedia Commons の写真、テレピン油・クレオソート油・ギヤー油・タービン油・ツバキ油の5物質は AI で生成した画像）。第4類は性質で決まる区分なので、当てはまる物質をすべて載せているわけではありません。</p><p class="st-status">品名の分類基準と指定数量は、消防法の別表第一と危険物の規制に関する政令の別表第三と照らして確かめました。</p>
+  <p class="st-get"><a class="st-btn" href="https://github.com/wkym461a/anki-decks/releases/download/v0.63.0/hazmat-c4.apkg">Anki 用のデッキ（.apkg・3 MB）</a>
+  <span>59 ノート・118 カード（第4類 物質名→品名、第4類 物質名→指定数量、第4類の品名 分類基準→名称、第4類の品名 名称→分類基準）</span></p>
+</div>
+<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary><div class="st-treewrap"><table class="st-tree"><thead><tr><th colspan="4">デッキ</th><th class="tr-c"><span class="tr-full">カードの数</span><span class="tr-short">枚数</span></th></tr></thead><tbody><tr><th scope="row" colspan="4" class="tr-d0">消防法危険物</th><td class="tr-c tr-sum">計 118</td></tr><tr><td class="tr-pad" rowspan="7"></td><th scope="row" colspan="3" class="tr-d1">第4類</th><td class="tr-c tr-sum">計 118</td></tr><tr><td class="tr-pad" rowspan="6"></td><th scope="row" colspan="2" class="tr-d2">物質</th><td class="tr-c tr-sum">計 104</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">品名</th><td class="tr-c tr-n">52</td></tr><tr><th scope="row" class="tr-d3">指定数量</th><td class="tr-c tr-n">52</td></tr><tr><th scope="row" colspan="2" class="tr-d2">品名</th><td class="tr-c tr-sum">計 14</td></tr><tr><td class="tr-pad" rowspan="2"></td><th scope="row" class="tr-d3">名称</th><td class="tr-c tr-n">7</td></tr><tr><th scope="row" class="tr-d3">分類基準</th><td class="tr-c tr-n">7</td></tr></tbody></table></div></details>
+<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
+<nav class="st-index ix-hazmat-c4"><h2 class="st-sec">物質</h2><div class="st-grp"><h2 class="st-gh" data-id="g-0">特殊引火物<span>4</span></h2><div class="ix-list"><a class="ix" href="#c4-diethyl-ether" data-k="ジエチルエーテル    エーテル    エチルエーテル    c2h5oc2h5 特殊引火物"><span class="ix-name">ジエチルエーテル</span></a><a class="ix" href="#c4-carbon-disulfide" data-k="二硫化炭素  cs2 特殊引火物"><span class="ix-name">二硫化炭素</span></a><a class="ix" href="#c4-acetaldehyde" data-k="アセトアルデヒド  ch3cho 特殊引火物"><span class="ix-name">アセトアルデヒド</span></a><a class="ix" href="#c4-propylene-oxide" data-k="酸化プロピレン プロピレンオキサイド c3h6o 特殊引火物"><span class="ix-name">酸化プロピレン</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-1">第1石油類<span>12</span></h2><div class="ix-list"><a class="ix" href="#c4-gasoline" data-k="ガソリン 自動車ガソリン  第1石油類"><span class="ix-name">ガソリン</span></a><a class="ix" href="#c4-benzene" data-k="ベンゼン ベンゾール c6h6 第1石油類"><span class="ix-name">ベンゼン</span></a><a class="ix" href="#c4-toluene" data-k="トルエン トルオール c6h5ch3 第1石油類"><span class="ix-name">トルエン</span></a><a class="ix" href="#c4-n-hexane" data-k="n-ヘキサン ノルマルヘキサン c6h14 第1石油類"><span class="ix-name">n-ヘキサン</span></a><a class="ix" href="#c4-ethyl-acetate" data-k="酢酸エチル  ch3cooc2h5 第1石油類"><span class="ix-name">酢酸エチル</span></a><a class="ix" href="#c4-mek" data-k="メチルエチルケトン    エチルメチルケトン    mek    2-ブタノン    ch3coc2h5 第1石油類"><span class="ix-name">メチルエチルケトン</span></a><a class="ix" href="#c4-acetone" data-k="アセトン ジメチルケトン ch3coch3 第1石油類"><span class="ix-name">アセトン</span></a><a class="ix" href="#c4-pyridine" data-k="ピリジン  c5h5n 第1石油類"><span class="ix-name">ピリジン</span></a><a class="ix" href="#c4-diethylamine" data-k="ジエチルアミン  (c2h5)2nh 第1石油類"><span class="ix-name">ジエチルアミン</span></a><a class="ix" href="#c4-methyl-acetate" data-k="酢酸メチル  ch3cooch3 第1石油類"><span class="ix-name">酢酸メチル</span></a><a class="ix" href="#c4-ethyl-formate" data-k="ギ酸エチル  hcooc2h5 第1石油類"><span class="ix-name">ギ酸エチル</span></a><a class="ix" href="#c4-acrylonitrile" data-k="アクリロニトリル  ch2=chcn 第1石油類"><span class="ix-name">アクリロニトリル</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-2">アルコール類<span>4</span></h2><div class="ix-list"><a class="ix" href="#c4-methanol" data-k="メタノール    メチルアルコール    木精    ch3oh アルコール類"><span class="ix-name">メタノール</span></a><a class="ix" href="#c4-ethanol" data-k="エタノール    エチルアルコール    酒精    c2h5oh アルコール類"><span class="ix-name">エタノール</span></a><a class="ix" href="#c4-n-propanol" data-k="1-プロパノール n-プロピルアルコール c3h7oh アルコール類"><span class="ix-name">1-プロパノール</span></a><a class="ix" href="#c4-isopropanol" data-k="2-プロパノール    イソプロピルアルコール    ipa    (ch3)2choh アルコール類"><span class="ix-name">2-プロパノール</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-3">第2石油類<span>10</span></h2><div class="ix-list"><a class="ix" href="#c4-kerosene" data-k="灯油 ケロシン  第2石油類"><span class="ix-name">灯油</span></a><a class="ix" href="#c4-diesel" data-k="軽油 ディーゼル油  第2石油類"><span class="ix-name">軽油</span></a><a class="ix" href="#c4-xylene" data-k="キシレン キシロール c6h4(ch3)2 第2石油類"><span class="ix-name">キシレン</span></a><a class="ix" href="#c4-chlorobenzene" data-k="クロロベンゼン  c6h5cl 第2石油類"><span class="ix-name">クロロベンゼン</span></a><a class="ix" href="#c4-n-butanol" data-k="1-ブタノール n-ブチルアルコール c4h9oh 第2石油類"><span class="ix-name">1-ブタノール</span></a><a class="ix" href="#c4-styrene" data-k="スチレン スチレンモノマー c6h5ch=ch2 第2石油類"><span class="ix-name">スチレン</span></a><a class="ix" href="#c4-turpentine" data-k="テレピン油   第2石油類"><span class="ix-name">テレピン油</span></a><a class="ix" href="#c4-acetic-acid" data-k="酢酸 氷酢酸 ch3cooh 第2石油類"><span class="ix-name">酢酸</span></a><a class="ix" href="#c4-acrylic-acid" data-k="アクリル酸  ch2=chcooh 第2石油類"><span class="ix-name">アクリル酸</span></a><a class="ix" href="#c4-propionic-acid" data-k="プロピオン酸  c2h5cooh 第2石油類"><span class="ix-name">プロピオン酸</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-4">第3石油類<span>6</span></h2><div class="ix-list"><a class="ix" href="#c4-heavy-oil" data-k="重油   第3石油類"><span class="ix-name">重油</span></a><a class="ix" href="#c4-creosote" data-k="クレオソート油   第3石油類"><span class="ix-name">クレオソート油</span></a><a class="ix" href="#c4-aniline" data-k="アニリン  c6h5nh2 第3石油類"><span class="ix-name">アニリン</span></a><a class="ix" href="#c4-nitrobenzene" data-k="ニトロベンゼン ニトロベンゾール c6h5no2 第3石油類"><span class="ix-name">ニトロベンゼン</span></a><a class="ix" href="#c4-ethylene-glycol" data-k="エチレングリコール  c2h4(oh)2 第3石油類"><span class="ix-name">エチレングリコール</span></a><a class="ix" href="#c4-glycerin" data-k="グリセリン グリセロール c3h5(oh)3 第3石油類"><span class="ix-name">グリセリン</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-5">第4石油類<span>6</span></h2><div class="ix-list"><a class="ix" href="#c4-gear-oil" data-k="ギヤー油   第4石油類"><span class="ix-name">ギヤー油</span></a><a class="ix" href="#c4-cylinder-oil" data-k="シリンダー油   第4石油類"><span class="ix-name">シリンダー油</span></a><a class="ix" href="#c4-turbine-oil" data-k="タービン油   第4石油類"><span class="ix-name">タービン油</span></a><a class="ix" href="#c4-machine-oil" data-k="マシン油   第4石油類"><span class="ix-name">マシン油</span></a><a class="ix" href="#c4-motor-oil" data-k="モーター油   第4石油類"><span class="ix-name">モーター油</span></a><a class="ix" href="#c4-dop" data-k="フタル酸ジオクチル dop（可塑剤）  第4石油類"><span class="ix-name">フタル酸ジオクチル</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-6">動植物油類<span>10</span></h2><div class="ix-list"><a class="ix" href="#c4-linseed-oil" data-k="アマニ油   動植物油類"><span class="ix-name">アマニ油</span></a><a class="ix" href="#c4-tung-oil" data-k="キリ油   動植物油類"><span class="ix-name">キリ油</span></a><a class="ix" href="#c4-rapeseed-oil" data-k="ナタネ油   動植物油類"><span class="ix-name">ナタネ油</span></a><a class="ix" href="#c4-sesame-oil" data-k="ゴマ油   動植物油類"><span class="ix-name">ゴマ油</span></a><a class="ix" href="#c4-cottonseed-oil" data-k="綿実油   動植物油類"><span class="ix-name">綿実油</span></a><a class="ix" href="#c4-coconut-oil" data-k="ヤシ油   動植物油類"><span class="ix-name">ヤシ油</span></a><a class="ix" href="#c4-olive-oil" data-k="オリーブ油   動植物油類"><span class="ix-name">オリーブ油</span></a><a class="ix" href="#c4-castor-oil" data-k="ヒマシ油   動植物油類"><span class="ix-name">ヒマシ油</span></a><a class="ix" href="#c4-peanut-oil" data-k="落花生油   動植物油類"><span class="ix-name">落花生油</span></a><a class="ix" href="#c4-camellia-oil" data-k="ツバキ油   動植物油類"><span class="ix-name">ツバキ油</span></a></div></div><h2 class="st-sec">品名</h2><div class="st-grp"><h2 class="st-gh" data-id="g-7">第4類の品名<span>7</span></h2><div class="ix-list"><a class="ix" href="#c4-item-tokushu" data-k="特殊引火物  発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下   "><span class="ix-name">特殊引火物</span></a><a class="ix" href="#c4-item-sekiyu1" data-k="第1石油類  引火点が21℃未満   "><span class="ix-name">第1石油類</span></a><a class="ix" href="#c4-item-alcohol" data-k="アルコール類  炭素数が1〜3の飽和1価アルコール   "><span class="ix-name">アルコール類</span></a><a class="ix" href="#c4-item-sekiyu2" data-k="第2石油類  引火点が21℃以上70℃未満   "><span class="ix-name">第2石油類</span></a><a class="ix" href="#c4-item-sekiyu3" data-k="第3石油類  引火点が70℃以上200℃未満   "><span class="ix-name">第3石油類</span></a><a class="ix" href="#c4-item-sekiyu4" data-k="第4石油類  引火点が200℃以上250℃未満   "><span class="ix-name">第4石油類</span></a><a class="ix" href="#c4-item-doshokubutsu" data-k="動植物油類  動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満   "><span class="ix-name">動植物油類</span></a></div></div></nav>
+
+<div class="st-entries"><h2 class="st-sec">物質</h2><div class="st-grp"><h2 class="st-gh" id="g-0">特殊引火物<span>4</span></h2><section class="st-entry" id="c4-diethyl-ether" data-k="ジエチルエーテル    エーテル    エチルエーテル    c2h5oc2h5 特殊引火物"><div class="card"><div class="slide">
+  <div class="s-title a-name">ジエチルエーテル</div>
+  <div class="s-en">C<sub>2</sub>H<sub>5</sub>OC<sub>2</sub>H<sub>5</sub>　別名: <ul class="flag-list"><li><span class="flag-item">エーテル</span></li><li><span class="flag-item">エチルエーテル</span></li></ul></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-diethyl-ether_figure.png" class="hz-figure" style="width:267px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">特殊引火物</span><div class="s-small">発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">50 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−45℃</span><div class="hz-need-note">「第4類：引火性液体」の中で最も引火点が低い</div></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">160℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>35℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.7<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.9〜36 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-carbon-disulfide" data-k="二硫化炭素  cs2 特殊引火物"><div class="card"><div class="slide">
+  <div class="s-title a-name">二硫化炭素</div>
+  <div class="s-en">CS<sub>2</sub></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-carbon-disulfide_figure.png" class="hz-figure" style="width:176px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">特殊引火物</span><div class="s-small">発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">50 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−30℃以下</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">90℃</span><div class="hz-need-note">「第4類：引火性液体」の中で最も発火点が低い</div></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>46℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.3<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.3〜50 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-acetaldehyde" data-k="アセトアルデヒド  ch3cho 特殊引火物"><div class="card"><div class="slide">
+  <div class="s-title a-name">アセトアルデヒド</div>
+  <div class="s-en">CH<sub>3</sub>CHO</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-acetaldehyde_figure.png" class="hz-figure" style="width:106px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">特殊引火物</span><div class="s-small">発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">50 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−39℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">175℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>21℃<div class="hz-need-note">「第4類：引火性液体」の中で最も沸点が低い</div></dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>1.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>4.0〜60 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-propylene-oxide" data-k="酸化プロピレン プロピレンオキサイド c3h6o 特殊引火物"><div class="card"><div class="slide">
+  <div class="s-title a-name">酸化プロピレン</div>
+  <div class="s-en">C<sub>3</sub>H<sub>6</sub>O　別名: プロピレンオキサイド</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-propylene-oxide_figure.png" class="hz-figure" style="width:168px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">特殊引火物</span><div class="s-small">発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">50 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−37℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">449℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>35℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.0<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>2.3〜36 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-1">第1石油類<span>12</span></h2><section class="st-entry" id="c4-gasoline" data-k="ガソリン 自動車ガソリン  第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ガソリン</div>
+  <div class="s-en">別名: 自動車ガソリン</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-gasoline_crop.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−40℃以下</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">約300℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>40〜220℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.65〜0.75<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3〜4<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.4〜7.6 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: VVVN / CC BY 3.0（Wikimedia Commons）。一部を切り抜き　数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-benzene" data-k="ベンゼン ベンゾール c6h6 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ベンゼン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>6</sub>　別名: ベンゾール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-benzene_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−11℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">498℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>80℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.7<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.2〜7.8 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-toluene" data-k="トルエン トルオール c6h5ch3 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">トルエン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>5</sub>CH<sub>3</sub>　別名: トルオール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-toluene_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">4℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">480℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>111℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.2<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.1〜7.1 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-n-hexane" data-k="n-ヘキサン ノルマルヘキサン c6h14 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">n-ヘキサン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>14</sub>　別名: ノルマルヘキサン</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-n-hexane_figure.png" class="hz-figure" style="width:321px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−20℃以下</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">225℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>69℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.7<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.0<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.1〜7.5 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-ethyl-acetate" data-k="酢酸エチル  ch3cooc2h5 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">酢酸エチル</div>
+  <div class="s-en">CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-ethyl-acetate_figure.png" class="hz-figure" style="width:267px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−4℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">426℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>77℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.0<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>2.0〜11.5 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-mek" data-k="メチルエチルケトン    エチルメチルケトン    mek    2-ブタノン    ch3coc2h5 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">メチルエチルケトン</div>
+  <div class="s-en">CH<sub>3</sub>COC<sub>2</sub>H<sub>5</sub>　別名: <ul class="flag-list"><li><span class="flag-item">エチルメチルケトン</span></li><li><span class="flag-item">MEK</span></li><li><span class="flag-item">2-ブタノン</span></li></ul></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-mek_figure.png" class="hz-figure" style="width:213px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−9℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">404℃（505℃とする資料もある）</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>80℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.7〜11.4 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-acetone" data-k="アセトン ジメチルケトン ch3coch3 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">アセトン</div>
+  <div class="s-en">CH<sub>3</sub>COCH<sub>3</sub>　別名: ジメチルケトン</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-acetone_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−20℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">465℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>56℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.0<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>2.5〜12.8 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-pyridine" data-k="ピリジン  c5h5n 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ピリジン</div>
+  <div class="s-en">C<sub>5</sub>H<sub>5</sub>N</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-pyridine_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">20℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">482℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>115.5℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.98<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.7<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.8〜12.4 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-diethylamine" data-k="ジエチルアミン  (c2h5)2nh 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ジエチルアミン</div>
+  <div class="s-en">(C<sub>2</sub>H<sub>5</sub>)<sub>2</sub>NH</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-diethylamine_figure.png" class="hz-figure" style="width:267px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−23℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">312℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>56℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.7<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.8〜10.1 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-methyl-acetate" data-k="酢酸メチル  ch3cooch3 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">酢酸メチル</div>
+  <div class="s-en">CH<sub>3</sub>COOCH<sub>3</sub></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-methyl-acetate_figure.png" class="hz-figure" style="width:213px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−10℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">454℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>57℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>3.1〜16 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-ethyl-formate" data-k="ギ酸エチル  hcooc2h5 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ギ酸エチル</div>
+  <div class="s-en">HCOOC<sub>2</sub>H<sub>5</sub></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-ethyl-formate_figure.png" class="hz-figure" style="width:213px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">−20℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">440℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>54℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>2.7〜16.5 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-acrylonitrile" data-k="アクリロニトリル  ch2=chcn 第1石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">アクリロニトリル</div>
+  <div class="s-en">CH<sub>2</sub>=CHCN</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-acrylonitrile_figure.png" class="hz-figure" style="width:213px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第1石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">200 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">0℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">481℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>77℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>1.8<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>3.0〜17 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-2">アルコール類<span>4</span></h2><section class="st-entry" id="c4-methanol" data-k="メタノール    メチルアルコール    木精    ch3oh アルコール類"><div class="card"><div class="slide">
+  <div class="s-title a-name">メタノール</div>
+  <div class="s-en">CH<sub>3</sub>OH　別名: <ul class="flag-list"><li><span class="flag-item">メチルアルコール</span></li><li><span class="flag-item">木精</span></li></ul></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-methanol_figure.png" class="hz-figure" style="width:129px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">アルコール類</span><div class="s-small">炭素数が1〜3の飽和1価アルコール</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">11℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">464℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>64℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>1.1<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>6.0〜36 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-ethanol" data-k="エタノール    エチルアルコール    酒精    c2h5oh アルコール類"><div class="card"><div class="slide">
+  <div class="s-title a-name">エタノール</div>
+  <div class="s-en">C<sub>2</sub>H<sub>5</sub>OH　別名: <ul class="flag-list"><li><span class="flag-item">エチルアルコール</span></li><li><span class="flag-item">酒精</span></li></ul></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-ethanol_figure.png" class="hz-figure" style="width:183px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">アルコール類</span><div class="s-small">炭素数が1〜3の飽和1価アルコール</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">13℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">363℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>78℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>1.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>3.3〜19 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-n-propanol" data-k="1-プロパノール n-プロピルアルコール c3h7oh アルコール類"><div class="card"><div class="slide">
+  <div class="s-title a-name">1-プロパノール</div>
+  <div class="s-en">C<sub>3</sub>H<sub>7</sub>OH　別名: n-プロピルアルコール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-n-propanol_figure.png" class="hz-figure" style="width:237px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">アルコール類</span><div class="s-small">炭素数が1〜3の飽和1価アルコール</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">23℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">412℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>97℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.1<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>2.1〜13.7 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-isopropanol" data-k="2-プロパノール    イソプロピルアルコール    ipa    (ch3)2choh アルコール類"><div class="card"><div class="slide">
+  <div class="s-title a-name">2-プロパノール</div>
+  <div class="s-en">(CH<sub>3</sub>)<sub>2</sub>CHOH　別名: <ul class="flag-list"><li><span class="flag-item">イソプロピルアルコール</span></li><li><span class="flag-item">IPA</span></li></ul></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-isopropanol_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">アルコール類</span><div class="s-small">炭素数が1〜3の飽和1価アルコール</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">400 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">12℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">399℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>82℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.1<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>2.0〜12.7 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-3">第2石油類<span>10</span></h2><section class="st-entry" id="c4-kerosene" data-k="灯油 ケロシン  第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">灯油</div>
+  <div class="s-en">別名: ケロシン</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-kerosene.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">40℃以上</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">約220℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>145〜270℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>約4.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.1〜6.0 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: 橄欖岩 / CC BY-SA 3.0（Wikimedia Commons）　数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-diesel" data-k="軽油 ディーゼル油  第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">軽油</div>
+  <div class="s-en">別名: ディーゼル油</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-diesel_crop.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">45℃以上</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">約220℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>170〜370℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.85<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>約4.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.0〜6.0 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: VVVN / CC BY 3.0（Wikimedia Commons）。一部を切り抜き　数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-xylene" data-k="キシレン キシロール c6h4(ch3)2 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">キシレン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>4</sub>(CH<sub>3</sub>)<sub>2</sub>　別名: キシロール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-xylene_figure.png" class="hz-figure" style="width:593px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">27〜33℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">463〜528℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>138〜144℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.7<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.0〜7.0 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-chlorobenzene" data-k="クロロベンゼン  c6h5cl 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">クロロベンゼン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>5</sub>Cl</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-chlorobenzene_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">28℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">593℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>132℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.1<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.9<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.3〜9.6 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-n-butanol" data-k="1-ブタノール n-ブチルアルコール c4h9oh 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">1-ブタノール</div>
+  <div class="s-en">C<sub>4</sub>H<sub>9</sub>OH　別名: n-ブチルアルコール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-n-butanol_figure.png" class="hz-figure" style="width:290px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">37℃（29℃とする資料もある）</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">343℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>117℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.8<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.4〜11.2 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-styrene" data-k="スチレン スチレンモノマー c6h5ch=ch2 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">スチレン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>　別名: スチレンモノマー</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-styrene_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">32℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">490℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>145℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>1.1〜6.1 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-turpentine" data-k="テレピン油   第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">テレピン油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-turpentine_own.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（非水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">1,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約35℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">約240℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>150〜170℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.86<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>約4.7<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: AI で生成した画像　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-acetic-acid" data-k="酢酸 氷酢酸 ch3cooh 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">酢酸</div>
+  <div class="s-en">CH<sub>3</sub>COOH　別名: 氷酢酸</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-acetic-acid_figure.png" class="hz-figure" style="width:183px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">39℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">463℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>118℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.05<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.1<span class="rank a-vapor">空気より重い</span></dd></div>
+      <div class="s-row"><dt>燃焼範囲</dt><dd>4.0〜19.9 vol%</dd></div>
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-acrylic-acid" data-k="アクリル酸  ch2=chcooh 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">アクリル酸</div>
+  <div class="s-en">CH<sub>2</sub>=CHCOOH</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-acrylic-acid_figure.png" class="hz-figure" style="width:237px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">51℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">438℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>141℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.05<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-propionic-acid" data-k="プロピオン酸  c2h5cooh 第2石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">プロピオン酸</div>
+  <div class="s-en">C<sub>2</sub>H<sub>5</sub>COOH</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-propionic-acid_figure.png" class="hz-figure" style="width:237px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第2石油類</span>（水溶性液体）<div class="s-small">引火点が21℃以上70℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">52℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">465℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>141℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.99<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.6<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-4">第3石油類<span>6</span></h2><section class="st-entry" id="c4-heavy-oil" data-k="重油   第3石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">重油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-heavy-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第3石油類</span>（非水溶性液体）<div class="s-small">引火点が70℃以上200℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">60〜150℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">250〜380℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>300℃以上</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.9〜1.0<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Glasbruch2007 / CC BY-SA 3.0（Wikimedia Commons）　数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-creosote" data-k="クレオソート油   第3石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">クレオソート油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-creosote_own.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第3石油類</span>（非水溶性液体）<div class="s-small">引火点が70℃以上200℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約74℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">336℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>200℃以上</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.0以上<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: AI で生成した画像　数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-aniline" data-k="アニリン  c6h5nh2 第3石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">アニリン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-aniline_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第3石油類</span>（非水溶性液体）<div class="s-small">引火点が70℃以上200℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">70℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">615℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>184℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.01<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.2<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-nitrobenzene" data-k="ニトロベンゼン ニトロベンゾール c6h5no2 第3石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ニトロベンゼン</div>
+  <div class="s-en">C<sub>6</sub>H<sub>5</sub>NO<sub>2</sub>　別名: ニトロベンゾール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-nitrobenzene_figure.png" class="hz-figure" style="width:159px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第3石油類</span>（非水溶性液体）<div class="s-small">引火点が70℃以上200℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">2,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">88℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">482℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>211℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.2<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>4.2<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-ethylene-glycol" data-k="エチレングリコール  c2h4(oh)2 第3石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">エチレングリコール</div>
+  <div class="s-en">C<sub>2</sub>H<sub>4</sub>(OH)<sub>2</sub></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-ethylene-glycol_figure.png" class="hz-figure" style="width:260px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第3石油類</span>（水溶性液体）<div class="s-small">引火点が70℃以上200℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">4,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">111℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">398℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>198℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.1<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>2.1<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-glycerin" data-k="グリセリン グリセロール c3h5(oh)3 第3石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">グリセリン</div>
+  <div class="s-en">C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>　別名: グリセロール</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-glycerin_figure.png" class="hz-figure" style="width:314px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第3石油類</span>（水溶性液体）<div class="s-small">引火点が70℃以上200℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">4,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">160〜199℃（資料で幅がある）</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">370℃</span></dd></div>
+      <div class="s-row"><dt>沸点</dt><dd>291℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>1.3<span class="rank a-gravity">水より重い</span><div class="hz-need-note">第4類はふつう水より軽いので、第4類の中では特異</div></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>3.2<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI の下書きを PubChem の値と見比べたもの（資料によって少し違う）　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-5">第4石油類<span>6</span></h2><section class="st-entry" id="c4-gear-oil" data-k="ギヤー油   第4石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ギヤー油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-gear-oil_own.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第4石油類</span><div class="s-small">引火点が200℃以上250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">6,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約220℃</span></dd></div>
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.90<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: AI で生成した画像　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-cylinder-oil" data-k="シリンダー油   第4石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">シリンダー油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-cylinder-oil_crop.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第4石油類</span><div class="s-small">引火点が200℃以上250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">6,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約250℃</span></dd></div>
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.95<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Motacilla / CC BY-SA 4.0（Wikimedia Commons）。一部を切り抜き　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-turbine-oil" data-k="タービン油   第4石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">タービン油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-turbine-oil_own.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第4石油類</span><div class="s-small">引火点が200℃以上250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">6,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約230℃</span></dd></div>
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.88<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: AI で生成した画像　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-machine-oil" data-k="マシン油   第4石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">マシン油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第4石油類</span><div class="s-small">引火点が200℃以上250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">6,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-motor-oil" data-k="モーター油   第4石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">モーター油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-motor-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第4石油類</span><div class="s-small">引火点が200℃以上250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">6,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約230℃</span></dd></div>
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.82<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Santeri Viinamäki / CC BY-SA 4.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-dop" data-k="フタル酸ジオクチル dop（可塑剤）  第4石油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">フタル酸ジオクチル</div>
+  <div class="s-en">別名: DOP（可塑剤）</div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-dop_figure.png" class="hz-figure" style="width:535px"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">第4石油類</span><div class="s-small">引火点が200℃以上250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">6,000 L</span></dd></div>
+    
+    
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約206℃</span></dd></div>
+      
+      <div class="s-row"><dt>沸点</dt><dd>385℃</dd></div>
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.98<span class="rank a-gravity">水より軽い</span></dd></div>
+      <div class="s-row"><dt>蒸気比重</dt><dd>13.5<span class="rank a-vapor">空気より重い</span></dd></div>
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-6">動植物油類<span>10</span></h2><section class="st-entry" id="c4-linseed-oil" data-k="アマニ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">アマニ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-linseed-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">乾性油</span><div class="hz-need-note">ヨウ素価が 130 以上。空気中で固まりやすく、布などにしみ込むと自然発火しやすい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>170〜200</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約222℃</span></dd></div>
+      <div class="s-row"><dt>発火点</dt><dd><span class="a-ignition">約343℃</span></dd></div>
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.93<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Handwerker / CC BY-SA 3.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-tung-oil" data-k="キリ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">キリ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-tung-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">乾性油</span><div class="hz-need-note">ヨウ素価が 130 以上。空気中で固まりやすく、布などにしみ込むと自然発火しやすい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>160〜175</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Simon A. Eugster / CC BY-SA 3.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-rapeseed-oil" data-k="ナタネ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ナタネ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-rapeseed-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">半乾性油</span><div class="hz-need-note">ヨウ素価が 100〜130</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>95〜125</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Jjanhone / CC BY-SA 4.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-sesame-oil" data-k="ゴマ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ゴマ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-sesame-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">半乾性油</span><div class="hz-need-note">ヨウ素価が 100〜130</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>105〜115</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Dr. Satish Upalkar / CC BY-SA 4.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-cottonseed-oil" data-k="綿実油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">綿実油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-cottonseed-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">半乾性油</span><div class="hz-need-note">ヨウ素価が 100〜130</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>100〜120</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Bertramz / CC BY-SA 3.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-coconut-oil" data-k="ヤシ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ヤシ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-coconut-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">不乾性油</span><div class="hz-need-note">ヨウ素価が 100 以下。固まりにくい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>7〜11</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>引火点</dt><dd><span class="s-big a-flash">約234℃</span></dd></div>
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>0.91<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Phu Thinh Co / CC BY-SA 2.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-olive-oil" data-k="オリーブ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">オリーブ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-olive-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">不乾性油</span><div class="hz-need-note">ヨウ素価が 100 以下。固まりにくい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>75〜95</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: stu_spivack / CC BY-SA 2.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-castor-oil" data-k="ヒマシ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ヒマシ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-castor-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">不乾性油</span><div class="hz-need-note">ヨウ素価が 100 以下。固まりにくい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>80〜90</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Pete Markham from Loretto, USA / CC BY-SA 2.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-peanut-oil" data-k="落花生油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">落花生油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-peanut-oil.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">不乾性油</span><div class="hz-need-note">ヨウ素価が 100 以下。固まりにくい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>85〜100</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: Dunesaura / CC BY 4.0（Wikimedia Commons）　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section><section class="st-entry" id="c4-camellia-oil" data-k="ツバキ油   動植物油類"><div class="card"><div class="slide">
+  <div class="s-title a-name">ツバキ油</div>
+  <div class="s-en"></div>
+  <div class="s-sub"><span class="tag">第4類：引火性液体</span></div>
+  <div class="s-figs"><div class="s-fig photo hz-photo"><img loading="lazy" src="media/hz_c4-camellia-oil_own.jpg"></div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>品名</dt><dd><span class="s-big a-hinmei">動植物油類</span><div class="s-small">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</div></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><span class="s-big a-quantity">10,000 L</span></dd></div>
+    <div class="s-row"><dt>油の種類</dt><dd><span class="s-big">不乾性油</span><div class="hz-need-note">ヨウ素価が 100 以下。固まりにくい</div></dd></div>
+    <div class="s-row"><dt>ヨウ素価</dt><dd>78〜87</dd></div>
+  </dl>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      
+      
+      
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>比重</dt><dd>約0.9<span class="rank a-gravity">水より軽い</span></dd></div>
+      
+      
+    </dl>
+  </div>
+  
+  <div class="s-foot">写真: AI で生成した画像　数値: AI が書いた未確認の値　品名の定義と指定数量: 消防法 別表第一、危険物の規制に関する政令 別表第三</div>
+</div>
+</div></section></div><h2 class="st-sec">品名</h2><div class="st-grp"><h2 class="st-gh" id="g-7">第4類の品名<span>7</span></h2><section class="st-entry" id="c4-item-tokushu" data-k="特殊引火物  発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下   "><div class="card"><div class="slide">
+  <div class="s-title a-name">特殊引火物</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>代表の物質</dt><dd><ul class="flag-list"><li><span class="flag-item">ジエチルエーテル</span></li><li><span class="flag-item">二硫化炭素</span></li></ul></dd></div>
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">発火点が100℃以下、または引火点が−20℃以下で沸点が40℃以下</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd>50 L</dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="c4-item-sekiyu1" data-k="第1石油類  引火点が21℃未満   "><div class="card"><div class="slide">
+  <div class="s-title a-name">第1石油類</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>代表の物質</dt><dd><ul class="flag-list"><li><span class="flag-item">アセトン</span></li><li><span class="flag-item">ガソリン</span></li></ul></dd></div>
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">引火点が21℃未満</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><ul class="flag-list"><li><span class="flag-item">非水溶性液体は 200 L</span></li><li><span class="flag-item">水溶性液体は 400 L</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="c4-item-alcohol" data-k="アルコール類  炭素数が1〜3の飽和1価アルコール   "><div class="card"><div class="slide">
+  <div class="s-title a-name">アルコール類</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>代表の物質</dt><dd><ul class="flag-list"><li><span class="flag-item">メタノール</span></li><li><span class="flag-item">エタノール（別表第一には物質の名前が無い。AI が書いた）</span></li></ul></dd></div>
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">炭素数が1〜3の飽和1価アルコール</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd>400 L</dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="c4-item-sekiyu2" data-k="第2石油類  引火点が21℃以上70℃未満   "><div class="card"><div class="slide">
+  <div class="s-title a-name">第2石油類</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>代表の物質</dt><dd><ul class="flag-list"><li><span class="flag-item">灯油</span></li><li><span class="flag-item">軽油</span></li></ul></dd></div>
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">引火点が21℃以上70℃未満</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><ul class="flag-list"><li><span class="flag-item">非水溶性液体は 1,000 L</span></li><li><span class="flag-item">水溶性液体は 2,000 L</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="c4-item-sekiyu3" data-k="第3石油類  引火点が70℃以上200℃未満   "><div class="card"><div class="slide">
+  <div class="s-title a-name">第3石油類</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>代表の物質</dt><dd><ul class="flag-list"><li><span class="flag-item">重油</span></li><li><span class="flag-item">クレオソート油</span></li></ul></dd></div>
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">引火点が70℃以上200℃未満</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd><ul class="flag-list"><li><span class="flag-item">非水溶性液体は 2,000 L</span></li><li><span class="flag-item">水溶性液体は 4,000 L</span></li></ul></dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="c4-item-sekiyu4" data-k="第4石油類  引火点が200℃以上250℃未満   "><div class="card"><div class="slide">
+  <div class="s-title a-name">第4石油類</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    <div class="s-row"><dt>代表の物質</dt><dd><ul class="flag-list"><li><span class="flag-item">ギヤー油</span></li><li><span class="flag-item">シリンダー油</span></li></ul></dd></div>
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">引火点が200℃以上250℃未満</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd>6,000 L</dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section><section class="st-entry" id="c4-item-doshokubutsu" data-k="動植物油類  動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満   "><div class="card"><div class="slide">
+  <div class="s-title a-name">動植物油類</div>
+  
+  <div class="s-sub"><span class="tag">第4類の品名</span></div>
+  
+  <dl class="s-facts">
+    
+    
+    
+    
+    <div class="s-row"><dt>分類基準</dt><dd><span class="a-define">動物の脂肉や植物の種子・果肉から取った油で、引火点が250℃未満</span></dd></div>
+    <div class="s-row"><dt>指定数量</dt><dd>10,000 L</dd></div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </dl>
+  <div class="s-foot">根拠: 消防法 別表第一 備考、政令 別表第三（条文と照らして確認）</div>
+</div>
+</div></section></div></div>
+</main>
+<a class="st-top" href="#" aria-label="上へ">↑</a>
+<footer class="st-foot"><a href="https://github.com/wkym461a/anki-decks">GitHub のリポジトリ</a>（生データと作り方）</footer>
+<script src="../site.js"></script>
+</body></html>

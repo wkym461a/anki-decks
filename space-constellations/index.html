@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宇宙・星座 | 暗記用 Anki デッキ</title>
+<style>
+/* 全デッキ共通の見た目。裏面の「1枚スライド」と表面の問いの両方をここで決める。
+   直すのはこのファイルだけ。ビルドすると全デッキのカードに効く。 */
+
+.card {
+  --ans: #c2410c;          /* 問いの答えにあたる欄の色 */
+  --ans-bg: #fdecd8;       /* その下地 */
+  margin: 0;
+  padding: 12px;
+  background: #f3f1ec;
+  color: #22252a;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.slide, .q {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #dcd8ce;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+
+/* ---- 裏面: 1枚スライド ---- */
+.s-title { font-size: 1.55em; font-weight: 700; line-height: 1.3; }
+.s-en    { font-size: 0.8em; color: #7b7f86; margin-top: 2px; }
+.s-en .s-native { color: #4a4f57; }
+.s-en .s-native::after { content: " ／ "; color: #b9b5aa; }
+.s-sub   { margin-top: 6px; color: #4a4f57; }
+.s-sub .tag {
+  display: inline-block; padding: 0 8px; margin-right: 6px;
+  border-radius: 0.9em; background: #ece7db; font-size: 0.85em;  /* 999px にしない（国が多くて折り返すと字が角に切れる） */
+  margin-bottom: 4px;
+}
+.s-sub .tag.danger { background: #b3261e; color: #fff; }
+
+/* 縦長の画面（スマホ）: 写真、地図、文字の順に縦に並べる */
+.s-figs { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.s-fig  { flex: 1 1 0; min-width: 0; text-align: center; }
+.s-fig img {
+  display: block; width: 100%; height: auto; max-height: 46vh;
+  object-fit: contain; border-radius: 6px;
+}
+.s-fig.map img { background: #eaf2f8; }  /* 地図の余白は海の色でつなぐ */
+/* 写真が複数あるとき: 大きい写真の下に説明、その下に小さい写真を横に並べる（押すと入れ替わる） */
+.g-maincap { margin-top: 4px; font-size: 0.85em; line-height: 1.4; text-align: left; }
+.g-maincap .g-cr, .s-gal .g-cr { display: block; color: #8a8e95; font-size: 0.8em; }
+.s-gal { display: flex; gap: 6px; margin: 6px 0 0; overflow-x: auto; padding-bottom: 4px;
+         -webkit-overflow-scrolling: touch; }
+.s-gal figure { flex: 0 0 auto; margin: 0; cursor: pointer; border-radius: 6px; border: 3px solid transparent; }
+.s-gal figure.on { border-color: var(--ans); }
+.s-gal figure img { display: block; width: 104px; height: 78px; object-fit: cover; border-radius: 3px; }
+.s-gal figcaption { display: none; }  /* 説明は、選んだときに大きい写真の下へ出す */
+/* 国旗は元の縦横比のまま出す。切り取り（cover）や引き伸ばしをしない。
+   幅も高さも auto にし、上限だけ決める（比は <img> の width / height 属性から決まる） */
+.s-fig.flag img, .q-flag img {
+  display: block; margin: 0 auto; width: auto; height: auto;
+  object-fit: contain; box-sizing: content-box;
+  border: 1px solid #cfcabd; border-radius: 2px; background: none;
+}
+.s-fig.flag img { max-width: calc(100% - 2px); max-height: 180px; }
+
+.s-facts { margin: 0; }
+.s-row   { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid #ebe7de; }
+.s-row dt { flex: 0 0 5.5em; color: #7b7f86; font-size: 0.85em; padding-top: 0.15em; }
+.s-row dd { flex: 1 1 0; margin: 0; }
+.s-big   { font-size: 1.25em; font-weight: 700; }
+.s-small { font-size: 0.8em; color: #7b7f86; line-height: 1.5; margin-top: 2px; }
+.s-row .num { font-weight: 700; }
+.s-row .rank { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px;
+               background: #ece7db; font-size: 0.85em; white-space: nowrap; }
+/* 2列に分ける事実の欄（縦長の画面では1列に重なる） */
+.s-cols { display: flex; flex-direction: column; }
+.s-col  { min-width: 0; }
+/* 箇条書きの備考 */
+.s-notes { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #f6f3ec; }
+.s-notes-h { font-size: 0.8em; color: #7b7f86; margin-bottom: 2px; }
+.s-notes ul { margin: 0; padding-left: 1.2em; }
+.s-notes li { margin: 3px 0; line-height: 1.55; }
+/* 構成資産の一覧。見出し（地域など）ごとに、名前・場所・概要を並べる */
+.s-comp { margin-top: 10px; padding: 10px 14px; border-radius: 8px; border: 1px solid #ebe7de; }
+.s-comp-note { font-size: 0.9em; font-weight: 700; margin-bottom: 4px; }
+/* 一覧は折りたたみ（<details>）。見出しを押すと開く。開いている間は見出しの字を「閉じる」に替える */
+.s-comp-fold > summary {
+  display: inline-block; margin-top: 2px; padding: 3px 12px; border-radius: 999px;
+  background: #ece7db; font-size: 0.85em; cursor: pointer; list-style: none; user-select: none;
+}
+.s-comp-fold > summary::-webkit-details-marker { display: none; }
+.s-comp-fold > summary::before { content: "＋ "; }
+.s-comp-fold[open] > summary::before { content: "－ "; }
+.s-comp-fold[open] > summary { margin-bottom: 6px; }
+/* 登録基準ごとの理由（世界遺産） */
+.s-crit-item { display: flex; gap: 8px; margin: 6px 0 10px; text-align: left; }
+.s-crit-no { flex: 0 0 2.6em; font-weight: 700; }
+.s-crit-body { flex: 1; min-width: 0; }
+.s-crit-ja { font-size: 0.92em; line-height: 1.6; }
+.s-crit-fold { margin-top: 4px; }
+.s-crit-fold > summary { font-size: 0.78em; }
+.s-crit-en { font-size: 0.8em; line-height: 1.5; color: #7b7f86; }
+.s-comp-g { margin-top: 8px; padding: 0 8px; border-radius: 4px; background: #ece7db;
+            font-size: 0.8em; font-weight: 700; break-after: avoid; }
+.s-comp ul { margin: 2px 0 0; padding-left: 1.2em; }
+.s-comp li { margin: 2px 0; line-height: 1.45; font-size: 0.9em; break-inside: avoid; }
+.s-comp .c-name { font-weight: 700; }
+.s-comp .c-place { margin-left: 6px; color: #7b7f86; font-size: 0.85em; }
+.s-comp .c-desc { display: block; color: #4a4f57; font-size: 0.88em; }
+
+/* ---- 答えの強調 ----
+   裏面はどの問い方でも同じスライドなので、問いの答えにあたる欄だけ色を付ける。
+   問い方ごとの枠（ans-◯◯。deck.toml の answer）の中で、対応する欄（a-◯◯）に効く。 */
+.ans-name .a-name, .ans-capital .a-capital, .ans-location .a-location, .ans-hinmei .a-hinmei, .ans-criteria .a-criteria {
+  color: var(--ans);
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%);  /* 下半分に蛍光ペン風の下地 */
+  display: inline; padding: 0 2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* 構成資産の一覧の中で、問いに出した1件 */
+.ans-component .s-comp li.hit { background: var(--ans-bg); border-left: 4px solid var(--ans);
+                                border-radius: 4px; padding: 2px 8px; list-style: none; margin-left: -1.2em; }
+.ans-component .s-comp li.hit .c-name { color: var(--ans); }
+.ans-country .s-sub .tag.a-country { background: var(--ans); color: #fff; font-weight: 700; }
+/* 文章の欄は、字の色は変えず（長い色文字は読みにくい）、下地と左の線で示す */
+.ans-summary .s-row.a-summary {
+  background: var(--ans-bg); border-top-color: transparent;
+  border-left: 4px solid var(--ans); border-radius: 4px; padding: 8px 10px; margin: 2px 0;
+}
+.ans-summary .s-row.a-summary dt { color: var(--ans); font-weight: 700; }
+.ans-summary .s-row.a-summary + .s-row { border-top-color: transparent; }
+
+/* 行の中に置く図（首都の位置を描いた拡大図など） */
+.s-rowfig { margin: 6px 0 4px; }
+.s-rowfig img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 6px; }
+/* 縦長の画面では、見出しの列の下まで使って図を広く出す（4.675em = 見出しの幅 5.5em × 0.85） */
+@media (max-width: 699px) {
+  .s-rowfig { margin-left: calc(-4.675em - 12px); }
+  .s-cols .s-col + .s-col .s-row:first-child { border-top: 1px solid #ebe7de; }
+}
+.s-foot  { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ebe7de;
+           color: #8a8e95; font-size: 0.7em; line-height: 1.5; word-break: break-all; }
+
+/* 横に広い画面（PC・タブレット横向き）: 写真と地図を横に並べる */
+@media (min-width: 700px) {
+  .s-figs { flex-direction: row; align-items: stretch; }
+  .s-fig img { height: 300px; max-height: none; object-fit: cover; }
+  .s-fig.map img { object-fit: contain; }
+  .s-fig.flag { flex: 0 0 30%; align-self: center; }
+  .s-fig.flag img { height: auto; max-height: 220px; object-fit: contain; }
+  /* 国旗の隣の地図は、欄の幅いっぱいに出す（地名の文字を読みやすくするため） */
+  .s-fig.flag + .s-fig.map img { height: auto; }
+  .s-cols { flex-direction: row; gap: 24px; }
+  .s-col  { flex: 1 1 0; }
+  .s-comp-body { columns: 2; column-gap: 28px; }
+  .s-comp-body > .s-comp-g:first-child { margin-top: 0; }
+}
+
+/* ---- 表面: 問い ---- */
+.q        { text-align: center; }
+.q-label  { color: #7b7f86; font-size: 0.9em; margin-bottom: 12px; }
+.q-title  { font-size: 1.7em; font-weight: 700; line-height: 1.35; padding: 24px 0; }
+.q-title + .q-sub { margin-top: -18px; padding-bottom: 20px; color: #7b7f86; }
+.q-map img { max-width: 100%; max-height: 70vh; border-radius: 6px; background: #eaf2f8; }
+.q-photo img { max-width: 100%; max-height: 62vh; border-radius: 6px; }
+.q-flag img  { max-width: 80%; max-height: 40vh; }
+
+/* ---- 夜間モード（Anki が付ける印に合わせる） ---- */
+.card.nightMode, .card.night_mode, .nightMode .card, .night_mode .card {
+  --ans: #ffa94d; --ans-bg: #4a3520;
+  background: #1d1f23; color: #e6e3dc;
+}
+.nightMode .ans-country .s-sub .tag.a-country, .night_mode .ans-country .s-sub .tag.a-country { color: #1d1f23; }
+.nightMode .s-comp, .night_mode .s-comp { border-color: #3d4149; }
+.nightMode .s-comp-g, .night_mode .s-comp-g,
+.nightMode .s-comp-fold > summary, .night_mode .s-comp-fold > summary { background: #3d4149; }
+.nightMode .s-comp .c-desc, .night_mode .s-comp .c-desc { color: #c2c0b8; }
+.nightMode .slide, .night_mode .slide, .nightMode .q, .night_mode .q {
+  background: #2a2d33; border-color: #3d4149;
+}
+.nightMode .s-sub, .night_mode .s-sub { color: #c2c0b8; }
+.nightMode .s-sub .tag, .night_mode .s-sub .tag { background: #3d4149; }
+.nightMode .s-sub .tag.danger, .night_mode .s-sub .tag.danger { background: #b3261e; }
+.nightMode .s-row, .night_mode .s-row, .nightMode .s-foot, .night_mode .s-foot { border-color: #3d4149; }
+.nightMode .s-notes, .night_mode .s-notes { background: #33363d; }
+.nightMode .s-row .rank, .night_mode .s-row .rank { background: #3d4149; }
+.nightMode .s-en .s-native, .night_mode .s-en .s-native { color: #c2c0b8; }
+
+/* ---- 検定の形式の問題（4択） ----
+   表面は問いと選択肢。裏面は同じ問いに答えの色を付け、その下に遺産のスライドを出す。 */
+.q.x-q { text-align: left; }
+.x-q .q-label { margin-bottom: 8px; }
+.x-stem { font-size: 1.05em; font-weight: 700; line-height: 1.7; }
+.x-ph { text-decoration: underline; text-underline-offset: 3px; }
+.x-choices { list-style: none; margin: 12px 0 0; padding: 0; }
+.x-choices li {
+  display: flex; gap: 8px; margin: 8px 0; padding: 9px 12px; cursor: pointer;
+  border: 1px solid #dcd8ce; border-radius: 8px; line-height: 1.5;
+}
+.x-choices .x-no { flex: 0 0 auto; color: #7b7f86; }
+.x-choices li.pick { border-color: #22252a; box-shadow: inset 0 0 0 1px #22252a; }
+/* 裏面: 答えの選択肢に色。選んだものが違っていたら、それに取り消しの色 */
+.x-back .x-choices li { cursor: default; }
+.x-back .x-choices li[data-ok] { border-color: var(--ans); background: var(--ans-bg); font-weight: 700; }
+.x-back .x-choices li[data-ok] .x-no { color: var(--ans); }
+.x-back .x-choices li.pick:not([data-ok]) { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e;
+                                            color: #b3261e; text-decoration: line-through; }
+.x-result { font-weight: 700; margin-top: 6px; }
+.x-result.ok { color: #1a7f37; }
+.x-result.ng { color: #b3261e; }
+.x-explain { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #f6f3ec; font-size: 0.95em; }
+.x-hint { margin-top: 8px; color: #7b7f86; font-size: 0.8em; }
+.x-back { margin-bottom: 12px; }
+/* スライドの中の、問いの根拠にあたる箇所 */
+mark.hl { background: var(--ans-bg); color: inherit; padding: 0 1px;
+          border-bottom: 2px solid var(--ans);
+          -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s-title mark.hl, .s-big mark.hl { color: var(--ans); }
+.s-sub .tag mark.hl { background: var(--ans); color: #fff; border: 0; border-radius: 999px; padding: 0 6px; font-weight: 700; }
+.s-notes li:has(mark.hl), .s-comp li:has(mark.hl) { list-style: none; margin-left: -1.2em; padding: 2px 8px;
+                                                    border-left: 4px solid var(--ans); border-radius: 4px; }
+.nightMode .x-choices li, .night_mode .x-choices li { border-color: #3d4149; }
+.nightMode .x-choices li.pick, .night_mode .x-choices li.pick { border-color: #e6e3dc; box-shadow: inset 0 0 0 1px #e6e3dc; }
+.nightMode .x-explain, .night_mode .x-explain { background: #33363d; }
+.nightMode .s-sub .tag mark.hl, .night_mode .s-sub .tag mark.hl { color: #1d1f23; }
+
+/* 国名の前の小さい国旗（文字と同じ高さ。絵文字のように並べる） */
+.flag-item { white-space: nowrap; }
+img.flag-ico { height: 1em; width: auto; max-width: none; vertical-align: -0.12em; margin-right: 0.3em;
+               border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 2px; display: inline-block; }
+/* 国が2つ以上のときの箇条書き。答えの強調は1行ずつ付ける */
+ul.flag-list { margin: 0; padding-left: 1.2em; }
+ul.flag-list li { margin: 2px 0; }
+ul.flag-list ul.heritage-parts { margin: 1px 0 3px; padding-left: 1.4em; list-style: circle; font-size: 0.82em; color: #555; }
+.ans-location .a-location .flag-list .flag-item {
+  background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+
+/* 画像が本物そのものでないとき（複製・部分など）の断り書き */
+.s-imgnote { font-size: 0.8em; color: #7b7f86; text-align: center; margin-top: 4px; }
+/* 箇条書きを包む外側には下地を付けない（付けると、箇条書きの前後に空の下地だけが出る） */
+.a-location:has(.flag-list), .a-countries:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+
+/* ---- 宇宙デッキだけの見た目 ---- */
+.sp-chart { margin: 12px 0; text-align: center; }
+.sp-chart img, .q-map img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 6px; }
+.sp-cap { margin-top: 2px; font-size: 0.72em; color: #8a8e95; }
+.s-sub .tag.a-season { font-weight: 700; }
+.ans-season .s-sub .tag.a-season { background: var(--ans); color: #fff; }
+
+</style>
+<link rel="stylesheet" href="../site.css">
+</head><body>
+<header class="st-bar"><a class="st-home" href="../">暗記用 Anki デッキ</a><nav><a href="../world-heritage/">世界遺産</a><a href="../countries/">世界の国</a><a href="../world-cities/">世界の主要都市</a><a href="../world-airports/">世界の主要空港</a><a href="../japan-railways/">日本の鉄道</a><a href="../geography/">自然地理</a><a href="../elements/">元素</a><a href="../artworks/">美術作品</a><a href="../municipalities/">市区町村</a><a href="../hazmat-law/">消防法危険物（法令）</a><a href="../anatomy/">人体</a><a href="../hazmat-chem/">消防法危険物（物理化学）</a><a href="../hazmat-c4/">消防法危険物（第4類）</a><a href="../music-theory/">音楽理論</a><a href="../nikkei225/">日経225</a><a href="../sp500/">S&amp;P500</a><a href="../organisms/">生物</a><a href="../space-constellations/" class="on">宇宙・星座</a><a href="../currencies/">世界の通貨</a></nav></header>
+<main class="st-main">
+<div class="st-head">
+  <h1>宇宙・星座</h1>
+  <p class="st-lead">全天の88星座。星図から星座の名前、星座からいちばん明るい星（1等星と北極星）と見ごろの季節を答える。裏面に学名・略符・名前のある主な星・黄道12星座とトレミーの48星座の別。</p>
+  <p class="st-status">星の位置・星座線・境界と、星座と星の日本語名は d3-celestial のデータによります。季節は星座の中心の赤経から機械的に決めた目安（夜8時ごろ南の空に来る季節。中心が赤緯 −50° より南の星座は「南天」）で、本によって違うことがあります。</p>
+  <p class="st-get"><a class="st-btn" href="https://github.com/wkym461a/anki-decks/releases/download/v0.63.0/space-constellations.apkg">Anki 用のデッキ（.apkg・10 MB）</a>
+  <span>88 ノート・195 カード（星座 星図→名前、星座 名前→いちばん明るい星、星座 名前→季節）</span></p>
+</div>
+<details class="st-treebox" open><summary>.apkg の中のサブデッキ</summary><div class="st-treewrap"><table class="st-tree"><thead><tr><th colspan="3">デッキ</th><th class="tr-c"><span class="tr-full">カードの数</span><span class="tr-short">枚数</span></th></tr></thead><tbody><tr><th scope="row" colspan="3" class="tr-d0">宇宙</th><td class="tr-c tr-sum">計 195</td></tr><tr><td class="tr-pad" rowspan="4"></td><th scope="row" colspan="2" class="tr-d1">星座</th><td class="tr-c tr-sum">計 195</td></tr><tr><td class="tr-pad" rowspan="3"></td><th scope="row" class="tr-d2">星図</th><td class="tr-c tr-n">88</td></tr><tr><th scope="row" class="tr-d2">いちばん明るい星</th><td class="tr-c tr-n">19</td></tr><tr><th scope="row" class="tr-d2">季節</th><td class="tr-c tr-n">88</td></tr></tbody></table></div></details>
+<div class="st-tools"><input type="search" id="st-q" placeholder="絞り込む" aria-label="絞り込む"><span id="st-n"></span></div>
+<nav class="st-index ix-space-constellations"><div class="st-grp"><h2 class="st-gh" data-id="g-0">春<span>17</span></h2><div class="ix-list"><a class="ix" href="#CON-Boo" data-k="うしかい座 bootes boo アルクトゥルス（α星・−0.1等）    アルクトゥルス（α星・−0.1等）    イザル（ε星・2.4等）    ムフリド（η星・2.7等）    セギヌス（γ星・3.0等）    ネッカル（β星・3.5等）    春"><span class="ix-name">うしかい座</span></a><a class="ix" href="#CON-Hya" data-k="うみへび座 hydra hya アルファルド（α星・2.0等） アルファルド（α星・2.0等） 春"><span class="ix-name">うみへび座</span></a><a class="ix" href="#CON-UMa" data-k="おおぐま座 ursa maior uma アリオト（ε星・1.8等）    アリオト（ε星・1.8等）    ドゥベー（α星・1.8等）    アルカイド（η星・1.9等）    ミザール（ζ星・2.2等）    メラク（β星・2.3等）    フェクダ（γ星・2.4等）    タニア・アウストラリス（μ星・3.1等）    タリタ（ι星・3.1等）    春"><span class="ix-name">おおぐま座</span></a><a class="ix" href="#CON-Vir" data-k="おとめ座 virgo vir スピカ（α星・1.0等）    スピカ（α星・1.0等）    ポリマ（γ星・2.7等）    ビンデミアトリクス（ε星・2.9等）    ヘゼ（ζ星・3.4等）    ミネラウバ（δ星・3.4等）    春"><span class="ix-name">おとめ座</span></a><a class="ix" href="#CON-Cnc" data-k="かに座 cancer cnc β星・3.5等  春"><span class="ix-name">かに座</span></a><a class="ix" href="#CON-Com" data-k="かみのけ座 coma berenices com β星・4.2等  春"><span class="ix-name">かみのけ座</span></a><a class="ix" href="#CON-Crv" data-k="からす座 corvus crv ギエナ（γ星・2.6等）    ギエナ（γ星・2.6等）    クラズ（β星・2.6等）    アルゴラブ（δ星・2.9等）    ミンカル（ε星・3.0等）    春"><span class="ix-name">からす座</span></a><a class="ix" href="#CON-UMi" data-k="こぐま座 ursa minor umi 北極星（α星・2.0等）    北極星（α星・2.0等）    コカブ（β星・2.1等）    フェルカド（γ星・3.0等）    春"><span class="ix-name">こぐま座</span></a><a class="ix" href="#CON-LMi" data-k="こじし座 leo minor lmi プラエキプア（46番星・3.8等）  春"><span class="ix-name">こじし座</span></a><a class="ix" href="#CON-Leo" data-k="しし座 leo leo レグルス（α星・1.4等）    レグルス（α星・1.4等）    アルギエバ（γ1星・2.0等）    デネボラ（β星・2.1等）    ゾスマ（δ星・2.6等）    シェルタン（θ星・3.3等）    アダフェラ（ζ星・3.4等）    春"><span class="ix-name">しし座</span></a><a class="ix" href="#CON-Vel" data-k="ほ座 vela vel γ2星・1.8等    スハイル（λ星・2.2等）    マルケブ（κ星・2.5等）    春"><span class="ix-name">ほ座</span></a><a class="ix" href="#CON-Pyx" data-k="らしんばん座 pyxis pyx α星・3.7等  春"><span class="ix-name">らしんばん座</span></a><a class="ix" href="#CON-CVn" data-k="りょうけん座 canes venatici cvn コルカロリ（α2星・2.9等） コルカロリ（α2星・2.9等） 春"><span class="ix-name">りょうけん座</span></a><a class="ix" href="#CON-Sex" data-k="ろくぶんぎ座 sextans sex α星・4.5等  春"><span class="ix-name">ろくぶんぎ座</span></a><a class="ix" href="#CON-Cen" data-k="ケンタウルス座 centaurus cen リギル・ケンタウルス（α1星・−0.0等）    リギル・ケンタウルス（α1星・−0.0等）    ハダール（β星・0.6等）    トリマン（α2星・1.4等）    アルナイル（ζ星・2.5等）    春"><span class="ix-name">ケンタウルス座</span></a><a class="ix" href="#CON-Crt" data-k="コップ座 crater crt δ星・3.6等  春"><span class="ix-name">コップ座</span></a><a class="ix" href="#CON-Ant" data-k="ポンプ座 antlia ant α星・4.3等  春"><span class="ix-name">ポンプ座</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-1">夏<span>18</span></h2><div class="ix-list"><a class="ix" href="#CON-Sgr" data-k="いて座 sagittarius sgr カウス・アウストラリス（ε星・1.8等）    カウス・アウストラリス（ε星・1.8等）    ヌンキ（σ星・2.0等）    アスケラ（ζ星・2.6等）    カウス・メディア（δ星・2.7等）    カウス・ボレアリス（λ星・2.8等）    アルナスル（γ2星・3.0等）    夏"><span class="ix-name">いて座</span></a><a class="ix" href="#CON-Del" data-k="いるか座 delphinus del ロタネブ（β星・3.6等）  夏"><span class="ix-name">いるか座</span></a><a class="ix" href="#CON-Lup" data-k="おおかみ座 lupus lup α星・2.3等  夏"><span class="ix-name">おおかみ座</span></a><a class="ix" href="#CON-CrB" data-k="かんむり座 corona borealis crb アルフェッカ（α星・2.2等） アルフェッカ（α星・2.2等） 夏"><span class="ix-name">かんむり座</span></a><a class="ix" href="#CON-Mic" data-k="けんびきょう座 microscopium mic γ星・4.7等  夏"><span class="ix-name">けんびきょう座</span></a><a class="ix" href="#CON-Vul" data-k="こぎつね座 vulpecula vul α星・4.4等  夏"><span class="ix-name">こぎつね座</span></a><a class="ix" href="#CON-Lyr" data-k="こと座 lyra lyr ベガ（α星・0.0等）    ベガ（α星・0.0等）    スラファト（γ星・3.2等）    夏"><span class="ix-name">こと座</span></a><a class="ix" href="#CON-Sco" data-k="さそり座 scorpius sco アンタレス（α星・1.1等）    アンタレス（α星・1.1等）    シャウラ（λ星・1.6等）    サルガズ（θ星・1.9等）    アクラブ（β1星・2.6等）    レサート（υ星・2.7等）    アルニヤト（σ星・2.9等）    夏"><span class="ix-name">さそり座</span></a><a class="ix" href="#CON-Sct" data-k="たて座 scutum sct α星・3.9等  夏"><span class="ix-name">たて座</span></a><a class="ix" href="#CON-Lib" data-k="てんびん座 libra lib ズベネスカマリ（β星・2.6等）    ズベネスカマリ（β星・2.6等）    ズベネルゲヌビ（α2星・2.8等）    ブラキウム（σ星・3.2等）    夏"><span class="ix-name">てんびん座</span></a><a class="ix" href="#CON-Cyg" data-k="はくちょう座 cygnus cyg デネブ（α星・1.2等）    デネブ（α星・1.2等）    サドル（γ星・2.2等）    アルジェナー（ε星・2.5等）    アルビレオ（β1星・3.0等）    夏"><span class="ix-name">はくちょう座</span></a><a class="ix" href="#CON-Oph" data-k="へびつかい座 ophiuchus oph ラスアルハゲ（α星・2.1等）    ラスアルハゲ（α星・2.1等）    サビク（η星・2.4等）    サイク（ζ星・2.5等）    イェッド・プリオル（δ星・2.7等）    ケバルライ（β星・2.8等）    イェッド・ポステリオル（ε星・3.2等）    夏"><span class="ix-name">へびつかい座</span></a><a class="ix" href="#CON-Ser" data-k="へび座 serpens ser ウヌカルハイ（α星・2.6等） ウヌカルハイ（α星・2.6等） 夏"><span class="ix-name">へび座</span></a><a class="ix" href="#CON-CrA" data-k="みなみのかんむり座 corona australis cra β星・4.1等  夏"><span class="ix-name">みなみのかんむり座</span></a><a class="ix" href="#CON-Sge" data-k="や座 sagitta sge γ星・3.5等  夏"><span class="ix-name">や座</span></a><a class="ix" href="#CON-Dra" data-k="りゅう座 draco dra エルタニン（γ星・2.2等）    エルタニン（γ星・2.2等）    ラスタバン（β星・2.8等）    アルタイス（δ星・3.1等）    エダシク（ι星・3.3等）    夏"><span class="ix-name">りゅう座</span></a><a class="ix" href="#CON-Aql" data-k="わし座 aquila aql アルタイル（α星・0.8等）    アルタイル（α星・0.8等）    タラゼド（γ星・2.7等）    アル・タリマイン・プリオル（λ星・3.4等）    夏"><span class="ix-name">わし座</span></a><a class="ix" href="#CON-Her" data-k="ヘルクレス座 hercules her コルネポロス（β星・2.8等）    コルネポロス（β星・2.8等）    ラスアルゲティ（α1星・2.8等）    サリン（δ星・3.1等）    夏"><span class="ix-name">ヘルクレス座</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-2">秋<span>18</span></h2><div class="ix-list"><a class="ix" href="#CON-Psc" data-k="うお座 pisces psc η星・3.6等  秋"><span class="ix-name">うお座</span></a><a class="ix" href="#CON-Ari" data-k="おひつじ座 aries ari ハマル（α星・2.0等）    ハマル（α星・2.0等）    シェラタン（β星・2.6等）    秋"><span class="ix-name">おひつじ座</span></a><a class="ix" href="#CON-Cet" data-k="くじら座 cetus cet ディフダ（β星・2.0等）    ディフダ（β星・2.0等）    メンカル（α星・2.5等）    デネブ（η星・3.5等）    カファルジドマ（γ星・3.5等）    秋"><span class="ix-name">くじら座</span></a><a class="ix" href="#CON-Equ" data-k="こうま座 equuleus equ キタルファ（α星・3.9等）  秋"><span class="ix-name">こうま座</span></a><a class="ix" href="#CON-Tri" data-k="さんかく座 triangulum tri β星・3.0等 メタラー（α星・3.4等） 秋"><span class="ix-name">さんかく座</span></a><a class="ix" href="#CON-Scl" data-k="ちょうこくしつ座 sculptor scl α星・4.3等  秋"><span class="ix-name">ちょうこくしつ座</span></a><a class="ix" href="#CON-Gru" data-k="つる座 grus gru アルナイル（α星・1.7等）    アルナイル（α星・1.7等）    アルダナブ（γ星・3.0等）    秋"><span class="ix-name">つる座</span></a><a class="ix" href="#CON-Lac" data-k="とかげ座 lacerta lac α星・3.8等  秋"><span class="ix-name">とかげ座</span></a><a class="ix" href="#CON-Phe" data-k="ほうおう座 phoenix phe α星・2.4等  秋"><span class="ix-name">ほうおう座</span></a><a class="ix" href="#CON-Aqr" data-k="みずがめ座 aquarius aqr サダルスウド（β星・2.9等）    サダルスウド（β星・2.9等）    サダルメリク（α星・3.0等）    スカット（δ星・3.3等）    秋"><span class="ix-name">みずがめ座</span></a><a class="ix" href="#CON-PsA" data-k="みなみのうお座 piscis austrinus psa フォーマルハウト（α星・1.2等） フォーマルハウト（α星・1.2等） 秋"><span class="ix-name">みなみのうお座</span></a><a class="ix" href="#CON-Cap" data-k="やぎ座 capricornus cap デネブ・アルゲディ（δ星・2.9等）    デネブ・アルゲディ（δ星・2.9等）    ダビー（β星・3.0等）    秋"><span class="ix-name">やぎ座</span></a><a class="ix" href="#CON-For" data-k="ろ座 fornax for α星・3.8等  秋"><span class="ix-name">ろ座</span></a><a class="ix" href="#CON-And" data-k="アンドロメダ座 andromeda and アルフェラッツ（α星・2.1等）    アルフェラッツ（α星・2.1等）    ミラク（β星・2.1等）    アルマク（γ1星・2.1等）    秋"><span class="ix-name">アンドロメダ座</span></a><a class="ix" href="#CON-Cas" data-k="カシオペヤ座 cassiopeia cas γ星・2.1等    シェダル（α星・2.2等）    カフ（β星・2.3等）    ルクバー（δ星・2.7等）    セギン（ε星・3.4等）    秋"><span class="ix-name">カシオペヤ座</span></a><a class="ix" href="#CON-Cep" data-k="ケフェウス座 cepheus cep アルデラミン（α星・2.5等）    アルデラミン（α星・2.5等）    アルフィルク（β星・3.2等）    秋"><span class="ix-name">ケフェウス座</span></a><a class="ix" href="#CON-Peg" data-k="ペガスス座 pegasus peg エニフ（ε星・2.4等）    エニフ（ε星・2.4等）    シェアト（β星・2.4等）    マルカブ（α星・2.5等）    アルゲニブ（γ星・2.8等）    マタール（η星・2.9等）    秋"><span class="ix-name">ペガスス座</span></a><a class="ix" href="#CON-Per" data-k="ペルセウス座 perseus per ミルファク（α星・1.8等）    ミルファク（α星・1.8等）    アルゴル（β星・2.1等）    アティク（ζ星・2.8等）    秋"><span class="ix-name">ペルセウス座</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-3">冬<span>14</span></h2><div class="ix-list"><a class="ix" href="#CON-Mon" data-k="いっかくじゅう座 monoceros mon β星・3.8等  冬"><span class="ix-name">いっかくじゅう座</span></a><a class="ix" href="#CON-Lep" data-k="うさぎ座 lepus lep アルネブ（α星・2.6等）    アルネブ（α星・2.6等）    ニハル（β星・2.8等）    冬"><span class="ix-name">うさぎ座</span></a><a class="ix" href="#CON-Tau" data-k="おうし座 taurus tau アルデバラン（α星・0.9等）    アルデバラン（α星・0.9等）    エルナト（β星・1.6等）    アルキオーネ（η星・2.9等）    冬"><span class="ix-name">おうし座</span></a><a class="ix" href="#CON-CMa" data-k="おおいぬ座 canis maior cma シリウス（α星・−1.4等）    シリウス（α星・−1.4等）    アダラ（ε星・1.5等）    ウェゼン（δ星・1.8等）    ミルザム（β星・2.0等）    アルドラ（η星・2.5等）    フルド（ζ星・3.0等）    冬"><span class="ix-name">おおいぬ座</span></a><a class="ix" href="#CON-Cam" data-k="きりん座 camelopardalis cam β星・4.0等  冬"><span class="ix-name">きりん座</span></a><a class="ix" href="#CON-Aur" data-k="ぎょしゃ座 auriga aur カペラ（α星・0.1等）    カペラ（α星・0.1等）    メンカリナン（β星・1.9等）    ハッサレー（ι星・2.7等）    アルマーズ（ε星・3.0等）    ヘドゥスi（η星・3.2等）    冬"><span class="ix-name">ぎょしゃ座</span></a><a class="ix" href="#CON-CMi" data-k="こいぬ座 canis minor cmi プロキオン（α星・0.4等）    プロキオン（α星・0.4等）    ゴメイサ（β星・2.9等）    冬"><span class="ix-name">こいぬ座</span></a><a class="ix" href="#CON-Cae" data-k="ちょうこくぐ座 caelum cae α星・4.4等  冬"><span class="ix-name">ちょうこくぐ座</span></a><a class="ix" href="#CON-Pup" data-k="とも座 puppis pup ナオス（ζ星・2.2等） ナオス（ζ星・2.2等） 冬"><span class="ix-name">とも座</span></a><a class="ix" href="#CON-Col" data-k="はと座 columba col ファクト（α星・2.6等）    ファクト（α星・2.6等）    ワズン（β星・3.1等）    冬"><span class="ix-name">はと座</span></a><a class="ix" href="#CON-Gem" data-k="ふたご座 gemini gem ポルックス（β星・1.2等）    ポルックス（β星・1.2等）    カストル（α星・1.6等）    アルヘナ（γ星・1.9等）    メブスタ（ε星・3.1等）    プロプス（η星・3.3等）    ワサト（δ星・3.5等）    冬"><span class="ix-name">ふたご座</span></a><a class="ix" href="#CON-Lyn" data-k="やまねこ座 lynx lyn α星・3.1等  冬"><span class="ix-name">やまねこ座</span></a><a class="ix" href="#CON-Eri" data-k="エリダヌス座 eridanus eri アケルナル（α星・0.5等）    アケルナル（α星・0.5等）    クルサ（β星・2.8等）    アカマル（θ1星・2.9等）    ザウラク（γ星・3.0等）    冬"><span class="ix-name">エリダヌス座</span></a><a class="ix" href="#CON-Ori" data-k="オリオン座 orion ori リゲル（β星・0.2等）    リゲル（β星・0.2等）    ベテルギウス（α星・0.5等）    ベラトリックス（γ星・1.6等）    アルニラム（ε星・1.7等）    アルニタク（ζ星・1.7等）    サイフ（κ星・2.1等）    ミンタカ（δ星・2.2等）    ハチサ（ι星・2.8等）    冬"><span class="ix-name">オリオン座</span></a></div></div><div class="st-grp"><h2 class="st-gh" data-id="g-4">南天<span>21</span></h2><div class="ix-list"><a class="ix" href="#CON-Dor" data-k="かじき座 dorado dor α星・3.3等  南天"><span class="ix-name">かじき座</span></a><a class="ix" href="#CON-Pic" data-k="がか座 pictor pic α星・3.2等  南天"><span class="ix-name">がか座</span></a><a class="ix" href="#CON-Tuc" data-k="きょしちょう座 tucana tuc α星・2.9等  南天"><span class="ix-name">きょしちょう座</span></a><a class="ix" href="#CON-Pav" data-k="くじゃく座 pavo pav ピーコック（α星・1.9等） ピーコック（α星・1.9等） 南天"><span class="ix-name">くじゃく座</span></a><a class="ix" href="#CON-Ara" data-k="さいだん座 ara ara β星・2.8等  南天"><span class="ix-name">さいだん座</span></a><a class="ix" href="#CON-Nor" data-k="じょうぎ座 norma nor γ2星・4.0等  南天"><span class="ix-name">じょうぎ座</span></a><a class="ix" href="#CON-Hor" data-k="とけい座 horologium hor α星・3.9等  南天"><span class="ix-name">とけい座</span></a><a class="ix" href="#CON-Vol" data-k="とびうお座 volans vol β星・3.8等  南天"><span class="ix-name">とびうお座</span></a><a class="ix" href="#CON-Mus" data-k="はえ座 musca mus α星・2.7等  南天"><span class="ix-name">はえ座</span></a><a class="ix" href="#CON-Oct" data-k="はちぶんぎ座 octans oct ν星・3.7等  南天"><span class="ix-name">はちぶんぎ座</span></a><a class="ix" href="#CON-Aps" data-k="ふうちょう座 apus aps α星・3.8等  南天"><span class="ix-name">ふうちょう座</span></a><a class="ix" href="#CON-Tel" data-k="ぼうえんきょう座 telescopium tel α星・3.5等  南天"><span class="ix-name">ぼうえんきょう座</span></a><a class="ix" href="#CON-Hyi" data-k="みずへび座 hydrus hyi β星・2.8等  南天"><span class="ix-name">みずへび座</span></a><a class="ix" href="#CON-Cru" data-k="みなみじゅうじ座 crux cru アクルックス（α1星・0.8等）    アクルックス（α1星・0.8等）    ミモザ（β星・1.2等）    ガクルクス（γ星・1.6等）    南天"><span class="ix-name">みなみじゅうじ座</span></a><a class="ix" href="#CON-TrA" data-k="みなみのさんかく座 triangulum australe tra アトリア（α星・1.9等） アトリア（α星・1.9等） 南天"><span class="ix-name">みなみのさんかく座</span></a><a class="ix" href="#CON-Car" data-k="りゅうこつ座 carina car カノープス（α星・−0.6等）    カノープス（α星・−0.6等）    ミアプラキドス（β星・1.7等）    アスピディスケ（ι星・2.2等）    南天"><span class="ix-name">りゅうこつ座</span></a><a class="ix" href="#CON-Ind" data-k="インディアン座 indus ind α星・3.1等  南天"><span class="ix-name">インディアン座</span></a><a class="ix" href="#CON-Cha" data-k="カメレオン座 chamaeleon cha α星・4.0等  南天"><span class="ix-name">カメレオン座</span></a><a class="ix" href="#CON-Cir" data-k="コンパス座 circinus cir α星・3.2等  南天"><span class="ix-name">コンパス座</span></a><a class="ix" href="#CON-Men" data-k="テーブルさん座 mensa men α星・5.1等  南天"><span class="ix-name">テーブルさん座</span></a><a class="ix" href="#CON-Ret" data-k="レチクル座 reticulum ret α星・3.3等  南天"><span class="ix-name">レチクル座</span></a></div></div></nav>
+
+<div class="st-entries"><div class="st-grp"><h2 class="st-gh" id="g-0">春<span>17</span></h2><section class="st-entry" id="CON-Boo" data-k="うしかい座 bootes boo アルクトゥルス（α星・−0.1等）    アルクトゥルス（α星・−0.1等）    イザル（ε星・2.4等）    ムフリド（η星・2.7等）    セギヌス（γ星・3.0等）    ネッカル（β星・3.5等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">うしかい座</div>
+  <div class="s-en">Bootes（Boo）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Boo_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルクトゥルス（α星・−0.1等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルクトゥルス（α星・−0.1等）</span></li><li><span class="flag-item">イザル（ε星・2.4等）</span></li><li><span class="flag-item">ムフリド（η星・2.7等）</span></li><li><span class="flag-item">セギヌス（γ星・3.0等）</span></li><li><span class="flag-item">ネッカル（β星・3.5等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Bootes（Boötis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Boo</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Hya" data-k="うみへび座 hydra hya アルファルド（α星・2.0等） アルファルド（α星・2.0等） 春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">うみへび座</div>
+  <div class="s-en">Hydra（Hya）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Hya_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルファルド（α星・2.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>アルファルド（α星・2.0等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Hydra（Hydrae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Hya</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-UMa" data-k="おおぐま座 ursa maior uma アリオト（ε星・1.8等）    アリオト（ε星・1.8等）    ドゥベー（α星・1.8等）    アルカイド（η星・1.9等）    ミザール（ζ星・2.2等）    メラク（β星・2.3等）    フェクダ（γ星・2.4等）    タニア・アウストラリス（μ星・3.1等）    タリタ（ι星・3.1等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">おおぐま座</div>
+  <div class="s-en">Ursa Maior（UMa）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_UMa_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アリオト（ε星・1.8等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アリオト（ε星・1.8等）</span></li><li><span class="flag-item">ドゥベー（α星・1.8等）</span></li><li><span class="flag-item">アルカイド（η星・1.9等）</span></li><li><span class="flag-item">ミザール（ζ星・2.2等）</span></li><li><span class="flag-item">メラク（β星・2.3等）</span></li><li><span class="flag-item">フェクダ（γ星・2.4等）</span></li><li><span class="flag-item">タニア・アウストラリス（μ星・3.1等）</span></li><li><span class="flag-item">タリタ（ι星・3.1等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Ursa Maior（Ursae Majoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>UMa</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Vir" data-k="おとめ座 virgo vir スピカ（α星・1.0等）    スピカ（α星・1.0等）    ポリマ（γ星・2.7等）    ビンデミアトリクス（ε星・2.9等）    ヘゼ（ζ星・3.4等）    ミネラウバ（δ星・3.4等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">おとめ座</div>
+  <div class="s-en">Virgo（Vir）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Vir_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">スピカ（α星・1.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">スピカ（α星・1.0等）</span></li><li><span class="flag-item">ポリマ（γ星・2.7等）</span></li><li><span class="flag-item">ビンデミアトリクス（ε星・2.9等）</span></li><li><span class="flag-item">ヘゼ（ζ星・3.4等）</span></li><li><span class="flag-item">ミネラウバ（δ星・3.4等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Virgo（Virginis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Vir</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cnc" data-k="かに座 cancer cnc β星・3.5等  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">かに座</div>
+  <div class="s-en">Cancer（Cnc）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cnc_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・3.5等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Cancer（Cancri）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cnc</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Com" data-k="かみのけ座 coma berenices com β星・4.2等  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">かみのけ座</div>
+  <div class="s-en">Coma Berenices（Com）</div>
+  <div class="s-sub"><span class="tag a-season">春</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Com_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・4.2等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Coma Berenices（Comae Berenices）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Com</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Crv" data-k="からす座 corvus crv ギエナ（γ星・2.6等）    ギエナ（γ星・2.6等）    クラズ（β星・2.6等）    アルゴラブ（δ星・2.9等）    ミンカル（ε星・3.0等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">からす座</div>
+  <div class="s-en">Corvus（Crv）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Crv_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ギエナ（γ星・2.6等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ギエナ（γ星・2.6等）</span></li><li><span class="flag-item">クラズ（β星・2.6等）</span></li><li><span class="flag-item">アルゴラブ（δ星・2.9等）</span></li><li><span class="flag-item">ミンカル（ε星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Corvus（Corvi）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Crv</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-UMi" data-k="こぐま座 ursa minor umi 北極星（α星・2.0等）    北極星（α星・2.0等）    コカブ（β星・2.1等）    フェルカド（γ星・3.0等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">こぐま座</div>
+  <div class="s-en">Ursa Minor（UMi）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_UMi_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">北極星（α星・2.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">北極星（α星・2.0等）</span></li><li><span class="flag-item">コカブ（β星・2.1等）</span></li><li><span class="flag-item">フェルカド（γ星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Ursa Minor（Ursae Minoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>UMi</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-LMi" data-k="こじし座 leo minor lmi プラエキプア（46番星・3.8等）  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">こじし座</div>
+  <div class="s-en">Leo Minor（LMi）</div>
+  <div class="s-sub"><span class="tag a-season">春</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_LMi_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">プラエキプア（46番星・3.8等）</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Leo Minor（Leonis Minoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>LMi</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Leo" data-k="しし座 leo leo レグルス（α星・1.4等）    レグルス（α星・1.4等）    アルギエバ（γ1星・2.0等）    デネボラ（β星・2.1等）    ゾスマ（δ星・2.6等）    シェルタン（θ星・3.3等）    アダフェラ（ζ星・3.4等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">しし座</div>
+  <div class="s-en">Leo（Leo）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Leo_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">レグルス（α星・1.4等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">レグルス（α星・1.4等）</span></li><li><span class="flag-item">アルギエバ（γ1星・2.0等）</span></li><li><span class="flag-item">デネボラ（β星・2.1等）</span></li><li><span class="flag-item">ゾスマ（δ星・2.6等）</span></li><li><span class="flag-item">シェルタン（θ星・3.3等）</span></li><li><span class="flag-item">アダフェラ（ζ星・3.4等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Leo（Leonis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Leo</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Vel" data-k="ほ座 vela vel γ2星・1.8等    スハイル（λ星・2.2等）    マルケブ（κ星・2.5等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ほ座</div>
+  <div class="s-en">Vela（Vel）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座（アルゴ座から分かれた）</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Vel_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">γ2星・1.8等</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">スハイル（λ星・2.2等）</span></li><li><span class="flag-item">マルケブ（κ星・2.5等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Vela（Velorum）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Vel</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Pyx" data-k="らしんばん座 pyxis pyx α星・3.7等  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">らしんばん座</div>
+  <div class="s-en">Pyxis（Pyx）</div>
+  <div class="s-sub"><span class="tag a-season">春</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Pyx_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.7等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Pyxis（Pyxidis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Pyx</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-CVn" data-k="りょうけん座 canes venatici cvn コルカロリ（α2星・2.9等） コルカロリ（α2星・2.9等） 春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">りょうけん座</div>
+  <div class="s-en">Canes Venatici（CVn）</div>
+  <div class="s-sub"><span class="tag a-season">春</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_CVn_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">コルカロリ（α2星・2.9等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>コルカロリ（α2星・2.9等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Canes Venatici（Canum Venaticorum）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>CVn</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Sex" data-k="ろくぶんぎ座 sextans sex α星・4.5等  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ろくぶんぎ座</div>
+  <div class="s-en">Sextans（Sex）</div>
+  <div class="s-sub"><span class="tag a-season">春</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Sex_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・4.5等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Sextans（Sextantis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Sex</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cen" data-k="ケンタウルス座 centaurus cen リギル・ケンタウルス（α1星・−0.0等）    リギル・ケンタウルス（α1星・−0.0等）    ハダール（β星・0.6等）    トリマン（α2星・1.4等）    アルナイル（ζ星・2.5等）    春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ケンタウルス座</div>
+  <div class="s-en">Centaurus（Cen）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cen_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">リギル・ケンタウルス（α1星・−0.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">リギル・ケンタウルス（α1星・−0.0等）</span></li><li><span class="flag-item">ハダール（β星・0.6等）</span></li><li><span class="flag-item">トリマン（α2星・1.4等）</span></li><li><span class="flag-item">アルナイル（ζ星・2.5等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Centaurus（Centauri）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cen</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Crt" data-k="コップ座 crater crt δ星・3.6等  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">コップ座</div>
+  <div class="s-en">Crater（Crt）</div>
+  <div class="s-sub"><span class="tag a-season">春</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Crt_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">δ星・3.6等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Crater（Crateris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Crt</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ant" data-k="ポンプ座 antlia ant α星・4.3等  春"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ポンプ座</div>
+  <div class="s-en">Antlia（Ant）</div>
+  <div class="s-sub"><span class="tag a-season">春</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ant_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・4.3等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Antlia（Antliae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ant</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>春<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-1">夏<span>18</span></h2><section class="st-entry" id="CON-Sgr" data-k="いて座 sagittarius sgr カウス・アウストラリス（ε星・1.8等）    カウス・アウストラリス（ε星・1.8等）    ヌンキ（σ星・2.0等）    アスケラ（ζ星・2.6等）    カウス・メディア（δ星・2.7等）    カウス・ボレアリス（λ星・2.8等）    アルナスル（γ2星・3.0等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">いて座</div>
+  <div class="s-en">Sagittarius（Sgr）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Sgr_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">カウス・アウストラリス（ε星・1.8等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">カウス・アウストラリス（ε星・1.8等）</span></li><li><span class="flag-item">ヌンキ（σ星・2.0等）</span></li><li><span class="flag-item">アスケラ（ζ星・2.6等）</span></li><li><span class="flag-item">カウス・メディア（δ星・2.7等）</span></li><li><span class="flag-item">カウス・ボレアリス（λ星・2.8等）</span></li><li><span class="flag-item">アルナスル（γ2星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Sagittarius（Sagittarii）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Sgr</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Del" data-k="いるか座 delphinus del ロタネブ（β星・3.6等）  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">いるか座</div>
+  <div class="s-en">Delphinus（Del）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Del_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ロタネブ（β星・3.6等）</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Delphinus（Delphini）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Del</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Lup" data-k="おおかみ座 lupus lup α星・2.3等  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">おおかみ座</div>
+  <div class="s-en">Lupus（Lup）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Lup_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・2.3等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Lupus（Lupi）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Lup</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-CrB" data-k="かんむり座 corona borealis crb アルフェッカ（α星・2.2等） アルフェッカ（α星・2.2等） 夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">かんむり座</div>
+  <div class="s-en">Corona Borealis（CrB）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_CrB_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルフェッカ（α星・2.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>アルフェッカ（α星・2.2等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Corona Borealis（Coronae Borealis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>CrB</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Mic" data-k="けんびきょう座 microscopium mic γ星・4.7等  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">けんびきょう座</div>
+  <div class="s-en">Microscopium（Mic）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Mic_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">γ星・4.7等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Microscopium（Microscopii）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Mic</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Vul" data-k="こぎつね座 vulpecula vul α星・4.4等  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">こぎつね座</div>
+  <div class="s-en">Vulpecula（Vul）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Vul_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・4.4等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Vulpecula（Vulpeculae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Vul</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Lyr" data-k="こと座 lyra lyr ベガ（α星・0.0等）    ベガ（α星・0.0等）    スラファト（γ星・3.2等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">こと座</div>
+  <div class="s-en">Lyra（Lyr）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Lyr_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ベガ（α星・0.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ベガ（α星・0.0等）</span></li><li><span class="flag-item">スラファト（γ星・3.2等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Lyra（Lyrae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Lyr</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Sco" data-k="さそり座 scorpius sco アンタレス（α星・1.1等）    アンタレス（α星・1.1等）    シャウラ（λ星・1.6等）    サルガズ（θ星・1.9等）    アクラブ（β1星・2.6等）    レサート（υ星・2.7等）    アルニヤト（σ星・2.9等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">さそり座</div>
+  <div class="s-en">Scorpius（Sco）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Sco_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アンタレス（α星・1.1等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アンタレス（α星・1.1等）</span></li><li><span class="flag-item">シャウラ（λ星・1.6等）</span></li><li><span class="flag-item">サルガズ（θ星・1.9等）</span></li><li><span class="flag-item">アクラブ（β1星・2.6等）</span></li><li><span class="flag-item">レサート（υ星・2.7等）</span></li><li><span class="flag-item">アルニヤト（σ星・2.9等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Scorpius（Scorpii）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Sco</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Sct" data-k="たて座 scutum sct α星・3.9等  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">たて座</div>
+  <div class="s-en">Scutum（Sct）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Sct_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.9等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Scutum（Scuti）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Sct</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Lib" data-k="てんびん座 libra lib ズベネスカマリ（β星・2.6等）    ズベネスカマリ（β星・2.6等）    ズベネルゲヌビ（α2星・2.8等）    ブラキウム（σ星・3.2等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">てんびん座</div>
+  <div class="s-en">Libra（Lib）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Lib_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ズベネスカマリ（β星・2.6等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ズベネスカマリ（β星・2.6等）</span></li><li><span class="flag-item">ズベネルゲヌビ（α2星・2.8等）</span></li><li><span class="flag-item">ブラキウム（σ星・3.2等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Libra（Librae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Lib</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cyg" data-k="はくちょう座 cygnus cyg デネブ（α星・1.2等）    デネブ（α星・1.2等）    サドル（γ星・2.2等）    アルジェナー（ε星・2.5等）    アルビレオ（β1星・3.0等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">はくちょう座</div>
+  <div class="s-en">Cygnus（Cyg）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cyg_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">デネブ（α星・1.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">デネブ（α星・1.2等）</span></li><li><span class="flag-item">サドル（γ星・2.2等）</span></li><li><span class="flag-item">アルジェナー（ε星・2.5等）</span></li><li><span class="flag-item">アルビレオ（β1星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Cygnus（Cygni）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cyg</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Oph" data-k="へびつかい座 ophiuchus oph ラスアルハゲ（α星・2.1等）    ラスアルハゲ（α星・2.1等）    サビク（η星・2.4等）    サイク（ζ星・2.5等）    イェッド・プリオル（δ星・2.7等）    ケバルライ（β星・2.8等）    イェッド・ポステリオル（ε星・3.2等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">へびつかい座</div>
+  <div class="s-en">Ophiuchus（Oph）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Oph_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ラスアルハゲ（α星・2.1等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ラスアルハゲ（α星・2.1等）</span></li><li><span class="flag-item">サビク（η星・2.4等）</span></li><li><span class="flag-item">サイク（ζ星・2.5等）</span></li><li><span class="flag-item">イェッド・プリオル（δ星・2.7等）</span></li><li><span class="flag-item">ケバルライ（β星・2.8等）</span></li><li><span class="flag-item">イェッド・ポステリオル（ε星・3.2等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Ophiuchus（Ophiuchi）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Oph</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ser" data-k="へび座 serpens ser ウヌカルハイ（α星・2.6等） ウヌカルハイ（α星・2.6等） 夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">へび座</div>
+  <div class="s-en">Serpens（Ser）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ser_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ウヌカルハイ（α星・2.6等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>ウヌカルハイ（α星・2.6等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Serpens（Serpentis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ser</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-CrA" data-k="みなみのかんむり座 corona australis cra β星・4.1等  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">みなみのかんむり座</div>
+  <div class="s-en">Corona Australis（CrA）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_CrA_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・4.1等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Corona Australis（Coronae Austrini）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>CrA</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Sge" data-k="や座 sagitta sge γ星・3.5等  夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">や座</div>
+  <div class="s-en">Sagitta（Sge）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Sge_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">γ星・3.5等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Sagitta（Sagittae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Sge</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Dra" data-k="りゅう座 draco dra エルタニン（γ星・2.2等）    エルタニン（γ星・2.2等）    ラスタバン（β星・2.8等）    アルタイス（δ星・3.1等）    エダシク（ι星・3.3等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">りゅう座</div>
+  <div class="s-en">Draco（Dra）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Dra_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">エルタニン（γ星・2.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">エルタニン（γ星・2.2等）</span></li><li><span class="flag-item">ラスタバン（β星・2.8等）</span></li><li><span class="flag-item">アルタイス（δ星・3.1等）</span></li><li><span class="flag-item">エダシク（ι星・3.3等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Draco（Draconis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Dra</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Aql" data-k="わし座 aquila aql アルタイル（α星・0.8等）    アルタイル（α星・0.8等）    タラゼド（γ星・2.7等）    アル・タリマイン・プリオル（λ星・3.4等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">わし座</div>
+  <div class="s-en">Aquila（Aql）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Aql_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルタイル（α星・0.8等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルタイル（α星・0.8等）</span></li><li><span class="flag-item">タラゼド（γ星・2.7等）</span></li><li><span class="flag-item">アル・タリマイン・プリオル（λ星・3.4等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Aquila（Aquilae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Aql</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Her" data-k="ヘルクレス座 hercules her コルネポロス（β星・2.8等）    コルネポロス（β星・2.8等）    ラスアルゲティ（α1星・2.8等）    サリン（δ星・3.1等）    夏"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ヘルクレス座</div>
+  <div class="s-en">Hercules（Her）</div>
+  <div class="s-sub"><span class="tag a-season">夏</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Her_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">コルネポロス（β星・2.8等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">コルネポロス（β星・2.8等）</span></li><li><span class="flag-item">ラスアルゲティ（α1星・2.8等）</span></li><li><span class="flag-item">サリン（δ星・3.1等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Hercules（Herculis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Her</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>夏<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-2">秋<span>18</span></h2><section class="st-entry" id="CON-Psc" data-k="うお座 pisces psc η星・3.6等  秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">うお座</div>
+  <div class="s-en">Pisces（Psc）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Psc_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">η星・3.6等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Pisces（Piscium）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Psc</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ari" data-k="おひつじ座 aries ari ハマル（α星・2.0等）    ハマル（α星・2.0等）    シェラタン（β星・2.6等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">おひつじ座</div>
+  <div class="s-en">Aries（Ari）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ari_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ハマル（α星・2.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ハマル（α星・2.0等）</span></li><li><span class="flag-item">シェラタン（β星・2.6等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Aries（Arietis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ari</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cet" data-k="くじら座 cetus cet ディフダ（β星・2.0等）    ディフダ（β星・2.0等）    メンカル（α星・2.5等）    デネブ（η星・3.5等）    カファルジドマ（γ星・3.5等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">くじら座</div>
+  <div class="s-en">Cetus（Cet）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cet_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ディフダ（β星・2.0等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ディフダ（β星・2.0等）</span></li><li><span class="flag-item">メンカル（α星・2.5等）</span></li><li><span class="flag-item">デネブ（η星・3.5等）</span></li><li><span class="flag-item">カファルジドマ（γ星・3.5等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Cetus（Ceti）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cet</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Equ" data-k="こうま座 equuleus equ キタルファ（α星・3.9等）  秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">こうま座</div>
+  <div class="s-en">Equuleus（Equ）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Equ_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">キタルファ（α星・3.9等）</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Equuleus（Equulei）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Equ</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Tri" data-k="さんかく座 triangulum tri β星・3.0等 メタラー（α星・3.4等） 秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">さんかく座</div>
+  <div class="s-en">Triangulum（Tri）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Tri_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・3.0等</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>メタラー（α星・3.4等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Triangulum（Trianguli）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Tri</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Scl" data-k="ちょうこくしつ座 sculptor scl α星・4.3等  秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ちょうこくしつ座</div>
+  <div class="s-en">Sculptor（Scl）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Scl_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・4.3等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Sculptor（Sculptoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Scl</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Gru" data-k="つる座 grus gru アルナイル（α星・1.7等）    アルナイル（α星・1.7等）    アルダナブ（γ星・3.0等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">つる座</div>
+  <div class="s-en">Grus（Gru）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Gru_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルナイル（α星・1.7等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルナイル（α星・1.7等）</span></li><li><span class="flag-item">アルダナブ（γ星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Grus（Gruis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Gru</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Lac" data-k="とかげ座 lacerta lac α星・3.8等  秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">とかげ座</div>
+  <div class="s-en">Lacerta（Lac）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Lac_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Lacerta（Lacertae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Lac</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Phe" data-k="ほうおう座 phoenix phe α星・2.4等  秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ほうおう座</div>
+  <div class="s-en">Phoenix（Phe）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Phe_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・2.4等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Phoenix（Phoenicis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Phe</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Aqr" data-k="みずがめ座 aquarius aqr サダルスウド（β星・2.9等）    サダルスウド（β星・2.9等）    サダルメリク（α星・3.0等）    スカット（δ星・3.3等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">みずがめ座</div>
+  <div class="s-en">Aquarius（Aqr）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Aqr_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">サダルスウド（β星・2.9等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">サダルスウド（β星・2.9等）</span></li><li><span class="flag-item">サダルメリク（α星・3.0等）</span></li><li><span class="flag-item">スカット（δ星・3.3等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Aquarius（Aquarii）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Aqr</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-PsA" data-k="みなみのうお座 piscis austrinus psa フォーマルハウト（α星・1.2等） フォーマルハウト（α星・1.2等） 秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">みなみのうお座</div>
+  <div class="s-en">Piscis Austrinus（PsA）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_PsA_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">フォーマルハウト（α星・1.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>フォーマルハウト（α星・1.2等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Piscis Austrinus（Piscis Austrini）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>PsA</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cap" data-k="やぎ座 capricornus cap デネブ・アルゲディ（δ星・2.9等）    デネブ・アルゲディ（δ星・2.9等）    ダビー（β星・3.0等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">やぎ座</div>
+  <div class="s-en">Capricornus（Cap）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cap_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">デネブ・アルゲディ（δ星・2.9等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">デネブ・アルゲディ（δ星・2.9等）</span></li><li><span class="flag-item">ダビー（β星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Capricornus（Capricorni）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cap</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-For" data-k="ろ座 fornax for α星・3.8等  秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ろ座</div>
+  <div class="s-en">Fornax（For）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_For_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Fornax（Fornacis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>For</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-And" data-k="アンドロメダ座 andromeda and アルフェラッツ（α星・2.1等）    アルフェラッツ（α星・2.1等）    ミラク（β星・2.1等）    アルマク（γ1星・2.1等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">アンドロメダ座</div>
+  <div class="s-en">Andromeda（And）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_And_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルフェラッツ（α星・2.1等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルフェラッツ（α星・2.1等）</span></li><li><span class="flag-item">ミラク（β星・2.1等）</span></li><li><span class="flag-item">アルマク（γ1星・2.1等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Andromeda（Andromedae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>And</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cas" data-k="カシオペヤ座 cassiopeia cas γ星・2.1等    シェダル（α星・2.2等）    カフ（β星・2.3等）    ルクバー（δ星・2.7等）    セギン（ε星・3.4等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">カシオペヤ座</div>
+  <div class="s-en">Cassiopeia（Cas）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cas_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">γ星・2.1等</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">シェダル（α星・2.2等）</span></li><li><span class="flag-item">カフ（β星・2.3等）</span></li><li><span class="flag-item">ルクバー（δ星・2.7等）</span></li><li><span class="flag-item">セギン（ε星・3.4等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Cassiopeia（Cassiopeiae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cas</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cep" data-k="ケフェウス座 cepheus cep アルデラミン（α星・2.5等）    アルデラミン（α星・2.5等）    アルフィルク（β星・3.2等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ケフェウス座</div>
+  <div class="s-en">Cepheus（Cep）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cep_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルデラミン（α星・2.5等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルデラミン（α星・2.5等）</span></li><li><span class="flag-item">アルフィルク（β星・3.2等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Cepheus（Cephei）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cep</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Peg" data-k="ペガスス座 pegasus peg エニフ（ε星・2.4等）    エニフ（ε星・2.4等）    シェアト（β星・2.4等）    マルカブ（α星・2.5等）    アルゲニブ（γ星・2.8等）    マタール（η星・2.9等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ペガスス座</div>
+  <div class="s-en">Pegasus（Peg）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Peg_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">エニフ（ε星・2.4等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">エニフ（ε星・2.4等）</span></li><li><span class="flag-item">シェアト（β星・2.4等）</span></li><li><span class="flag-item">マルカブ（α星・2.5等）</span></li><li><span class="flag-item">アルゲニブ（γ星・2.8等）</span></li><li><span class="flag-item">マタール（η星・2.9等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Pegasus（Pegasi）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Peg</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Per" data-k="ペルセウス座 perseus per ミルファク（α星・1.8等）    ミルファク（α星・1.8等）    アルゴル（β星・2.1等）    アティク（ζ星・2.8等）    秋"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ペルセウス座</div>
+  <div class="s-en">Perseus（Per）</div>
+  <div class="s-sub"><span class="tag a-season">秋</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Per_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ミルファク（α星・1.8等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ミルファク（α星・1.8等）</span></li><li><span class="flag-item">アルゴル（β星・2.1等）</span></li><li><span class="flag-item">アティク（ζ星・2.8等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Perseus（Persei）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Per</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>秋<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-3">冬<span>14</span></h2><section class="st-entry" id="CON-Mon" data-k="いっかくじゅう座 monoceros mon β星・3.8等  冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">いっかくじゅう座</div>
+  <div class="s-en">Monoceros（Mon）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Mon_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・3.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Monoceros（Monocerotis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Mon</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Lep" data-k="うさぎ座 lepus lep アルネブ（α星・2.6等）    アルネブ（α星・2.6等）    ニハル（β星・2.8等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">うさぎ座</div>
+  <div class="s-en">Lepus（Lep）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Lep_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルネブ（α星・2.6等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルネブ（α星・2.6等）</span></li><li><span class="flag-item">ニハル（β星・2.8等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Lepus（Leporis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Lep</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Tau" data-k="おうし座 taurus tau アルデバラン（α星・0.9等）    アルデバラン（α星・0.9等）    エルナト（β星・1.6等）    アルキオーネ（η星・2.9等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">おうし座</div>
+  <div class="s-en">Taurus（Tau）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Tau_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アルデバラン（α星・0.9等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アルデバラン（α星・0.9等）</span></li><li><span class="flag-item">エルナト（β星・1.6等）</span></li><li><span class="flag-item">アルキオーネ（η星・2.9等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Taurus（Tauri）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Tau</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-CMa" data-k="おおいぬ座 canis maior cma シリウス（α星・−1.4等）    シリウス（α星・−1.4等）    アダラ（ε星・1.5等）    ウェゼン（δ星・1.8等）    ミルザム（β星・2.0等）    アルドラ（η星・2.5等）    フルド（ζ星・3.0等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">おおいぬ座</div>
+  <div class="s-en">Canis Maior（CMa）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_CMa_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">シリウス（α星・−1.4等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">シリウス（α星・−1.4等）</span></li><li><span class="flag-item">アダラ（ε星・1.5等）</span></li><li><span class="flag-item">ウェゼン（δ星・1.8等）</span></li><li><span class="flag-item">ミルザム（β星・2.0等）</span></li><li><span class="flag-item">アルドラ（η星・2.5等）</span></li><li><span class="flag-item">フルド（ζ星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Canis Maior（Canis Majoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>CMa</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cam" data-k="きりん座 camelopardalis cam β星・4.0等  冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">きりん座</div>
+  <div class="s-en">Camelopardalis（Cam）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cam_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・4.0等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Camelopardalis（Camelopardalis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cam</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Aur" data-k="ぎょしゃ座 auriga aur カペラ（α星・0.1等）    カペラ（α星・0.1等）    メンカリナン（β星・1.9等）    ハッサレー（ι星・2.7等）    アルマーズ（ε星・3.0等）    ヘドゥスi（η星・3.2等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ぎょしゃ座</div>
+  <div class="s-en">Auriga（Aur）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Aur_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">カペラ（α星・0.1等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">カペラ（α星・0.1等）</span></li><li><span class="flag-item">メンカリナン（β星・1.9等）</span></li><li><span class="flag-item">ハッサレー（ι星・2.7等）</span></li><li><span class="flag-item">アルマーズ（ε星・3.0等）</span></li><li><span class="flag-item">ヘドゥスI（η星・3.2等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Auriga（Aurigae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Aur</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-CMi" data-k="こいぬ座 canis minor cmi プロキオン（α星・0.4等）    プロキオン（α星・0.4等）    ゴメイサ（β星・2.9等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">こいぬ座</div>
+  <div class="s-en">Canis Minor（CMi）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_CMi_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">プロキオン（α星・0.4等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">プロキオン（α星・0.4等）</span></li><li><span class="flag-item">ゴメイサ（β星・2.9等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Canis Minor（Canis Minoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>CMi</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cae" data-k="ちょうこくぐ座 caelum cae α星・4.4等  冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ちょうこくぐ座</div>
+  <div class="s-en">Caelum（Cae）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cae_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・4.4等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Caelum（Caeli）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cae</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Pup" data-k="とも座 puppis pup ナオス（ζ星・2.2等） ナオス（ζ星・2.2等） 冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">とも座</div>
+  <div class="s-en">Puppis（Pup）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座（アルゴ座から分かれた）</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Pup_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ナオス（ζ星・2.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>ナオス（ζ星・2.2等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Puppis（Puppis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Pup</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Col" data-k="はと座 columba col ファクト（α星・2.6等）    ファクト（α星・2.6等）    ワズン（β星・3.1等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">はと座</div>
+  <div class="s-en">Columba（Col）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Col_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ファクト（α星・2.6等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ファクト（α星・2.6等）</span></li><li><span class="flag-item">ワズン（β星・3.1等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Columba（Columbae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Col</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Gem" data-k="ふたご座 gemini gem ポルックス（β星・1.2等）    ポルックス（β星・1.2等）    カストル（α星・1.6等）    アルヘナ（γ星・1.9等）    メブスタ（ε星・3.1等）    プロプス（η星・3.3等）    ワサト（δ星・3.5等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ふたご座</div>
+  <div class="s-en">Gemini（Gem）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">黄道12星座</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Gem_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ポルックス（β星・1.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">ポルックス（β星・1.2等）</span></li><li><span class="flag-item">カストル（α星・1.6等）</span></li><li><span class="flag-item">アルヘナ（γ星・1.9等）</span></li><li><span class="flag-item">メブスタ（ε星・3.1等）</span></li><li><span class="flag-item">プロプス（η星・3.3等）</span></li><li><span class="flag-item">ワサト（δ星・3.5等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Gemini（Geminorum）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Gem</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Lyn" data-k="やまねこ座 lynx lyn α星・3.1等  冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">やまねこ座</div>
+  <div class="s-en">Lynx（Lyn）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Lyn_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.1等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Lynx（Lyncis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Lyn</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Eri" data-k="エリダヌス座 eridanus eri アケルナル（α星・0.5等）    アケルナル（α星・0.5等）    クルサ（β星・2.8等）    アカマル（θ1星・2.9等）    ザウラク（γ星・3.0等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">エリダヌス座</div>
+  <div class="s-en">Eridanus（Eri）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Eri_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アケルナル（α星・0.5等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アケルナル（α星・0.5等）</span></li><li><span class="flag-item">クルサ（β星・2.8等）</span></li><li><span class="flag-item">アカマル（θ1星・2.9等）</span></li><li><span class="flag-item">ザウラク（γ星・3.0等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Eridanus（Eridani）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Eri</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ori" data-k="オリオン座 orion ori リゲル（β星・0.2等）    リゲル（β星・0.2等）    ベテルギウス（α星・0.5等）    ベラトリックス（γ星・1.6等）    アルニラム（ε星・1.7等）    アルニタク（ζ星・1.7等）    サイフ（κ星・2.1等）    ミンタカ（δ星・2.2等）    ハチサ（ι星・2.8等）    冬"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">オリオン座</div>
+  <div class="s-en">Orion（Ori）</div>
+  <div class="s-sub"><span class="tag a-season">冬</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ori_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">リゲル（β星・0.2等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">リゲル（β星・0.2等）</span></li><li><span class="flag-item">ベテルギウス（α星・0.5等）</span></li><li><span class="flag-item">ベラトリックス（γ星・1.6等）</span></li><li><span class="flag-item">アルニラム（ε星・1.7等）</span></li><li><span class="flag-item">アルニタク（ζ星・1.7等）</span></li><li><span class="flag-item">サイフ（κ星・2.1等）</span></li><li><span class="flag-item">ミンタカ（δ星・2.2等）</span></li><li><span class="flag-item">ハチサ（ι星・2.8等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Orion（Orionis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ori</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>冬<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section></div><div class="st-grp"><h2 class="st-gh" id="g-4">南天<span>21</span></h2><section class="st-entry" id="CON-Dor" data-k="かじき座 dorado dor α星・3.3等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">かじき座</div>
+  <div class="s-en">Dorado（Dor）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Dor_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.3等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Dorado（Doradus）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Dor</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Pic" data-k="がか座 pictor pic α星・3.2等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">がか座</div>
+  <div class="s-en">Pictor（Pic）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Pic_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.2等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Pictor（Pictoris）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Pic</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Tuc" data-k="きょしちょう座 tucana tuc α星・2.9等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">きょしちょう座</div>
+  <div class="s-en">Tucana（Tuc）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Tuc_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・2.9等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Tucana（Tucanae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Tuc</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Pav" data-k="くじゃく座 pavo pav ピーコック（α星・1.9等） ピーコック（α星・1.9等） 南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">くじゃく座</div>
+  <div class="s-en">Pavo（Pav）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Pav_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ピーコック（α星・1.9等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>ピーコック（α星・1.9等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Pavo（Pavonis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Pav</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ara" data-k="さいだん座 ara ara β星・2.8等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">さいだん座</div>
+  <div class="s-en">Ara（Ara）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span><span class="tag">トレミーの48星座</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ara_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・2.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Ara（Arae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ara</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Nor" data-k="じょうぎ座 norma nor γ2星・4.0等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">じょうぎ座</div>
+  <div class="s-en">Norma（Nor）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Nor_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">γ2星・4.0等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Norma（Normae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Nor</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Hor" data-k="とけい座 horologium hor α星・3.9等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">とけい座</div>
+  <div class="s-en">Horologium（Hor）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Hor_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.9等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Horologium（Horologii）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Hor</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Vol" data-k="とびうお座 volans vol β星・3.8等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">とびうお座</div>
+  <div class="s-en">Volans（Vol）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Vol_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・3.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Volans（Volantis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Vol</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Mus" data-k="はえ座 musca mus α星・2.7等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">はえ座</div>
+  <div class="s-en">Musca（Mus）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Mus_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・2.7等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Musca（Muscae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Mus</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Oct" data-k="はちぶんぎ座 octans oct ν星・3.7等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">はちぶんぎ座</div>
+  <div class="s-en">Octans（Oct）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Oct_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">ν星・3.7等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Octans（Octantis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Oct</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Aps" data-k="ふうちょう座 apus aps α星・3.8等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ふうちょう座</div>
+  <div class="s-en">Apus（Aps）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Aps_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Apus（Apodis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Aps</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Tel" data-k="ぼうえんきょう座 telescopium tel α星・3.5等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">ぼうえんきょう座</div>
+  <div class="s-en">Telescopium（Tel）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Tel_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.5等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Telescopium（Telescopii）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Tel</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Hyi" data-k="みずへび座 hydrus hyi β星・2.8等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">みずへび座</div>
+  <div class="s-en">Hydrus（Hyi）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Hyi_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">β星・2.8等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Hydrus（Hydri）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Hyi</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cru" data-k="みなみじゅうじ座 crux cru アクルックス（α1星・0.8等）    アクルックス（α1星・0.8等）    ミモザ（β星・1.2等）    ガクルクス（γ星・1.6等）    南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">みなみじゅうじ座</div>
+  <div class="s-en">Crux（Cru）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cru_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アクルックス（α1星・0.8等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">アクルックス（α1星・0.8等）</span></li><li><span class="flag-item">ミモザ（β星・1.2等）</span></li><li><span class="flag-item">ガクルクス（γ星・1.6等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Crux（Crux）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cru</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-TrA" data-k="みなみのさんかく座 triangulum australe tra アトリア（α星・1.9等） アトリア（α星・1.9等） 南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">みなみのさんかく座</div>
+  <div class="s-en">Triangulum Australe（TrA）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_TrA_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">アトリア（α星・1.9等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd>アトリア（α星・1.9等）</dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Triangulum Australe（Trianguli Australis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>TrA</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Car" data-k="りゅうこつ座 carina car カノープス（α星・−0.6等）    カノープス（α星・−0.6等）    ミアプラキドス（β星・1.7等）    アスピディスケ（ι星・2.2等）    南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">りゅうこつ座</div>
+  <div class="s-en">Carina（Car）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span><span class="tag">トレミーの48星座（アルゴ座から分かれた）</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Car_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">カノープス（α星・−0.6等）</dd></div>
+    <div class="s-row"><dt>名前のある主な星</dt><dd><ul class="flag-list"><li><span class="flag-item">カノープス（α星・−0.6等）</span></li><li><span class="flag-item">ミアプラキドス（β星・1.7等）</span></li><li><span class="flag-item">アスピディスケ（ι星・2.2等）</span></li></ul></dd></div>
+    <div class="s-row"><dt>学名（属格）</dt><dd>Carina（Carinae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Car</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ind" data-k="インディアン座 indus ind α星・3.1等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">インディアン座</div>
+  <div class="s-en">Indus（Ind）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ind_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.1等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Indus（Indi）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ind</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cha" data-k="カメレオン座 chamaeleon cha α星・4.0等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">カメレオン座</div>
+  <div class="s-en">Chamaeleon（Cha）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cha_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・4.0等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Chamaeleon（Chamaeleontis）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cha</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Cir" data-k="コンパス座 circinus cir α星・3.2等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">コンパス座</div>
+  <div class="s-en">Circinus（Cir）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Cir_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.2等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Circinus（Circini）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Cir</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Men" data-k="テーブルさん座 mensa men α星・5.1等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">テーブルさん座</div>
+  <div class="s-en">Mensa（Men）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Men_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・5.1等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Mensa（Mensae）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Men</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section><section class="st-entry" id="CON-Ret" data-k="レチクル座 reticulum ret α星・3.3等  南天"><div class="card">
+<div class="slide">
+  <div class="s-title a-name">レチクル座</div>
+  <div class="s-en">Reticulum（Ret）</div>
+  <div class="s-sub"><span class="tag a-season">南天</span></div>
+  <div class="sp-chart"><img loading="lazy" src="media/con_Ret_a.png"><div class="sp-cap">青い線: この星座の星座線　点線: 星座の境界（中が青い所）　灰色の線: ほかの星座</div></div>
+  <dl class="s-facts">
+    <div class="s-row"><dt>いちばん明るい星</dt><dd class="a-bright">α星・3.3等</dd></div>
+    
+    <div class="s-row"><dt>学名（属格）</dt><dd>Reticulum（Reticuli）</dd></div>
+    <div class="s-row"><dt>略符</dt><dd>Ret</dd></div>
+    <div class="s-row"><dt>季節</dt><dd>南天<div class="s-small">夜8時ごろ南の空に来る季節の目安</div></dd></div>
+  </dl>
+  <div class="s-foot">星の位置・星座線・境界: d3-celestial（Olaf Frohn, BSD 3-Clause）　星座と星の日本語名: 同じデータ　季節: 中心の赤経から決めた目安</div>
+</div>
+</div></section></div></div>
+</main>
+<a class="st-top" href="#" aria-label="上へ">↑</a>
+<footer class="st-foot"><a href="https://github.com/wkym461a/anki-decks">GitHub のリポジトリ</a>（生データと作り方）</footer>
+<script src="../site.js"></script>
+</body></html>

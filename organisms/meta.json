@@ -1,0 +1,33 @@
+{
+ "slug": "organisms",
+ "order": 12,
+ "lead": "一般教養として知っておきたい生物。動物・植物・菌類のほか、原生生物・細菌・古細菌と、絶滅した生物も入っています。写真を見て名前を答える。裏面にドメイン・界・門・綱・目・科・属・種の分類と、英名・保全状況・特徴。",
+ "status": "入れる種類は AI が選んだもので、特徴の文も AI の下書きです（未確認）。分類・学名・写真は日本語版ウィキペディアと Wikidata によります。写真がその種かどうかは一覧で目で見ましたが、専門の資料とは照らしていません。",
+ "mode": "slide",
+ "group": "Group",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Sci",
+  "En",
+  "Group",
+  "Kingdom",
+  "Phylum",
+  "Class",
+  "Order",
+  "Family",
+  "Genus",
+  "Note"
+ ],
+ "name": "生物",
+ "notes": 1116,
+ "cards": 1116,
+ "ways": [
+  "写真→名前"
+ ],
+ "output": "organisms.apkg",
+ "size": "85 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th>デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" class=\"tr-d0\">生物</th><td class=\"tr-c tr-n\">1116</td></tr></tbody></table></div>",
+ "digest": "d22afb9583c59ac7d4717e6f3004653734e49ed6",
+ "dir": "organisms"
+}
