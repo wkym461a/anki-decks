@@ -26,11 +26,13 @@ def fields(b):
     # 1行に「|駅番号1=…|駅番号2=…」と続けて書いたもの（吉塚駅など）を行に分ける
     b=re.sub(r'(?<=\}\})\s*\|(?=\s*'+KEYS+r'\s*=)','\n|',b)
     for l in b.split('\n'):
-        m=re.match(r'\|\s*([^=|]+?)\s*=(.*)',l)
+        m=re.match(r'\|+\s*([^=|]+?)\s*=(.*)',l)   # 「||駅番号 =」と縦線を重ねたもの（西唐津駅）も
         if m: cur=m.group(1).strip(); f[cur]=m.group(2).strip()
         elif cur: f[cur]+='\n'+l
     return fix_index(f)
 def fix_index(f):
+    # 駅番号を「電報略号」の欄に書いたもの（中京競馬場前駅の NH24）。電報略号はふつうカタカナなので、番号のテンプレートなら駅番号とみなす
+    if not any(re.match(r'駅番号\d*$',k) for k in f) and re.search(NUMT,f.get('電報略号','')): f['駅番号']=f.pop('電報略号')
     idx=sorted({re.sub(r'\D','',k) for k in f if re.match(r'(所属路線|前の駅|次の駅|駅番号)\d*$',k)})
     # 番号の欄の添え字が路線の欄とずれているもの（新長田駅の「所属路線1」と「駅番号2」など）: 路線の無い番号の欄が1つ、番号の無い路線の欄が1つなら結ぶ
     nol=[i for i in idx if clean(f.get('駅番号'+i,'')).strip() and '所属路線'+i not in f]
