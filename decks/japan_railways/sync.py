@@ -323,8 +323,22 @@ def _qualifier_ok(title, op, pref):
     if not m:
         return False
     q = m.group(1)
-    names = {op, BRAND.get(op, ""), OP_NAME.get(op, ""), pref, re.sub(r"[都道府県]$", "", pref or "")} - {""}
-    return any(n and (n == q or n in q) for n in names)
+    names = {op, BRAND.get(op, ""), OP_NAME.get(op, "")} - {""}
+    # 都道府県は、かっこの中がそれだけのとき（「京都」は「六地蔵駅 (JR西日本・京都市営地下鉄)」の中にも出てくる）
+    if any(n == q or n in q for n in names):
+        return "op"
+    return "pref" if q in {pref, re.sub(r"[都道府県]$", "", pref or "")} - {""} else None
+
+
+def _qualifier_other(title, vocab):
+    """記事名のかっこの中が、ほかの会社（国鉄など、もう無い会社も）を指すか（「飾磨駅 (国鉄)」）。"""
+    m = re.search(r"\(([^()]*)\)$", title)
+    return bool(m) and any(o and o in m.group(1) for o in list(vocab) + ["国鉄", "日本国有鉄道", "廃止"])
+
+
+def _is_station(title):
+    """駅の記事の名前か（曖昧さ回避のページに並ぶ「霞が関出入口」などを外す）。"""
+    return bool(re.search(r"(駅|停留場|停留所|信号場)( \(.*\))?$", title))
 
 
 def assign_articles(st, row_prefs, refresh=False):
@@ -334,16 +348,25 @@ def assign_articles(st, row_prefs, refresh=False):
     その駅の会社か都道府県に当たるもの（「尼崎駅 (阪神)」）、それも無ければ会社名が記事に出てくるもの。"""
     vocab = sorted(set(st.op) | set(BRAND.values()))
     names = sorted(set(st.name))
-    info = station_infos([n + "駅" for n in names], vocab, refresh)
 
-    def cands(name):
-        t = resolve(info, name + "駅")
-        if not t:
-            return []
-        out = [t]
-        out += info[t]["aimai"] + info[t]["others"]
-        return out
-    more = [c for n in names for c in cands(n)]
+    def variants(name):
+        # 「霞ヶ関」と「霞ケ関」のように、記事では書き方が違うことがある
+        return list(dict.fromkeys([name, name.replace("ヶ", "ケ"), name.replace("ケ", "ヶ")]))
+    info = station_infos([v + "駅" for n in names for v in variants(n)], vocab, refresh)
+
+    # 名前が曖昧さ回避のページに転送されるもの（「霞ヶ関駅」→「霞が関 (曖昧さ回避)」）は、「霞ケ関駅 (東京都)」のように都道府県を付けた名前も見る
+    amb = {n for n in names for v in variants(n) if (resolve(info, v + "駅") or "").endswith("(曖昧さ回避)")}
+    info = station_infos([v + f"駅 ({p})" for n, p in zip(st.name, row_prefs) if n in amb and p for v in variants(n)], vocab)
+
+    def cands(name, pref=""):
+        out = []
+        for v in variants(name):
+            for title in [v + "駅"] + ([v + f"駅 ({pref})"] if name in amb and pref else []):
+                t = resolve(info, title)
+                if t:
+                    out += [t] + info[t]["aimai"] + info[t]["others"]
+        return [c for c in dict.fromkeys(out) if _is_station(c)]
+    more = [c for n, p in dict.fromkeys(zip(st.name, row_prefs)) for c in cands(n, p)]
     info = station_infos(more, vocab)
     # 乗換の欄のリンク先も（転送をたどるため）
     info = station_infos([x for v in list(info.values()) if isinstance(v, dict) for x in v["transfer"]], vocab)
@@ -352,17 +375,22 @@ def assign_articles(st, row_prefs, refresh=False):
         # (順位, 距離, 記事名)。順位 0: 座標がごく近い、1: かっこの中が当たる、2: 座標が近い、3: 会社名が出てくる
         # （隣の会社の駅の記事の座標が 1〜2km 先にあることがあるので、ごく近くなければ、かっこの中を先に見る）
         best = None
-        for c in cands(name):
+        for c in cands(name, pref):
             t = resolve(info, c)
             if not t or info[t]["aimai"]:
                 continue
             d = min((math.hypot(x - pt.x, y - pt.y) for x, y in info[t]["coords"]), default=None)
+            qok = _qualifier_ok(t, op, pref)
             if d is not None and d >= ART_NEAR_DEG:
                 key = None
-            elif d is not None and d < ART_SAME_DEG and (not t.endswith(")") or _qualifier_ok(t, op, pref)):
-                key = (0, d, t)   # かっこの中が別の会社のもの（「汐留駅 (国鉄)」）は、ごく近くても先にしない
-            elif _qualifier_ok(t, op, pref):
-                key = (1, d or 0, t)
+            elif t.endswith(")") and not qok and _qualifier_other(t, vocab):
+                key = None        # かっこの中がほかの会社のもの（「飾磨駅 (国鉄)」「六地蔵駅 (京阪)」を JR の駅に）
+            elif qok == "op":
+                key = (0, d or 0, t)   # かっこの中がその会社（「浅草駅 (首都圏新都市鉄道)」は、まとめた「浅草駅」より先）
+            elif d is not None and d < ART_SAME_DEG and (not t.endswith(")") or qok):
+                key = (1, d, t)
+            elif qok:
+                key = (1.5, d or 0, t)
             elif d is not None:
                 key = (2, d, t)
             elif op in info[t]["ops"] or BRAND.get(op, "-") in info[t]["ops"]:
