@@ -285,16 +285,16 @@ def main():
                       "media": [media.dir / photo] if photo else [], "warn": "" if r["checked"] else "物質の選び方と品名が未確認"})
     law = law_notes(media)
     media.save()
-    # .apkg は3つに分ける（どれも親デッキ「消防法危険物」の下に入る）: 第4類・法令・物理化学。
-    # 第4類の品名は法令のノートの型だが、サブデッキが「第4類」なので、第4類の .apkg とページに入れる
+    # .apkg は1つ（2026-12-26 に、3つに分けていたものをまとめた）。ページは第4類・法令・物理化学で分ける。
+    # 第4類の品名は法令のノートの型だが、サブデッキが「第4類」なので、第4類のページに載せる
     law_config = deck.load_config(DECK_DIR, "law.toml")
     hinmei = [n for n in law if n["fields"].get("IsHinmei")]
     hinmei_config = dict(law_config, site=dict(
         law_config["site"], merge=True, section="品名", slug="hazmat-c4-hinmei",
         status="品名の分類基準と指定数量は、消防法の別表第一と危険物の規制に関する政令の別表第三と照らして確かめました。"))
-    deck.build(config, notes, extra=[(hinmei_config, hinmei)])
-    deck.build(law_config, [n for n in law if not n["fields"].get("IsHinmei")])
-    deck.build(deck.load_config(DECK_DIR, "chem.toml"), chem_notes())
+    deck.build(config, notes, extra=[(hinmei_config, hinmei),
+                                     (law_config, [n for n in law if not n["fields"].get("IsHinmei")]),
+                                     (deck.load_config(DECK_DIR, "chem.toml"), chem_notes())])
 
 
 if __name__ == "__main__":

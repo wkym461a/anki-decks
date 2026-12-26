@@ -68,9 +68,7 @@ Anki で開くと取り込めます（画像も入っています）。
 - japan-railways.apkg: 日本の鉄道（地図の路線・起点と終点の駅→路線名。地図の地点→主要駅の名前。裏面に駅名標と、会社・路線・駅番号のアイコン）
 - elements.apkg: 元素（記号→名前、周期表→名前）
 - municipalities.apkg: 市区町村（全国の市町村・東京23区・政令指定都市の区。地形の地図→名前、市区町村名→都道府県）
-- hazmat-c4.apkg: 消防法危険物::第4類（52物質の品名と指定数量、7つの品名）
-- hazmat-law.apkg: 消防法危険物::法令（類別、製造所等、保安距離、消火設備、同時貯蔵、掲示板）
-- hazmat-chem.apkg: 消防法危険物::物理化学（燃焼と消火）
+- hazmat.apkg: 消防法危険物（第4類の52物質の品名と指定数量・7つの品名、法令の類別・製造所等・保安距離・消火設備・同時貯蔵・掲示板、物理化学の燃焼と消火）
 - artworks.apkg: 美術作品（時代・流派ごとの定番の絵画と彫刻、985件。画像→作品名、画像→作者。画像が無い約270件は作品名→作者）
 - anatomy.apkg: 人体（骨・筋肉・臓器・血管・脳と神経の280件。図→名称）
 - geography.apkg: 自然地理（世界と日本の山脈・川・湖・島・海など960件。地図→名称、名称→所在地。日本のものは都道府県、アメリカ・中国・イギリスのものは州・省など・4つの国も）
@@ -104,7 +102,7 @@ S&P500 の構成銘柄と入れ替えの履歴は英語版ウィキペディア�
 EOF
 )"
 
-gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat-c4.apkg build/hazmat-law.apkg build/hazmat-chem.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg build/currencies.apkg build/digests.json \
+gh release create "$tag" build/world-heritage.apkg build/countries.apkg build/world-cities.apkg build/world-airports.apkg build/japan-railways.apkg build/elements.apkg build/municipalities.apkg build/artworks.apkg build/hazmat.apkg build/anatomy.apkg build/geography.apkg build/music-theory.apkg build/nikkei225.apkg build/sp500.apkg build/organisms.apkg build/space-constellations.apkg build/currencies.apkg build/digests.json \
   --title "$title" --notes "$notes" --target main "${pre[@]}"
 
 tools/pages.sh --no-build

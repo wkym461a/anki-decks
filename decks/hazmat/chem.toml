@@ -1,12 +1,12 @@
 # 消防法危険物デッキの「物理化学」のカードの設定（燃焼・消火）。物質・法令とはノートの型を分けてある。
-# .apkg は hazmat-chem.apkg（Anki では、第4類と同じ親デッキ「消防法危険物」の下の「物理化学」に入る）。key・model_id・deck_id は変えない。
+# .apkg は hazmat.apkg（第4類・法令と同じ。Anki では親デッキ「消防法危険物」の下の「物理化学」に入る）。key・model_id・deck_id は変えない。
 # fields と templates は末尾にだけ足す（順番を変えない）。
 key = "fsa-hazmat-chem"
 deck_id = 1766010001          # 親デッキ（deck.toml と同じ）
 model_id = 1766010004
 deck_name = "消防法危険物"
 model_name = "消防法危険物の物理化学（スライド）"
-output = "hazmat-chem.apkg"
+output = "hazmat.apkg"   # 2026-12-26 に第4類・物理化学と同じ .apkg にまとめた
 preview = "preview-hazmat-chem.html"
 back = "chem_back.html"
 fields = [
