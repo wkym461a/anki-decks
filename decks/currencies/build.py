@@ -86,6 +86,9 @@ def amount(per_unit):
 official = set()   # 公式サイトからの引用の画像（media のファイル名）
 
 
+DEAD_HOSTS = set()   # この回でつながらなかった公式サイト（同じサイトの残りの画像は、この回は取りに行かない）
+
+
 def side_image(media, m, side):
     """硬貨・紙幣の片面（side は front か back）の画像を media/ に用意し、ファイル名を返す。無ければ None。
 
@@ -103,6 +106,8 @@ def side_image(media, m, side):
             name = media.ensure_file(stem, local[0], url or page, credit)
         elif title:
             name = media.ensure(stem, title, IMAGE_WIDTH)
+        elif url and host in DEAD_HOSTS:
+            print(f'[warn] {m["id"]} {side}: {host} にはこの回つながらなかったので飛ばす')
         elif url:
             url = urllib.parse.quote(url, safe=":/?&=%#+,;@~")   # 空白や日本語などの入った URL
             name = media.ensure_url(stem, url, credit)
@@ -115,6 +120,8 @@ def side_image(media, m, side):
         print(f'[warn] {m["id"]} {side}: HTTP {e.code}')
     except Exception as e:  # noqa: BLE001  公式サイトがつながらないなど
         print(f'[warn] {m["id"]} {side}: {e}')
+        if url and not local and not title:
+            DEAD_HOSTS.add(host)   # 1枚ごとに何分も待ち直さない（セーシェル中央銀行のサイトがつながらず、リリースが止まった）
     if name and not title:
         official.add(name)
     return name
