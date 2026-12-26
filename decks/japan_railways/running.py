@@ -41,7 +41,7 @@ def key(name, plain=False):
     plain は「駅」の付かない駅名（国土数値情報の名前）: 「福井駅」（福井鉄道）の「駅」は外さない。"""
     n = re.sub(r"\s*\(.*?\)$", "", name or "").strip()
     n = n[:-1] if not plain and n.endswith("駅") and len(n) > 1 else n
-    return n.replace("ヶ", "ケ").replace("ヵ", "カ").replace(" ", "")
+    return n.translate(sd.VARIANT).replace(" ", "")
 
 
 def _ops_text(f):
@@ -89,9 +89,13 @@ def box_entries(article, name=None):
                 continue
             p, n = sd.nb(f.get("前の駅" + i)), sd.nb(f.get("次の駅" + i))
             # 路線ごとの欄が空なら、情報欄に1つだけの「駅番号」（京急蒲田駅の本線・空港線の KK11 など）
-            ns = sd.nums(sd.clean(f.get("駅番号" + i, ""))) or sd.nums(sd.clean(f.get("駅番号", "")))
+            dg = sd.digit_ok(cands)   # 数字だけの番号を振る路線（ゆいレールなど）
+            ns = sd.nums(sd.clean(f.get("駅番号" + i, "")), dg) or sd.nums(sd.clean(f.get("駅番号", "")), dg)
             num = next((int(x["num"]) for x in ns if str(x.get("num", "")).isdigit()), None)
-            out.append((cands, bool(ns), p and p["article"], n and n["article"], ops, num))
+            # 駅番号の有無（路線を足すときに使う）は、記号の付いた番号だけで見る。数字だけの番号は、同じ記事にある
+            # 別の駅の欄（人吉駅の記事にあるくま川鉄道の人吉温泉駅の欄など）と見分けにくいので数えない
+            has = any(x.get("t") != "digits" for x in ns)
+            out.append((cands, has, p and p["article"], n and n["article"], ops, num))
     return out
 
 

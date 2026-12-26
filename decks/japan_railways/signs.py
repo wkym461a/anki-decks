@@ -50,9 +50,14 @@ def line_order(line):
     return _ORDER.get(line, ({}, False))
 
 
+# 駅名の異体字をそろえる（sign_data.py の VARIANT と同じ。飛騨と飛驒など）
+VARIANT = str.maketrans({"驒": "騨", "遙": "遥", "鶯": "鴬", "萊": "莱", "曽": "曾", "祇": "祗", "ヶ": "ケ", "ヵ": "カ",
+                         "𠮷": "吉", "髙": "高", "﨑": "崎", "檜": "桧"})
+
+
 def _key(name):
     n = re.sub(r"\s*\(.*?\)$", "", name or "").strip()
-    return n.replace("ヶ", "ケ").replace("ヵ", "カ").replace(" ", "")
+    return n.translate(VARIANT).replace(" ", "")
 
 
 def signs():

@@ -4,6 +4,8 @@ import json,re,csv,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent.parent
 db=json.load(open(ROOT/'cache/japan_railways/jawiki_infobox.json'))
+# 駅名の異体字（国土数値情報と記事名で書き方が違う: 飛騨と飛驒、遥堪と遙堪、鴬の森と鶯の森など）。くらべるときにそろえる
+VARIANT=str.maketrans({'驒':'騨','遙':'遥','鶯':'鴬','萊':'莱','曽':'曾','祇':'祗','ヶ':'ケ','ヵ':'カ','𠮷':'吉','髙':'高','﨑':'崎','檜':'桧'})
 def rd(p): return list(csv.DictReader([l for l in open(p,encoding='utf-8') if not l.startswith('#')],delimiter='\t'))
 lines=rd(ROOT/'decks/japan_railways/lines.tsv'); stations=rd(ROOT/'decks/japan_railways/stations.tsv')
 wiki2line={}
@@ -27,6 +29,20 @@ def fields(b):
         m=re.match(r'\|\s*([^=|]+?)\s*=(.*)',l)
         if m: cur=m.group(1).strip(); f[cur]=m.group(2).strip()
         elif cur: f[cur]+='\n'+l
+    return fix_index(f)
+def fix_index(f):
+    idx=sorted({re.sub(r'\D','',k) for k in f if re.match(r'(所属路線|前の駅|次の駅|駅番号)\d*$',k)})
+    # 番号の欄の添え字が路線の欄とずれているもの（新長田駅の「所属路線1」と「駅番号2」など）: 路線の無い番号の欄が1つ、番号の無い路線の欄が1つなら結ぶ
+    nol=[i for i in idx if clean(f.get('駅番号'+i,'')).strip() and '所属路線'+i not in f]
+    non=[i for i in idx if '所属路線'+i in f and not clean(f.get('駅番号'+i,'')).strip()]
+    if len(nol)==1 and len(non)==1 and nol[0]!='': f['駅番号'+non[0]]=f['駅番号'+nol[0]]
+    # 路線の欄に路線記号だけが書いてあり、同じ記号の番号がほかの欄にあるもの（鳥羽駅の近鉄志摩線 M78 は鳥羽線の欄）
+    for i in idx:
+        if '所属路線'+i in f and not clean(f.get('駅番号'+i,'')).strip():
+            sym=re.findall(r'\{\{\s*[^{}|]*駅番号[^{}|]*\|\s*([A-Z]{1,3})\s*\}\}',f['所属路線'+i])
+            if sym:
+                for j in idx:
+                    if j!=i and any(n['code']==sym[0] for n in nums(clean(f.get('駅番号'+j,'')))): f['駅番号'+i]=f['駅番号'+j]; break
     return f
 NOTE_T=('Efn3','Efn2','efn2','efn','Efn','Refnest','refnest','R','sfn','Sfn')
 def strip_notes(s):
@@ -96,6 +112,25 @@ def nb(s):
     if not w: return None
     name=re.sub(r'駅$','',w[0])
     return {'article':name+'駅','name':name,'code':code,'num':num}
+def article_nums(article,lines):
+    """駅の記事の情報欄にある、その路線の駅番号（隣の駅の欄に番号が書いてないとき、隣の駅の記事から取る）。"""
+    e=db.get(article) or {}
+    out=[]
+    for b in e.get('boxes') or ([e['box']] if e.get('box') else []):
+        f=fields(b)
+        for k,v in f.items():
+            if not re.match(r'所属路線\d*$',k): continue
+            links=[x.split('|')[0] for x in re.findall(r'\[\[([^\]]+)\]\]',clean(v))]
+            if set(lines)&{l for x in links for l in wiki2line.get(x,[])+ALIAS.get(x,[])}:
+                out+=nums(clean(f.get('駅番号'+k[4:],'')),digit_ok(lines))
+    return out
+def fill_nb(x,lines,me):
+    """隣の駅 x の番号が空なら、隣の駅の記事から（自駅と同じ記号のものを先に）。"""
+    if not x or x['num'] or not lines: return x
+    ns=article_nums(x['article'],lines)
+    if me: ns=[n for n in ns if n['code']==me[0]['code']] or ([] if me[0]['code'] else ns)
+    if ns: x=dict(x,code=ns[0]['code'],num=ns[0]['num'],from_article=True)
+    return x
 def roma1(s):
     s=clean(s); s=re.sub(r'\{\{[^{}]*\}\}','',s); return [x.strip() for x in re.split(r'<br\s*/?>',s) if x.strip()]
 def main():
@@ -109,17 +144,6 @@ def main():
             f=fields(b); kana=clean(f.get('よみがな','')); ro=roma1(f.get('ローマ字',''))
             tlc=re.findall(r'駅番号s\|black\|#ffffff\|([A-Z]{3})',f.get('ローマ字',''))
             idx=sorted({re.sub(r'\D','',k) for k in f if re.match(r'(所属路線|前の駅|次の駅|駅番号)\d*$',k)})
-            # 番号の欄の添え字が路線の欄とずれているもの（新長田駅の「所属路線1」と「駅番号2」など）: 路線の無い番号の欄が1つ、番号の無い路線の欄が1つなら結ぶ
-            nol=[i for i in idx if clean(f.get('駅番号'+i,'')).strip() and '所属路線'+i not in f]
-            non=[i for i in idx if '所属路線'+i in f and not clean(f.get('駅番号'+i,'')).strip()]
-            if len(nol)==1 and len(non)==1 and nol[0]!='': f['駅番号'+non[0]]=f['駅番号'+nol[0]]
-            # 路線の欄に路線記号だけが書いてあり、同じ記号の番号がほかの欄にあるもの（鳥羽駅の近鉄志摩線 M78 は鳥羽線の欄）
-            for i in idx:
-                if '所属路線'+i in f and not clean(f.get('駅番号'+i,'')).strip():
-                    sym=re.findall(r'\{\{\s*[^{}|]*駅番号[^{}|]*\|\s*([A-Z]{1,3})\s*\}\}',f['所属路線'+i])
-                    if sym:
-                        for j in idx:
-                            if j!=i and any(n['code']==sym[0] for n in nums(clean(f.get('駅番号'+j,'')))): f['駅番号'+i]=f['駅番号'+j]; break
             for i in idx:
                 ln=f.get('所属路線'+i,'')
                 links=[x.split('|')[0] for x in re.findall(r'\[\[([^\]]+)\]\]',clean(ln))]
@@ -127,6 +151,9 @@ def main():
                 res.append({'lines':sorted(set(lid)),'link':links[:1],'kana':kana,'roma':ro,'tlc':tlc[:1],'num':nums(clean(f.get('駅番号'+i,'')),digit_ok(lid)) or nums(clean(f.get('駅番号','')),digit_ok(lid)),  # 欄が空なら情報欄に1つだけの番号（京急蒲田駅など）
                             
                             'prev':nb(f.get('前の駅'+i)),'next':nb(f.get('次の駅'+i)),'company':clean(f.get('所属事業者',''))[:80],'through':'直通' in ln,'efn':re.findall(r'name="?([^"|}]+)',ln),'note':ln[:800]})
+        for x in res:   # 隣の駅の欄に番号が無いもの（数字だけの番号など）は、隣の駅の記事から
+            if x['lines'] and not any('新幹線' in l for l in x['lines']):
+                x['prev']=fill_nb(x['prev'],x['lines'],x['num']); x['next']=fill_nb(x['next'],x['lines'],x['num'])
         th={n for x in res if x['through'] for n in x['efn']}
         for x in res:
             if set(x['efn'])&th: x['through']=True
