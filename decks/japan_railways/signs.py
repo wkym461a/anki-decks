@@ -201,11 +201,23 @@ def sign_data(sid, line):
             left = x
         elif right is None:
             right = x
+    # 駅番号の札の図案を、路線と記号ごとにそろえる（numdesign.py。2026-12-26 に利用者の指示）
+    import numdesign
+    want = st.get("want", [])
+    if me:
+        me = numdesign.unify(me, numdesign.owner_line(me["code"], line, want))
+    for i, n in enumerate(extra):
+        mine_ops = [l for l in want if l.split("/")[0] == n.get("op")]
+        extra[i] = numdesign.unify(n, numdesign.owner_line(n["code"], mine_ops[0] if mine_ops else line, want))
     for x in (left, right):   # 隣の駅の札は、同じ記号の駅番号（自駅か直通先）の形と色にする
         if x and x["num"]:
             for n in [me] + extra:
                 if n and n["code"] == x["code"]:
                     x["style_of"] = n
+            if "style_of" not in x and x["code"]:   # 自駅に同じ記号が無い（直通先の隣の駅など）: その記号の路線の図案
+                ol = [l for l in want if l.split("/")[0] == x.get("op")] or sorted(numdesign.code_lines(x["code"], x.get("op", "")))
+                if ol:
+                    x["style_of"] = numdesign.unify({"code": x["code"], "num": x["num"]}, numdesign.owner_line(x["code"], ol[0], want))
     return {"name": st["name"], "kana": s["kana"], "roma": s["roma"], "tlc": s["tlc"], "num": me,
             "extra": extra, "left": left, "right": right, "line": line}
 
@@ -249,7 +261,10 @@ def modules():
 
 
 def num_icon(n, x, y, size):
-    """会社の決まりに合わせた駅番号の札（左上 x,y、幅 size）。会社の図案が無ければ汎用の札。"""
+    """会社の決まりに合わせた駅番号の札（左上 x,y、幅 size）。会社の図案が無ければ汎用の札。
+    公式の画像で確かめた形（numdesign.OFFICIAL の shape）があれば、それで描く。"""
+    if n.get("shape"):
+        return shaped_num(n, x, y, size)
     m = modules().get(n.get("op", ""))
     if m and hasattr(m, "num"):
         return m.num(n, x, y, size)
@@ -281,6 +296,41 @@ def split_num(code, num, c, x, y, w):
             f'<rect x="{sw*1.6}" y="{h*0.47}" width="{w-sw*3.2}" height="{h*0.53-sw*1.6}" rx="{r*0.5}" fill="#fff"/>'
             f'<text x="{w/2}" y="{h*0.4}" font-size="{w*0.4}" fill="#fff" text-anchor="middle" font-weight="700">{esc(code)}</text>'
             f'<text x="{w/2}" y="{h*0.88}" font-size="{w*0.42}" fill="#111" text-anchor="middle" font-weight="700">{esc(num)}</text></g>')
+
+
+def shaped_num(n, x, y, w):
+    """公式の画像で確かめた形の札（2026-12-26。調べた結果は numdesign.OFFICIAL の注）。
+    rect_inline: 路線の色の四角に白の記号と数字を横一列（Osaka Metro・神戸市営地下鉄）
+    circle_2row: 路線の色の丸に白の記号（上）と数字（下）（横浜市営地下鉄）
+    ring_2row: 白い丸に輪、輪の色の記号（上）と数字（下）、間に横線（アルピコ交通）
+    circle_inline: 路線の色の丸に白の記号と数字を横一列、数字の頭に 0 を付けない（嵐電）"""
+    c = n.get("color") or "#666"
+    code, num = n["code"], n["num"]
+    shape = n["shape"]
+    if n.get("nopad"):
+        num = str(int(num)) if num.isdigit() else num
+    if shape == "rect_inline":
+        h = w * 0.62
+        return (f'<g><rect x="{x}" y="{y+(w-h)/2}" width="{w}" height="{h}" fill="{c}"/>'
+                f'<text x="{x+w/2}" y="{y+w/2+h*0.3}" font-size="{h*0.8}" fill="#fff" text-anchor="middle" font-weight="700" '
+                f'textLength="{w*0.86}" lengthAdjust="spacingAndGlyphs">{esc(code + num)}</text></g>')
+    r = w / 2
+    cx, cy = x + r, y + r
+    if shape == "circle_2row":
+        return (f'<g><circle cx="{cx}" cy="{cy}" r="{r*0.96}" fill="{c}"/>'
+                f'<text x="{cx}" y="{cy-r*0.1}" font-size="{r*0.72}" fill="#fff" text-anchor="middle" font-weight="700">{esc(code)}</text>'
+                f'<text x="{cx}" y="{cy+r*0.62}" font-size="{r*0.72}" fill="#fff" text-anchor="middle" font-weight="700">{esc(num)}</text></g>')
+    if shape == "ring_2row":
+        return (f'<g><circle cx="{cx}" cy="{cy}" r="{r*0.9}" fill="#fff" stroke="{c}" stroke-width="{r*0.14}"/>'
+                f'<line x1="{cx-r*0.55}" y1="{cy+r*0.04}" x2="{cx+r*0.55}" y2="{cy+r*0.04}" stroke="{c}" stroke-width="{r*0.06}"/>'
+                f'<text x="{cx}" y="{cy-r*0.14}" font-size="{r*0.62}" fill="{c}" text-anchor="middle" font-weight="700">{esc(code)}</text>'
+                f'<text x="{cx}" y="{cy+r*0.62}" font-size="{r*0.62}" fill="{c}" text-anchor="middle" font-weight="700">{esc(num)}</text></g>')
+    if shape == "circle_inline":
+        t = code + num
+        return (f'<g><circle cx="{cx}" cy="{cy}" r="{r*0.96}" fill="{c}"/>'
+                f'<text x="{cx}" y="{cy+r*0.3}" font-size="{r*(0.85 if len(t) <= 2 else 0.72)}" fill="#fff" text-anchor="middle" font-weight="700"'
+                + (f' textLength="{w*0.74}" lengthAdjust="spacingAndGlyphs"' if len(t) > 2 else "") + f'>{esc(t)}</text></g>')
+    return generic_num(dict(n, shape=None), x, y, w)
 
 
 def generic_num(n, x, y, size):
@@ -341,11 +391,15 @@ def render(items, scale=1):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page(device_scale_factor=scale)
+        # 字（約 9MB）は最初に1回だけ読む。そのあとは SVG だけを差し替える（1枚ごとに読み直すと遅いため）
+        pg.set_content(f"<html><head><style>{face}body{{margin:0;background:transparent}}</style></head>"
+                       f"<body><div id=s></div><span style='font-family:NJP;font-weight:400'>駅</span>"
+                       f"<span style='font-family:NJP;font-weight:700'>駅</span></body></html>")
+        pg.evaluate("document.fonts.ready")
         for svg, out in items:
             w, h = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg).groups()
             pg.set_viewport_size({"width": int(float(w)), "height": int(float(h))})
-            pg.set_content(f"<html><head><style>{face}body{{margin:0;background:transparent}}</style></head><body>{svg}</body></html>")
-            pg.evaluate("document.fonts.ready")
-            pg.wait_for_timeout(100)
-            pg.locator("svg").screenshot(path=str(out), omit_background=True)
+            pg.evaluate("s => { document.getElementById('s').innerHTML = s; return document.fonts.ready.then(() => 1); }", svg)
+            pg.wait_for_timeout(20)
+            pg.locator("#s > svg").screenshot(path=str(out), omit_background=True)
         b.close()

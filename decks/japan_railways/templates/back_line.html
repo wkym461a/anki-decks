@@ -1,15 +1,15 @@
 <style>ul.station-list { margin: 0; padding-left: 1.2em; columns: 9em auto; column-gap: 1.2em; } ul.station-list li { margin: 1px 0; break-inside: avoid; }</style>
 <div class="slide">
-  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-title a-name">{{TitleIcons}}{{Name}}</div>
   <div class="s-sub"><span class="tag">{{Kind}}</span></div>
   <div class="s-figs">
     {{#MapAnswer}}<div class="s-fig map">{{MapAnswer}}</div>{{/MapAnswer}}
   </div>
   <div class="s-cols">
     <dl class="s-facts s-col">
-      {{#Loop}}<div class="s-row"><dt>起点・終点</dt><dd><div class="s-big">{{Start}}</div><span class="s-small">環状</span></dd></div>{{/Loop}}
-      {{^Loop}}<div class="s-row"><dt>起点</dt><dd><div class="s-big">{{Start}}</div></dd></div>
-      <div class="s-row"><dt>終点</dt><dd><div class="s-big">{{End}}</div></dd></div>{{/Loop}}
+      {{#Loop}}<div class="s-row"><dt>起点・終点</dt><dd><div class="s-big">{{Start}}{{StartIcons}}</div><span class="s-small">環状</span></dd></div>{{/Loop}}
+      {{^Loop}}<div class="s-row"><dt>起点</dt><dd><div class="s-big">{{Start}}{{StartIcons}}</div></dd></div>
+      <div class="s-row"><dt>終点</dt><dd><div class="s-big">{{End}}{{EndIcons}}</div></dd></div>{{/Loop}}
       {{#Stations}}<div class="s-row"><dt>駅の数</dt><dd>{{Stations}}</dd></div>{{/Stations}}
     </dl>
     <dl class="s-facts s-col">
@@ -17,5 +17,17 @@
     </dl>
   </div>
   {{#AllStations}}<dl class="s-facts"><div class="s-row"><dt>全駅</dt><dd class="all-stations">{{AllStations}}</dd></div></dl>{{/AllStations}}
-  <div class="s-foot">{{Source}}</div>
+  <div class="s-foot">{{Source}}{{#IconCredits}}<div class="s-credit">アイコン: {{IconCredits}}</div>{{/IconCredits}}</div>
 </div>
+
+<style>
+img.rl-ico{height:1em;width:auto;max-width:none;vertical-align:-0.14em;margin-right:0.25em;display:inline}
+img.rl-ico.num{height:1.15em;margin:0 0 0 0.2em;vertical-align:-0.2em}
+img.rl-ico.num.gray{filter:grayscale(.85);opacity:.42}
+.s-title img.rl-ico{height:0.95em}
+.rl-signs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:10px 0}
+.rl-line{flex:1 1 300px;max-width:440px}
+.rl-head{font-size:15px;font-weight:700;margin-bottom:4px}
+img.rl-sign{width:100%;height:auto;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.s-credit{font-size:11px;color:#888;margin-top:2px}
+</style>

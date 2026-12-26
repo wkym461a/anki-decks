@@ -37,7 +37,8 @@ REGIONS = {
 }
 REGION_OF = {p: r for r, ps in REGIONS.items() for p in ps}
 SOURCE = ("地図・路線・駅: 国土数値情報（鉄道データ 2025年、行政区域）。陰影は Mapzen Terrain Tiles　"
-          "起点・終点: ウィキペディア日本語版の各路線の記事　乗換: ウィキペディア日本語版の各駅の記事　乗降客数: 国土数値情報（駅別乗降客数 2024年度）")
+          "起点・終点: ウィキペディア日本語版の各路線の記事　乗換・駅番号: ウィキペディア日本語版の各駅の記事　乗降客数: 国土数値情報（駅別乗降客数 2024年度）　"
+          "駅名標・駅番号の札: 実物の図案をまねて自作　会社・路線のアイコン: Wikimedia Commons ほか（作者の表示が要るもの・引用は下に）")
 
 
 def bullets(items):
@@ -46,10 +47,11 @@ def bullets(items):
     return '<ul class="flag-list">' + "".join(f'<li><span class="flag-item">{t}</span></li>' for t in items) + "</ul>"
 
 
-def all_list(names, majors):
-    """全駅の箇条書き（主要駅は太字）。名前は「○○駅」（会社名・都道府県は付けない。2026-12-25 に利用者の指示）。"""
+def all_list(names, majors, icon=lambda n: ""):
+    """全駅の箇条書き（主要駅は太字）。名前は「○○駅」（会社名・都道府県は付けない。2026-12-25 に利用者の指示）。
+    icon(駅名) は名前の後ろに付ける駅番号の札など。"""
     # 名前が「駅」で終わる駅も「駅」を付ける（正式な名前が「湖遊館新駅駅」「福井駅駅」（福井鉄道）のため）
-    items = [f"<b>{html.escape(n)}駅</b>" if n in majors else f"{html.escape(n)}駅" for n in names]
+    items = [(f"<b>{html.escape(n)}駅</b>" if n in majors else f"{html.escape(n)}駅") + icon(n + "駅") for n in names]
     if not items:
         return ""
     return '<ul class="station-list">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
@@ -104,6 +106,9 @@ def main():
 
     jobs, line_notes, station_notes = [], [], []
     import draw
+    import icons as ic
+    lines_by_id = {r["id"]: r for r in lines}
+    icons = ic.Icons(stations, lines_by_id)
     all_majors = [pt[s] for s in stations]
     major_names = {r["name"] for r in stations.values()}
     for r in lines:
@@ -119,6 +124,7 @@ def main():
             jobs.append(("line", lid, pt[r["start"]], pt[r["end"]], [pt[s] for s in majors],
                          str(MEDIA / quiz), str(MEDIA / answer), r["name"], all_majors))
         loop = r["start"] == r["end"]
+        icons.begin()
         n_st = len({n for n, _, _ in geo["stations"].get(lid, [])})
         fields = {
             "ID": lid,
@@ -128,16 +134,22 @@ def main():
             "End": "" if loop else html.escape(end["label"]),
             "Loop": "1" if loop else "",
             "Stations": f"{n_st}駅" if n_st else "",
-            "Majors": bullets([html.escape(pt[s][0]) for s in majors]),
+            "Majors": bullets([html.escape(pt[s][0]) + icons.station_icons(s, cur=lid) for s in majors]),
             "MapQuiz": deck.img(quiz),
             "MapAnswer": deck.img(answer),
             "Region": REGION_OF.get(start["pref"], ""),
             "Source": SOURCE,
             # その路線の全駅（起点から順。主要駅は太字。2026-12-24 に利用者の指示）
-            "AllStations": all_list(draw.station_order(lid, pt[r["start"]], pt[r["end"]]), {pt[s][0][:-1] for s in majors}),
+            "AllStations": all_list(draw.station_order(lid, pt[r["start"]], pt[r["end"]]), {pt[s][0][:-1] for s in majors},
+                                    lambda n: icons.line_station(n, lid)),
+            # 裏面のアイコン（2026-12-26 に足した）: 見出しの会社・路線アイコン、起点・終点の駅番号の札、アイコンの出どころ
+            "TitleIcons": icons.line_title(lid),
+            "StartIcons": icons.station_icons(r["start"], cur=lid),
+            "EndIcons": "" if loop else icons.station_icons(r["end"], cur=lid),
         }
+        fields["IconCredits"] = icons.credits_text()
         tags = [r["kind"], REGION_OF.get(start["pref"], "").replace("・", "_")]
-        line_notes.append({"id": lid, "fields": fields, "tags": tags, "media": [MEDIA / quiz, MEDIA / answer]})
+        line_notes.append({"id": lid, "fields": fields, "tags": tags, "media": [MEDIA / quiz, MEDIA / answer] + list(dict.fromkeys(icons.used))})
 
     others = [pt[s] for s in stations]
     for s, r in stations.items():
@@ -148,6 +160,9 @@ def main():
             jobs.append(("station", float(r["lon"]), float(r["lat"]), r["name"] + "駅", r["pref"], others,
                          str(MEDIA / quiz), str(MEDIA / answer)))
         reasons = [x for x in REASON_LABEL if x in r["reasons"].split(",")]
+        icons.begin()
+        def transfer(lab):
+            return html.escape(lab) + "".join(icons.station_icons(x, partners=False) for x in icons.by_label.get(lab, []))
         pax = ""
         if r["pax"]:
             rank = f'。全国{r["pax_rank"]}位' if r["pax_rank"] else ""
@@ -156,17 +171,21 @@ def main():
             "ID": s,
             "Name": html.escape(r["label"]),
             "Reasons": "".join(f'<span class="tag">{REASON_LABEL[x]}</span>' for x in reasons),
-            "Lines": bullets([html.escape(line_name[x]) for x in r["lines"].split("|") if x in line_name]),
+            "Lines": bullets([icons.line_title(x) + html.escape(line_name[x]) for x in r["lines"].split("|") if x in line_name]),
             "Passengers": pax,
             "MapQuiz": deck.img(quiz),
             "MapAnswer": deck.img(answer),
             "Region": REGION_OF.get(r["pref"], ""),
             "Source": SOURCE,
             # 駅の記事の「乗換」の欄で乗り換えられるとされる、名前の違うほかの駅など（2026-12-23 に足した）
-            "Transfers": bullets([html.escape(x) for x in r.get("transfer", "").split("|") if x]),
+            "Transfers": bullets([transfer(x) for x in r.get("transfer", "").split("|") if x]),
+            # 裏面（2026-12-26 に足した）: 駅名の後ろの駅番号の札（乗り換え先は薄く）、路線ごとの駅名標、アイコンの出どころ
+            "NumIcons": icons.station_icons(s),
+            "Signs": icons.signs_html(s),
         }
+        fields["IconCredits"] = icons.credits_text()
         tags = [f"選出::{REASON_LABEL[x]}" for x in reasons] + [REGION_OF.get(r["pref"], "").replace("・", "_")]
-        station_notes.append({"id": s, "fields": fields, "tags": tags, "media": [MEDIA / quiz, MEDIA / answer]})
+        station_notes.append({"id": s, "fields": fields, "tags": tags, "media": [MEDIA / quiz, MEDIA / answer] + list(dict.fromkeys(icons.used))})
 
     if jobs:
         print(f"地図 {len(jobs)} 件を描く")
@@ -174,6 +193,9 @@ def main():
             for i, _ in enumerate(ex.map(draw_job, jobs, chunksize=4), 1):
                 if i % 50 == 0:
                     print(f"  {i}/{len(jobs)}", flush=True)
+    n = icons.render(jobs=min(args.jobs, 3))
+    if n:
+        print(f"駅名標・駅番号の札 {n} 枚を描いた")
     order = list(REGIONS)
     line_notes.sort(key=lambda n: order.index(n["fields"]["Region"]) if n["fields"]["Region"] in order else 99)
     station_notes.sort(key=lambda n: order.index(n["fields"]["Region"]) if n["fields"]["Region"] in order else 99)
