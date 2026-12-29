@@ -19,7 +19,7 @@
 /* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
 .hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
 .q-photo.hz-law img { max-height: none; }
-.ans-safety .a-safety, .ans-number .a-number, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
+.ans-safety .a-safety, .ans-handle .a-handle, .ans-witness .a-witness, .ans-apply .a-apply, .ans-number .a-number, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
 .ans-paira .a-paira, .ans-pairb .a-pairb, .ans-reason .a-reason, .ans-target .a-target, .ans-fires .a-fires, .ans-effects .a-effects {
   color: var(--ans); font-weight: 700;
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
@@ -51,6 +51,8 @@
 .hz-sign { display: inline-block; padding: 1px 10px; border-radius: 3px; color: #fff; font-weight: 700; margin-right: 8px; }
 
 /* 答えが箇条書きのとき（適応火災・消火効果）: 強調は1行ずつ付ける */
-.a-fires:has(.flag-list), .a-effects:has(.flag-list), .a-quantity:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
-.ans-fires .a-fires .flag-item, .ans-effects .a-effects .flag-item, .ans-quantity .a-quantity .flag-item {
+.a-fires:has(.flag-list), .a-effects:has(.flag-list), .a-quantity:has(.flag-list), .a-handle:has(.flag-list), .a-apply:has(.flag-list) { background: none !important; padding: 0 !important; display: block !important; }
+.ans-fires .a-fires .flag-item, .ans-effects .a-effects .flag-item, .ans-quantity .a-quantity .flag-item, .ans-handle .a-handle .flag-item, .ans-apply .a-apply .flag-item {
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
+/* 免状の取り扱える危険物・申請先: 箇条書きの1項目が長いので、折り返す */
+.a-handle .flag-item, .a-apply .flag-item { white-space: normal; }

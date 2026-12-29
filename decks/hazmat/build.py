@@ -221,6 +221,17 @@ def law_notes(media):
     for i, kind in enumerate(SIGN_COLORS, 1):
         notes.append({"id": f"law-sign-{i}", "tags": ["法令::掲示板", f"掲示板::{kind}"],
                       "fields": dict(sign_fields(kind), ID=f"law-sign-{i}", Name=kind, IsSign="1")})
+    # 危険物取扱者の免状: 種類（甲・乙・丙）と手続き（交付・書換え・再交付）
+    for r in data.read_tsv(DECK_DIR / "law_licenses.tsv"):
+        notes.append({"id": r["id"], "tags": ["法令::免状", "免状::種類"], "fields": {
+            "ID": r["id"], "Group": "免状の種類", "Name": r["name"], "Sub": f'{r["name"]}危険物取扱者免状',
+            "Handle": deck.listing(r["handle"], sep="／"), "Witness": r["witness"],
+            "Basis": "消防法 第13条第3項・第13条の2第2項、規則 第49条", "IsLicense": "1"}})
+    for r in data.read_tsv(DECK_DIR / "law_procedures.tsv"):
+        notes.append({"id": r["id"], "tags": ["法令::免状", "免状::手続き"], "fields": {
+            "ID": r["id"], "Group": "免状の手続き", "Name": r["name"], "Sub": f'免状の{r["name"]}',
+            "Apply": deck.listing(r["apply"], sep="／"), "When": r["when"],
+            "Basis": r["basis"], "IsProcedure": "1"}})
     return notes
 
 
