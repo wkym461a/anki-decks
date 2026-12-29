@@ -1,0 +1,263 @@
+# 「名前が出てくる世界遺産」の構成資産（cities.tsv の heritage_parts。ユネスコの公開データの英語・現地語の名前）の日本語名。
+# 世界遺産デッキ（decks/world_heritage/components.tsv）に日本語名がある遺産は、その表記に合わせた。ほかは AI の訳・音写（確かめていない）。
+# site_id=遺産の登録番号 / name=構成資産の元の名前（cities.tsv と同じ文字列） / ja=日本語名
+site_id	name	ja
+995	Estancia of Alta Gracia	アルタ・グラシアのエスタンシア
+995	Estancia of Jesús María	ヘスス・マリーアのエスタンシア
+1608	Linz – Siedlung Martinsfeld	リンツ：マルティンスフェルトの集落
+1608	Linz – Befestigung Schlossberg	リンツ：シュロスベルクの防御施設
+1608	Passau Haibach – Burgus	パッサウ・ハイバッハ：小砦（ブルグス）
+1608	Passau Boiotro – Kastell	パッサウ・ボイオトロ：砦
+1608	Passau Altstadt – Kastell	パッサウ旧市街：砦
+1608	Regensburg – Legionslager I	レーゲンスブルク：軍団駐屯地 I
+1608	Regensburg – Legionslager V	レーゲンスブルク：軍団駐屯地 V
+1608	Regensburg – Legionslager II	レーゲンスブルク：軍団駐屯地 II
+1608	Regensburg – Legionslager IV	レーゲンスブルク：軍団駐屯地 IV
+1608	Regensburg – Legionslager VI	レーゲンスブルク：軍団駐屯地 VI
+1608	Regensburg – Legionslager III	レーゲンスブルク：軍団駐屯地 III
+1608	Regensburg – Legionslager VII	レーゲンスブルク：軍団駐屯地 VII
+1608	Regensburg – Legionslager VIII	レーゲンスブルク：軍団駐屯地 VIII
+1608	Regensburg – Westliche Canabae	レーゲンスブルク：西の軍営集落（カナバエ）
+1608	Regensburg – Östliche Canabae	レーゲンスブルク：東の軍営集落（カナバエ）
+1608	Regensburg – Großes Gräberfeld	レーゲンスブルク：大墓地
+1608	Regensburg Niedermünster – Legionslager	レーゲンスブルク・ニーダーミュンスター：軍団駐屯地
+1608	Regensburg Kumpfmühl – Kastell und Vicus I	レーゲンスブルク・クンプフミュール：砦と集落 I
+1608	Regensburg Kumpfmühl – Kastell und Vicus II	レーゲンスブルク・クンプフミュール：砦と集落 II
+1608	Regensburg Großprüfening – Kastell und Vicus	レーゲンスブルク・グロースプリューフェニング：砦と集落
+1504	Grebnice, Radmilovića Dubrava, Baljci, Bileća	ビレチャのグレブニツェ（ラドミロヴィチャ・ドゥブラヴァ、バリツィ）
+1504	Mramor in Vrbica, Foča	フォチャのヴルビツァのムラモル
+1504	Kučarin in Hrančići, Goražde	ゴラジュデのフランチチのクチャリン
+1504	Dugo polje at Blidinje, Jablanica	ヤブラニツァのブリディニェのドゥゴ・ポリェ
+943	Beffroi de l'Hôtel de Ville de Charleroi	シャルルロワ市庁舎の鐘楼
+943	Beffroi de Gembloux	ジャンブルーの鐘楼
+943	Beffroi de Mons	モンスの鐘楼
+943	Beffroi de Namur	ナミュールの鐘楼
+943	Beffroi de Thuin	チュワンの鐘楼
+943	Beffroi de Tournai	トゥルネーの鐘楼
+943	Beffroi d’Abbeville	アブヴィルの鐘楼
+943	Beffroi d’Amiens	アミアンの鐘楼
+943	Beffroi de l’Hôtel de Ville d’Armentières	アルマンティエール市庁舎の鐘楼
+943	Beffroi de l’Hôtel de Ville d’Arras	アラス市庁舎の鐘楼
+943	Beffroi de l’Hôtel de Ville de Bailleul	バイユール市庁舎の鐘楼
+943	Beffroi de Béthune	ベテューヌの鐘楼
+943	Beffroi de l’église St-Martin de Cambrai	カンブレーのサン・マルタン教会の鐘楼
+943	Beffroi de l’Hôtel de Ville de Comines	コミーヌ市庁舎の鐘楼
+943	Beffroi de l’Hôtel de Ville de Douai	ドゥエー市庁舎の鐘楼
+943	Beffroi de Gravelines	グラヴリーヌの鐘楼
+943	Beffroi de l’Hôtel de Ville de Lille	リール市庁舎の鐘楼
+855	Béguinage de Bruges (Brugge)	ブルッヘのベギン会修道院
+855	Béguinage de Dendermonde (Termonde)	デンデルモンデのベギン会修道院
+855	Béguinage de Diest	ディーストのベギン会修道院
+855	Petit Béguinage de Gent (Gand)	ヘントの小ベギン会修道院
+855	Béguinage de Sint-Amandsberg / Gent (Mont-Saint-Amand-lez-Gand)	ヘントのシント・アマンツベルフのベギン会修道院
+855	Béguinage de Hoogstraten	ホーホストラーテンのベギン会修道院
+855	Béguinage de Kortrijk (Courtrail)	コルトレイクのベギン会修道院
+855	Grand Béguinage of Leuven (Louvain)	ルーヴェンの大ベギン会修道院
+855	Béguinage de Lier (Lierre)	リールのベギン会修道院
+855	Grand Béguinage de Mechelen (Malines)	メヘレンの大ベギン会修道院
+855	Beguinage de Sint-Truiden (Saint Trond)	シント＝トロイデンのベギン会修道院
+855	Béguinage de Tongeren (Tongres)	トンゲレンのベギン会修道院
+855	Béguinage de Turnhout	トゥルンハウトのベギン会修道院
+1459	La Paz	ラパス
+1459	Segment La Paz - Quebrada Tupala	ラパス～ケブラーダ・トゥパラ区間
+893	Ilha Comprida Wild Life Zone	イーリャ・コンプリーダ野生生物保護区
+892	Linhares Forest Reserve	リニャレス森林保護区
+892	Sooretama Biological Reserve	ソオレタマ生物保護区
+892	Una Biological Reserve	ウナ生物保護区
+1100	Mouth of Guanabara Bay and Manmade Shorelines – Flamengo Park, Historic Forts of Niterói, Sugar Loaf Natural Monument Copacabana Seafront	グアナバラ湾口と人工の海岸線（フラメンゴ公園、ニテロイの要塞群、ポン・ヂ・アスーカル、コパカバーナ海岸）
+1221	Fort Henry, Kingston	キングストンのフォート・ヘンリー
+1221	Shoal Tower,Kingston	キングストンのショール塔
+1221	Murney Tower, Kingston	キングストンのマーニー塔
+1221	Fort Frederick, Kingston	キングストンのフォート・フレデリック
+1363	Stations de Morges	モルジュの杭上住居跡
+1648	Grande Mosquée de Kong	コングの大モスク
+1648	Petite Mosquée de Kong	コングの小モスク
+971	Church of Castro	カストロの教会
+971	Church of Dalcahue	ダルカウエの教会
+1561	Xiacaopu Iron Production Site of Qingyang Village in Anxi	安渓青陽下草埔製鉄遺跡
+1443	Old Beijing City Section of Tonghui Canal	通恵河 北京旧城段
+1443	Cangzhou-Dezhou Section of Nan Canal	南運河 滄州－徳州段
+1443	Changzhou City Section of Jiangnan Canal	江南運河 常州城区段
+1443	Jiaxing-Hangzhou Section of Jiangnan Canal	江南運河 嘉興－杭州段
+1443	Hangzhou Xiaoshan – Shaoxing Section of Zhedong Canal	浙東運河 杭州蕭山－紹興段
+1443	Linqing Section of Huitong Canal	会通河 臨清段
+1443	Ningbo Sanjiangkou	寧波三江口
+1443	Ningbo Section of Zhedong Canal	浙東運河 寧波段
+1443	Shangqiu Xiayi Section of Tongji Canal	通済渠 商丘夏邑段
+1443	Shangqiu Nanguan Section of Tongji Canal	通済渠 商丘南関段
+1443	Suzhou Section of Jiangnan Canal	江南運河 蘇州段
+1443	Sanchkou Section of Bei Canal and Nana Canal in Tianjin	北運河・南運河 天津三岔口段
+1443	Wuxi City Section of Jiangnan Canal	江南運河 無錫城区段
+1443	Yangzhou Section of Huaiyang Canal	淮揚運河 揚州段
+1443	Zhengzhou Section of Tongji Canal	通済渠 鄭州段
+1248	Guilin Karst - Putao Fenling Karst Section	桂林カルスト：葡萄峰林カルスト区域
+1248	Guilin Karst - Lijiang Fengcong Karst Section	桂林カルスト：漓江峰叢カルスト区域
+438	Jiayuguan	嘉峪関
+1442	Site of Dingding Gate, Luoyang City of Sui and Tang Dynasties	隋唐洛陽城定鼎門遺跡
+1442	Site of Luoyang City from the Eastern Han to Northern Wei Dynasty	漢魏洛陽城遺跡
+1606	Migratory Bird Habitat at Chongming Dongtan, Shanghai	崇明東灘の渡り鳥生息地
+1606	Migratory Bird Habitat in the South of Yancheng, Jiangsu	塩城南部の渡り鳥生息地
+1606	Migratory Bird Habitat in the North of Yancheng, Jiangsu	塩城北部の渡り鳥生息地
+1008	Guantanamo	グアンタナモ
+1631	Alpen-Drüpt	アルペン・ドリュプト
+1631	Bonn	ボン
+1631	Dormagen	ドルマーゲン
+1631	Duisburg-Werthausen	デュースブルク・ヴェルトハウゼン
+1631	Kleve-Keeken	クレーヴェ・ケーケン
+1631	Kleve-Reichswald | West	クレーヴェ・ライヒスヴァルト（西）
+1631	Kleve-Reichswald | East	クレーヴェ・ライヒスヴァルト（東）
+1631	Krefeld-Gellep	クレーフェルト・ゲレップ
+1631	Moers-Asberg	メールス・アスベルク
+1631	Neuss-Koenenlager	ノイス：ケーネン駐屯地
+1631	Neuss-Reckberg | Wachtturm	ノイス・レックベルク：見張り塔
+1631	Neuss-Reckberg | Kleinkastell	ノイス・レックベルク：小砦
+1631	Xanten-CUT	クサンテン：コロニア・ウルピア・トラヤナ
+1631	Xanten-Fürstenberg	クサンテン・フュルステンベルク
+1631	Arnhem-Meinerswijk	アーネム・メイネルスウェイク
+1631	Berg en Dal-De Holdeurn | North	ベルフ・エン・ダール：デ・ホルデールン（北）
+1631	Berg en Dal-De Holdeurn | South	ベルフ・エン・ダール：デ・ホルデールン（南）
+1631	Berg en Dal-aqueduct | Louisedal	ベルフ・エン・ダールの水道：ルイーゼダール
+1631	Berg en Dal-aqueduct | Cortendijk	ベルフ・エン・ダールの水道：コルテンデイク
+1631	Berg en Dal-aqueduct | Kerstendal	ベルフ・エン・ダールの水道：ケルステンダール
+1631	Berg en Dal-aqueduct | Mariënboom	ベルフ・エン・ダールの水道：マリエンボーム
+1631	Berg en Dal-aqueduct | Swartendijk	ベルフ・エン・ダールの水道：スワルテンデイク
+1631	Bunnik-Vechten | Marsdijk	ブンニク・フェヒテン：マルスデイク
+1631	Bunnik-Vechten | Provincialeweg	ブンニク・フェヒテン：プロフィンシアレウェフ
+1631	Leiden-Roomburg | Besjeslaan	ライデン・ローンブルフ：ベスイェスラーン
+1631	Leiden-Roomburg | Park Matilo	ライデン・ローンブルフ：マティロ公園
+1631	Nijmegen-Hunerberg	ナイメーヘン・フーネルベルフ
+1631	Nijmegen-Kops Plateau | West	ナイメーヘン：コップス台地（西）
+1631	Nijmegen-Kops Plateau | East	ナイメーヘン：コップス台地（東）
+1631	Nijmegen-Kops Plateau | North	ナイメーヘン：コップス台地（北）
+1631	Nijmegen-Valkhof area | Hunnerpark	ナイメーヘン・ファルクホフ地区：フンネル公園
+1631	Nijmegen-Valkhof area | Valkhofpark	ナイメーヘン・ファルクホフ地区：ファルクホフ公園
+1631	Nijmegen-Kops Plateau | Kopse Hof North	ナイメーヘン：コップス台地（コプセ・ホフ北）
+1631	Nijmegen-Kops Plateau | Kopse Hof South	ナイメーヘン：コップス台地（コプセ・ホフ南）
+1631	Utrecht-Domplein	ユトレヒト：ドム広場
+1631	Utrecht-Hoge Woerd	ユトレヒト：ホーヘ・ウールト
+1631	Utrecht-Groot Zandveld	ユトレヒト：フロート・ザントフェルト
+1631	Utrecht-Limes road | Zandweg	ユトレヒトのリーメス道路：ザントウェフ
+1631	Utrecht-Limes road | De Balije	ユトレヒトのリーメス道路：デ・バライエ
+1631	Utrecht-Limes road | Veldhuizen	ユトレヒトのリーメス道路：フェルトハイゼン
+1631	Woerden-Centrum	ヴルデン中心部
+1478	Freiberg Mining Landscape	フライベルクの鉱業景観
+1478	Marienberg Mining Town	鉱山町マリーエンベルク
+188	Ksar Ghardaïa	ガルダイアのクサル（城塞集落）
+1187	DORPAT Tartu Observatory	タルトゥ天文台（ドルパト）
+87	Temple of Luxor	ルクソール神殿
+312	Santa Cristina de Lena	サンタ・クリスティナ・デ・レナ教会
+669	Cathédral de Lugo	ルーゴ大聖堂
+669	Remparts Romains de Lugo	ルーゴのローマ城壁
+669	Cathedrale de Vitoria-Gasteiz	ビトリア＝ガステイス大聖堂
+1752	Aalto House, Helsinki	アアルトの自邸（ヘルシンキ）
+1752	Aalto Atelier, Helsinki	アアルトのアトリエ（ヘルシンキ）
+1752	Finlandia Hall, Helsinki	フィンランディア・ホール（ヘルシンキ）
+1752	House of Culture, Helsinki	文化の家（ヘルシンキ）
+1752	Social Insurance Institution Main Office, Helsinki	国民年金会館（ヘルシンキ）
+1752	Aalto Campus, Jyväskylä	アアルト設計のキャンパス（ユヴァスキュラ）
+1752	Säynätsalo Town Hall, Jyväskylä	セイナッツァロの役場（ユヴァスキュラ）
+1752	Experimental House, Muuratsalo, Jyväskylä	ムーラッツァロの実験住宅（ユヴァスキュラ）
+1752	Villa Mairea, Pori	マイレア邸（ポリ）
+1360	Compagnie des Mines d’Anzin: Ensemble commémoratif	アンザン鉱山会社の記念施設群
+1360	Paysage et ensemble miniers de Fouquières-lès-Lens à Billy-Montigny	フキエール＝レ＝ランスからビリー＝モンティニーまでの鉱山景観と施設群
+1360	Gare de Lens	ランス駅
+1360	Maison syndicale Lens	ランスの組合会館
+1360	Chevalement du n°3 bis de Lens	ランス第3bis坑の立坑やぐら
+1360	Grands Bureaux de la Société des Mines de Lens	ランス鉱山会社の本社事務所
+1360	Paysage et ensemble miniers d’Auchy-les-Mines à Lens	オシー＝レ＝ミーヌからランスまでの鉱山景観と施設群
+1360	Grands Bureaux de la Société Houillère de Liévin et cité des Bureaux Ouest	リエヴァン炭鉱会社の本社事務所と西事務所の住宅街
+1360	Chevalement du n°1 bis de Liévin	リエヴァン第1bis坑の立坑やぐら
+1283	La citadella d’Arras	アラスの城塞
+1283	La citadelle, l’enceinte urbaine et le fort Griffon de Besançon	ブザンソンの城塞、市壁とグリフォン砦
+1283	L’enceinte urbaine, les forts des Salettes, des Trois-Tête, du Randoouillet et Dauphin, la communication Y et le pont d’Asfeld de Briançon	ブリアンソンの市壁、サレット砦・トロワ・テット砦・ランドゥイエ砦・ドーファン砦、Y字連絡路とアスフェルド橋
+1283	La place forte de Longwy	ロンウィの要塞都市
+1425	Les climats du vignoble de Bourgogne - Dijon	ブルゴーニュのブドウ畑のクリマ：ディジョン
+1321	Maison de la Culture de Firminy	フィルミニの文化の家
+1321	Unité d’habitation Marseille	マルセイユのユニテ・ダビタシオン
+1613	Vichy	ヴィシー
+1613	City of Bath	バース市街
+1215	Camborne and Redruth Mining District (A5i)	キャンボーンとレッドルースの鉱山地区
+1215	Tamar Valley Mining District (A10i) with Tavistock (A10ii)	テイマー渓谷の鉱山地区とタヴィストック
+65	Ciudad Vieja	シウダー・ビエハ
+1533	Defensive System of Zadar	ザダルの防衛施設
+1533	Fort of St. Nikola, Šibenik-Knin County	シベニクの聖ニコラ要塞
+1533	Fortified city of Bergamo	城塞都市ベルガモ
+1533	Fortified city of Peschiera del Garda	城塞都市ペスキエーラ・デル・ガルダ
+1342	Tirunelveli (North) Forest Division (part)	ティルネルヴェーリ北森林管理区（一部）
+1668	Meybod	メイボド
+1668	Sarāyān	サラーヤーン
+1390	Canelli and Asti Spumante	カネッリとアスティ・スプマンテ
+712	Villa Caldogno	ヴィッラ・カルドーニョ
+1024	Catania	カターニア
+1024	Militello Val di Catania	ミリテッロ・イン・ヴァル・ディ・カターニア
+1024	Ragusa	ラグーザ
+175	Villa de Cerreto Guidi	チェッレート・グイーディのヴィッラ
+175	Villa Medici de Fiesole	フィエーゾレのメディチ家のヴィッラ
+175	Palais de Seravezza	セラヴェッツァの館
+1068	Sacro Monte Calvario, Domodossola	ドモドッソラのカルヴァリオのサクロ・モンテ
+1068	Sacro Monte del Rosario di Varese	ヴァレーゼのロザリオのサクロ・モンテ
+823	Castello di Moncalieri	モンカリエーリ城
+823	Castello di Rivoli	リーヴォリ城
+823	Reggia di Venaria Reale	ヴェナリーア・レアーレ宮殿
+1708	The Via Appia in Rome, from the 1st to the 13th mile	ローマのアッピア街道（1～13マイル）
+1495	Sakitsu Village in Amakusa	天草の﨑津集落
+1495	Kasuga Village and Sacred Places in Hirado (Kasuga Village and Mt. Yasumandake)	平戸の聖地と集落（春日集落と安満岳）
+1495	Kasuga Village and Sacred Places in Hirado (Nakaenoshima Island)	平戸の聖地と集落（中江ノ島）
+1484	Hagi Proto-industrial Heritage/ Hagi Castle Town	萩城下町
+1484	Hagi Proto-industrial Heritage/ Ebisugahana Shipyard	恵美須ヶ鼻造船所跡
+1484	Hagi Proto-industrial Heritage/ Shokasonjuku Academy	松下村塾
+1484	Hagi Proto-industrial Heritage/ Hagi Reverbatory Furnace	萩反射炉
+1484	Hagi Proto-industrial Heritage/ Ohitayama Tatara Iron Works	大板山たたら製鉄遺跡
+1484	Nagasaki Shipyard/ Kosuge Slip Dock	小菅修船場跡
+1484	Nagasaki Shipyard/ Mitsubishi No.3 Dry Dock	三菱長崎造船所 第三船渠
+1484	Nagasaki Shipyard/ Mitsubishi Former Pattern Shop	三菱長崎造船所 旧木型場
+1484	Nagasaki Shipyard/ Mitsubishi Senshokaku Guest House	三菱長崎造船所 占勝閣
+1484	Nagasaki Shipyard/ Mitsubishi Giant Cantilever Crane	三菱長崎造船所 ジャイアント・カンチレバークレーン
+972	Nakagusuku-jô site	中城城跡
+1060	Lake Nakuru	ナクル湖
+1768	Moroni	モロニ
+1591	Boseong-Suncheon-Yeosu-Goheung Getbol	宝城・順天・麗水・高興の干潟
+1351	Historic ensemble of the city of Aguascalientes	アグアスカリエンテスの歴史的建造物群
+1351	Historic centre of the city of Durango	ドゥランゴ歴史地区
+1351	Historic centre of the city of Guanajuato and its adjacent mines (World Heritage, 1988)	グアナフアト歴史地区と周辺の鉱山（1988年に世界遺産に登録）
+1351	Historic centre of the city of Lagos de Moreno and bridge	ラゴス・デ・モレノ歴史地区と橋
+1351	Historic centre of the city of San Juan del Río	サン・ファン・デル・リオ歴史地区
+1351	Stretch of the Camino Real between Aculco and San Juan del Río	アクルコ～サン・ファン・デル・リオ間のカミノ・レアル
+1351	Historic centre of the city of San Luis Potosí	サン・ルイス・ポトシ歴史地区
+1351	Former convent of San Francisco in Tepeji del Río and bridge	テペヒ・デル・リオのサン・フランシスコ旧修道院と橋
+1351	Former college of San Francisco Javier in Tepotzotlán	テポツォトゥランのサン・フランシスコ・ハビエル旧学院
+1351	Stretch of the Camino Real between Ojocaliente and Zacatecas	オホカリエンテ～サカテカス間のカミノ・レアル
+1351	Historic centre of the city of Zacatecas (World Heritage, 1993)	サカテカス歴史地区（1993年に世界遺産に登録）
+1182	Cabo San Lucas	カボ・サン・ルーカス
+1182	Bahía de Loreto	ロレト湾
+702	Temple and Former Convent of the Assomption, Cuernavaca Cathedral	クエルナバカ大聖堂（被昇天の聖母の聖堂と旧修道院）
+702	Temple and Former Convent of Saint John the Baptist (Tetela del Volcán)	テテラ・デル・ボルカンの洗礼者聖ヨハネの聖堂と旧修道院
+759	Dutch Water Defence Lines, consisting of existing The Defence Line of Amsterdam and the extension New Dutch Waterline	オランダの水利防塞線群（アムステルダムの防塞線と新オランダ水利防塞線）
+759	Tiel Inundation Canal	ティールの冠水用運河
+121	Bhaktapur Durbar Square	バクタプルのダルバール広場
+722	Rice Terrace Clusters of Banaue: Battad	バナウェの棚田群：バタッド
+722	Rice Terrace Clusters of Banaue: Bangaan	バナウェの棚田群：バンガアン
+677	Church of the Immaculate Conception of San Agustin (Manila)	サン・アグスチン教会（マニラ）
+677	Church of San Agustin (Paoay)	サン・アグスチン教会（パオアイ）
+1718	Drobeta-Turnu Severin -Drobeta	ドロベタ＝トゥルヌ・セヴェリン：ドロベタの砦
+1718	Drobeta-Turnu Severin -Podul lui Traian	ドロベタ＝トゥルヌ・セヴェリン：トラヤヌス橋
+1718	Zalău – Poieniță	ザラウ：ポイエニツァ
+1718	Zalău - Dealul Dojii 2	ザラウ：デアルル・ドジイ 2
+1718	Zalău - Dealul Dojii 1	ザラウ：デアルル・ドジイ 1
+1718	Zalău - Măgura Stânii 2	ザラウ：マグラ・スティニイ 2
+1718	Zalău - Sub Măgura Stânii	ザラウ：スブ・マグラ・スティニイ
+1718	Zalău - Pădurea Orașului 1	ザラウ：パドゥレア・オラシュルイ 1
+1718	Zalău - Pădurea Orașului 2	ザラウ：パドゥレア・オラシュルイ 2
+1718	Treznea, Zalău - Sub Păstaie	トレズネア（ザラウ）：スブ・パスタイエ
+1718	Zalău - Dealul Celor Șase Cai	ザラウ：デアルル・チェロル・シャセ・カイ
+1718	Zalău – Lângă Masa Craiului	ザラウ：ルンガ・マサ・クライウルイ
+1718	Treznea, Zalău – La Cărbunari	トレズネア（ザラウ）：ラ・カルブナリ
+1718	Zalău - La Nord de Pârâul Măgurii	ザラウ：ラ・ノルド・デ・プルウル・マグリイ
+1718	Zalău - Deasupra Șesurilor Tâlhăroasei	ザラウ：デアスプラ・シェスリロル・トゥルハロアセイ
+598	Church of St George of Monastery of St John the New of Suceava	スチャヴァの新聖ヨハネ修道院の聖ゲオルギウス教会
+540	Historical Centre of the Town of Gatchina, including Gatchinsky Palace	ガッチナ歴史地区とガッチナ宮殿
+540	Highway Pushkin - Gatchina	プーシキン＝ガッチナ街道
+1273	Kezmarok	ケジュマロク
+574	Kamphaeng Phet Historical Park	カムペーンペット歴史公園
+1424	Drohobych-Tserkva of Saint George	聖ゲオルギイ聖堂（ドロホビチ）
+1424	Zhovkva-Tserkva of the Holy Trinity	聖三位一体聖堂（ジョウクヴァ）

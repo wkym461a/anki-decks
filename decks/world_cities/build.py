@@ -4,7 +4,7 @@
     .venv/bin/python decks/world_cities/build.py --maps     # 地図をすべて描き直す
     .venv/bin/python decks/world_cities/build.py --only Q90,Q1490   # 一部の都市だけ（見た目の確認用）
 
-生データ: cities.tsv（都市。sync.py が作る）、heritage_names.tsv（世界遺産の日本語名）、
+生データ: cities.tsv（都市。sync.py が作る）、heritage_names.tsv（世界遺産の日本語名）、heritage_parts_ja.tsv（構成資産の日本語名）、
 ../countries/countries.tsv（国名・地域）、templates/（カードの HTML）。
 """
 import argparse
@@ -71,6 +71,8 @@ def main():
     countries = {r["code"]: r for r in data.read_tsv(ROOT / "decks" / "countries" / "countries.tsv")}
     names_ja = {c: r["name_ja"] for c, r in countries.items()}
     hnames = {r["id"]: (r["name"], r["name_en"]) for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
+    # 構成資産の日本語名（2026-12-29 に利用者の指示）。無いものは元の名前だけ出し、知らせる
+    parts_ja = {(r["site_id"], r["name"]): r["ja"] for r in data.read_tsv(DECK_DIR / "heritage_parts_ja.tsv")}
     # 答えの地図に描く、まわりの都市（デッキに入る全都市）
     others = [(r["name_ja"], float(r["lon"]), float(r["lat"])) for r in rows if r["lat"] and r["lon"]]
     # 同じ日本語名の都市（コルドバ、クエンカなど）。所在地の問いに「すべて答える」と添え、裏面にほかの所在地を出す
@@ -124,7 +126,15 @@ def main():
 
         reasons = [x for x in REASON_ORDER if x in r["reasons"].split(",")]
         parts = json.loads(r["heritage_parts"]) if r.get("heritage_parts") else {}
-        heritage = [hnames[h] + (parts.get(h, []),) for h in r["heritage"].split(",") if h in hnames]
+        heritage = [(h,) + hnames[h] + (parts.get(h, []),) for h in r["heritage"].split(",") if h in hnames]
+        def part(site, name):
+            """構成資産の1行。日本語名のあとに、元の名前（ユネスコの公開データ）を小さく添える"""
+            ja = parts_ja.get((site, name))
+            if not ja:
+                print(f"  構成資産の日本語名が無い（heritage_parts_ja.tsv に足す）: {site} {name}")
+                return f'<li>{html.escape(name)}</li>'
+            return f'<li>{html.escape(ja)}<span class="s-small">（{html.escape(name)}）</span></li>'
+
         metro = ""
         if r["metro_pop"] and "人口" in reasons:
             metro = (f'{people(r["metro_pop"])}<span class="s-small">（国連の推計、2025年。世界{r["metro_rank"]}位）</span>')
@@ -154,8 +164,8 @@ def main():
             # 一段下げて並べる（2026-12-24 に利用者の指示）
             "Heritage": ('<ul class="flag-list">' + "".join(
                 f'<li>{html.escape(ja)}' + (f'<span class="s-small">（{html.escape(en)}）</span>' if en else "")
-                + (('<ul class="heritage-parts">' + "".join(f'<li>{html.escape(c)}</li>' for c in ps) + "</ul>") if ps else "")
-                + "</li>" for ja, en, ps in heritage)
+                + (('<ul class="heritage-parts">' + "".join(part(h, c) for c in ps) + "</ul>") if ps else "")
+                + "</li>" for h, ja, en, ps in heritage)
                          + "</ul>") if heritage else "",
             "MapQuiz": deck.img(quiz) if has_maps else "",
             "MapAnswer": deck.img(answer) if has_maps else "",
