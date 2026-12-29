@@ -4,6 +4,9 @@
   <div class="s-sub"><span class="tag">{{Group}}</span></div>
   {{#Figure}}<div class="s-figs"><div class="s-fig photo hz-law">{{Figure}}</div></div>{{/Figure}}
   <dl class="s-facts">
+    {{#Question}}<div class="s-row"><dt>問い</dt><dd>{{Question}}</dd></div>
+    <div class="s-row"><dt>答え</dt><dd><span class="a-answer">{{Answer}}</span></dd></div>{{/Question}}
+    {{#Explain}}<div class="s-row"><dt>補足</dt><dd>{{Explain}}</dd></div>{{/Explain}}
     {{#Number}}<div class="s-row"><dt>類</dt><dd class="s-big"><span class="a-number">{{Number}}</span></dd></div>{{/Number}}
     {{#State}}<div class="s-row"><dt>状態</dt><dd>{{State}}</dd></div>{{/State}}
     {{#Burn}}<div class="s-row"><dt>燃え方</dt><dd>{{Burn}}</dd></div>{{/Burn}}

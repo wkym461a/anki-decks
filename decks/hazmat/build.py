@@ -221,6 +221,24 @@ def law_notes(media):
     for i, kind in enumerate(SIGN_COLORS, 1):
         notes.append({"id": f"law-sign-{i}", "tags": ["法令::掲示板", f"掲示板::{kind}"],
                       "fields": dict(sign_fields(kind), ID=f"law-sign-{i}", Name=kind, IsSign="1")})
+    # 問い→答えのカード。サブデッキはノートごとに「法令」の下に作る（取扱者::免状 など）
+    for r in data.read_tsv(DECK_DIR / "law_qa.tsv"):
+        notes.append({"id": r["id"], "tags": [f'法令::{r["deck"]}'], "subdeck": {"法令 問い→答え": r["deck"]}, "fields": {
+            "ID": r["id"], "Group": r["deck"].split("::")[0], "Name": r["name"], "Question": r["question"],
+            "Answer": deck.listing(r["answer"], sep="／"), "Explain": deck.listing(r["explain"], sep="／"),
+            "Basis": r["basis"], "IsQA": "1"}})
+    # 第4類の品名ごとの指定数量（水溶性・非水溶性で分かれるものは、区分ごとに1枚）
+    for name, (define, quantities) in C4.items():
+        slug = C4_ITEMS[name][0]
+        for kind, value in quantities.items():
+            label = f"{name}（{kind}）" if kind else name
+            others = [f"{k}は {v}" for k, v in quantities.items() if k != kind]
+            nid = f"c4-qty-{slug}" + {"": "", "非水溶性液体": "-ns", "水溶性液体": "-s"}[kind]
+            notes.append({"id": nid, "tags": ["第4類：引火性液体", "第4類::品名::指定数量"],
+                          "subdeck": {"第4類 問い→答え": "品名::指定数量"}, "fields": {
+                "ID": nid, "Group": "第4類の指定数量", "Name": label, "Question": f"{label}の指定数量は？",
+                "Answer": value, "Explain": "、".join(others) + "（水溶性は非水溶性の2倍）" if others else "",
+                "Basis": "政令 別表第三", "IsQAc4": "1"}})
     return notes
 
 
@@ -288,12 +306,12 @@ def main():
     # .apkg は1つ（2026-12-26 に、3つに分けていたものをまとめた）。ページは第4類・法令・物理化学で分ける。
     # 第4類の品名は法令のノートの型だが、サブデッキが「第4類」なので、第4類のページに載せる
     law_config = deck.load_config(DECK_DIR, "law.toml")
-    hinmei = [n for n in law if n["fields"].get("IsHinmei")]
+    hinmei = [n for n in law if n["fields"].get("IsHinmei") or n["fields"].get("IsQAc4")]
     hinmei_config = dict(law_config, site=dict(
         law_config["site"], merge=True, section="品名", slug="hazmat-c4-hinmei",
         status="品名の分類基準と指定数量は、消防法の別表第一と危険物の規制に関する政令の別表第三と照らして確かめました。"))
     deck.build(config, notes, extra=[(hinmei_config, hinmei),
-                                     (law_config, [n for n in law if not n["fields"].get("IsHinmei")]),
+                                     (law_config, [n for n in law if n not in hinmei]),
                                      (deck.load_config(DECK_DIR, "chem.toml"), chem_notes())])
 
 
