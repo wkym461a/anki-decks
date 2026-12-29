@@ -241,9 +241,12 @@ def write_deck(config, notes, stats, parts=()):
 
     # 画像は、ページに出るものだけを写す。<img> は画面に入るときに読み込む
     # （変数の名前を name にしない。ページの名前を上書きして、<title> が画像のファイル名になる）
-    for image in set(re.findall(r'<img src="([^"]+)"', body)):
+    # src の前にほかの属性がある <img>（国旗の <img class="flag-ico" src=…> など）も拾う（2026-12-29 まで拾っておらず、
+    # Pages で国旗が出なかった）。http などで始まる外の画像はそのまま
+    img_src = re.compile(r'<img\b([^>]*?)\bsrc="(?!https?:|data:|media/)([^"]+)"')
+    for image in set(m.group(2) for m in img_src.finditer(body)):
         shutil.copyfile(config["dir"] / "media" / image, out_dir / "media" / image)
-    body = body.replace('<img src="', '<img loading="lazy" src="media/')
+    body = img_src.sub(lambda m: f'<img loading="lazy"{m.group(1)} src="media/{m.group(2)}"', body)
     (out_dir / "index.html").write_text(
         page(f'{name} | {SITE_NAME}', body, up="../", css=config["css"], current=site["slug"]),
         encoding="utf-8")
