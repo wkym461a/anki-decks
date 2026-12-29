@@ -25,6 +25,10 @@
     {{#Witness}}<div class="s-row"><dt>立会い</dt><dd><span class="a-witness">{{Witness}}</span></dd></div>{{/Witness}}
     {{#Apply}}<div class="s-row"><dt>申請先</dt><dd><span class="a-apply">{{Apply}}</span></dd></div>{{/Apply}}
     {{#When}}<div class="s-row"><dt>どんなとき</dt><dd>{{When}}</dd></div>{{/When}}
+    {{#Situation}}<div class="s-row"><dt>状況</dt><dd>{{Situation}}</dd></div>{{/Situation}}
+    {{#Course}}<div class="s-row"><dt>答え</dt><dd><span class="a-course">{{Course}}</span>{{#CourseHint}}<div class="hz-need-note">{{CourseHint}}</div>{{/CourseHint}}</dd></div>{{/Course}}
+    {{#CourseList}}<div class="s-row"><dt>まとめ</dt><dd>{{CourseList}}</dd></div>{{/CourseList}}
+    {{#CourseNote}}<div class="s-row"><dt>補足</dt><dd>{{CourseNote}}</dd></div>{{/CourseNote}}
     {{#Members}}<div class="s-row"><dt>{{#IsExtinguisher}}分類される消火設備{{/IsExtinguisher}}{{^IsExtinguisher}}該当危険物{{/IsExtinguisher}}</dt><dd class="a-members">{{Members}}</dd></div>{{/Members}}
     {{#Colors}}<div class="s-row"><dt>色</dt><dd>{{Colors}}</dd></div>{{/Colors}}
     {{#PairA}}<div class="s-row"><dt>組合せ</dt><dd><ul class="hz-members"><li><span class="a-paira">{{PairA}}</span></li><li><span class="a-pairb">{{PairB}}</span></li></ul></dd></div>{{/PairA}}

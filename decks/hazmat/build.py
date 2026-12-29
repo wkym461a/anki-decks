@@ -232,6 +232,21 @@ def law_notes(media):
             "ID": r["id"], "Group": "免状の手続き", "Name": r["name"], "Sub": f'免状の{r["name"]}',
             "Apply": deck.listing(r["apply"], sep="／"), "When": r["when"],
             "Basis": r["basis"], "IsProcedure": "1"}})
+    # 保安講習: 状況 → 受講しなければならないか（対象）／いつまでに受けるか（期限）。
+    # 裏面には、同じ問い方の状況と答えを全部並べる（問われた行は太字）。講習を行う人などは補足に出すだけ
+    rows = data.read_tsv(DECK_DIR / "law_course.tsv")
+    course_note = deck.listing("講習を行うのは都道府県知事／どの都道府県の講習を受けてもよい／"
+                               "受けなければならないのに受けないと、免状の返納を命じられることがある", sep="／")
+    flags = {"対象": "IsCourseWho", "期限": "IsCourseDue"}
+    for r in rows:
+        if r["kind"] not in flags:
+            raise ValueError(f'law_course.tsv {r["id"]}: kind は 対象／期限')
+        items = "".join(f'<li{" class=\"hz-asked\"" if o is r else ""}>{o["situation"]} → <span class="hz-course-item">{o["answer"]}</span></li>'
+                        for o in rows if o["kind"] == r["kind"])
+        notes.append({"id": r["id"], "tags": ["法令::保安講習", f'保安講習::{r["kind"]}'], "fields": {
+            "ID": r["id"], "Group": f'保安講習の{r["kind"]}', "Name": "保安講習", "Sub": "危険物の取扱作業の保安に関する講習",
+            "Situation": r["situation"], "Course": r["answer"], "CourseHint": r["note"], "CourseList": f'<ul class="hz-members">{items}</ul>',
+            "CourseNote": f'<div class="hz-course-note">{course_note}</div>', "Basis": "消防法 第13条の2第5項・第13条の23、規則 第58条の14", flags[r["kind"]]: "1"}})
     return notes
 
 

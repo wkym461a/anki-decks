@@ -19,7 +19,7 @@
 /* 法令のカード: 製造所等の図は、横幅いっぱいまで使う（図の中の字が読めるように） */
 .hz-law img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e3ded1; background: #fff; }
 .q-photo.hz-law img { max-height: none; }
-.ans-safety .a-safety, .ans-handle .a-handle, .ans-witness .a-witness, .ans-apply .a-apply, .ans-number .a-number, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
+.ans-safety .a-safety, .ans-course .a-course, .ans-handle .a-handle, .ans-witness .a-witness, .ans-apply .a-apply, .ans-number .a-number, .ans-meters .a-meters, .ans-kind .a-kind, .ans-define .a-define,
 .ans-paira .a-paira, .ans-pairb .a-pairb, .ans-reason .a-reason, .ans-target .a-target, .ans-fires .a-fires, .ans-effects .a-effects {
   color: var(--ans); font-weight: 700;
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%);
@@ -56,3 +56,7 @@
   background: linear-gradient(transparent 62%, var(--ans-bg) 62%); padding: 0 2px; }
 /* 免状の取り扱える危険物・申請先: 箇条書きの1項目が長いので、折り返す */
 .a-handle .flag-item, .a-apply .flag-item { white-space: normal; }
+/* 保安講習のまとめ: 状況 → 答え を1行ずつ。問われた行は太字 */
+.hz-course-item { color: #7b7f86; }
+.hz-asked .hz-course-item { color: inherit; }
+.hz-course-note .flag-item { white-space: normal; }
