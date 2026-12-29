@@ -1,0 +1,785 @@
+# 都市の風景写真（photos.py が作る。fix 列だけ手で直す）。
+# auto=Wikidata から自動で選んだ Commons のファイル名、prop=その出どころ（P18 画像／P4291 パノラマ／P3451 夜景／P18組合せ）
+# fix=手で決めた Commons のファイル名（auto より優先。「-」なら写真を載せない）
+id	name_ja	auto	prop	fix
+Q1218	エルサレム	Dome of the Rock seen from the Mount of Olives (12395649153) (cropped).jpg	P18	
+Q1863	アンドラ・ラ・ベリャ	Andorra la Vella - view2.jpg	P18	
+Q1519	アブダビ	Абу-Даби (Abu Dhabi) - panoramio (1).jpg	P18	
+Q234600	アル・アイン	Qasr Al Muwaiji 1.jpg	P18	
+Q612	ドバイ	Dubai Skyline mit Burj Khalifa (cropped).jpg	P18	
+Q45313	ヘラート	View of Herat in 2009.jpg	P18	
+Q5838	カーブル	Kabul TV Hill view.jpg	P18	
+Q36262	セントジョンズ	St Johns Antigua 2012.jpg	P18	
+Q170244	ベラト	Mangalem.jpg	P18	
+Q19689	ティラナ	Tirana from South.jpg	P18	
+Q183394	エチミアジン	Echmiatsin Armenia 2.jpg	P18	
+Q1953	エレバン	Mount Ararat and the Yerevan skyline in spring (28mm).jpg	P18	
+Q3897	ルアンダ	Luanda feb09 ost01.jpg	P18	
+Q48293	アルタ・グラシア	Altagracia, Córdoba, Argentina - panoramio (1).jpg	P18	
+Q1486	ブエノスアイレス	Buenos Aires panoramica.jpg	P4291	
+Q44210	コルドバ	Montaje CBA 9.jpg	P18組合せ	
+Q1026833	ウマウアカ	HumahuacaCityMontage.jpg	P18組合せ	
+Q48288	ヘスス・マリーア	JesusMaria-ChurchEntrance.jpg	P18	
+Q13298	グラーツ	16-07-06-Rathaus Graz Turmblick-RR2 0275.jpg	P18	
+Q41329	リンツ	PlacodeLinz.jpg	P18	
+Q34713	ザルツブルク	Salzburg Altstadt vom Mönchsberg.jpg	P18	
+Q1741	ウィーン	Wien katedra sw Szczepana widok z wiezy 6.jpg	P18	
+Q3114	キャンベラ	Canberra from Mt Ainslie (5642431515).jpg	P18	
+Q3141	メルボルン	Melbourne CBD and Ceremonial Avenue (in 2024) as seen from the rooftop of Shrine of Remembrance.jpg	P18	
+Q3130	シドニー	00 3178 Sydney, Australia.jpg	P18	
+Q9248	バクー	Baku 004 1953c.jpg	P18	
+Q861772	ビレチャ	Bileća - panoramio (4).jpg	P18	
+Q180333	フォチャ	Foča – Panorama.jpg	P18	
+Q504058	ゴラジュデ	Goražde (collage).jpg	P18組合せ	
+Q994232	ヤブラニツァ	Jablanica.jpg	P18	
+Q93347	モスタル	Mostar Old Town Panorama 2007.jpg	P18	
+Q11194	サラエヴォ	Sarajevo City Panorama.JPG	P18	
+Q36168	ブリッジタウン			
+Q376749	チッタゴン	Chittagong collage.png	P18組合せ	
+Q1354	ダッカ	Dhaka skyline1.jpg	P18	
+Q81046	シャルルロワ	Charleroi - Hôtel de ville vu de la place Charles II - 2019-06-01.jpg	P18	
+Q12994	ブルッヘ	Brugge-CanalRozenhoedkaai.JPG	P18	
+Q239	ブリュッセル	Brussels view from Mont des Arts, Brussels, Belgium (cropped).jpg	P18	
+Q13122	デンデルモンデ	Dendermonde, stadhuis en monumentale panden op Grote Markt foto2 2010-10-09 14.59.jpg	P18	
+Q743236	ディースト	Diest15.jpg	P18	
+Q223927	ジャンブルー	Gembloux JPG05.jpg	P18	
+Q1296	ヘント	Ghent - centre.jpg	P18	
+Q724638	ホーホストラーテン	Gemeentehuis Hoogstraten.jpg	P18	
+Q12995	コルトレイク	Kortrijk Hotel de ville.jpg	P18	
+Q211572	ラ・ルヴィエール	Bois-du-Luc CM3JPG.jpg	P18	
+Q118958	ルーヴェン	Oude Markt Leuven.jpg	P18	
+Q12460	リール	10361 Stadhuis van Lier.jpg	P18	
+Q162022	メヘレン	Stadhuis Mechelen, 2013.jpg	P18	
+Q83407	モンス	Mons beffroi JPG01B.jpg	P18	
+Q134121	ナミュール	Namur JPG02.jpg	P18	
+Q37792	シント＝トロイデン	Sint-Truiden.jpg	P18	
+Q669186	チュワン	Thuin - jardins suspendus - 2018-09-09 - 16.jpg	P18	
+Q190113	トンゲレン	20100706 tongeren25-c.JPG	P18	
+Q173219	トゥルネー	Grand'Place de Tournai vue du Beffroi.jpg	P18	
+Q271783	トゥルンハウト	Turnhout Sint Pieterskerk.jpg	P18	
+Q3777	ワガドゥグー	Monument aux héros nationaux - Ouagadougou - 2024.jpg	P18	
+Q192926	カザンラク	Kazanlak Center.jpg	P18	
+Q472	ソフィア	Panoramic view over central Sofia and the Vitosha Mountain 2017-10-08.jpg	P18	
+Q173474	ヴェリコ・タルノヴォ	20140620 Veliko Tarnovo 245.jpg	P18	
+Q3882	マナーマ	Bahrain World trade Center .jpg	P18	
+Q167551	ギテガ	Gitega.JPG	P18	
+Q189685	アボメイ	Rue d'Abomey (1).jpg	P18	
+Q43595	コトヌー	Vue panoramique quartier cadjéhoun-Cotonou au Bénin 1.jpg	P18	
+Q3799	ポルトノボ	Porto-Novo vue.jpg	P18	
+Q9279	バンダルスリブガワン	Sultan Omar Ali Saifuddin Mosque 02.jpg	P18	
+Q1491	ラパス	La Paz-center.jpg	P18	
+Q35045	ポトシ	Vista de la Villa Imperial de Potosí.jpg	P18	
+Q2907	スクレ	Sucre Square.jpg	P18	
+Q42800	ベロオリゾンテ	Belo Horizonte, Brasil horizon view.jpg	P18	
+Q2844	ブラジリア	Planalto Central (cropped).jpg	P18	
+Q275654	コンゴーニャス	Sanctuary of Bom Jesus do Congonhas.jpg	P18	
+Q34028	ディアマンティーナ	Diamantina vista do Cruzeiro.jpg	P18	
+Q43463	フォルタレザ	Praia do Mucuripe.jpg	P18	
+Q427697	ゴイアス	Goiás, GO, Brazil - panoramio (12).jpg	P18	
+Q1645056	イーリャ・コンプリーダ	Mar Pequeno - Porto da Balsa.jpg	P18	
+Q1755402	リニャレス	GustavoLouzada Praca22agosto Linhares ES (25991327297).jpg	P18	
+Q178725	ニテロイ	Boa Viagem Niterói.JPG	P18	
+Q28301	オリンダ	Montagem Olinda 2021.jpg	P18組合せ	
+Q188905	オウロ・プレット	Conjunto arquitetônico e urbanístico de Ouro Preto.JPG	P18	
+Q40269	ポルト・アレグレ			
+Q48344	レシフェ	Recife - Início da Avenida Boa Viagem.jpg	P18	
+Q8678	リオデジャネイロ	Cidade Maravilhosa.jpg	P18	
+Q36947	サルヴァドール	SalvadorDaBahiaPalacioRioBranco.jpg	P18	
+Q1806732	ソオレタマ	Lagoa Juparanã - Sooretama2.JPG	P18	
+Q28441	サン・ルイス	SaoLuis-Street2.jpg	P18	
+Q174	サンパウロ	Sao Paulo Skyline in Brazil.jpg	P18	
+Q22060576	ウナ	Centro administrativo municipal, Una (Bahia).jpg	P18	
+Q2467	ナッソー	BHA Nassau, Paradise Island, Atlantis Bridge 001.jpg	P18	
+Q9270	ティンプー	Thimphu-12-vom Buddha Dordenma-2015-gje.jpg	P18	
+Q3919	ハボローネ	Gaborone skyline.JPG	P18	
+Q2280	ミンスク	Мінск. Сквер па плошчы Незалежнасці.jpg	P18	
+Q3043	ベルモパン	Belmopan Parliament.jpg	P18	
+Q202973	キングストン	Kingston - ON - Town hall at night.jpg	P18	
+Q105441	ルーネンバーグ			
+Q340	モントリオール	Montreal-canada-parc-urban.jpg	P18	
+Q1930	オタワ	Ottawa skyline.jpg	P4291	
+Q2145	ケベック・シティー	Buildings and Roads of Old Quebec City 14.jpg	P18	
+Q172	トロント	Sunset Toronto Skyline Panorama Crop from Snake Island.jpg	P18	
+Q24639	バンクーバー	Skyline of Vancouver, Canada.jpg	P18	
+Q3838	キンシャサ	Vue Kinshasa.jpg	P18	
+Q3832	バンギ	Bangui City Centre.jpg	P18	
+Q3844	ブラザヴィル	Quartier OCH.jpg	P18	
+Q64044	ベッリンツォーナ	Tre Castelli.jpg	P18	
+Q70	ベルン	Bundeshaus in Bern bei Nacht.jpg	P3451	
+Q71	ジュネーヴ	Geneva from Mount Salève.jpg	P18	
+Q69401	モルジュ	Morges Lakefront.jpg	P18	
+Q72	チューリッヒ	Zuerich Fraumuenster St Peter.jpg	P18	
+Q1515	アビジャン	Plateau 2010, Abidjan.jpg	P18	
+Q582922	グラン・バッサム	800px-Grand-Bassam.jpg	P18	
+Q1781511	コング	Kong2.jpg	P18	
+Q3768	ヤムスクロ	Inphb de Yamoussoukro (Bosson).jpg	P18	
+Q170482	アバルア	Para o Tane Palace.jpg	P18	
+Q2203	アリカ	Catedral de San Marcos I, Región de Arica - Chile..jpg	P18	
+Q3744	カストロ	165 Iglesia San Francisco de Castro.jpg	P18	
+Q85867165	ダルカウエ	Dalcahue 2015.jpg	P18	
+Q2887	サンティアゴ	Santiago de Chile, Desde Cerro San Cristóbal (cropped).jpg	P18	
+Q33986	バルパライソ	Valparaíso 9451.jpg	P18	
+Q3808	ヤウンデ	Yaoundé view from central market (2014).JPG	P18	
+Q4778099	安渓			
+Q324293	安陽	安阳 - panoramio.jpg	P18	
+Q956	北京	Skyline of Beijing CBD with B-5906 approaching (20211016171955).jpg	P18	
+Q58695	滄州	通祥杂技公园 雕塑 飞翔 - panoramio.jpg	P18	
+Q92161	長春	Changchun Montage 2017.png	P18組合せ	
+Q57970	常州	20090919 Changzhou Imgp5266.jpg	P18	
+Q58675	承徳	南营子大街.jpg	P18	
+Q30002	成都	雪山下的成都市天际线 Chengdu skyline with snow capped mountains.jpg	P18	
+Q11725	重慶	Chongqing, China ESA23338300.jpeg	P18	
+Q74881	大連	Dalian Skyline Enhanced.jpg	P18	
+Q72877	大同	The skyline of Datong（Southgate）2019.jpg	P18	
+Q162880	徳州	Dezhou6.jpg	P18	
+Q59218	東莞	东莞松山湖 (45804269842).jpg	P4291	
+Q16572	広州	Canton Tower 20220626 (cropped).jpg	P18	
+Q189633	桂林	View of Guilin from Elephant Trunk Hill.jpg	P18	
+Q192271	貴陽	Guiyang montage 2019.png	P18組合せ	
+Q4970	杭州	Huanglong & Broken Bridge - Hangzhou City & West Lake near Broken Bridge.jpg	P18	
+Q42956	ハルビン	26941-Harbin (49027716202).jpg	P18	
+Q8646	香港	Hong Kong from Victoria Peak1.jpg	P18	
+Q58178	嘉興	Night (35420240).jpeg	P18	
+Q532560	嘉峪関	JiayuguanFort.jpg	P18	
+Q34405	景徳鎮	Changjiang River Seen from Zhushan Bridge, Jingdezhen.jpg	P18	
+Q208471	開封	鼓楼夜市 - panoramio (1).jpg	P18	
+Q426868	楽山	VIEW OF LESHAN.JPG	P18	
+Q5869	ラサ	Lhasa from Potala.JPG	P18	
+Q205914	麗江	Lijiang-canales-l02.jpg	P18	
+Q1207099	臨清	20230623 Dongwanyuan Park, Linqing, Shandong 16.jpg	P18	
+Q187136	洛陽	China Luoyang.png	P18	
+Q14773	マカオ	Panorama of Macau Peninsula2021.jpg	P18	
+Q16666	南京	Nanjing CBD from City Wall.jpg	P18	
+Q42780	寧波	Ningbo South Business District 24-09-2018.jpg	P18	
+Q170322	青島	青岛湛山及太平山俯瞰 2018-10-10.jpg	P18	
+Q68695	泉州	20230130 Old City of Quanzhou 01.jpg	P18	
+Q8686	上海	上海·上海市·（俯拍）.jpg	P18	
+Q404817	商丘	20220726 Historic City of Shangqiu 01.jpg	P18	
+Q42666	紹興	Shaoxing Cityscape.jpg	P18	
+Q11720	瀋陽	Skyline of Shenyang 3.jpg	P18	
+Q15174	深圳	The west panorama of Shenzhen2021.jpg	P18	
+Q42622	蘇州	东方之门1.jpg	P18	
+Q11736	天津	Tianjin, China ESA15420167.jpeg	P18	
+Q11746	武漢	武汉黄鹤楼俯瞰.jpg	P18	
+Q42651	無錫	Wuxi-bird-view.PNG	P18	
+Q5826	西安	西安钟楼2020 (1).jpg	P18	
+Q68744	廈門	Xiamen night cityscape 2018 - Flickr - Jaykhuang.jpg	P18	
+Q57866	塩城	Tinghu, Yancheng, Jiangsu, China - panoramio (44).jpg	P18	
+Q57906	揚州	The Five Pavilion bridge.jpg	P18	
+Q30340	鄭州	20220812 Central Business District of Zhengdong New Area.jpg	P18	
+Q59095	珠海	Zhuhai Overview 201306.jpg	P18	
+Q2841	ボゴタ	Centro internacional.JPG	P18	
+Q657461	カルタヘナ	View of Cartagena from Convento de Santa Cruz de la Popa 01.jpg	P18	
+Q48278	メデジン	Panorámica de Medellín desde el Cerro El Picacho.jpg	P18	
+Q3070	サンホセ	Cityscape of San José, Costa Rica (253552473).jpg	P18	
+Q115329	カマグエイ	Camaguey rooftops 2.jpg	P18	
+Q190005	シエンフエゴス	Teatro Tomás Terry Cienfuegos.jpg	P18	
+Q185156	グアンタナモ	Guantánamo - Main street in front of post office.jpg	P18	
+Q1563	ハバナ	Cuba libre (6941395159).jpg	P18	
+Q117040	サンティアゴ・デ・クーバ	Castillo del Morro by Glogg 4.jpg	P18	
+Q319272	トリニダ	Trinidad (Kuba) 02.jpg	P18	
+Q3751	プライア	Praia Harbor.jpg	P18	
+Q132679	ウィレムスタット	Handelskade in Willemstad.jpg	P18	
+Q3856	ニコシア	Nicosia 01-2017 img23 View from Shacolas Tower.jpg	P18	
+Q180918	パフォス	Fort pafos.jpg	P18	
+Q14960	ブルノ	Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg	P18	
+Q158239	クロミェジージュ	Kroměříž náměstí a radnice celek 2.jpg	P18	
+Q155975	クトナー・ホラ	Kutná Hora - panoramio (10).jpg	P18	
+Q722732	リトミシュル	Zlatá Hvězda Litomyšl (14).jpg	P18	
+Q81137	オロモウツ	Olomouc-Horní náměstí.JPG	P18	
+Q1085	プラハ	Petřín Tower View IMG 3020.JPG	P18	
+Q270704	トシェビーチ	Trebic vnitrni mesto.jpg	P18	
+Q188082	チェスキー・クルムロフ	Český Krumlov, historické jádro.jpg	P18	
+Q393426	ザーツ	Žatec náměstí Svobody sloup 2.jpg	P18	
+Q1017	アーヘン	Aachen Germany Imperial-Cathedral-01.jpg	P18	
+Q486543	アルフェルト	Alfeld Rathaus 1 2005.jpg	P18	
+Q162976	アルペン	Alpen (Nrh) - Wiese Die Huf - Alpen.jpg	P18	
+Q2749	アウクスブルク	Plaza del Ayuntamiento, Augsburgo, Alemania, 2021-06-04, DD 32-34 HDR.jpg	P18	
+Q3936	バンベルク	Wasserschloss-Villa-Concordia-P3100010.jpg	P18	
+Q3923	バイロイト	Marktplatz Bayreuth.JPG	P18	
+Q64	ベルリン	Cityscape Berlin.jpg	P18	
+Q586	ボン	Altes Rathaus Bonn.jpg	P18	
+Q24879	ブレーメン	Bremen-rathaus-dom-buergerschaft.jpg	P18	
+Q7036	ブリュール	Brühl-Zentrum-mit-Schloss.JPG	P18	
+Q365	ケルン	Stadtbild Köln (50MP).jpg	P18	
+Q2973	ダルムシュタット	Luisenplatz, Darmstadt.jpg	P18	
+Q487070	デッサウ	DessauRathaus.JPG	P18	
+Q3978	ドルマーゲン	Dormagen Rathausbrunnen.jpg	P18	
+Q2100	デュースブルク	Duisburg - Schwanentorbrücke 1.jpg	P18	
+Q1718	デュッセルドルフ	Düsseldorf Panorama.jpg	P18	
+Q484870	ルターシュタット・アイスレーベン	Lutherstadt Eisleben, town square with the town hall, Luther memorial and St. Andreas church.jpg	P18	
+Q1729	エアフルト	2021-09-16 Erfurt bei Nacht 1DX 3974 by Stepro.jpg	P18	
+Q2066	エッセン			
+Q1794	フランクフルト・アム・マイン	Blick vom Kaiserdom über Frankfurt zur Skyline.jpg	P18	
+Q14819	フライベルク	Altstadt von Freiberg.jpg	P18	
+Q1055	ハンブルク	Hamburg view St. Nikolai.jpg	P18	
+Q3185	ヒルデスハイム	Hildesheim - Blick vom Berghözchen.jpg	P18	
+Q6842	クレーヴェ	Kleve schwanenburg.jpg	P18	
+Q2805	クレーフェルト	Rathaus Krefeld (8676439516) v2.jpg	P18	
+Q524939	ロルシュ	Lorsch Rathaus 01.jpg	P18	
+Q2843	リューベック	Holstentor in Lübeck Frontseite - Zuschnitt.jpg	P18	
+Q1720	マインツ	Theodor-Heuss-Brücke, 1902231957, ako.jpg	P18	
+Q57951	マリーエンベルク	RathausMarienberg.jpg	P18	
+Q3132	メールス	Moers, Schloss, 2024-07 CN-01.jpg	P18	
+Q1726	ミュンヘン	Stadtbild München.jpg	P18	
+Q2948	ノイス	Neuss, Rathaus 2008.JPG	P18	
+Q4190	パッサウ	Passau - Dom (1).JPG	P18	
+Q1711	ポツダム	2018-08-10 DE Potsdam, Havel, Potsdamer Stadtschloss, Charlottenhof 05609390 (49952695592).jpg	P18	
+Q40623	クヴェードリンブルク	Quedlinburg asv2018-10 img06 Lange Gasse from Schlossberg.jpg	P18	
+Q2978	レーゲンスブルク	Regensburg 08 2006 2.jpg	P18	
+Q1709	シュヴェリーン	2019 - Schweriner Schloss - 1.jpg	P18	
+Q4065	シュトラールズント	20-07-06-Stralsund-Innenstadt-RalfR-100-0613.jpg	P18	
+Q3138	トリーア	Trier 126x.jpg	P18	
+Q14876	フェルクリンゲン	Altes Rathaus Voelklingen.jpg	P18	
+Q3955	ヴァイマル	Stadtansicht Weimar mit Schloss und Herderkirche.jpg	P18	
+Q7030	ヴィスマール	Wismar Rathaus 2010-01-26 081.jpg	P18	
+Q3852	ヴォルムス	Wormser Türme.JPG	P18	
+Q2999	ヴュルツブルク	Dom R1.jpg	P18	
+Q162890	クサンテン	Xanten markt Norbertbrunnen 02.jpg	P18	
+Q3604	ジブチ			
+Q1748	コペンハーゲン	Copenhagen - view from Christiansborg castle.jpg	P18	
+Q26563	ロスキレ	Roskilde ratusz mpazdziora.jpg	P18	
+Q36281	ロゾー	RoseauWide..jpg	P18	
+Q1568095	プンタ・カナ	Isla Saona - panoramio.jpg	P18	
+Q34820	サントドミンゴ	Santo Domingo (Dominican Republic) taken atop Novocentro tower viewing the city to the southwest 2010.jpg	P18	
+Q3561	アルジェ	Argel 3.jpg	P18	
+Q622841	ガルダイア	Ksar Ghardaia place marché 1.jpg	P18	
+Q54886	クエンカ	Ama la Vida - Flickr - AR PN ANDES15 CUENCA TV 022 (14584742390).jpg	P18	
+Q2900	キト	FACHADA ASAMBLEA NACIONAL. QUITO, 20 DE FEBRERO 2020. 01.jpg	P18	
+Q1770	タリン	Tallinna vanalinn 2015.jpg	P18	
+Q13972	タルトゥ	Tartu asv2022-04 img31 View from Emajõe Tower.jpg	P18	
+Q87	アレクサンドリア	AlexandriaSkyline.jpg	P18	
+Q85	カイロ	Cairo Skyline (2020).jpg	P18	
+Q81788	ギーザ	Giza Corniche.jpg	P18	
+Q187284	フルガダ	South Hurghada.jpg	P18	
+Q130514	ルクソール	LuxorHotelsIbnWalidSt.jpg	P18	
+Q3642	アスマラ	Fiat tagliero, 09.JPG	P18	
+Q46940	アルカラ・デ・エナーレス	Alcalá de Henares - 50913617211.jpg	P18	
+Q572041	アンテケーラ	Antequera Gesamtansicht2004.jpg	P18	
+Q486792	アランフエス	Aranjuez PalacioReal PlazaToros.jpg	P18	
+Q488555	バエサ	Catedral de la Natividad de Ntra. Señora y Fuente de Santa María, en Baeza (Jaén, España).jpg	P18	
+Q1492	バルセロナ	Barcelona. View from Tibidabo.jpg	P4291	
+Q9580	ブルゴス	Burgos city view facing south east.jpg	P18	
+Q15098	クエンカ	Cuenca. Castilla - La Mancha. Spain (4172789174).jpg	P18	
+Q15678	カセレス	Cáceres panorámica - panoramio (cropped).jpg	P18	
+Q5818	コルドバ	Centro Histórico, 16.9 -- 2023 -- Córdoba, España.jpg	P18	
+Q8810	グラナダ	"Der Blick von der Alhambra auf Granada ist einfach atemberaubend". 01.jpg	P18	
+Q1031286	レナ	Santa Cristina de Lena III.jpg	P18	
+Q11125	ルーゴ	Muralla y Catedral de Lugo (España).jpg	P18	
+Q2807	マドリード	Madrid (38624991251).jpg	P18	
+Q14323	メリダ	Mérida. Mayor square. Badajoz. Extremadura. Spain (4923902587).jpg	P18	
+Q14317	オビエド	Vistageneraldeoviedo.JPG	P18	
+Q15695	サラマンカ	Reflejos de la Catedrales de Salamanca.jpg	P18	
+Q14314	サンティアゴ・デ・コンポステーラ	Santiago de Compostela, Galiza (cropped).jpg	P18	
+Q15684	セゴビア	Segovia - 02 edited.jpg	P18	
+Q8717	セビリア	Sevilla Luft 120308.JPG	P18	
+Q5836	トレド	Toledo (37737041515).jpg	P18	
+Q8818	バレンシア	Vue sur la ville depuis la Tour du Miguelete (8277318710).jpg	P18	
+Q14318	ビトリア＝ガステイス	Gasteiz, Euskal Herria.jpg	P18	
+Q15688	アビラ	Avila 001.jpg	P18	
+Q329984	ウベダ	Sacra Capilla del Salvador, en Úbeda (Jaén, España).jpg	P18	
+Q3624	アディスアベバ	AddisView.jpg	P18	
+Q5832	アクスム	ET Axum asv2018-01 img34 view from hill.jpg	P18	
+Q218861	ゴンダール	Gonder from the Goha hotel.jpg	P18	
+Q190184	ハラール	Town of Harar with Citywall.jpg	P18	
+Q1757	ヘルシンキ	Helsinki Lutheran Cathedral (panoraamanäköala)-2 (säätö).jpg	P18	
+Q134620	ユヴァスキュラ	Lutakko panorama2.jpg	P18	
+Q180233	ポリ	Taavisilta.jpg	P18	
+Q37013	ラウマ	Rauma 3.jpg	P18	
+Q38511	トゥルク	Turku Cathedral Park 2020.jpg	P18	
+Q38807	スバ	Suva, Fiji 52.jpg	P18	
+Q42751	パリキール	Palikir Government Buildings.jpg	P18	
+Q28520	アブヴィル	Musée Boucher-de-Perthes.jpg	P18	
+Q132801	アルビ	(Albi) La chaussée des moulins à Albi.jpg	P18	
+Q41604	アミアン	0 Amiens - Cathédrale Notre-Dame (1).JPG	P18	
+Q544220	アンザン	Anzin maisons4b.jpg	P18	
+Q48292	アルル	2360.Blick vom Ufer der Rhone auf Arles-Provence.JPG	P18	
+Q193925	アルマンティエール	Armentières.JPG	P18	
+Q131329	アラス	Beffroi d'Arras (02).jpg	P18	
+Q332310	バイユール	Bellebelfort.jpg	P18	
+Q37776	ブザンソン	Besançon, la vieille ville vue depuis les Glacis.jpg	P18	
+Q1479	ボルドー	138 - Place de la Bourse et le miroir d'eau - Bordeaux.jpg	P18	
+Q132404	ブールジュ	Bourges.JPG	P18	
+Q203298	ブリアンソン	Vielle Ville de Briançon.jpg	P18	
+Q207145	ベテューヌ	La Grand Place de Béthune.jpg	P18	
+Q181285	カンブレー	Hôtel de ville de Cambrai (18387).jpg	P18	
+Q6582	カルカソンヌ			
+Q130272	シャルトル	France Eure et Loir Chartres Cathedrale nuit 02.jpg	P18	
+Q626537	コミーヌ	Comines (France) JPG01.jpg	P18	
+Q7003	ディジョン	Vue panoramique de Dijon 05.jpg	P18	
+Q193826	ドゥエー	La Fontaine de la Place d'Armes de Douai.jpg	P18	
+Q387642	フィルミニー	Firminy.jpg	P18	
+Q182872	フォンテーヌブロー	L'étang aux carpes vue du ciel.jpg	P18	
+Q323399	グラヴリーヌ	Gravelines hotel de ville.JPG	P18	
+Q42810	ル・アーヴル	Le Havre.jpg	P18	
+Q165271	ランス	Lens-ruepietonne.jpg	P18	
+Q648	リール	Lille vue gd place.JPG	P18	
+Q217841	リエヴァン	Liévin - Fosse n° 1 - 1 bis - 1 ter des mines de Liévin, puits n° 1 bis (H).JPG	P18	
+Q318535	ロンウィ	Longwy.jpg	P18	
+Q456	リヨン	01. Panorama de Lyon pris depuis le toit de la Basilique de Fourvière.jpg	P18	
+Q23482	マルセイユ	View of Marseille from Notre-Dame de la Garde 4.jpg	P18	
+Q40898	ナンシー	Nancy, Place Stanislas, E.Héré, 1752-60.jpg	P18	
+Q33959	ニース	Port Of Nice, Côte d'Azur.jpg	P18	
+Q42807	ニーム	Nîmes, Centre ville.jpg	P18	
+Q187796	オランジュ			
+Q90	パリ	La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg	P18	
+Q203285	プロヴァン	0 Provins - Le centre historique de la ville basse.JPG	P18	
+Q41876	ランス	Collage Reims.jpg	P18組合せ	
+Q6602	ストラスブール	Strasburg.jpg	P18	
+Q621	ヴェルサイユ			
+Q93351	ヴィシー	Zone urbaine (VICHY,FR03).jpg	P18	
+Q3825	リーブルヴィル	Libreville1.jpg	P18	
+Q22889	バース	Bath Somerset 2023 -City- by-RaBoe 055.jpg	P18	
+Q1774403	キャンボーン	Camborne Commercial Square.jpg	P18	
+Q29303	カンタベリー	Westgate Gardens 5.JPG	P18	
+Q23436	エディンバラ	Edinburgh Skyline (15708524145).jpg	P4291	
+Q84	ロンドン	London Skyline (125508655).jpeg	P18	
+Q1010210	ラドルード	Redruth.jpg	P18	
+Q668262	タヴィストック	Tavistock town centre.jpg	P18	
+Q41547	セントジョージズ	Grenada - St. George.jpg	P18	
+Q172415	クタイシ	Downtown Kutaisi & White Bridge as seen from Mt Gora (August 2011)-cropped.jpg	P18	
+Q180810	ムツヘタ	Mtskheta-10-von Jvari-Kirche-Araqvi-Mtkvari-2019-gje.jpg	P18	
+Q994	トビリシ	View of Tbilisi from Tabori Church 2023-10-08-2.jpg	P18	
+Q3761	アクラ	Accra town.jpg	P18	
+Q182059	クマシ	Kronum Kumasi 2018-11-08 (130246).jpg	P18	
+Q191047	イルリサット	Greenland 1, Harbour of Ilulissat.jpg	P18	
+Q3726	バンジュール	Banjul Gambia skyline.jpg	P18	
+Q3733	コナクリ	Un aperçu de la ville de conakry.jpg	P18	
+Q1140136	シウダ・デ・ラ・パス	Autobahnbau in Oyala.JPG	P18	
+Q1524	アテネ	Akropolis 2015.jpg	P18	
+Q160544	イラクリオン	Panoramic of Heraklion.jpg	P18	
+Q188731	ロドス	Medieval City of Rhodes 03.jpg	P18	
+Q212773	アンティグア・グアテマラ	Santa Catalina Arch - Antigua Guatemala Feb 2020.jpg	P18	
+Q2445843	シウダー・ビエハ	Ciudad Vieja - Skyline.jpg	P18	
+Q1555	グアテマラシティ	Buildings in Guatemala City.jpg	P18	
+Q3739	ビサウ	20130610 - Monumento aos Heróis da Independência.jpg	P18	
+Q10717	ジョージタウン	St George's Cathedral.jpg	P18	
+Q3238	テグシガルパ	Centro historico de Tegucigalpa y Comayagüela.jpg	P18	
+Q1722	ドゥブロヴニク	The walls of the fortress and View of the old city. panorama.jpg	P18	
+Q5323	ポレッチ	HR -Porec2.JPG	P18	
+Q1663	スプリト	Ferry Port of Split, Croatia (48693924822).jpg	P18	
+Q189161	トロギル	Trogir panorama 1b.jpg	P18	
+Q3370	ザダル	Roman Forum in Zadar, Croatia (48607823862).jpg	P18	
+Q1435	ザグレブ	Zagreb (29255640143).jpg	P18	
+Q3549	シベニク	View of Šibenik.jpg	P18	
+Q34261	ポルトープランス			
+Q1781	ブダペスト	Budapest, Hungary (explored) (14995308504).jpg	P18	
+Q45779	ペーチ	Pécs (145).jpg	P18	
+Q10103	バタム	Vue de batam2.jpg	P18	
+Q11506	デンパサール	The Holy Spirit Cathedral - Indonesian, Katedral Roh Kudus.jpg	P3451	
+Q3630	ジャカルタ	Jakarta.jpg	P18	
+Q7263	サワルント	Bukit Asam Headquarters.jpg	P18	
+Q7568	ジョグジャカルタ	Yogyakarta Indonesia Tugu-Yogyakarta-02.jpg	P18	
+Q1761	ダブリン	Beckett Bridge Under Construction.jpg	P4291	
+Q126084	アッコ			
+Q41621	ハイファ	Haifa Shrine and Port.jpg	P18	
+Q33935	テルアビブ	Sarona CBD 01.jpg	P18	
+Q42941	アーグラ	Aks The Reflection Taj Mahal.jpg	P18	
+Q1070	アフマダーバード	Ahmedabad Panorama 1.jpg	P4291	
+Q19881964	アマラーヴァティー	Highcourt of AP.jpg	P18	
+Q1355	ベンガルール	UB City.jpg	P18	
+Q176767	ブッダガヤ	Great Buddha Statue, Bodh Gaya.jpg	P18	
+Q1352	チェンナイ	Chennai (6708387919).jpg	P3451	
+Q1353	デリー	Red Fort in Delhi 03-2016 img3.jpg	P18	
+Q1525461	ファテープル			
+Q205697	ハウラー	Howrah bridge betwixt Lights.jpg	P18	
+Q1361	ハイデラバード	India - Hyderabad - 078 - view of Hyderabad from Golconda Fort (3922625914).jpg	P4291	
+Q66485	ジャイプル	Jaipur 03-2016 39 Jal Mahal - Water Palace.jpg	P3451	
+Q66568	カーンプル	JK Temple(Juggilal Kamlapati temple) is a temple in the Indian city of Kanpur.It is considered to be a unique blend of ancient and modern architecture.jpg	P18	
+Q178948	カジュラーホー	Khajuraho tempel india.jpg	P18	
+Q1348	コルカタ	Ketan donate4.jpg	P18	
+Q1156	ムンバイ	Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background (cropped).jpg	P18	
+Q987	ニューデリー	India Gate Legendary Saga Of Supreme Sacrifice.jpg	P18	
+Q80484	パトナ			
+Q1538	プネー	Shaniwar Wada Main Gate 01.jpg	P18	
+Q4629	スーラト	Surat at night.JPG	P18	
+Q213248	ティルネルヴェーリ	Nellaiappar2.jpg	P18	
+Q1530	バグダード	Tigris River in Baghdad (2016).jpg	P4291	
+Q132754	アルビール	Citadel (old city) of Hewlêr (Erbil).jpg	P18	
+Q170047	サーマッラー	The spiral minaret in Samarra.jpg	P18	
+Q180103	アルダビール	Ardabil skyline 2019 4.jpg	P18	
+Q42053	エスファハーン	Naghshe jahan 01.jpg	P18	
+Q502212	ホッラマーバード	Khorramabad2014.jpg	P18	
+Q664115	メイボド	قلعه نارین یا نارنج قلعه.JPG	P18	
+Q2429147	サラヤン	مقبره تورانشاه سرایان - نمای پارک گل ها.jpg	P18	
+Q6397066	シーラーズ	Darvaze Ghoran11.jpg	P18	
+Q80053	タブリーズ	Panorama of Tabriz.jpg	P18	
+Q3616	テヘラン	North of tehran.jpg	P18	
+Q182394	ヤズド	Yazd In 1 frame.jpg	P18	
+Q1764	レイキャヴィーク	Reykjavík 5545 (cropped).JPG	P18	
+Q13678	アグリジェント	Agrigento 4m1.jpg	P18	
+Q20103	アッシジ	Assisi panorama.jpg	P18	
+Q6122	アスティ	Asti Panoramica 3 1.jpg	P18	
+Q628	ベルガモ	The Upper City of Bergamo. View from Via al Castello. Italy.jpg	P18	
+Q1891	ボローニャ	Bologna Panorama.jpg	P18	
+Q48011	カルドーニョ	VillaCaldognoNordera 2007 07 17 04.jpg	P18	
+Q1906	カゼルタ	Caserta desde Casertavecchia 01.JPG	P18	
+Q1903	カターニア	Catania panorama.jpg	P18	
+Q235163	チェファル	Cefalu View 0832.jpg	P18	
+Q82644	チェッレート・グイーディ	CerretoGuidiPanorama3 (retouched).JPG	P18	
+Q242505	チェルヴェーテリ	Piazza s.maria.JPG	P18	
+Q23325	ドモドッソラ	Panorama Domodossola da Monte Calvario.jpg	P18	
+Q13362	フェラーラ	Castello esterno.jpg	P18	
+Q82670	フィエーゾレ	FiesoleDec102023 15.jpg	P18	
+Q2044	フィレンツェ	Panoramica Firenze.jpg	P18	
+Q1449	ジェノヴァ	Genova panorama centro storico da villetta Di Negro.jpg	P18	
+Q9409	イヴレーア	Ivrea da Giardini Donne della Resistenza.jpg	P18	
+Q6247	マントヴァ	Dsc 1150 Mantua.jpg	P18	
+Q13616	マテーラ	Cittadimatera1.jpg	P18	
+Q490	ミラノ	Milano, Duomo with Milan Cathedral and Galleria Vittorio Emanuele II, 2016.jpg	P18	
+Q279	モデナ	Panorama modena 09.jpg	P18	
+Q9474	モンカリエーリ	Ponte dei Cavalieri.jpg	P18	
+Q207448	モンレアーレ	Sicilia Monreale1 tango7174.jpg	P18	
+Q2634	ナポリ	Naples from the Castello Sant Elmo with Abbazia San Martino the port and the Vesuv.jpg	P18	
+Q617	パドヴァ	Padua - Prato della Valle.jpg	P18	
+Q2656	パレルモ	Palermo02 flickr.jpg	P18	
+Q47649	ペスキエーラ・デル・ガルダ	Italy - Peschiera del Garda.jpg	P18	
+Q13375	ピサ	Pisa - veduta dall'aereo 4.JPG	P18	
+Q36471	ポンペイ	Campanile Pompei 08 - Vs Vesuvio.jpg	P18	
+Q13674	ラグーザ	Ragusa Ibla, Sicily.jpg	P18	
+Q13364	ラヴェンナ	Basilica of San Vitale.jpg	P18	
+Q10231	リーヴォリ	CastelloRivoli.JPG	P18	
+Q220	ローマ	Rome Skyline (8012016319).jpg	P18	
+Q221193	セラヴェッツァ	Seravezza 220208 Kirche am- Fluss.jpg	P18	
+Q2751	シエーナ	PiazzadelCampoSiena.jpg	P18	
+Q13670	シラクサ	Ortigia dall'alto.jpg	P18	
+Q179999	タルクイーニア	Tarquinia town square AvL.JPG	P18	
+Q159605	ティヴォリ	Tivoli Villa d'Este 2013 0920.JPG	P18	
+Q72712	トッレ・アンヌンツィアータ	Torre Annunziata - view from the port.jpg	P18	
+Q495	トリノ	Turin Montage.png	P18組合せ	
+Q2759	ウルビーノ	Urbino-palazzo e borgo.jpg	P18	
+Q6285	ヴァレーゼ	Varese Palazzo Estense.jpg	P18	
+Q10339	ヴェナリーア・レアーレ	Venaria Reale 06-2012 - panoramio (2).jpg	P18	
+Q641	ヴェネツィア	Venizi - lanscape from San Giorgio Maggiore.jpg	P18	
+Q2028	ヴェローナ	Panorama notturno di Verona.jpg	P3451	
+Q6537	ヴィチェンツァ	Collage Vicenza.jpg	P18組合せ	
+Q34692	キングストン	PortofKingston.jpg	P18	
+Q3805	アンマン	Amman.jpg	P18	
+Q452634	天草	Amakusa city hall.JPG	P18	
+Q170616	千葉	Panorama chiba tower2.jpg	P4291	
+Q26600	福岡	Hakata Port from Fukuoka Tower.jpg	P18	
+Q378225	萩市	Hagi old town.jpg	P18	
+Q209801	姫路	Himeji Otemae-dori Street 201506 01.JPG	P18	
+Q328601	平戸	View of Hirado Strait from Hirado castle Nagasaki,JAPAN.jpg	P18	
+Q1203004	平泉	230728 Chusonji Hiraizumi Iwate pref Japan01s3.jpg	P18	
+Q34664	広島	Atomic Bomb Dome and Motoyaso River, Hiroshima, Northwest view 20190417 1.jpg	P18	
+Q200267	鎌倉	230128 Kanagawa Prefectural Shichirigahama High School Japan07s3.jpg	P18	
+Q34600	京都	Pedestrian road with pavements, paper umbrellas and people in yukata, Higashiyama-ku, Kyoto, Japan.jpg	P18	
+Q819603	宗像	東海大学付属第五高等学校.JPG	P18	
+Q38234	長崎	Nagasaki City View from Glover Garden, Nagasaki 2014.jpg	P18	
+Q181966	那覇	Asahi-machi Naha Okinawa01s3s4410.jpg	P18	
+Q1205406	中城村	Nakagusuku Castle22n3104.jpg	P18	
+Q169134	奈良	Kasuga-taisha, chumon-1.jpg	P18	
+Q235753	日光	Kegon Taki.jpg	P18	
+Q35765	大阪	Osaka Castle 02bs3200.jpg	P18	
+Q499047	佐渡	矢島経島たらい舟 - panoramio.jpg	P18	
+Q1490	東京	Skyscrapers of Shinjuku 2009 January (revised).jpg	P18	
+Q873835	富岡	Tomioka city office 2018-06.jpg	P18	
+Q326956	宇治	Byodoin Phoenix Hall Uji 2009.jpg	P18	
+Q202907	大津	Otsu at the south end of Lake Biwa in Shiga prefecture.jpg	P18	
+Q239421	ナクル	Nakuru montage.png	P18組合せ	
+Q272799	ラム	Lamu coast.jpg	P18	
+Q225641	モンバサ	Downtown Mombasa.jpg	P18	
+Q3870	ナイロビ	Nairobi, view from KICC.JPG	P18	
+Q9361	ビシュケク	Бишкек, Байтик баатыра ночью сверху (2).jpg	P3451	
+Q1850	プノンペン	Phnom Penh...JPG	P4291	
+Q131233	サウス・タラワ			
+Q3901	モロニ	Moroni harbour (2).jpg	P18	
+Q41295	バセテール	Basseterre.jpeg	P18	
+Q109079	開城	Kaesong in 2018.jpg	P18	
+Q18808	平壌	Panoramic view from Juche Tower.jpg	P18	
+Q42097	慶州	Korea-Gyeongju-Hanok-01.jpg	P18	
+Q42142	済州	Jeju - Hallasan.JPG	P18	
+Q8684	ソウル	덕수궁의 가을.jpg	P18	
+Q42125	麗水	Expo 2012 Yeosu panoramic view.jpg	P18	
+Q35178	クウェート市	LiberationTower.jpg	P18	
+Q1520	アスタナ	Trip to Astana (2015-10-24) 01.jpg	P18	
+Q190165	ルアンパバーン	Luang Prabang, Laos. III.jpg	P18	
+Q9326	ヴィエンチャン	20171118 Vientiane 3220 DxO.jpg	P18	
+Q3820	ベイルート	Beirutcity.jpg	P18	
+Q82070	ティルス	SubmergedEgyptianHarbour TyreSour Lebanon RomanDeckert04112019.jpg	P18	
+Q41699	カストリーズ	CastriesStLucia.JPG	P18	
+Q1844	ファドゥーツ	View of Vaduz.jpg	P18	
+Q5724	アヌラーダプラ	SL Anuradhapura asv2020-01 img11 Ruwanwelisaya Stupa.jpg	P18	
+Q35381	コロンボ	Colombo skyline 2024.jpg	P18	
+Q319366	ゴール	SL Galle Fort asv2020-01 img23.jpg	P18	
+Q203197	キャンディ	SL Kandy asv2020-01 img10 Arthurs Seat view.jpg	P18	
+Q41963	スリ・ジャヤワルダナプラ・コッテ	Fountain at Diyatha Uyana.JPG	P18	
+Q3748	モンロビア	Liberia, Africa - panoramio (256).jpg	P18	
+Q3909	マセル	Maseru from Parliament Hill.jpg	P18	
+Q4115712	カウナス	Vytautas the Great Bridge from hill, Kaunas, Lithuania - Diliff.jpg	P18	
+Q216	ヴィリニュス	Gedimino pilis by Augustas Didzgalvis.jpg	P18	
+Q1842	ルクセンブルク	Luxembourg City Hall (54540726309).jpg	P18	
+Q1773	リーガ	Vistas desde la iglesia de San Pedro, Riga, Letonia, 2012-08-07, DD 12.JPG	P18	
+Q3579	トリポリ	Marcus Aurelius Arch Tripoli Libya.jpg	P18	
+Q7903	カサブランカ	Au centre de Casablanca (8177200639).jpg	P18	
+Q219583	アル・ジャディーダ	Mazagan2-CCBY.jpg	P18	
+Q216939	エッサウィラ	Ramparts of Essaouira.JPG	P18	
+Q80985	フェズ	Medina of Fes, Marocco.jpg	P18	
+Q101625	マラケシュ	Djemaa el Fna, evening.JPG	P18	
+Q178663	メクネス	Meknes.jpg	P18	
+Q3551	ラバト	Kasbah des Oudaias P1060356.JPG	P18	
+Q185157	テトゥアン	Tetuan vista desde un tejado.JPG	P18	
+Q235	モナコ	Panorama von Monaco-La Turbie.jpg	P18	
+Q21197	キシナウ	Arch of Triumph, Chisinau, Republic of Moldova (51160304626 cropped).jpg	P18	
+Q23564	ポドゴリツァ	Titograd.jpg	P18	
+Q3915	アンタナナリボ	Lake Anosy, Central Antananarivo, Capital of Madagascar, Photo by Sascha Grabow.jpg	P18	
+Q12919	マジュロ	Majuro main road.jpg	P18	
+Q384	スコピエ	Stone Bridge Skopje 4.jpg	P18	
+Q3703	バマコ	Bamako ACI 2000 Aeriel.jpg	P18	
+Q213507	ジェンネ	Djenné.jpg	P18	
+Q9427	トンブクトゥ	Timbuktu Mosque Sankore.jpg	P18	
+Q185518	マンダレー	Mandalay, Moat, Myanmar.jpg	P18	
+Q37400	ネピドー	Naypyidaw -- Water Fountain Garden.JPG	P18	
+Q37995	ヤンゴン	2016 Rangun, Dawny budynek Sądu Najwyższego (15).jpg	P18	
+Q23430	ウランバートル	UB downtown.jpg	P18	
+Q3688	ヌアクショット	15-Nouakchott-eH-R0058185.jpg	P18	
+Q162281	ウアラタ	Oualata 03.jpg	P18	
+Q23800	バレッタ	Malta, 2010 - panoramio - Bengt Nyman (23).jpg	P18	
+Q3929	ポートルイス	Mauritius port louis.jpg	P18	
+Q9347	マレ	Male-total.jpg	P18	
+Q3876	リロングウェ	Lilongwe Area 2.jpg	P18	
+Q200805	アグアスカリエンテス	Centro de Aguascalientes.jpg	P18	
+Q1020776	カボ・サン・ルーカス	Cabo San Lucas bay.jpg	P18	
+Q8969	カンクン	CancúnCollage.jpg	P18組合せ	
+Q204245	クエルナバカ	Montaje de Cuernavaca.jpg	P18組合せ	
+Q112813	ドゥランゴ	Panoramica plaza de armas Durango.jpg	P18	
+Q9022	グアダラハラ	Panorámica Guadalajara desde edificio Bansi hacia norte (cropped).jpg	P18	
+Q61306	グアナフアト	Guanajuato30 guanajuato.jpg	P18	
+Q1962295	ラゴス・デ・モレノ	Lagos de Moreno (20250620)5.jpg	P18	
+Q1020758	ロレト	Misión Nuestra Señora de Loreto.jpg	P18	
+Q1489	メキシコシティ	Sobrevuelos CDMX HJ2A5091 (40386338731).jpg	P18	
+Q81033	モンテレイ	Cerro de la Silla.jpg	P18	
+Q200252	モレリア	Morelia panorama DSC 0400 ed AD.jpg	P18	
+Q131429	オアハカ	Oaxaca centro.jpg	P18	
+Q125293	プエブラ	Catedral puebla nocturna.jpg	P18	
+Q1815099	サン・ファン・デル・リオ	Vista de SJR.JPG	P18	
+Q204271	サン・ルイス・ポトシ	Montage San Luis Potosi.jpg	P18組合せ	
+Q842261	テワカン	Palacio Municipal Tehuacán.JPG	P18	
+Q9086012	テペヒ・デル・リオ	Tepeji1.jpg	P4291	
+Q1905161	テポツォトゥラン	Tepotzotlan.jpeg	P18	
+Q2652196	テテラ・デル・ボルカン	Convento de San Juan Bautista.JPG	P18	
+Q139242	サカテカス	Zacatecas cathedral.jpg	P18	
+Q61092	ジョージタウン	Skyline of George Town, Penang at night January 2025 02-01.jpg	P18	
+Q231318	ジョホールバル	Johor Bahru city in 2015.jpg	P18	
+Q1865	クアラルンプール	Kuala Lumpur with Petronas Towers.jpg	P18	
+Q61089	マラッカ	2016 Malakka, Plac Holenderski (04).jpg	P18	
+Q182378	プトラジャヤ	Putrajaya Collage.jpg	P18組合せ	
+Q3889	マプト	Maputo seen from southeast - October 2006.jpg	P18	
+Q3935	ウィントフック	Windhoek-Skyline.jpg	P18	
+Q320049	アガデス	1997 277-16A Agadez hotel.jpg	P18	
+Q3674	ニアメ	Niamey from grand mosque theatre 2006.jpg	P18	
+Q3787	アブジャ	The National Assembly Globe.jpg	P18	
+Q182984	カノ	KanofromDalaHill.jpg	P18	
+Q8673	ラゴス	Skywater.jpg	P18	
+Q868203	オショグボ	Osogbo.jpg	P18	
+Q208151	レオン	Leon Cathedral 2018.jpg	P18	
+Q131546626	マナグア			
+Q727	アムステルダム	Amsterdam airphoto.jpg	P18	
+Q1310	アーネム	Arnhem river 2003 01.jpg	P18	
+Q18088965	ベルフ・エン・ダール	Zuidmolen Groesbeek Gelderland Netherlands.jpg	P18	
+Q10032	ブンニク	Bunnik anzicht.jpg	P18	
+Q43631	ライデン	00 1865 Leiden - Netherlands.jpg	P18	
+Q47887	ナイメーヘン	2009-05-01 in Nijmegen 01.jpg	P18	
+Q73221	ティール	Tiel City Walls West.JPG	P18	
+Q803	ユトレヒト	Neude met Domtoren.JPG	P18	
+Q5128	ヴルデン	Martkplein woerden.JPG	P18	
+Q6535	アルタ	Bilde-Alta boligomraade.jpg	P18	
+Q26793	ベルゲン	00 4400 View over the store Lungegårdsvann - Bergen (Norway).jpg	P18	
+Q585	オスロ	Oslo center - panorama.jpg	P4291	
+Q25804	トロンハイム	Overview of Trondheim 2008 03.jpg	P18	
+Q843138	バクタプル	Early morning view of Bhaktapur Durbar Square.jpg	P18	
+Q3037	カトマンズ	Kathmandu Avion 01.JPG	P18	
+Q31026	ヤレン	Nauru-parliament.jpg	P18	
+Q30966	アロフィ	Main street of Alofi.jpg	P18	
+Q37100	オークランド	Auckland CBD.jpg	P18	
+Q23661	ウェリントン	WellingtonPanorama.jpg	P18	
+Q3826	マスカット	Old city of Maskat.jpg	P18	
+Q3306	パナマ市	Panorámica nocturna de la ciudad de Panamá.jpg	P18	
+Q159273	アレキパ	Arequipa, Plaza de Armas, 2023 (10).jpg	P18	
+Q5582862	クスコ	Cusco, Sacsayhuamán - panoramio.jpg	P18	
+Q2868	リマ	Plaza Mayor de Lima-1.jpg	P18	
+Q1711521	ナスカ	Nasca main square garden.jpg	P18	
+Q36526	ポートモレスビー	Port Moresby Town2 Mschlauch.jpg	P18	
+Q235004	ビガン	Calle Crisologo, Vigan, Philippines (50025182191).jpg	P18	
+Q806138	バナウェ	Banaue Philippines Banaue-Rice-Terraces-01.jpg	P18	
+Q1467	セブ	Cebu downtown, capitol view from Tops Lookout (Cebu City; 09-06-2022).jpg	P18	
+Q1461	マニラ	Big Manila.jpg	P18	
+Q39573	パオアイ	Paoay.jpg	P18	
+Q1362	イスラマバード	King Faisal Mosque.jpg	P18	
+Q8660	カラチ	Dark night in Karachi 1.jpg	P3451	
+Q11739	ラホール	Eye Of Lahore (Minar e Pakistan) evening.jpg	P18	
+Q385	グディニャ	00 sea towers (April 2018).jpg	P18	
+Q731805	ヤヴォル	Swiątynia Pokoju w Jaworze - 191.jpg	P18	
+Q31487	クラクフ	Zamek Królewski na Wawelu (1).jpg	P18	
+Q146820	マルボルク	Panorama of Malbork Castle, part 4.jpg	P18	
+Q7342	オシフィエンチム	Oświęcim - Układ urbanistyczny AL05.JPG	P18	
+Q329833	タルノフスキェ・グルィ	Tarnowskie Góry.jpg	P18	
+Q47554	トルン	Torun panorama zza Wisly 2.jpg	P18	
+Q270	ワルシャワ	Castle Square (22346p).jpg	P18	
+Q472621	ヴィエリチカ	Wieliczka widok na Zamek Żupny Sztygarówkę Rynek Górny w Wieliczce.jpg	P18	
+Q1799	ヴロツワフ	Rynek Starego Miasta We Wroclawiu (152991773).jpeg	P18	
+Q145972	ザモシチ	Zamość. Ratusz..jpg	P18	
+Q387396	シフィドニツァ	Ratusz w Świdnicy z drona.jpg	P18	
+Q5776	ベツレヘム	Palestine-06314 - West Bank (34121979493).jpg	P18	
+Q168225	ヘブロン	BTS Hebron Tour 280215 24.jpg	P18	
+Q5687	エリコ	Jerycho-panorama.jpg	P18	
+Q158119	ラマッラー	Ramallah 2024.jpg	P18	
+Q651997	アルコバサ	Alcobaça October 2021-1.jpg	P18	
+Q193677	アングラ・ド・エロイズモ	Cidade de Angra do Heroísmo, ilha Terceira, Açores.jpg	P18	
+Q810715	バターリャ	Mosteiro da Batalha (2).JPG	P18	
+Q83247	ブラガ	Arco da porta nova Braga.jpg	P18	
+Q45412	コインブラ	Coimbra tozu.JPG	P18	
+Q243849	エルヴァス	Elvas, Portugal (40280142970).jpg	P18	
+Q170903	ギマランイス	Largo do Toural (reabilitado).jpg	P18	
+Q597	リスボン	Lisboa837.png	P18	
+Q986419	マフラ	Mafra May 2013-2.jpg	P18	
+Q36433	ポルト	O Porto (visto da Ponte Dom Luis I).jpg	P18	
+Q190187	シントラ			
+Q622817	トマール	Vista de Tomar.JPG	P18	
+Q179948	エヴォラ	Templo Romano de Évora from the northwest 80.jpg	P18	
+Q515229	ンゲルルムッド	State of Melekeok.png	P18	
+Q2933	アスンシオン	Asunción Paraguay.jpg	P18	
+Q3861	ドーハ	Doha skyline in the morning (12544910974).jpg	P18	
+Q19660	ブカレスト	Bucharest-Skyline-01.jpg	P18	
+Q193890	ドロベタ＝トゥルヌ・セヴェリン	Castelul de apă, Turnu Severin, jud. MH.JPG	P18	
+Q193001	シギショアラ	Sighişoara 178.jpg	P18	
+Q46400	スチャヴァ	View on Suceava (Romania) from Fortess.jpg	P18	
+Q202357	トゥルグ・ジウ	Primăria Târgu Jiu.JPG	P18	
+Q145292	ザラウ	RO SJ Zalau.jpg	P18	
+Q3711	ベオグラード	Panoramic view of Belgrade, Serbia - taken in 1997.jpg	P4291	
+Q131416	デルベント	Derbent. Dagestan.jpg	P18	
+Q7436	ガッチナ	Vadimrazumov copter - Gatchina 5.jpg	P18	
+Q900	カザン	KAZ Collage 2015.png	P18組合せ	
+Q649	モスクワ	Saint Basil's Cathedral and the Red Square.jpg	P18	
+Q2214	プスコフ	Pskov asv07-2018 Kremlin before sunset.jpg	P18	
+Q656	サンクトペテルブルク	Peter & Paul fortress in SPB 03.jpg	P18	
+Q193722	セルギエフ・ポサード	00 4659. Klosteranlage Dreifaltigkeit von Sergijew Possad.jpg	P18	
+Q2684	ウラジーミル	Владимир, вид на Успенский собор.JPG	P18	
+Q2423	ヤロスラヴリ	Yarolslav colage.png	P18	
+Q3859	キガリ	Kigali2018Cropped.jpg	P18	
+Q160320	ダンマーム	Dammam medical complex 2014-01-19 22-43.jpg	P18	
+Q675568	ハーイル	Qishlah Palace.jpg	P18	
+Q374365	ジッダ	الواجهة البحرية في مدينة جدة غرب السعودية (2025).jpg	P18	
+Q5806	メッカ	Makkah Montage.jpg	P18組合せ	
+Q35484	マディーナ	Madeena masjid nabavi 12122008230.jpg	P18	
+Q3692	リヤド	Riyadh Skyline.jpg	P18	
+Q40921	ホニアラ			
+Q3940	ヴィクトリア	Victoria view from Bel Eau asv2024-09 img3.jpg	P18	
+Q1963	ハルツーム	Elmek Nimir Bridge.jpg	P18	
+Q26509	ファールン	Falun från Radiohuset.jpg	P18	
+Q25789	カールスクルーナ	Fredrikskyrkan Karlskrona.jpg	P18	
+Q26268	ルレオ	Lulea-city-festival-water.jpg	P18	
+Q1754	ストックホルム	Stockholm gamlastan etc.jpg	P18	
+Q54757	ヴィスビュー	Visby 13-.JPG	P18	
+Q334	シンガポール	Raffles Place.jpg	P18	
+Q437	リュブリャナ	2021-07-28 Ljubljana-0881.jpg	P18	
+Q27007	バルデヨフ	Bardejov10Slovakia6.JPG	P18	
+Q1780	ブラチスラヴァ	Hlavné Namestie (35096533142).jpg	P18	
+Q327977	ケジュマロク	Kežmarok z Kamennej bane.jpg	P18	
+Q242478	レヴォチャ	Levoca old townhall.jpg	P18	
+Q3780	フリータウン	Central Freetown at night, Sierra Leone. January1 2014.jpg	P3451	
+Q1848	サンマリノ	View of Mount Titano - San Marino.jpg	P18	
+Q3718	ダカール	Pointe des Almadies - Senegal.jpg	P18	
+Q273779	サン＝ルイ	Saint-Louis - Ile sud (1).JPG	P18	
+Q2449	モガディシュ	Pictures from an armed convoy trip in Mogadishu.jpg	P18	
+Q3001	パラマリボ	Waterkant Paramaribo with the Unesco Heritage Buildings.jpg	P18	
+Q1947	ジュバ	Juba City.jpg	P18	
+Q3932	サントメ	Org 4cd8129a56d8fa1d 1582100284000.jpg	P18	
+Q3110	サンサルバドル	Atardecer de San Salvador desde Los Planes de Renderos.jpg	P3451	
+Q41183	アレッポ	Aleppo, View of the city, Syria.jpg	P18	
+Q272680	ボスラ	Bosra, Daraa, Syria, Citadel of Bosra, Walls.jpg	P18	
+Q3766	ダマスカス	Damascus coll.jpg	P18	
+Q101418	ロバンバ	Parliament building of Eswatini, Lobamba.jpg	P18	
+Q3904	ムババーネ	Mbabane (6035476964).jpg	P18	
+Q3659	ンジャメナ	Place de la nation4 (Tchad).jpg	P18	
+Q3792	ロメ	Monuments de l'indépendance et Palais des congrès de Lomé.jpg	P18	
+Q1861	バンコク	Temple of the Emerald of buddha or Wat Phra Kaew (cropped).jpg	P18	
+Q52028	テーサバーンナコーン・チエンマイ	Panoramic view of Chiang Mai City.jpg	P18	
+Q2960445	カムペーンペット	2006 0930 kamphaeng phet 03.jpg	P18	
+Q1000353	クラビー	Krabi - Krabbenskulptur - 0001.jpg	P18	
+Q1012424	ナコーンシータンマラート	Busy Thai street.jpg	P18	
+Q170919	パッタヤー	Pattaya beach from view point.jpg	P18	
+Q203370	テーサバーンナコーン・プラナコーンシーアユッタヤー	Naresuan-Road-Ayutthaya.jpg	P18	
+Q182565	プーケット	Flickr - Shinrya - Paradise in Phuket.jpg	P18	
+Q986737	スコータイ	Tuk-tuk in Sukhothai 02.JPG	P18	
+Q9365	ドゥシャンベ	Tehron Street Dushanbe.jpg	P18	
+Q9310	ディリ	Aussenministerium und Avenida de Portugal.jpg	P18	
+Q23438	アシガバート	Neutrality-Road-Ashgabat-2015.JPG	P18	
+Q28151514	カルタージュ	Carthage sud urbanisation.jpg	P18	
+Q179570	ケルアン	View of Kairouan from the Minaret of the Great Mosque - Tunisia - 1899.jpg	P18	
+Q180717	スース	Sousse Kasbah.JPG	P18	
+Q3572	チュニス	Panoramique du centre de Tunis (3197369985) (cropped).jpg	P18	
+Q38834	ヌクアロファ	Royal Palace, Nuku'alofa, Nov 18.jpg	P18	
+Q3640	アンカラ	Ankara (16290014657).jpg	P18	
+Q6487	アンタルヤ	Antalya city.jpg	P18	
+Q40738	ブルサ	City of Bursa.jpg	P18	
+Q743587	ディヴリーイ	Divrigi,Kale-S.jpg	P18	
+Q83387	ディヤルバクル	City of Diyarbakır.jpg	P18	
+Q43387	エディルネ	Edirne at sunrise 21 52 30 274000.jpeg	P18	
+Q406	イスタンブール	Istanbul (15896336182).jpg	P3451	
+Q79857	コンヤ	City of Konya.jpg	P18	
+Q216912	ムーラ	Muğla 188.JPG	P18	
+Q192501	サフランボル	Safranbolu traditional houses.jpg	P18	
+Q39178	ポートオブスペイン	POS SKYLINE 2024 BEAUTIFUL EVAN-P 2024 10-8.jpg	P18	
+Q34126	フナフティ	Funafuti township.jpg	P18	
+Q1867	台北	20260204 Taipei, Taiwan Skyline.jpg	P18	
+Q1960	ダルエスサラーム	Dar es Salaam before dusk.jpg	P18	
+Q3866	ドドマ	Scene at Nyerere Square, Dodoma City.jpg	P18	
+Q2222874	ザンジバルシティ	Stone Town, Zanzibar (1).jpg	P18	
+Q158821	ドロホブィチ	Casco histórico de Drogobych.jpg	P18	
+Q1899	キーウ	Kyiv (234807751).jpeg	P18	
+Q1874	オデーサ	Украина (Україна), обл.Одесская (обл.Одеська), Одесса (Одеса), р-н Приморский, бул.Приморский, 20-15 04.11.2008 - panoramio.jpg	P3451	
+Q864836	ジョウクヴァ	Żółkiew - Kolegiata pw. św. Wawrzyńca 01.JPG	P18	
+Q3894	カンパラ	View from 7th floor on Crane Chambers at Kampala road - panoramio.jpg	P18	
+Q23556	アトランタ	A2ATL20250614-0721 (cropped).jpg	P18	
+Q100	ボストン	Boston from the Harbour, Massachusetts (493360) (10772382303).jpg	P18	
+Q123766	シャーロッツビル	Charlottesville Downtown Mall.jpg	P18	
+Q1297	シカゴ	2010-02-19 3000x2000 chicago skyline.jpg	P18	
+Q16557	ダラス	Dallas Skyline with Arts District.jpg	P18	
+Q179295	ダラス・フォートワース複合都市圏	Dallas Skyline with Arts District.jpg	P18	
+Q12439	デトロイト	Detroit montage 2020.jpg	P18組合せ	
+Q18094	ホノルル	2022 Views from Diamond Head 02.jpg	P18	
+Q16555	ヒューストン	Houston montage.jpg	P18組合せ	
+Q23768	ラスベガス	Downtown Las Vegas from Stratosphere 3.jpg	P18	
+Q65	ロサンゼルス	Los Angeles with Mount Baldy.jpg	P18	
+Q8652	マイアミ			
+Q60	ニューヨーク	NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped).jpg	P18	
+Q49233	オーランド	Orlando, Florida (cropped).jpg	P18	
+Q1345	フィラデルフィア	Philadelphia skyline 20240528 (cropped).jpg	P18	
+Q16556	フェニックス	Phoenix, Arizona.JPG	P18	
+Q975	サンアントニオ	SA Montage Nima.png	P18組合せ	
+Q62	サンフランシスコ	San Francisco from the Marin Headlands in March 2019.jpg	P18	
+Q16553	サンノゼ	SanJose Infobox Pic Montage.jpg	P18組合せ	
+Q41211	サンフアン	San Juan, Puerto Rico (2529298606).jpg	P18	
+Q61	ワシントンD.C.	Panorama view of Washington, D.C LCCN2011635935.tif	P4291	
+Q56064	コロニア・デル・サクラメント	Basilica del Sanctísimo Sacramento.jpg	P18	
+Q849835	フライ・ベントス	Quiosco Glorieta.JPG	P18	
+Q1335	モンテビデオ	The City (198895997).jpeg	P18	
+Q5764	ブハラ	Kalon-Ensemble Buchara.jpg	P18	
+Q5753	サマルカンド	Sherdor madrasah 3.jpg	P18	
+Q269	タシュケント	Tashkent skyline 2019.jpg	P3451	
+Q237	バチカン	0 Basilique Saint-Pierre - Rome (1).JPG	P18	
+Q41474	キングスタウン	St. Vincent, Karibik - Kingstown City - panoramio.jpg	P18	
+Q1533	カラカス	Caracas desde el ávila.jpg	P18	
+Q1134454	コロとその港	Casco Colonial de Coro - panoramio.jpg	P18	
+Q25282	ダナン	Da Nang, Vietnam.jpg	P3451	
+Q1858	ハノイ	Tháp Rùa - NKS.jpg	P18	
+Q1854	ホーチミン市	Ho Chi Minh City Skyline.jpg	P18	
+Q36167	フエ	Hoàng thành Huế.jpg	P18	
+Q141238874	ハロン			
+Q36160	ホイアン	Hội An, Ancient Town, 2020-01 CN-06.jpg	P18	
+Q37806	ポートビラ			
+Q36260	アピア	Samoa - Apia Govt buildings.jpg	P18	
+Q25270	プリシュティナ	PRISHTINA 2013 (13).jpg	P18	
+Q131694	アデン	Old Town Aden Yemen.jpg	P18	
+Q335478	マアリブ	MaribCity001.jpg	P18	
+Q2471	サナア	San'a03 flickr.jpg	P18	
+Q138986	ザビード	Zabid, Yemen.jpg	P18	
+Q37701	ブルームフォンテーン	Bloemfontein, Free State, South Africa (20351086709).jpg	P18	
+Q5465	ケープタウン	Ciudad del Cabo desde Cabeza de León, Sudáfrica, 2018-07-22, DD 34.jpg	P18	
+Q5468	ダーバン	Durban - panoramio - ---=XEON=---.jpg	P18	
+Q34647	ヨハネスブルグ	Johannesburg CBD.jpg	P18	
+Q3926	プレトリア	Pretoria CBD1.jpg	P18	
+Q3881	ルサカ	Downtown Lusaka.JPG	P18	
+Q3921	ハラレ	Harare skyline.jpg	P18	

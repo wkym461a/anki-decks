@@ -16,7 +16,7 @@ from pathlib import Path
 DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
-from ankigen import data, deck, divisions, flags, maps  # noqa: E402
+from ankigen import commons, data, deck, divisions, flags, maps  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
 REASON_ORDER = ["人口", "観光", "首都", "古都", "世界遺産"]
@@ -56,6 +56,9 @@ def view_width(lon, lat, pts):
     return VIEW_LADDER[-1]
 
 
+PHOTO_WIDTH = 500   # 写真の幅（Commons の標準の幅。スマホの裏面で粗く見えない大きさ）
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--maps", action="store_true", help="地図をすべて描き直す")
@@ -73,6 +76,14 @@ def main():
     hnames = {r["id"]: (r["name"], r["name_en"]) for r in data.read_tsv(DECK_DIR / "heritage_names.tsv")}
     # 構成資産の日本語名（2026-12-29 に利用者の指示）。無いものは元の名前だけ出し、知らせる
     parts_ja = {(r["site_id"], r["name"]): r["ja"] for r in data.read_tsv(DECK_DIR / "heritage_parts_ja.tsv")}
+    # 都市の風景写真（photos.py が選ぶ。fix 列が手で決めたもの）。2026-12-29 に利用者の指示
+    media = commons.Media(DECK_DIR)
+    photos = {}
+    for p in data.read_tsv(DECK_DIR / "photos.tsv"):
+        title = p["fix"] or p["auto"]
+        if title and title != "-" and (not only or p["id"] in only):
+            photos[p["id"]] = title
+    media.prefetch([(f"city_{q}_photo", t) for q, t in photos.items()], PHOTO_WIDTH)
     # 答えの地図に描く、まわりの都市（デッキに入る全都市）
     others = [(r["name_ja"], float(r["lon"]), float(r["lat"])) for r in rows if r["lat"] and r["lon"]]
     # 同じ日本語名の都市（コルドバ、クエンカなど）。所在地の問いに「すべて答える」と添え、裏面にほかの所在地を出す
@@ -179,9 +190,15 @@ def main():
                 for o in same[r["name_ja"]] if o is not r)),
             "Region": countries.get(code, {}).get("region", "") if code else "",
         }
+        photo = media.ensure(f"city_{q}_photo", photos[q], PHOTO_WIDTH) if q in photos else None
+        if photo:
+            fields["Photo"] = deck.img(photo)
+            fields["PhotoCredit"] = html.escape(media.credit_line(photo)) + "（Wikimedia Commons）"
+            files.append(MEDIA / photo)
         tags = [f"選出::{REASON_LABEL[x]}" for x in reasons] + ([country_name.replace(" ", "_")] if country_name else [])
         notes.append({"id": q, "fields": fields, "tags": tags, "media": files,
                       "warn": "" if has_maps else "地図なし"})
+    media.save()
     deck.build(config, notes)
 
 

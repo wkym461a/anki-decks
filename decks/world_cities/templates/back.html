@@ -3,6 +3,7 @@
   <div class="s-en"><span>{{NameEn}}</span></div>
   <div class="s-sub"><span class="s-small">選出:</span>{{Reasons}}</div>
   <div class="s-figs">
+    {{#Photo}}<div class="s-fig photo">{{Photo}}</div>{{/Photo}}
     {{#MapAnswer}}<div class="s-fig map">{{MapAnswer}}</div>{{/MapAnswer}}
   </div>
   <div class="s-cols">
@@ -18,5 +19,5 @@
     </dl>
   </div>
   {{#Heritage}}<div class="s-notes"><div class="s-notes-h">名前が出てくる世界遺産</div>{{Heritage}}</div>{{/Heritage}}
-  <div class="s-foot">{{Source}}</div>
+  <div class="s-foot">{{Source}}{{#PhotoCredit}}　写真: {{PhotoCredit}}{{/PhotoCredit}}</div>
 </div>
