@@ -11,7 +11,7 @@
     {{#Define}}<div class="s-row"><dt>{{#IsHinmei}}分類基準{{/IsHinmei}}{{^IsHinmei}}定義{{/IsHinmei}}</dt><dd><span class="a-define">{{Define}}</span></dd></div>{{/Define}}
     {{#Quantity}}<div class="s-row"><dt>指定数量</dt><dd>{{Quantity}}</dd></div>{{/Quantity}}
     {{#Safety}}<div class="s-row"><dt>保安距離</dt><dd><span class="s-big a-safety">{{Safety}}</span></dd></div>{{/Safety}}
-    {{#Clearance}}<div class="s-row"><dt>保有空地</dt><dd>{{Clearance}}</dd></div>{{/Clearance}}
+    {{#Clearance}}<div class="s-row"><dt>保有空地</dt><dd><span class="s-big a-clearance">{{Clearance}}</span>{{#ClearanceNote}}<div class="hz-need-note">{{ClearanceNote}}</div>{{/ClearanceNote}}</dd></div>{{/Clearance}}
     {{#Supervisor}}<div class="s-row"><dt>保安監督者</dt><dd>{{Supervisor}}</dd></div>{{/Supervisor}}
     {{#Guard}}<div class="s-row"><dt>施設保安員</dt><dd>{{Guard}}</dd></div>{{/Guard}}
     {{#Rules}}<div class="s-row"><dt>予防規程</dt><dd>{{Rules}}</dd></div>{{/Rules}}

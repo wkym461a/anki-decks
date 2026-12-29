@@ -160,6 +160,11 @@ def law_notes(media):
         if r["safety"] not in ("必要", "不要"):
             raise ValueError(f'law_facilities.tsv {r["id"]}: safety は 必要／不要')
         note = lambda text: re.sub(r"（(.+)）$", r'<div class="hz-need-note">\1</div>', text)  # 後ろの（ ）は小さく出す
+        # 保有空地: 「必要（屋外に設ける場合…）」を、答え（必要／不要）と注に分ける。空欄（移送取扱所）はカードを作らない
+        m = re.fullmatch(r"(必要|不要)(?:（(.+)）)?", r["clearance"])
+        if r["clearance"] and not m:
+            raise ValueError(f'law_facilities.tsv {r["id"]}: clearance は 必要／不要（後ろに（注））')
+        clearance = (m.group(1), m.group(2) or "") if m else ("", "")
         name = f'hzlaw_{r["id"]}.png'
         facilities.draw(r["figure"], media.dir / name)
         notes.append({"id": r["id"], "tags": ["法令::製造所等", f'製造所等::{r["kind"]}'], "media": [media.dir / name], "fields": {
@@ -168,7 +173,7 @@ def law_notes(media):
             "Supervisor": supervisor_table(r["supervisor"]), "Guard": note(r["guard"]),
             "Rules": note(r["rules"]), "Inspect": note(r["inspect"]),
             "Together": note(r["together"]), "Alarm": note(r["alarm"]) + ALARM_NOTE, "AutoAlarm": note(r["auto"]),
-            "Clearance": note(r["clearance"]),
+            "Clearance": clearance[0], "ClearanceNote": clearance[1],
             "Basis": r["basis"] + "、第7条の3・第8条の5・第21条・第26条・第31条の2・第36条・第37条、規則 第38条" + ("、規則 第60条" if "不要）" in r["guard"] else ""),
             "IsFacility": "1"}})
     for r in data.read_tsv(DECK_DIR / "law_distances.tsv"):
