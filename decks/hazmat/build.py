@@ -221,32 +221,6 @@ def law_notes(media):
     for i, kind in enumerate(SIGN_COLORS, 1):
         notes.append({"id": f"law-sign-{i}", "tags": ["法令::掲示板", f"掲示板::{kind}"],
                       "fields": dict(sign_fields(kind), ID=f"law-sign-{i}", Name=kind, IsSign="1")})
-    # 危険物取扱者の免状: 種類（甲・乙・丙）と手続き（交付・書換え・再交付）
-    for r in data.read_tsv(DECK_DIR / "law_licenses.tsv"):
-        notes.append({"id": r["id"], "tags": ["法令::免状", "免状::種類"], "fields": {
-            "ID": r["id"], "Group": "免状の種類", "Name": r["name"], "Sub": f'{r["name"]}危険物取扱者免状',
-            "Handle": deck.listing(r["handle"], sep="／"), "Witness": r["witness"],
-            "Basis": "消防法 第13条第3項・第13条の2第2項、規則 第49条", "IsLicense": "1"}})
-    for r in data.read_tsv(DECK_DIR / "law_procedures.tsv"):
-        notes.append({"id": r["id"], "tags": ["法令::免状", "免状::手続き"], "fields": {
-            "ID": r["id"], "Group": "免状の手続き", "Name": r["name"], "Sub": f'免状の{r["name"]}',
-            "Apply": deck.listing(r["apply"], sep="／"), "When": r["when"],
-            "Basis": r["basis"], "IsProcedure": "1"}})
-    # 保安講習: 状況 → 受講しなければならないか（対象）／いつまでに受けるか（期限）。
-    # 裏面には、同じ問い方の状況と答えを全部並べる（問われた行は太字）。講習を行う人などは補足に出すだけ
-    rows = data.read_tsv(DECK_DIR / "law_course.tsv")
-    course_note = deck.listing("講習を行うのは都道府県知事／どの都道府県の講習を受けてもよい／"
-                               "受けなければならないのに受けないと、免状の返納を命じられることがある", sep="／")
-    flags = {"対象": "IsCourseWho", "期限": "IsCourseDue"}
-    for r in rows:
-        if r["kind"] not in flags:
-            raise ValueError(f'law_course.tsv {r["id"]}: kind は 対象／期限')
-        items = "".join(f'<li{" class=\"hz-asked\"" if o is r else ""}>{o["situation"]} → <span class="hz-course-item">{o["answer"]}</span></li>'
-                        for o in rows if o["kind"] == r["kind"])
-        notes.append({"id": r["id"], "tags": ["法令::保安講習", f'保安講習::{r["kind"]}'], "fields": {
-            "ID": r["id"], "Group": f'保安講習の{r["kind"]}', "Name": "保安講習", "Sub": "危険物の取扱作業の保安に関する講習",
-            "Situation": r["situation"], "Course": r["answer"], "CourseHint": r["note"], "CourseList": f'<ul class="hz-members">{items}</ul>',
-            "CourseNote": f'<div class="hz-course-note">{course_note}</div>', "Basis": "消防法 第13条の2第5項・第13条の23、規則 第58条の14", flags[r["kind"]]: "1"}})
     return notes
 
 
@@ -263,14 +237,20 @@ def chem_notes():
                 "Target": r["target"], "Fires": deck.listing(r["fires"], "・"), "Effects": deck.listing(r["effects"], "・"),
                 "Note": r["note"]}
 
+    # 2026-12-29 に、燃焼の三要素・燃焼の種類の名称と説明・消火の要素・火災区分の問い方をやめた（定義の問いは Anki に向かない）。
+    # 残すのは、物質例→燃焼の種類と、消火器区分のカード。燃焼の種類の行（chem.tsv）は、物質例のカードの裏面に使うだけ
     notes = []
     for r in rows:
-        tags = [f'物理化学::{r["group"]}']
-        notes.append({"id": r["id"], "tags": tags, "fields": dict(
-            fields(r), ID=r["id"], HasTarget="1" if r["target"] else "", **{flags[r["group"]]: "1"})})
+        if r["group"] != "消火器区分":
+            continue
+        notes.append({"id": r["id"], "tags": [f'物理化学::{r["group"]}'], "fields": dict(
+            fields(r), ID=r["id"], **{flags[r["group"]]: "1"})})
     by_id = {r["id"]: r for r in rows}
-    for i in items:   # サイトには載せない（その種類のスライドがもう載っている）
-        notes.append({"id": i["id"], "tags": ["物理化学::燃焼の種類"], "site": {"skip": True}, "fields": dict(
+    shown = set()
+    for i in items:   # サイトには、燃焼の種類ごとに1枚だけ載せる（同じスライドが物質例の数だけ並ばないように）
+        site = {"skip": True} if i["kind"] in shown else {}
+        shown.add(i["kind"])
+        notes.append({"id": i["id"], "tags": ["物理化学::燃焼の種類"], "site": site, "fields": dict(
             fields(by_id[i["kind"]], i), ID=i["id"], Item=i["item"], IsBurnItem="1")})
     return notes
 

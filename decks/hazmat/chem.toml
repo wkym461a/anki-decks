@@ -13,35 +13,32 @@ fields = [
   "ID", "Group", "Name", "State", "Define", "Examples", "Target", "Fires", "Effects", "Note",
   "Item",                                          # 燃焼の種類の物質例（問いに出す物質。裏面はその種類のスライド）
   "IsElement", "IsBurn", "IsBurnItem", "IsExt", "HasTarget", "IsFire", "IsFx",   # どの種類のノートか（1）
+  "Retired",                                       # いつも空。やめた問い方のカードを作らないために使う（templates/front_retired.html）
 ]
 
 [[templates]]
-name = "三要素 説明→名称"
-front = "chem_front_element_name.html"
-deck = "物理化学::燃焼::三要素::名称"
-answer = ["name"]
-deck_id = 1766010041
+# 「物理化学::燃焼::三要素::名称（deck_id 1766010041）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）三要素 説明→名称"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "三要素 名称→説明"
-front = "chem_front_element_define.html"
-deck = "物理化学::燃焼::三要素::説明"
-answer = ["define"]
-deck_id = 1766010042
+# 「物理化学::燃焼::三要素::説明（deck_id 1766010042）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）三要素 名称→説明"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "燃焼の種類 説明→名称"
-front = "chem_front_burn_name.html"
-deck = "物理化学::燃焼::種類::名称"
-answer = ["name"]
-deck_id = 1766010043
+# 「物理化学::燃焼::種類::名称（deck_id 1766010043）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）燃焼の種類 説明→名称"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "燃焼の種類 名称→説明"
-front = "chem_front_burn_define.html"
-deck = "物理化学::燃焼::種類::説明"
-answer = ["define"]
-deck_id = 1766010044
+# 「物理化学::燃焼::種類::説明（deck_id 1766010044）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）燃焼の種類 名称→説明"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
 name = "燃焼の種類 物質例→名称"
@@ -51,39 +48,34 @@ answer = ["name"]
 deck_id = 1766010045
 
 [[templates]]
-name = "消火の要素 説明→名称"
-front = "chem_front_ext_name.html"
-deck = "物理化学::消火::要素::名称"
-answer = ["name"]
-deck_id = 1766010046
+# 「物理化学::消火::要素::名称（deck_id 1766010046）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）消火の要素 説明→名称"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "消火の要素 名称→説明"
-front = "chem_front_ext_define.html"
-deck = "物理化学::消火::要素::説明"
-answer = ["define"]
-deck_id = 1766010047
+# 「物理化学::消火::要素::説明（deck_id 1766010047）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）消火の要素 名称→説明"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "消火の要素 名称→取り除く要素"
-front = "chem_front_ext_target.html"
-deck = "物理化学::消火::要素::除去対象"
-answer = ["target"]
-deck_id = 1766010048
+# 「物理化学::消火::要素::除去対象（deck_id 1766010048）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）消火の要素 名称→取り除く要素"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "火災区分 説明→名称"
-front = "chem_front_fire_name.html"
-deck = "物理化学::消火::火災区分::名称"
-answer = ["name"]
-deck_id = 1766010049
+# 「物理化学::消火::火災区分::名称（deck_id 1766010049）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）火災区分 説明→名称"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
-name = "火災区分 名称→説明"
-front = "chem_front_fire_define.html"
-deck = "物理化学::消火::火災区分::説明"
-answer = ["define"]
-deck_id = 1766010050
+# 「物理化学::消火::火災区分::説明（deck_id 1766010050）」は 2026-12-29 にやめた（Anki に向かない定義の問い）。deck_id は使い回さない
+name = "（廃止）火災区分 名称→説明"
+front = "front_retired.html"
+retired = true
 
 [[templates]]
 name = "消火器区分 区分→適応する火災"
@@ -103,7 +95,7 @@ deck_id = 1766010052
 slug = "hazmat-chem"
 order = 7
 name = "消防法危険物（物理化学）"
-lead = "危険物の物理化学のうち、燃焼と消火。燃焼の三要素、燃焼の種類（定常燃焼・非定常燃焼、蒸発燃焼・表面燃焼など）、消火の要素（除去・窒息・冷却・抑制）、火災区分（A・B・C）、消火器の区分ごとの適応する火災と消火効果。Anki では「消防法危険物::物理化学」に入ります。"
+lead = "危険物の物理化学のうち、燃焼と消火。物質や器具から燃焼の種類（定常燃焼・非定常燃焼、蒸発燃焼・表面燃焼など）、消火器の区分ごとの適応する火災と消火効果。Anki では「消防法危険物::物理化学」に入ります。"
 status = "内容は AI の下書きで、試験のテキストとは照らし合わせていません。消火器の適応する火災と消火効果は、資料によって書き方が少し違います。"
 mode = "slide"
 group = "Group"
