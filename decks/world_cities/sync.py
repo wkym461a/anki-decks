@@ -9,6 +9,9 @@
 - 首都: 世界の国デッキに入る国・地域（countries.tsv の scope が territory でないもの）の今の首都
   （Wikidata の P36 のうち終わりの年が無いもの。首都が複数ある国はすべて）。2026-12-22 に足した。
 - 古都（歴史上の都）: picks.tsv に手で書いたもの。
+- 知名度: 記事のある言語版ウィキペディアの数（Wikidata のサイトリンクのうちウィキペディアのもの）が WIKI_LANGS_MIN 以上の都市。
+  候補は Natural Earth の「人の住む場所」（Wikidata の Q番号があるもの）。ほかの理由で入った都市にも、数が基準以上なら付ける。
+  2026-12-30 に利用者と決めた（覚えておきたい都市を増やすため。先進国の都市が多く入る）。
 - 世界遺産: 世界遺産すべて（ユネスコの公開データ。約1,200件）の登録名（英語）か構成資産の名前（英語・現地語。
   2026-12-24 に足した）に名前が出てくる、今もある都市。
   Wikidata で遺産（P757）の所在地（P131 を2段まで）のうち名前が登録名に出てくるもの（集落か基礎自治体に当たり、
@@ -43,6 +46,7 @@ NE_URL = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places
 VISITORS = "List_of_cities_by_international_visitors"
 POP_TOP = 100
 HERITAGE_MIN_POP = 10000
+WIKI_LANGS_MIN = 120
 # 機械的に決まる日本語名の直し（行政区画の「市」「県」が付いたもの、日本語版に記事が無いもの）
 NAME_FIX = {
     "Q31026": "ヤレン", "Q34126": "フナフティ",
@@ -57,11 +61,14 @@ NAME_FIX = {
     "Q162976": "アルペン", "Q1645056": "イーリャ・コンプリーダ", "Q1020776": "カボ・サン・ルーカス",
 }
 # 国が1つに決まらない都市（Wikidata に係争や昔の国が並ぶもの）の国
-COUNTRY_FIX = {"Q131416": "ru", "Q11739": "pk", "Q220": "it", "Q193722": "ru", "Q25270": "xk"}
+COUNTRY_FIX = {"Q131416": "ru", "Q11739": "pk", "Q220": "it", "Q193722": "ru", "Q25270": "xk",
+               "Q1410": "gi", "Q19520": "ru", "Q39420": "ru"}  # ジブラルタル・ポドリスク・ソチ（ソ連やスペインの主張が並ぶ）
 # 国で答えられない都市の書き方（「所在地」の答え）
-LOCATION_FIX = {"Q1218": "イスラエル／パレスチナ（帰属に争いがある）"}
+LOCATION_FIX = {"Q1218": "イスラエル／パレスチナ（帰属に争いがある）",
+                "Q7525": "ウクライナ／ロシア（帰属に争いがある。ロシアが実効支配）"}  # セヴァストポリ
 # 同じ都市の別項目は1つにまとめる（左を右へ）。入れないもの（州や県の項目、重複）は None
-MERGE = {"Q5368613": "Q986737", "Q1026100": "Q5869", "Q188096": None, "Q240": "Q239", "Q36399": "Q36167", "Q212938": "Q1218"}
+MERGE = {"Q5368613": "Q986737", "Q1026100": "Q5869", "Q188096": None, "Q240": "Q239", "Q36399": "Q36167", "Q212938": "Q1218",
+         "Q131546626": "Q3274"}  # マナグア（首都の欄が記事の無い別項目を指している）
 
 # 都市と遺産の組で、構成資産の名前に当たったが別の場所のもの（都市は残す）
 HERITAGE_PAIR_SKIP = {
@@ -131,14 +138,14 @@ HERITAGE_SKIP = {
     "Q3366952",   # アルタ（別項目）
 }
 COLUMNS = ["id", "name_ja", "name_en", "country", "pref", "location", "lat", "lon",
-           "population", "population_year", "metro_pop", "metro_rank", "visitors_rank",
+           "population", "population_year", "metro_pop", "metro_rank", "visitors_rank", "wiki_langs",
            "reasons", "note", "heritage", "heritage_parts", "enwiki", "jawiki"]
 COMMENT = (
     "世界の主要都市の生データ（正本）。直すのはこのファイル（都市を足すときは picks.tsv に書いて sync.py）。\n"
     "id=Wikidata の Q番号 / country=ISO 2文字の国コード / pref=日本の都市の都道府県 / location=国で答えられない都市の書き方\n"
     "population=Wikidata の人口（市域。年は population_year）/ metro_pop・metro_rank=国連の都市圏人口の推計（2025年）とその世界順位"
     "（上位の都市だけ）/ visitors_rank=Euromonitor の外国人訪問者数の順位（2018年。上位100だけ）\n"
-    "reasons=選んだ理由（人口・観光・首都・古都・世界遺産。「,」区切り）/ note=古都の説明 / heritage=関わる世界遺産の登録番号（「,」区切り）\n"
+    "wiki_langs=記事のある言語版ウィキペディアの数 / reasons=選んだ理由（人口・観光・首都・古都・世界遺産・知名度。「,」区切り）/ note=古都の説明 / heritage=関わる世界遺産の登録番号（「,」区切り）\n"
     "heritage_parts=登録名ではなく構成資産の名前に都市名が出てくる遺産の、その構成資産（JSON。{登録番号: [構成資産の名前]}）"
 )
 # 日本語版ウィキペディアの記事名から外す接尾辞（中国・日本・韓国・台湾の都市）
@@ -187,6 +194,28 @@ def population_top():
     g = g.assign(pop=(g["POP2025"] * 1000).where(g["POP2025"] > 0, g["POP_MAX"]))
     g = g.sort_values("pop", ascending=False).drop_duplicates("WIKIDATAID")
     return [(q, int(p), i) for i, (q, p) in enumerate(zip(g["WIKIDATAID"], g["pop"]), 1)][:POP_TOP]
+
+
+def wiki_langs(e):
+    """記事のある言語版ウィキペディアの数（サイトリンクのうち「〜wiki」で、ウィキペディア以外のものを除く）。"""
+    return sum(1 for k in e.get("sitelinks", {}) if k.endswith("wiki") and k not in NON_WIKIPEDIA)
+
+
+NON_WIKIPEDIA = {"commonswiki", "specieswiki", "metawiki", "wikidatawiki", "mediawikiwiki", "sourceswiki",
+                 "outreachwiki", "wikimaniawiki", "foundationwiki", "incubatorwiki", "wikifunctionswiki"}
+
+
+def wiki_langs_candidates():
+    """Natural Earth の「人の住む場所」のうち、サイトリンク（ウィキペディア以外も含む）が WIKI_LANGS_MIN 以上のもの。
+    ウィキペディアだけの数は、あとで項目を取ってから数え直す。"""
+    g = ne_places()
+    qs = sorted(set(g["WIKIDATAID"][g["WIKIDATAID"].notna() & (g["WIKIDATAID"] != "")]))
+    out = []
+    for i in range(0, len(qs), 400):
+        vals = " ".join("wd:" + q for q in qs[i:i + 400])
+        out += [b["c"]["value"].rsplit("/", 1)[1] for b in sparql(
+            "SELECT ?c WHERE { VALUES ?c { %s } ?c wikibase:sitelinks ?n . FILTER(?n >= %d) }" % (vals, WIKI_LANGS_MIN))]
+    return out
 
 
 def visitor_titles():
@@ -420,12 +449,12 @@ def resolve_titles(titles):
     return out
 
 
-def entities(qids, props="labels|claims|sitelinks"):
+def entities(qids, props="labels|claims|sitelinks", sitefilter="jawiki|enwiki"):
     out = {}
     qids = list(dict.fromkeys(qids))
     for i in range(0, len(qids), 50):
         res = wd_api(action="wbgetentities", ids="|".join(qids[i:i + 50]), props=props,
-                     languages="ja|en", sitefilter="jawiki|enwiki")
+                     languages="ja|en", **({"sitefilter": sitefilter} if sitefilter else {}))
         out.update(res.get("entities", {}))
     return out
 
@@ -517,6 +546,19 @@ def main():
                    "都市に関わる世界遺産の登録名（sync.py が作る）。name=日本語名（世界遺産デッキにある遺産はその名前、"
                    "無い遺産は日本語版ウィキペディアの「世界遺産の一覧」の登録名）/ name_en=ユネスコの英語の登録名")
 
+    for q in wiki_langs_candidates():
+        add(q, "知名度")
+
+    links = entities(list(rows), props="sitelinks", sitefilter="")
+    for q in list(rows):
+        n = wiki_langs(links.get(q, {}))
+        rows[q]["wiki_langs"] = str(n)
+        if n >= WIKI_LANGS_MIN:
+            add(q, "知名度")
+        elif "知名度" in rows[q]["reasons"]:
+            rows[q]["reasons"].remove("知名度")
+            if not rows[q]["reasons"]:
+                del rows[q]
     ents = entities(list(rows))
     # 国（P17）の ISO コード
     cq = {c for e in ents.values() for c in claim_ids(e, "P17")}
@@ -566,7 +608,7 @@ def main():
             print(f"[warn] {q} {r['name_ja']}: 国が1つに決まらない {countries}（country か location を手で入れる）")
         if not r["name_ja"]:
             print(f"[warn] {q} {r['name_en']}: 日本語名が無い")
-        r["reasons"] = ",".join(x for x in ("人口", "観光", "首都", "古都", "世界遺産") if x in r["reasons"])
+        r["reasons"] = ",".join(x for x in ("人口", "観光", "首都", "古都", "世界遺産", "知名度") if x in r["reasons"])
         out.append(r)
     out.sort(key=lambda r: (r["country"], r["name_en"]))
     data.write_tsv(TSV, out, COLUMNS, COMMENT)

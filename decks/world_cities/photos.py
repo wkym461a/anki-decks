@@ -12,6 +12,10 @@
 （2026-12-29 に利用者の指示: 引きすぎの写真ではなく、街並みや建物の特徴が分かる程度の引きの景色にする）。
 photos.tsv の fix 列に Commons のファイル名を書くと、自動で選んだものより優先する（「-」なら載せない）。
 fix 列は作り直しても残す。
+
+2026-12-30 に利用者の指示: 街並みが分かる写真（メインストリートや建物が並んだ風景）を最優先にする。
+streets.py が Wikidata の通り・広場などの項目の画像を候補（street_candidates.tsv）にし、AI が目で見て選んだものを
+street 列に書く（auto より優先、fix より後）。street 列も作り直しても残す。
 """
 import re
 import sys
@@ -25,11 +29,12 @@ from ankigen import data  # noqa: E402
 import sync  # noqa: E402
 
 TSV = DECK_DIR / "photos.tsv"
-COLUMNS = ["id", "name_ja", "auto", "prop", "fix"]
+COLUMNS = ["id", "name_ja", "auto", "prop", "street", "fix"]
 COMMENT = (
     "都市の風景写真（photos.py が作る。fix 列だけ手で直す）。\n"
     "auto=Wikidata から自動で選んだ Commons のファイル名、prop=その出どころ（P18 画像／P4291 パノラマ／P3451 夜景／P18組合せ）\n"
-    "fix=手で決めた Commons のファイル名（auto より優先。「-」なら写真を載せない）"
+    "street=街並みの写真（streets.py の候補から AI が目で見て選んだ Commons のファイル名。auto より優先）\n"
+    "fix=手で決めた Commons のファイル名（street・auto より優先。「-」なら写真を載せない）"
 )
 # 航空機・ヘリ・人工衛星から撮った、引きすぎの写真（ファイル名で見分ける）。2026-12-29 に利用者の指示で使わない
 AERIAL = re.compile(r"aerial|a[eé]rea|a[eé]rienne|luftbild|luftaufnahme|luchtfoto|flygfoto|from (the )?(air|above|plane|airplane|helicopter)|"
@@ -67,6 +72,7 @@ def main():
         e = ents.get(r["id"], {})
         auto, prop = pick(e)
         rows.append({"id": r["id"], "name_ja": r["name_ja"], "auto": auto, "prop": prop,
+                     "street": old.get(r["id"], {}).get("street", ""),
                      "fix": old.get(r["id"], {}).get("fix", "")})
     data.write_tsv(TSV, rows, COLUMNS, COMMENT)
     from collections import Counter

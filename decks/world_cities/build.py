@@ -19,9 +19,9 @@ sys.path.insert(0, str(ROOT))
 from ankigen import commons, data, deck, divisions, flags, maps  # noqa: E402
 
 MEDIA = DECK_DIR / "media"
-REASON_ORDER = ["人口", "観光", "首都", "古都", "世界遺産"]
+REASON_ORDER = ["人口", "観光", "首都", "古都", "世界遺産", "知名度"]
 # 選んだ理由（選び方のどれに当てはまったか）。スライドの札と、Anki のタグ「選出::…」になる。当てはまるものはすべて付ける
-REASON_LABEL = {"人口": "人口TOP100", "観光": "観光地", "首都": "首都", "古都": "古都", "世界遺産": "世界遺産関連"}
+REASON_LABEL = {"人口": "人口TOP100", "観光": "観光地", "首都": "首都", "古都": "古都", "世界遺産": "世界遺産関連", "知名度": "Wiki言語数120以上"}
 
 
 def people(n):
@@ -80,7 +80,7 @@ def main():
     media = commons.Media(DECK_DIR)
     photos = {}
     for p in data.read_tsv(DECK_DIR / "photos.tsv"):
-        title = p["fix"] or p["auto"]
+        title = p["fix"] or p.get("street") or p["auto"]
         if title and title != "-" and (not only or p["id"] in only):
             photos[p["id"]] = title
     media.prefetch([(f"city_{q}_photo", t) for q, t in photos.items()], PHOTO_WIDTH)
