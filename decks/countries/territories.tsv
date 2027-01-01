@@ -1,0 +1,60 @@
+# 海外領土など（世界の国デッキの「海外領土」のカード。2027-01-01 に作った）。直すのはこのファイル。
+# ISO 3166-1 で国とは別のコードがある49か所と、コードが無い6か所（x で始まる仮のコード: xa アクロティリ、xd デケリア、xc クリッパートン島、xs アシュモア・カルティエ諸島、xr コーラル・シー諸島、xp ペーター1世島）。
+# sovereign=領有する国（countries.tsv の code）/ kind=区分（日本語版ウィキペディアの呼び方）/ flag=Wikimedia Commons のファイル名（地域の旗が無ければ領有国の旗）
+# capital_ja=政庁所在地（無ければ空）。capital_lat・capital_lon・population・population_year の空欄は territories_sync.py が Wikidata から埋める / note=裏面に出す補足（1文）
+code	qid	name_ja	name_en	sovereign	kind	flag	capital_ja	capital_lat	capital_lon	population	population_year	note
+ai	Q25228	アンギラ	Anguilla	gb	イギリスの海外領土	Flag of Anguilla.svg	バレー	18.2208	-63.0517	16293	2025	
+bm	Q23635	バミューダ	Bermuda	gb	イギリスの海外領土	Flag of Bermuda.svg	ハミルトン	32.2950	-64.7831	63179	2024	
+fk	Q9648	フォークランド諸島	Falkland Islands	gb	イギリスの海外領土	Flag of the Falkland Islands.svg	スタンリー	-51.6939	-57.8496	3662	2021	
+gg	Q25230	ガーンジー	Guernsey	gb	イギリスの王室属領	Flag of Guernsey.svg	セント・ピーター・ポート	49.4600	-2.5519	67787	2024	
+gi	Q1410	ジブラルタル	Gibraltar	gb	イギリスの海外領土	Flag of Gibraltar.svg	ジブラルタル	36.1400	-5.3500	37936	2026	
+gs	Q35086	サウスジョージア・サウスサンドウィッチ諸島	South Georgia	gb	イギリスの海外領土	Flag of South Georgia and the South Sandwich Islands.svg	キング・エドワード・ポイント	-54.2823	-36.4871	35	2019	キング・エドワード・ポイントは研究者などが住む基地
+im	Q9676	マン島	Isle of Man	gb	イギリスの王室属領	Flag of the Isle of Man.svg	ダグラス	54.1500	-4.4775	84523	2024	
+io	Q43448	英領インド洋地域	British Indian Ocean Territory	gb	イギリスの海外領土	Flag of the Commissioner of the British Indian Ocean Territory.svg	ディエゴガルシア島	-7.3133	72.4111	3000	2018	ディエゴガルシア島はアメリカとイギリスの軍の基地
+je	Q785	ジャージー	Jersey	gb	イギリスの王室属領	Flag of Jersey.svg	セント・ヘリア	49.1858	-2.1100	103267	2021	
+ky	Q5785	ケイマン諸島	Cayman Islands	gb	イギリスの海外領土	Flag of the Cayman Islands.svg	ジョージタウン	19.2964	-81.3817	88833	2024	
+ms	Q13353	モントセラト	Montserrat	gb	イギリスの海外領土	Flag of Montserrat.svg	プリマス	16.7064	-62.2158	5440	2023	首都のプリマスは1995年からの火山の噴火で放棄された。政庁は事実上ブレイズにある
+pn	Q35672	ピトケアン諸島	Pitcairn Islands	gb	イギリスの海外領土	Flag of the Pitcairn Islands.svg	アダムスタウン	-25.0667	-130.1000	47	2021	
+sh	Q192184	セントヘレナ・アセンションおよびトリスタンダクーニャ	Saint Helena, Ascension and Tristan da Cunha	gb	イギリスの海外領土	Flag of the United Kingdom (1-2).svg	ジェームズタウン	-15.9251	-5.7179	5633	2016	セントヘレナ島・アセンション島・トリスタンダクーニャ島からなる
+tc	Q18221	タークス・カイコス諸島	Turks and Caicos Islands	gb	イギリスの海外領土	Flag of the Turks and Caicos Islands.svg	コックバーンタウン	21.4603	-71.1414	44542	2020	
+vg	Q25305	英領ヴァージン諸島	British Virgin Islands	gb	イギリスの海外領土	Flag of the British Virgin Islands.svg	ロードタウン	18.4333	-64.6167	39369	2023	
+xa	Q9143535	アクロティリ	Akrotiri	gb	イギリスの海外領土	Flag of the United Kingdom (1-2).svg	エピスコピ	34.6683	32.8750			キプロス島にあるイギリス軍の基地。デケリアと合わせて1つの海外領土（アクロティリおよびデケリア）
+xd	Q9206745	デケリア	Dhekelia	gb	イギリスの海外領土	Flag of the United Kingdom (1-2).svg						キプロス島にあるイギリス軍の基地。アクロティリと合わせて1つの海外領土（アクロティリおよびデケリア）
+bl	Q25362	サン・バルテルミー	Saint Barthélemy	fr	フランスの海外準県	Flag of Saint Barthélemy (local).svg	グスタビア	17.8986	-62.8492	10124	2018	
+gf	Q3769	仏領ギアナ	French Guiana	fr	フランスの海外県	Flag of France.svg	カイエンヌ	4.9386	-52.3350	300343	2025	
+gp	Q17012	グアドループ	Guadeloupe	fr	フランスの海外県	Flag of France.svg	バステール	15.9969	-61.7328	386754	2025	
+mf	Q126125	サン・マルタン	Saint Martin	fr	フランスの海外準県	Flag of France.svg	マリゴ	18.0667	-63.0847	32358	2020	
+mq	Q17054	マルティニーク	Martinique	fr	フランスの海外県	Flag-of-Martinique.svg	フォール＝ド＝フランス	14.6000	-61.0667	359413	2025	
+nc	Q33788	ニューカレドニア	New Caledonia	fr	フランスの特別共同体	Flag of FLNKS.svg	ヌメア	-22.2667	166.4500	278500	2017	
+pf	Q30971	仏領ポリネシア	French Polynesia	fr	フランスの海外準県	Flag of French Polynesia.svg	パペーテ	-17.5397	-149.5689	278786	2022	
+pm	Q34617	サンピエール島・ミクロン島	Saint Pierre and Miquelon	fr	フランスの海外準県	Flag of Saint-Pierre and Miquelon.svg	サン＝ピエール	46.7778	-56.1778	5974	2019	
+re	Q17070	レユニオン	Réunion	fr	フランスの海外県	Flag of France.svg	サン＝ドニ	-20.8789	55.4481	901673	2025	
+tf	Q129003	仏領極南諸島	French Southern and Antarctic Lands	fr	フランスの海外領土	Flag of the French Southern and Antarctic Lands.svg	ポルトーフランセ	-49.3500	70.2167			
+wf	Q35555	ウォリス・フツナ	Wallis and Futuna	fr	フランスの海外準県	Flag of Wallis and Futuna.svg	マタウトゥ	-13.2827	-176.1737	11558	2018	
+xc	Q161258	クリッパートン島	Clipperton Island	fr	フランスの国有地	Flag of France.svg						無人の環礁。海外大臣が直接治める
+yt	Q17063	マヨット	Mayotte	fr	フランスの海外県	Flag of Mayotte (Local).svg	マムズ	-12.7806	45.2278	320901	2024	
+as	Q16641	米領サモア	American Samoa	us	アメリカの未編入領域	Flag of American Samoa.svg	パゴパゴ	-14.2794	-170.7006	49710	2020	
+gu	Q16635	グアム	Guam	us	アメリカの未編入領域	Flag of Guam.svg	ハガニア	13.4833	144.7500	153836	2020	
+mp	Q16644	北マリアナ諸島	Northern Mariana Islands	us	アメリカの自治連邦区	Flag of the Northern Mariana Islands.svg	キャピトル・ヒル	15.2137	145.7546	51475	2022	
+pr	Q1183	プエルトリコ	Puerto Rico	us	アメリカの自治連邦区	Flag of Puerto Rico.svg	サン・フアン	18.4653	-66.1167	3285874	2020	
+um	Q16645	合衆国領有小離島	United States Minor Outlying Islands	us	アメリカの未編入領域	Flag of the United States.svg				190	2010	ウェーク島・ミッドウェー島など
+vi	Q11703	米領ヴァージン諸島	United States Virgin Islands	us	アメリカの未編入領域	Flag of the United States Virgin Islands.svg	シャーロット・アマリー	18.3500	-64.9500	104917	2023	
+aw	Q21203	アルバ	Aruba	nl	オランダ王国の構成国	Flag of Aruba.svg	オラニエスタッド	12.5186	-70.0358	106739	2022	
+bq	Q27561	オランダ領カリブ	Caribbean Netherlands	nl	オランダの特別自治体	Flag of the Netherlands.svg				29418	2023	ボネール島・シント・ユースタティウス島・サバ島の3つの特別自治体。まとまった首都は無い
+cw	Q25279	キュラソー	Curaçao	nl	オランダ王国の構成国	Flag of Curaçao.svg	ウィレムスタッド	12.1080	-68.9350	152849	2023	
+sx	Q26273	シント・マールテン	Sint Maarten	nl	オランダ王国の構成国	Flag of Sint Maarten.svg	フィリップスブルフ	18.0242	-63.0433	43847	2020	
+fo	Q4628	フェロー諸島	Faroe Islands	dk	デンマーク王国の自治領	Flag of the Faroe Islands.svg	トースハウン	62.0098	-6.7713	54149	2023	
+gl	Q223	グリーンランド	Greenland	dk	デンマーク王国の自治領	Flag of Greenland.svg	ヌーク	64.1750	-51.7333	56542	2025	
+bv	Q23408	ブーベ島	Bouvet Island	no	ノルウェーの属領	Flag of Norway.svg						
+sj	Q842829	スバールバル諸島・ヤンマイエン島	Svalbard and Jan Mayen	no	ノルウェーの領土	Flag of Norway.svg	ロングイェールビーン	78.2232	15.6267	2905	2022	ヤンマイエン島を含む
+xp	Q202780	ペーター1世島	Peter I Island	no	ノルウェーの属領	Flag of Norway.svg						無人島。南極条約で領有の主張が凍結されている
+cc	Q36004	ココス（キーリング）諸島	Cocos (Keeling) Islands	au	オーストラリアの外部領土	Flag of Australia (converted).svg	ウェスト島	-12.1869	96.8283	602	2021	
+cx	Q31063	クリスマス島	Christmas Island	au	オーストラリアの外部領土	Flag of Christmas Island.svg	フライング・フィッシュ・コーブ	-10.4217	105.6781	1692	2021	
+hm	Q131198	ハード島・マクドナルド諸島	Heard Island and McDonald Islands	au	オーストラリアの外部領土	Flag of Australia (converted).svg						
+nf	Q31057	ノーフォーク島	Norfolk Island	au	オーストラリアの外部領土	Flag of Norfolk Island.svg	キングストン	-29.0500	167.9667	2188	2021	
+xr	Q172216	コーラル・シー諸島	Coral Sea Islands	au	オーストラリアの外部領土	Flag of Australia (converted).svg						ウィリス島の気象観測所のほかは無人
+xs	Q133888	アシュモア・カルティエ諸島	Ashmore and Cartier Islands	au	オーストラリアの外部領土	Flag of Australia (converted).svg						無人の島々
+tk	Q36823	トケラウ	Tokelau	nz	ニュージーランドの属領	Flag of Tokelau.svg				1499	2016	首都は無く、3つの環礁が1年ごとに持ち回りで役所を置く
+hk	Q8646	香港	Hong Kong	cn	中国の特別行政区	Flag of Hong Kong.svg				7413070	2021	中華人民共和国香港特別行政区
+mo	Q14773	マカオ	Macau	cn	中国の特別行政区	Flag of Macau.svg				682100	2021	中華人民共和国マカオ特別行政区
+ax	Q5689	オーランド諸島	Åland Islands	fi	フィンランドの自治領	Flag of Åland.svg	マリエハムン	60.0986	19.9444	30836	2025	

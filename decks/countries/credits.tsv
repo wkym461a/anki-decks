@@ -1,5 +1,5 @@
 # 画像の出どころ（自動で書かれる。手で直さない）。
-# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名
+# file=media/ 内のファイル名、commons_title=Wikimedia Commons のファイル名（Commons 以外の画像は、その URL）
 file	commons_title	author	license	license_url	source_url
 country_ad_flag.png	Flag of Andorra.svg	Original: Napoleon III Vector: HansenBCN	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg
 country_ae_flag.png	Flag of the United Arab Emirates.svg	Abdulla Mohammed Al Maainah	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg
@@ -200,3 +200,58 @@ country_ye_flag.png	Flag of Yemen.svg	Nightstallion et al., see File history bel
 country_za_flag.png	Flag of South Africa.svg	Flag design by Frederick Brownell, image by Wikimedia Commons users	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg
 country_zm_flag.png	Flag of Zambia.svg	Gabriel Ellison	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg
 country_zw_flag.png	Flag of Zimbabwe.svg	See File history below for details.	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg
+territory_ai_flag.png	Flag of Anguilla.svg	[1], [2], [3], [4]	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Anguilla.svg
+territory_as_flag.png	Flag of American Samoa.svg	by Tobias Jakobs	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_American_Samoa.svg
+territory_aw_flag.png	Flag of Aruba.svg	Original: Whitney Smith Vector: Wester	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Aruba.svg
+territory_ax_flag.png	Flag of Åland.svg	created by Zscout370	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_%C3%85land.svg
+territory_bl_flag.png	Flag of Saint Barthélemy (local).svg	The arms are from User:Manassas's Image:Blason St Barthélémy TOM entire.svg.	CC BY 2.5	https://creativecommons.org/licenses/by/2.5	https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Barth%C3%A9lemy_(local).svg
+territory_bm_flag.png	Flag of Bermuda.svg		Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Bermuda.svg
+territory_bq_flag.png	Flag of the Netherlands.svg	Zscout370	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg
+territory_bv_flag.png	Flag of Norway.svg	Original: Fredrik Meltzer Vector: Gutten på Hemsen	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg
+territory_cc_flag.png	Flag of Australia (converted).svg	Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg
+territory_cw_flag.png	Flag of Curaçao.svg	Original: Unknown Vector: David Benbennick	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Cura%C3%A7ao.svg
+territory_cx_flag.png	Flag of Christmas Island.svg	Tony Couch	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Christmas_Island.svg
+territory_fk_flag.png	Flag of the Falkland Islands.svg	Original: Government of the United Kingdom Vector: Nightstallion and Echando una mano	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Falkland_Islands.svg
+territory_fo_flag.png	Flag of the Faroe Islands.svg	It was made by User:IceKarma (Jeffrey Connell), who released it to the public domain.	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg
+territory_gf_flag.png	Flag of France.svg	Original: Unknown Vector: SKopp	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_France.svg
+territory_gg_flag.png	Flag of Guernsey.svg	User:Nightstallion	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_Guernsey.svg
+territory_gi_flag.png	Flag of Gibraltar.svg	Created on behalf of Isabella I of Castile in 1502; this version uploaded by Denelson83 (talk · contribs)	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Gibraltar.svg
+territory_gl_flag.png	Flag of Greenland.svg	Jeffrey Connell (IceKarma)	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Greenland.svg
+territory_gp_flag.png	Flag of France.svg	Original: Unknown Vector: SKopp	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_France.svg
+territory_gs_flag.png	Flag of South Georgia and the South Sandwich Islands.svg		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_South_Georgia_and_the_South_Sandwich_Islands.svg
+territory_gu_flag.png	Flag of Guam.svg	Helen Paul	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Guam.svg
+territory_hk_flag.png	Flag of Hong Kong.svg	Designed by Tao Ho SVG code of 24 November 2005 version copied from Open Clip Art SVG code of 20 August 2011 version by Alkari SVG code of 6 September 2021 version by Mike Rohsopht	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong.svg
+territory_hm_flag.png	Flag of Australia (converted).svg	Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg
+territory_im_flag.png	Flag of the Isle of Man.svg	Edited by Reisio, Alkari, e.a.	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_the_Isle_of_Man.svg
+territory_io_flag.png	Flag of the Commissioner of the British Indian Ocean Territory.svg	Unknown authorUnknown author	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_the_Commissioner_of_the_British_Indian_Ocean_Territory.svg
+territory_je_flag.png	Flag of Jersey.svg		Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Jersey.svg
+territory_ky_flag.png	Flag of the Cayman Islands.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Cayman_Islands.svg
+territory_mf_flag.png	Flag of France.svg	Original: Unknown Vector: SKopp	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_France.svg
+territory_mo_flag.png	Flag of Macau.svg	see File history	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Macau.svg
+territory_mp_flag.png	Flag of the Northern Mariana Islands.svg		Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Mariana_Islands.svg
+territory_mq_flag.png	Flag-of-Martinique.svg	User:MapGrid/User:HapHaxion/User:Femfem5/User:Triton, based on work by User:Carport	Public domain		https://commons.wikimedia.org/wiki/File:Flag-of-Martinique.svg
+territory_ms_flag.png	Flag of Montserrat.svg		Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Montserrat.svg
+territory_nc_flag.png	Flag of FLNKS.svg	User:WarX	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_FLNKS.svg
+territory_nf_flag.png	Flag of Norfolk Island.svg	openclipart.org	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_Norfolk_Island.svg
+territory_pf_flag.png	Flag of French Polynesia.svg	Nightstallion	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_French_Polynesia.svg
+territory_pm_flag.png	Flag of Saint-Pierre and Miquelon.svg	André Paturel	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Saint-Pierre_and_Miquelon.svg
+territory_pn_flag.png	Flag of the Pitcairn Islands.svg	User:Dbenbenn	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Pitcairn_Islands.svg
+territory_pr_flag.png	Flag of Puerto Rico.svg	Original: Unknown Vector: Cerejota	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Puerto_Rico.svg
+territory_re_flag.png	Flag of France.svg	Original: Unknown Vector: SKopp	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_France.svg
+territory_sh_flag.png	Flag of the United Kingdom (1-2).svg	Original: Acts of Union 1800 Vector: Zscout370	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg
+territory_sj_flag.png	Flag of Norway.svg	Original: Fredrik Meltzer Vector: Gutten på Hemsen	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg
+territory_sx_flag.png	Flag of Sint Maarten.svg	User:Shervinafshar, based on work of User:Washiucho. Earlier non-PD versions by User:SiBr4, User:Fry1989, and User:Andrwsc.	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Maarten.svg
+territory_tc_flag.png	Flag of the Turks and Caicos Islands.svg	Unknown authorUnknown author	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_Turks_and_Caicos_Islands.svg
+territory_tf_flag.png	Flag of the French Southern and Antarctic Lands.svg	Académie de Grenoble	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_French_Southern_and_Antarctic_Lands.svg
+territory_tk_flag.png	Flag of Tokelau.svg	Original: Unknown Vector: Andrwsc	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Tokelau.svg
+territory_um_flag.png	Flag of the United States.svg	Uploaded by Dbenbenn; edited by users such as Zscout370, Jacobolus, Indolences, and Technion.	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg
+territory_vg_flag.png	Flag of the British Virgin Islands.svg	No machine-readable author provided. Dbenbenn assumed (based on copyright claims).	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_British_Virgin_Islands.svg
+territory_vi_flag.png	Flag of the United States Virgin Islands.svg	Percival Wilson Sparks. sparksfamilyassn.org. Retrieved on 2026-05-26.	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_Virgin_Islands.svg
+territory_wf_flag.png	Flag of Wallis and Futuna.svg		Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg
+territory_xa_flag.png	Flag of the United Kingdom (1-2).svg	Original: Acts of Union 1800 Vector: Zscout370	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg
+territory_xc_flag.png	Flag of France.svg	Original: Unknown Vector: SKopp	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_France.svg
+territory_xd_flag.png	Flag of the United Kingdom (1-2).svg	Original: Acts of Union 1800 Vector: Zscout370	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg
+territory_xp_flag.png	Flag of Norway.svg	Original: Fredrik Meltzer Vector: Gutten på Hemsen	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg
+territory_xr_flag.png	Flag of Australia (converted).svg	Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg
+territory_xs_flag.png	Flag of Australia (converted).svg	Unknown (Vector graphics image by Ian Fieggen) (only minor code changes by uploader.)	Public domain		https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(converted).svg
+territory_yt_flag.png	Flag of Mayotte (Local).svg	Germenfer	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	https://commons.wikimedia.org/wiki/File:Flag_of_Mayotte_(Local).svg

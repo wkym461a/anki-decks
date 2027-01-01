@@ -207,7 +207,7 @@ def write_deck(config, notes, stats, parts=()):
     if not site:
         return None
     out_dir = SITE_DIR / site["slug"]
-    for d in [out_dir] + [SITE_DIR / c["site"]["slug"] for c, _ in parts]:  # まとめた型の、前のページも消す
+    for d in [out_dir] + [SITE_DIR / c["site"]["slug"] for c, _ in parts if c["site"].get("slug")]:  # まとめた型の、前のページも消す
         if d.exists():
             shutil.rmtree(d)
     (out_dir / "media").mkdir(parents=True)

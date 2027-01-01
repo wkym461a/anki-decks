@@ -906,23 +906,25 @@ def _mark_small(ax, full, lab=None):
             lab.boxes.append(tuple(ax.transData.transform(hp.bounds[:2])) + tuple(ax.transData.transform(hp.bounds[2:])))
 
 
-def render_country_zoom(code, out_path, capital=None, names_ja=None):
+def render_country_zoom(code, out_path, capital=None, names_ja=None, view=None):
     """国の拡大図: 形が分かるところまで寄る。データに国が無ければ False。
 
     capital は (首都の名前, 経度, 緯度)。渡すと首都の位置に印と名前を描く。
+    view は (西, 東, 南, 北)。渡すとその範囲を描く（1つの島を2つの地域で分けている所など、もっと寄りたいとき）。
     """
     prep = _prepare_country(code)
     if prep is None:
         return False
     zoom, full, main, plot_gdf, shift_x = prep
-    x0, x1, y0, y1 = _extent_with_context(plot_gdf, code, zoom)
+    x0, x1, y0, y1 = view or _extent_with_context(plot_gdf, code, zoom)
     if capital:
         name, clon, clat = capital
         ref_x = zoom.centroid.x  # 経度180度またぎの国では、国の形と同じ並びにそろえる
         clon = clon - 360 if clon - ref_x > 180 else clon + 360 if ref_x - clon > 180 else clon
-        # 首都が視野の外（離れた島など）なら、入るところまで広げる
-        x0, x1 = min(x0, clon - 1.5), max(x1, clon + 1.5)
-        y0, y1 = min(y0, clat - 1.5), max(y1, clat + 1.5)
+        # 首都が視野の外（離れた島など）なら、入るところまで広げる（view を渡したときは広げない）
+        if view is None:
+            x0, x1 = min(x0, clon - 1.5), max(x1, clon + 1.5)
+            y0, y1 = min(y0, clat - 1.5), max(y1, clat + 1.5)
     fig, ax, extent = _figure(x0, x1, y0, y1)
     _draw_country(ax, plot_gdf, full)
     lab = _Labeler(fig, ax)

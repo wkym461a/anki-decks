@@ -1,0 +1,22 @@
+<div class="slide">
+  <div class="s-title a-name">{{Name}}</div>
+  <div class="s-en"><span>{{NameEn}}</span></div>
+  <div class="s-sub"><span class="tag">{{Sovereign}}</span>{{#Kind}}<span class="tag">{{Kind}}</span>{{/Kind}}</div>
+  <div class="s-figs">
+    {{#Flag}}<div class="s-fig flag">{{Flag}}</div>{{/Flag}}
+    <div class="s-fig map">{{MapWide}}</div>
+  </div>
+  <div class="s-cols">
+    <dl class="s-facts s-col">
+      {{#Capital}}<div class="s-row"><dt>政庁所在地</dt><dd><div class="s-big">{{Capital}}</div>{{#MapZoom}}<div class="s-rowfig map">{{MapZoom}}</div>{{/MapZoom}}</dd></div>{{/Capital}}
+      {{^Capital}}{{#MapZoom}}<div class="s-row"><dt>拡大図</dt><dd><div class="s-rowfig map">{{MapZoom}}</div></dd></div>{{/MapZoom}}{{/Capital}}
+    </dl>
+    <dl class="s-facts s-col">
+      <div class="s-row"><dt>領有する国</dt><dd>{{Sovereign}}</dd></div>
+      {{#Kind}}<div class="s-row"><dt>区分</dt><dd>{{Kind}}</dd></div>{{/Kind}}
+      {{#Population}}<div class="s-row"><dt>人口</dt><dd>{{Population}}</dd></div>{{/Population}}
+    </dl>
+  </div>
+  {{#Note}}<div class="s-notes"><div class="s-notes-h">補足</div><ul><li>{{Note}}</li></ul></div>{{/Note}}
+  <div class="s-foot">{{#FlagCredit}}旗: {{FlagCredit}}（Wikimedia Commons）　{{/FlagCredit}}{{Source}}</div>
+</div>

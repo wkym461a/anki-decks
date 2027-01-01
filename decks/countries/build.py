@@ -4,7 +4,8 @@
     .venv/bin/python decks/countries/build.py --maps     # 地図をすべて描き直す
     .venv/bin/python decks/countries/build.py --only jp,nr,fr   # 一部の国だけ（見た目の確認用）
 
-生データ: countries.tsv、templates/（カードの HTML）。scope が territory の行はデッキに入れない。
+生データ: countries.tsv、templates/（カードの HTML）。scope が territory の行は国のカードにしない。
+海外領土などのカードは territories.tsv から作る（territories.py。--only には海外領土のコードも書ける）。
 国旗は countries.tsv の flag 列（Wikimedia Commons のファイル名）から取り、credits.tsv に出どころを残す。
 """
 import argparse
@@ -15,6 +16,7 @@ DECK_DIR = Path(__file__).resolve().parent
 ROOT = DECK_DIR.parent.parent
 sys.path.insert(0, str(ROOT))
 from ankigen import commons, data, deck, maps  # noqa: E402
+import territories  # noqa: E402
 
 FLAG_WIDTH = 500
 
@@ -109,7 +111,10 @@ def main():
             "warn": "" if has_maps else "地図なし",
         })
 
-    deck.build(config, notes)
+    # 海外領土など（territories.tsv。型は territories.toml。2027-01-01 に足した）
+    t_config = deck.load_config(DECK_DIR, "territories.toml")
+    t_notes = territories.notes(DECK_DIR, media, rows, redraw=args.maps, only=only)
+    deck.build(config, notes, extra=[(t_config, t_notes)])
 
 
 if __name__ == "__main__":
