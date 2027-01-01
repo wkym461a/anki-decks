@@ -25,7 +25,7 @@ USER_AGENT = "anki-deck-builder/0.1 (study deck generator)"
 COLUMNS = ["code", "qid", "name_ja", "name_en", "sovereign", "kind", "flag", "capital_ja",
            "capital_lat", "capital_lon", "population", "population_year", "note"]
 COMMENT = (
-    "海外領土など（世界の国デッキの「海外領土」のカード。2027-01-01 に作った）。直すのはこのファイル。\n"
+    "海外領土など（世界の国デッキの海外領土のカード。2027-01-01 に作った）。直すのはこのファイル。\n"
     "ISO 3166-1 で国とは別のコードがある49か所と、コードが無い6か所（x で始まる仮のコード: xa アクロティリ、"
     "xd デケリア、xc クリッパートン島、xs アシュモア・カルティエ諸島、xr コーラル・シー諸島、xp ペーター1世島）。\n"
     "sovereign=領有する国（countries.tsv の code）/ kind=区分（日本語版ウィキペディアの呼び方）/ "

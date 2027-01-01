@@ -1,5 +1,5 @@
 # 世界の国デッキの「海外領土」のカードの設定（国とは1件の単位が違うので、ノートの型を分けてある）。
-# .apkg は countries.apkg（国と同じ。Anki では親デッキ「世界の国」の下の「海外領土」に入る）。key・model_id・deck_id は変えない。
+# .apkg は countries.apkg（国と同じ。Anki では国の地図のカードと同じ「世界の国::地図」に入る）。key・model_id・deck_id は変えない。
 # fields と templates は末尾にだけ足す（順番を変えない）。生データは territories.tsv、作るのは territories.py。
 key = "country-territory"
 deck_id = 1764381101          # 親デッキ（deck.toml と同じ）
@@ -19,9 +19,9 @@ fields = [
 [[templates]]
 name = "地図→海外領土の名前"
 front = "territory_front_map.html"
-deck = "海外領土"
+deck = "地図"             # 国の「地図→国名」と同じサブデッキ（問われる内容でサブデッキを分ける。2027-01-01 に利用者の指示で「海外領土」から移した）
 answer = ["name"]
-deck_id = 1764381114
+deck_id = 1764381113      # deck.toml の「地図→国名」と同じ
 
 [site]
 merge = true
