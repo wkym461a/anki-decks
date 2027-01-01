@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.3500000000000014 -1.8999999999999986 48.8 48.8" width="512" height="512">
+<defs><mask id="m"><rect x="-10" y="-10" width="80" height="80" fill="#fff"/><rect x="23.45" y="40.5" width="2.6" height="10" fill="#000"/></mask>
+<mask id="k"><rect x="-10" y="-10" width="80" height="80" fill="#fff"/><path d="M24.842,7.531 L29.660,15.154 L24.842,23.279 L20.025,15.154 Z" fill="#000" stroke="#000" stroke-width="3.1103680000000002" stroke-linejoin="miter" stroke-miterlimit="20"/></mask>
+<clipPath id="b"><rect x="-10" y="-10" width="80" height="42.1236"/></clipPath></defs><g mask="url(#m)"><circle cx="24.75" cy="22.5" r="23.05" fill="none" stroke="#231815" stroke-width="1.45"/><circle cx="24.75" cy="22.5" r="20.45" fill="none" stroke="#231815" stroke-width="1.35"/></g><rect x="22.25" y="-0.6999999999999993" width="5" height="3.0" fill="#231815"/>
+<g mask="url(#k)" clip-path="url(#b)"><path d="M22.844,30.756 L10.977,30.756 L18.200,18.269 L24.842,30.035 L31.485,18.269 L38.707,30.756 L26.840,30.756" fill="none" stroke="#231815" stroke-width="2.7352000000000003" stroke-linejoin="miter" stroke-miterlimit="20"/></g>
+<path d="M24.842,7.531 L29.660,15.154 L24.842,23.279 L20.025,15.154 Z" fill="none" stroke="#231815" stroke-width="2.7352000000000003" stroke-linejoin="miter" stroke-miterlimit="20"/>
+</svg>

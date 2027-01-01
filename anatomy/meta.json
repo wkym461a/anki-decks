@@ -1,0 +1,31 @@
+{
+ "slug": "anatomy",
+ "order": 6.5,
+ "lead": "人体の骨・筋肉・臓器・血管・脳と神経（女性の器官を含む）。水色の線で囲んだ部分の図から名称を答える。図は、左が全身の中での位置、中央がその拡大、右が横（または前）と上から見た拡大の三面図。器官はそれぞれの色で描き、まわりの器官は淡く、同じ系統の器官（小腸なら胃や大腸）はやや濃く描いている。",
+ "status": "図は、BodyParts3D の 3D データ（成人男性の体）から描いたものです。女性にしかない器官（子宮・卵巣・卵管・腟・乳腺）と、男性の体のデータに無い肺は、Human Reference Atlas の 3D データ（女性の体）から描いています。図の左下の記号は、その器官が男性だけにあるか、女性だけにあるか、男女ともにあるかを示します（色の付いた記号の性にある）。器官の色は見分けやすいように付けたもので、実物の色とは限りません。日本語の名称・読み・分類は AI が書いたもので、確かめていません。データに無い部位（腹直筋・広背筋・表情筋・甲状腺・脳神経の大半など）は入っていません。",
+ "mode": "slide",
+ "group": "Group",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Kana",
+  "NameEn",
+  "Group",
+  "System"
+ ],
+ "name": "人体",
+ "notes": 280,
+ "cards": 280,
+ "ways": [
+  "骨: 図→名称",
+  "筋肉: 図→名称",
+  "臓器: 図→名称",
+  "血管: 図→名称",
+  "脳・神経: 図→名称"
+ ],
+ "output": "anatomy.apkg",
+ "size": "35 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">人体</th><td class=\"tr-c tr-sum\">計 280</td></tr><tr><td class=\"tr-pad\" rowspan=\"5\"></td><th scope=\"row\" class=\"tr-d1\">骨</th><td class=\"tr-c tr-n\">59</td></tr><tr><th scope=\"row\" class=\"tr-d1\">筋肉</th><td class=\"tr-c tr-n\">81</td></tr><tr><th scope=\"row\" class=\"tr-d1\">臓器</th><td class=\"tr-c tr-n\">61</td></tr><tr><th scope=\"row\" class=\"tr-d1\">血管</th><td class=\"tr-c tr-n\">46</td></tr><tr><th scope=\"row\" class=\"tr-d1\">脳・神経</th><td class=\"tr-c tr-n\">33</td></tr></tbody></table></div>",
+ "digest": "ee289b89f8f5ed79cdf36da4905af0d9b914e198",
+ "dir": "anatomy"
+}

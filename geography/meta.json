@@ -1,0 +1,29 @@
+{
+ "slug": "geography",
+ "order": 3.5,
+ "lead": "世界と日本の大陸・大洋・半島・島・砂漠・平野・盆地・高原・山脈・山・海・湾・海峡・運河・湖・川・岬、海底地形（海溝・海嶺など）・火山とカルデラ・滝・氷河とフィヨルド・サンゴ礁と環礁・カルストと洞窟・特殊な地形。衛星画像の地球儀の上に赤で示した場所から名称を答える（国境と県境は問いの面にも描く。名前は答えの面だけ）。名称から所在地（東アジアなどの地域。国に属するものは国も、日本のものは都道府県も）を答えるカードもある。",
+ "status": "載せるものと日本語の名称は AI が選んだもので、教科書の表記と照らしていません。世界の地物の地域と所在国は国境データと重ねて機械的に出したもので、確かめていません（海などの地域と、日本の地物の都道府県は AI が書いたもの）。日本の平野・盆地・山地・湾などの範囲は、海岸線と標高から機械的に出しためやすです（正式な境界ではありません）。森林・植生はまだありません。",
+ "mode": "slide",
+ "group": "Kind",
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "Kind",
+  "Area",
+  "Countries",
+  "Prefectures"
+ ],
+ "name": "自然地理",
+ "notes": 1267,
+ "cards": 2522,
+ "ways": [
+  "地図→名称",
+  "名称→所在地"
+ ],
+ "output": "geography.apkg",
+ "size": "258 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">自然地理</th><td class=\"tr-c tr-sum\">計 2522</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">地図</th><td class=\"tr-c tr-n\">1267</td></tr><tr><th scope=\"row\" class=\"tr-d1\">所在地</th><td class=\"tr-c tr-n\">1255</td></tr></tbody></table></div>",
+ "digest": "86996b6c15c9945425fc808996a2df222845684f",
+ "dir": "geography"
+}

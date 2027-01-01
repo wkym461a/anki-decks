@@ -1,0 +1,32 @@
+{
+ "section": "星座",
+ "slug": "space-constellations",
+ "name": "宇宙・星座",
+ "order": 12,
+ "lead": "全天の88星座。星図から星座の名前、星座からいちばん明るい星（1等星と北極星）と見ごろの季節を答える。裏面に学名・略符・名前のある主な星・黄道12星座とトレミーの48星座の別。",
+ "status": "星の位置・星座線・境界と、星座と星の日本語名は d3-celestial のデータによります。季節は星座の中心の赤経から機械的に決めた目安（夜8時ごろ南の空に来る季節。中心が赤緯 −50° より南の星座は「南天」）で、本によって違うことがあります。",
+ "mode": "slide",
+ "group": "Season",
+ "group_sort": false,
+ "index": "<span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "Latin",
+  "Abbr",
+  "Brightest",
+  "Stars",
+  "Season"
+ ],
+ "notes": 88,
+ "cards": 195,
+ "ways": [
+  "星座 星図→名前",
+  "星座 名前→いちばん明るい星",
+  "星座 名前→季節"
+ ],
+ "output": "space-constellations.apkg",
+ "size": "10 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"3\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"3\" class=\"tr-d0\">宇宙</th><td class=\"tr-c tr-sum\">計 195</td></tr><tr><td class=\"tr-pad\" rowspan=\"4\"></td><th scope=\"row\" colspan=\"2\" class=\"tr-d1\">星座</th><td class=\"tr-c tr-sum\">計 195</td></tr><tr><td class=\"tr-pad\" rowspan=\"3\"></td><th scope=\"row\" class=\"tr-d2\">星図</th><td class=\"tr-c tr-n\">88</td></tr><tr><th scope=\"row\" class=\"tr-d2\">いちばん明るい星</th><td class=\"tr-c tr-n\">19</td></tr><tr><th scope=\"row\" class=\"tr-d2\">季節</th><td class=\"tr-c tr-n\">88</td></tr></tbody></table></div>",
+ "digest": "8aedc1379949bec5b6f530bf78d758d30c99f9ad",
+ "dir": "space"
+}

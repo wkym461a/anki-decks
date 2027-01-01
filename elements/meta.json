@@ -1,0 +1,28 @@
+{
+ "slug": "elements",
+ "order": 4,
+ "lead": "118元素。周期表での位置、族と周期、原子量、電子配置、融点・沸点・密度、記号と名前の由来。",
+ "status": "数値と分類は PubChem によります。日本語名・原子量・由来・「覚えておきたいこと」は AI の下書きで、確かめていません。",
+ "mode": "slide",
+ "layout": "table",
+ "index": "<span class=\"ix-no\">{{Number}}</span><span class=\"ix-sym\">{{Symbol}}</span><span class=\"ix-name\">{{Name}}</span>",
+ "search": [
+  "Name",
+  "NameEn",
+  "Symbol",
+  "Category",
+  "Number"
+ ],
+ "name": "元素",
+ "notes": 118,
+ "cards": 236,
+ "ways": [
+  "記号→名前",
+  "周期表→名前"
+ ],
+ "output": "elements.apkg",
+ "size": "13 MB",
+ "tree": "<div class=\"st-treewrap\"><table class=\"st-tree\"><thead><tr><th colspan=\"2\">デッキ</th><th class=\"tr-c\"><span class=\"tr-full\">カードの数</span><span class=\"tr-short\">枚数</span></th></tr></thead><tbody><tr><th scope=\"row\" colspan=\"2\" class=\"tr-d0\">元素</th><td class=\"tr-c tr-sum\">計 236</td></tr><tr><td class=\"tr-pad\" rowspan=\"2\"></td><th scope=\"row\" class=\"tr-d1\">記号</th><td class=\"tr-c tr-n\">118</td></tr><tr><th scope=\"row\" class=\"tr-d1\">周期表</th><td class=\"tr-c tr-n\">118</td></tr></tbody></table></div>",
+ "digest": "1b159d32cf7553f95dc42f081f00de6d5964699e",
+ "dir": "elements"
+}
