@@ -12,7 +12,7 @@ import io
 import geopandas as gpd
 import pandas as pd
 
-from ankigen import data, deck, maps
+from ankigen import data, deck, flags, maps
 
 UNITS_DIR = maps.ROOT / "cache" / "ne50_units"
 NE_BASE = "https://naciscdn.org/naturalearth/{scale}/cultural/{name}.zip"
@@ -142,6 +142,9 @@ def notes(deck_dir, media, countries, redraw=False, only=()):
         flag = media.ensure(f"territory_{code}_flag", r["flag"], 500) if r["flag"] else None
         paths = [media.dir / f for f in files.values()] + ([media.dir / flag] if flag else [])
         sov = country_name.get(r["sovereign"], r["sovereign"])
+        sov_icon = flags.icon(media.dir, r["sovereign"], "territory_sov_")  # 領有国の名前の前の小さい国旗
+        if sov_icon:
+            paths.append(media.dir / sov_icon)
         out.append({
             "id": code,
             "fields": {
@@ -159,6 +162,7 @@ def notes(deck_dir, media, countries, redraw=False, only=()):
                 "MapZoom": deck.img(files["zoom"]),
                 "MapQuiz": deck.img(files["quiz"]),
                 "MapQuizZoom": deck.img(files["quizzoom"]),
+                "SovereignFlag": flags.item(sov, sov_icon),
                 "Source": "地図: Natural Earth（陰影は Mapzen Terrain Tiles）　基本情報: Wikidata、ウィキペディア日本語版",
             },
             "media": paths,

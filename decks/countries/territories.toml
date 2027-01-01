@@ -13,6 +13,7 @@ fields = [
   "Code", "Name", "NameEn", "Sovereign", "Kind", "Capital", "Population", "Note",
   "Flag", "FlagCredit", "MapWide", "MapZoom", "MapQuiz", "Source",
   "MapQuizZoom",   # 問いの面の拡大図（名前を描かない）
+  "SovereignFlag", # 裏面の「領有する国」（小さい国旗＋国名。2027-01-01 に利用者の求めで足した）
 ]
 
 [[templates]]
